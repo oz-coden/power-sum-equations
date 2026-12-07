@@ -9,11 +9,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python verification/verify.py
-      - run: python verification/independent_check.py
-      - run: python verification/check_foundations.py
-      - run: python verification/check_definitions.py
-      - run: python verification/check_repository.py
+      - name: Install pinned validators
+        run: python -m pip install -r requirements-validation.txt
+      - name: Fetch pinned official CFF schema
+        run: curl --fail --location --retry 3 https://raw.githubusercontent.com/citation-file-format/citation-file-format/1.2.0/schema.json --output "$RUNNER_TEMP/cff-schema.json"
+      - name: Install pinned Lean toolchain
+        shell: bash
+        run: |
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst --output "$RUNNER_TEMP/lean.tar.zst"
+          python - "$RUNNER_TEMP/lean.tar.zst" <<'PY'
+          import hashlib, pathlib, sys
+          assert hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest() == '6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe'
+          PY
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+      - name: Run exact, independent, certificate and formal checks
+        env:
+          POWERSUM_LEAN: ${{ runner.temp }}/lean-4.19.0-linux/bin/lean
+        run: python verification/run_phase1.py --cff-schema "$RUNNER_TEMP/cff-schema.json" --output "$RUNNER_TEMP/phase1-report.json"
+      - name: Upload self-verification report
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase1-self-verification
+          path: ${{ runner.temp }}/phase1-report.json

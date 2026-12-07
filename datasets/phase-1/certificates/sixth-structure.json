@@ -1,0 +1,221 @@
+{
+  "request": {
+    "equation": {
+      "n": 6,
+      "p": 5,
+      "q": 1,
+      "c": "0"
+    },
+    "domain": "positive",
+    "primitive": true
+  },
+  "certificate": {
+    "schema_version": "1",
+    "kind": "sixth-unit-structure",
+    "request": {
+      "equation": {
+        "n": 6,
+        "p": 5,
+        "q": 1,
+        "c": "0"
+      },
+      "domain": "positive",
+      "primitive": true
+    },
+    "evidence": [
+      {
+        "prime": 2,
+        "modulus": 8,
+        "residue_values": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "admissible_unit_masks": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "prime": 3,
+        "modulus": 9,
+        "residue_values": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "admissible_unit_masks": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "prime": 7,
+        "modulus": 7,
+        "residue_values": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "admissible_unit_masks": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    ],
+    "condition": {
+      "target_coprime_to": 42,
+      "lhs_units_per_prime": [
+        1,
+        1,
+        1
+      ],
+      "minimum_multiples_of_42": 2,
+      "lifted_moduli": [
+        "64",
+        "729",
+        "117649"
+      ]
+    },
+    "generation": {
+      "method": "unit-mask enumeration",
+      "implementation": "powersum/modular.py"
+    }
+  },
+  "verification": {
+    "valid": true,
+    "guarantee": "necessary_condition",
+    "global_existence_established": false,
+    "finite_search_coverage_established": false,
+    "trusted_mathematical_bridge": "integer reduction, gcd necessity, divisibility of powers and union bound; see T112"
+  }
+}

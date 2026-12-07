@@ -1,0 +1,19 @@
+# Public pseudonym only; no legal name, affiliation, ORCID or DOI is inferred.
+cff-version: 1.2.0
+message: "Citation of this project is appreciated; applicable license terms remain controlling. See docs/licensing.md."
+type: software
+title: "Power-Sum Equations: Research on Generalized Power-Sum Equations"
+authors:
+  - family-names: "oz-coden"
+    website: "https://github.com/oz-coden"
+repository-code: "https://github.com/oz-coden/power-sum-equations"
+url: "https://github.com/oz-coden/power-sum-equations"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "Research on existence, counting and distribution of integer solutions to generalized power-sum equations, mathematical necessary conditions, reproducible computation and checkable certificates."
+keywords:
+  - "Diophantine equations"
+  - "equal sums of like powers"
+  - "modular conditions"
+  - "reproducible research"

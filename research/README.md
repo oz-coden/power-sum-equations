@@ -1,8 +1,11 @@
-# Research materials
+# Research index
 
-英文題目: Research on Generalized Power-Sum Equations
-和文題目: 一般化べき乗和方程式における整数解の存在性と計算機探索
+The project studies existence and distribution in E(n,p,q,c), supported by exact computational mathematics. The main deliverables are mathematical understanding, necessary conditions and reproducible evidence; a particular new solution is not required.
 
-最初に [Phase 0概要](phase-0/executive-summary.md) と [調査上の限界](phase-0/limitations.md) を参照する。本文のR/C番号は [文献台帳](references/references.csv) と [主張台帳](references/claims.csv) に対応する。
+- [Accepted Phase 0](phase-0/acceptance.md): independently audited literature and definitions.
+- [Phase 1](phase-1/README.md): counting, transformations, modular conditions, certificates and bounded experiments; author-side validation pending independent audit.
+- [Theory](theory/phase1-propositions.md): proofs with explicit assumptions, distinct from novelty claims.
+- [References and claims](references/README.md): source and evidence ledgers.
+- [Current questions](phase-1/research-gap-update.md) and [next phase](phase-1/phase-2-plan.md).
 
-本研究が証明を記した初等命題は [theory](theory/elementary-propositions.md)。既知結果の再証明であり、新発見と同義ではない。未証明予想は既存の予想を明示する段階で、本Phaseで新しい予想は登録していない。
+See [research policy](../docs/research-policy.md) for classifications, AI assistance and correction rules. Phase 0 documents are historical snapshots; current acceptance and planning are linked above.
