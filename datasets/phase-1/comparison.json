@@ -1,0 +1,6854 @@
+{
+  "schema_version": "1",
+  "executed_at_utc": "2026-12-07T22:32:45.297793+00:00",
+  "implementation_commit": "266103b04ec18b08b5d467c44a735c6fead898e9",
+  "source_sha256": {
+    "experiments/run_phase1.py": "2e2ec7acc9b47b27fec37f4819a5d508ef27be65d78cb39f7efcd5c9b2b1cc81",
+    "powersum/__init__.py": "f24cea4101c084d68426da8590437ea243c5ee7ee5fd5bd46715c945d5a99274",
+    "powersum/__main__.py": "baedceeaa56df6f09f24ec589286b2237aa488ccbd204e594ea33453073bd1b3",
+    "powersum/counting.py": "be243a74b41dbf6f7b53d718af382883c3f4388a5e761cf0e046db2eb71fe99f",
+    "powersum/model.py": "ce480b5a792eaedc2d6696451ca5934bf722ba53b6508f7a805ee7aa804fe2e6",
+    "powersum/modular.py": "cfb1b18bde0a9063665588266abdc4c7dae2cbb5a374fb3404a11814c7a22af9",
+    "verification/certificate_checker.py": "7fb56b4a352d7cd8e764d535973b70fc6a25f6d72638da58603a7c63882a51a7"
+  },
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "logical_cpus": 9,
+  "algorithm": "complete Cartesian reference and complete congruence-filtered Cartesian reference",
+  "random_seed": null,
+  "cloud_resources_used": false,
+  "measured_cloud_cost": "0",
+  "count_convention": "ordered; side/storage orbits and predicates reported separately",
+  "moduli": [
+    7,
+    8,
+    9
+  ],
+  "timing_repetitions": 1,
+  "tracemalloc_enabled": true,
+  "peak_process_rss_bytes": "15990784",
+  "rows": [
+    {
+      "experiment_id": "EXP-P1-empty-H2",
+      "case": "empty",
+      "n": "2",
+      "p": "0",
+      "q": "0",
+      "c": "0",
+      "domain": "positive",
+      "height": "2",
+      "labels": [
+        "homogeneous",
+        "positive-sum",
+        "balanced",
+        "under-degree",
+        "boundary"
+      ],
+      "ordered_candidates": "1",
+      "single_modulus_passes": {
+        "7": "1",
+        "8": "1",
+        "9": "1"
+      },
+      "joint_passes": "1",
+      "joint_survival_fraction": "1/1",
+      "counts": {
+        "ordered": "1",
+        "side_orbits": "1",
+        "storage_orbits": "1",
+        "primitive": "0",
+        "nontrivial": "0",
+        "cancellation_reduced": "1",
+        "indecomposable": "1",
+        "trivial": "1",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "28662",
+      "certificate_check_ns": "232119",
+      "baseline_exact_search_ns": "57677",
+      "filter_and_exact_checks_ns": "48693",
+      "cpu_ns": "283320",
+      "peak_traced_python_bytes": "5788",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [],
+          []
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-empty-H4",
+      "case": "empty",
+      "n": "2",
+      "p": "0",
+      "q": "0",
+      "c": "0",
+      "domain": "positive",
+      "height": "4",
+      "labels": [
+        "homogeneous",
+        "positive-sum",
+        "balanced",
+        "under-degree",
+        "boundary"
+      ],
+      "ordered_candidates": "1",
+      "single_modulus_passes": {
+        "7": "1",
+        "8": "1",
+        "9": "1"
+      },
+      "joint_passes": "1",
+      "joint_survival_fraction": "1/1",
+      "counts": {
+        "ordered": "1",
+        "side_orbits": "1",
+        "storage_orbits": "1",
+        "primitive": "0",
+        "nontrivial": "0",
+        "cancellation_reduced": "1",
+        "indecomposable": "1",
+        "trivial": "1",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "30355",
+      "certificate_check_ns": "100941",
+      "baseline_exact_search_ns": "13190",
+      "filter_and_exact_checks_ns": "39430",
+      "cpu_ns": "126838",
+      "peak_traced_python_bytes": "2196",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [],
+          []
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-empty-H8",
+      "case": "empty",
+      "n": "2",
+      "p": "0",
+      "q": "0",
+      "c": "0",
+      "domain": "positive",
+      "height": "8",
+      "labels": [
+        "homogeneous",
+        "positive-sum",
+        "balanced",
+        "under-degree",
+        "boundary"
+      ],
+      "ordered_candidates": "1",
+      "single_modulus_passes": {
+        "7": "1",
+        "8": "1",
+        "9": "1"
+      },
+      "joint_passes": "1",
+      "joint_survival_fraction": "1/1",
+      "counts": {
+        "ordered": "1",
+        "side_orbits": "1",
+        "storage_orbits": "1",
+        "primitive": "0",
+        "nontrivial": "0",
+        "cancellation_reduced": "1",
+        "indecomposable": "1",
+        "trivial": "1",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "12941",
+      "certificate_check_ns": "80881",
+      "baseline_exact_search_ns": "10356",
+      "filter_and_exact_checks_ns": "37106",
+      "cpu_ns": "111085",
+      "peak_traced_python_bytes": "2196",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [],
+          []
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-degree-zero-H2",
+      "case": "degree-zero",
+      "n": "0",
+      "p": "1",
+      "q": "1",
+      "c": "0",
+      "domain": "positive",
+      "height": "2",
+      "labels": [
+        "homogeneous",
+        "single-target",
+        "balanced",
+        "over-degree",
+        "boundary"
+      ],
+      "ordered_candidates": "4",
+      "single_modulus_passes": {
+        "7": "4",
+        "8": "4",
+        "9": "4"
+      },
+      "joint_passes": "4",
+      "joint_survival_fraction": "4/4",
+      "counts": {
+        "ordered": "4",
+        "side_orbits": "4",
+        "storage_orbits": "3",
+        "primitive": "3",
+        "nontrivial": "2",
+        "cancellation_reduced": "2",
+        "indecomposable": "4",
+        "trivial": "2",
+        "primitive_nontrivial_reduced": "2"
+      },
+      "generation_ns": "49164",
+      "certificate_check_ns": "216657",
+      "baseline_exact_search_ns": "37787",
+      "filter_and_exact_checks_ns": "152770",
+      "cpu_ns": "399834",
+      "peak_traced_python_bytes": "3316",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "1"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "2"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "2"
+          ],
+          [
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-degree-zero-H4",
+      "case": "degree-zero",
+      "n": "0",
+      "p": "1",
+      "q": "1",
+      "c": "0",
+      "domain": "positive",
+      "height": "4",
+      "labels": [
+        "homogeneous",
+        "single-target",
+        "balanced",
+        "over-degree",
+        "boundary"
+      ],
+      "ordered_candidates": "16",
+      "single_modulus_passes": {
+        "7": "16",
+        "8": "16",
+        "9": "16"
+      },
+      "joint_passes": "16",
+      "joint_survival_fraction": "16/16",
+      "counts": {
+        "ordered": "16",
+        "side_orbits": "16",
+        "storage_orbits": "10",
+        "primitive": "11",
+        "nontrivial": "12",
+        "cancellation_reduced": "12",
+        "indecomposable": "16",
+        "trivial": "4",
+        "primitive_nontrivial_reduced": "10"
+      },
+      "generation_ns": "39120",
+      "certificate_check_ns": "172239",
+      "baseline_exact_search_ns": "80271",
+      "filter_and_exact_checks_ns": "613665",
+      "cpu_ns": "1335033",
+      "peak_traced_python_bytes": "9580",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "1"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "1"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "1"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "2"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "2"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "2"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "2"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "3"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "3"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "3"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "3"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "4"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "4"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "4"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "4"
+          ],
+          [
+            "4"
+          ]
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-degree-zero-H8",
+      "case": "degree-zero",
+      "n": "0",
+      "p": "1",
+      "q": "1",
+      "c": "0",
+      "domain": "positive",
+      "height": "8",
+      "labels": [
+        "homogeneous",
+        "single-target",
+        "balanced",
+        "over-degree",
+        "boundary"
+      ],
+      "ordered_candidates": "64",
+      "single_modulus_passes": {
+        "7": "64",
+        "8": "64",
+        "9": "64"
+      },
+      "joint_passes": "64",
+      "joint_survival_fraction": "64/64",
+      "counts": {
+        "ordered": "64",
+        "side_orbits": "64",
+        "storage_orbits": "36",
+        "primitive": "43",
+        "nontrivial": "56",
+        "cancellation_reduced": "56",
+        "indecomposable": "64",
+        "trivial": "8",
+        "primitive_nontrivial_reduced": "42"
+      },
+      "generation_ns": "95124",
+      "certificate_check_ns": "163377",
+      "baseline_exact_search_ns": "314023",
+      "filter_and_exact_checks_ns": "2777165",
+      "cpu_ns": "5595150",
+      "peak_traced_python_bytes": "35364",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "1"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "1"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "1"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "1"
+          ],
+          [
+            "5"
+          ]
+        ],
+        [
+          [
+            "1"
+          ],
+          [
+            "6"
+          ]
+        ],
+        [
+          [
+            "1"
+          ],
+          [
+            "7"
+          ]
+        ],
+        [
+          [
+            "1"
+          ],
+          [
+            "8"
+          ]
+        ],
+        [
+          [
+            "2"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "2"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "2"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "2"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "2"
+          ],
+          [
+            "5"
+          ]
+        ],
+        [
+          [
+            "2"
+          ],
+          [
+            "6"
+          ]
+        ],
+        [
+          [
+            "2"
+          ],
+          [
+            "7"
+          ]
+        ],
+        [
+          [
+            "2"
+          ],
+          [
+            "8"
+          ]
+        ],
+        [
+          [
+            "3"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "3"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "3"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "3"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "3"
+          ],
+          [
+            "5"
+          ]
+        ],
+        [
+          [
+            "3"
+          ],
+          [
+            "6"
+          ]
+        ],
+        [
+          [
+            "3"
+          ],
+          [
+            "7"
+          ]
+        ],
+        [
+          [
+            "3"
+          ],
+          [
+            "8"
+          ]
+        ],
+        [
+          [
+            "4"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "4"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "4"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "4"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "4"
+          ],
+          [
+            "5"
+          ]
+        ],
+        [
+          [
+            "4"
+          ],
+          [
+            "6"
+          ]
+        ],
+        [
+          [
+            "4"
+          ],
+          [
+            "7"
+          ]
+        ],
+        [
+          [
+            "4"
+          ],
+          [
+            "8"
+          ]
+        ],
+        [
+          [
+            "5"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "5"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "5"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "5"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "5"
+          ],
+          [
+            "5"
+          ]
+        ],
+        [
+          [
+            "5"
+          ],
+          [
+            "6"
+          ]
+        ],
+        [
+          [
+            "5"
+          ],
+          [
+            "7"
+          ]
+        ],
+        [
+          [
+            "5"
+          ],
+          [
+            "8"
+          ]
+        ],
+        [
+          [
+            "6"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "6"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "6"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "6"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "6"
+          ],
+          [
+            "5"
+          ]
+        ],
+        [
+          [
+            "6"
+          ],
+          [
+            "6"
+          ]
+        ],
+        [
+          [
+            "6"
+          ],
+          [
+            "7"
+          ]
+        ],
+        [
+          [
+            "6"
+          ],
+          [
+            "8"
+          ]
+        ],
+        [
+          [
+            "7"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "7"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "7"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "7"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "7"
+          ],
+          [
+            "5"
+          ]
+        ],
+        [
+          [
+            "7"
+          ],
+          [
+            "6"
+          ]
+        ],
+        [
+          [
+            "7"
+          ],
+          [
+            "7"
+          ]
+        ],
+        [
+          [
+            "7"
+          ],
+          [
+            "8"
+          ]
+        ],
+        [
+          [
+            "8"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "8"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "8"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "8"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "8"
+          ],
+          [
+            "5"
+          ]
+        ],
+        [
+          [
+            "8"
+          ],
+          [
+            "6"
+          ]
+        ],
+        [
+          [
+            "8"
+          ],
+          [
+            "7"
+          ]
+        ],
+        [
+          [
+            "8"
+          ],
+          [
+            "8"
+          ]
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-linear-H2",
+      "case": "linear",
+      "n": "1",
+      "p": "2",
+      "q": "1",
+      "c": "0",
+      "domain": "positive",
+      "height": "2",
+      "labels": [
+        "homogeneous",
+        "single-target",
+        "over-degree",
+        "boundary"
+      ],
+      "ordered_candidates": "8",
+      "single_modulus_passes": {
+        "7": "1",
+        "8": "1",
+        "9": "1"
+      },
+      "joint_passes": "1",
+      "joint_survival_fraction": "1/8",
+      "counts": {
+        "ordered": "1",
+        "side_orbits": "1",
+        "storage_orbits": "1",
+        "primitive": "1",
+        "nontrivial": "1",
+        "cancellation_reduced": "1",
+        "indecomposable": "1",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "1"
+      },
+      "generation_ns": "144798",
+      "certificate_check_ns": "315645",
+      "baseline_exact_search_ns": "44938",
+      "filter_and_exact_checks_ns": "276116",
+      "cpu_ns": "408226",
+      "peak_traced_python_bytes": "1972",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-linear-H4",
+      "case": "linear",
+      "n": "1",
+      "p": "2",
+      "q": "1",
+      "c": "0",
+      "domain": "positive",
+      "height": "4",
+      "labels": [
+        "homogeneous",
+        "single-target",
+        "over-degree",
+        "boundary"
+      ],
+      "ordered_candidates": "64",
+      "single_modulus_passes": {
+        "7": "7",
+        "8": "6",
+        "9": "6"
+      },
+      "joint_passes": "6",
+      "joint_survival_fraction": "6/64",
+      "counts": {
+        "ordered": "6",
+        "side_orbits": "4",
+        "storage_orbits": "4",
+        "primitive": "5",
+        "nontrivial": "6",
+        "cancellation_reduced": "6",
+        "indecomposable": "6",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "5"
+      },
+      "generation_ns": "115504",
+      "certificate_check_ns": "258620",
+      "baseline_exact_search_ns": "248054",
+      "filter_and_exact_checks_ns": "1982878",
+      "cpu_ns": "2478171",
+      "peak_traced_python_bytes": "3780",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "4"
+          ]
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-linear-H8",
+      "case": "linear",
+      "n": "1",
+      "p": "2",
+      "q": "1",
+      "c": "0",
+      "domain": "positive",
+      "height": "8",
+      "labels": [
+        "homogeneous",
+        "single-target",
+        "over-degree",
+        "boundary"
+      ],
+      "ordered_candidates": "512",
+      "single_modulus_passes": {
+        "7": "73",
+        "8": "64",
+        "9": "56"
+      },
+      "joint_passes": "28",
+      "joint_survival_fraction": "28/512",
+      "counts": {
+        "ordered": "28",
+        "side_orbits": "16",
+        "storage_orbits": "16",
+        "primitive": "21",
+        "nontrivial": "28",
+        "cancellation_reduced": "28",
+        "indecomposable": "28",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "21"
+      },
+      "generation_ns": "114632",
+      "certificate_check_ns": "280442",
+      "baseline_exact_search_ns": "1912202",
+      "filter_and_exact_checks_ns": "16406834",
+      "cpu_ns": "19354348",
+      "peak_traced_python_bytes": "10084",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "5"
+          ]
+        ],
+        [
+          [
+            "1",
+            "5"
+          ],
+          [
+            "6"
+          ]
+        ],
+        [
+          [
+            "1",
+            "6"
+          ],
+          [
+            "7"
+          ]
+        ],
+        [
+          [
+            "1",
+            "7"
+          ],
+          [
+            "8"
+          ]
+        ],
+        [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "2",
+            "3"
+          ],
+          [
+            "5"
+          ]
+        ],
+        [
+          [
+            "2",
+            "4"
+          ],
+          [
+            "6"
+          ]
+        ],
+        [
+          [
+            "2",
+            "5"
+          ],
+          [
+            "7"
+          ]
+        ],
+        [
+          [
+            "2",
+            "6"
+          ],
+          [
+            "8"
+          ]
+        ],
+        [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "3",
+            "2"
+          ],
+          [
+            "5"
+          ]
+        ],
+        [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "6"
+          ]
+        ],
+        [
+          [
+            "3",
+            "4"
+          ],
+          [
+            "7"
+          ]
+        ],
+        [
+          [
+            "3",
+            "5"
+          ],
+          [
+            "8"
+          ]
+        ],
+        [
+          [
+            "4",
+            "1"
+          ],
+          [
+            "5"
+          ]
+        ],
+        [
+          [
+            "4",
+            "2"
+          ],
+          [
+            "6"
+          ]
+        ],
+        [
+          [
+            "4",
+            "3"
+          ],
+          [
+            "7"
+          ]
+        ],
+        [
+          [
+            "4",
+            "4"
+          ],
+          [
+            "8"
+          ]
+        ],
+        [
+          [
+            "5",
+            "1"
+          ],
+          [
+            "6"
+          ]
+        ],
+        [
+          [
+            "5",
+            "2"
+          ],
+          [
+            "7"
+          ]
+        ],
+        [
+          [
+            "5",
+            "3"
+          ],
+          [
+            "8"
+          ]
+        ],
+        [
+          [
+            "6",
+            "1"
+          ],
+          [
+            "7"
+          ]
+        ],
+        [
+          [
+            "6",
+            "2"
+          ],
+          [
+            "8"
+          ]
+        ],
+        [
+          [
+            "7",
+            "1"
+          ],
+          [
+            "8"
+          ]
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-fixed-square-H2",
+      "case": "fixed-square",
+      "n": "2",
+      "p": "1",
+      "q": "0",
+      "c": "4",
+      "domain": "positive",
+      "height": "2",
+      "labels": [
+        "inhomogeneous",
+        "positive-sum",
+        "under-degree"
+      ],
+      "ordered_candidates": "2",
+      "single_modulus_passes": {
+        "7": "1",
+        "8": "1",
+        "9": "1"
+      },
+      "joint_passes": "1",
+      "joint_survival_fraction": "1/2",
+      "counts": {
+        "ordered": "1",
+        "side_orbits": "1",
+        "storage_orbits": "1",
+        "primitive": "0",
+        "nontrivial": "1",
+        "cancellation_reduced": "1",
+        "indecomposable": "1",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "40361",
+      "certificate_check_ns": "167271",
+      "baseline_exact_search_ns": "20481",
+      "filter_and_exact_checks_ns": "73080",
+      "cpu_ns": "196763",
+      "peak_traced_python_bytes": "2196",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "2"
+          ],
+          []
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-fixed-square-H4",
+      "case": "fixed-square",
+      "n": "2",
+      "p": "1",
+      "q": "0",
+      "c": "4",
+      "domain": "positive",
+      "height": "4",
+      "labels": [
+        "inhomogeneous",
+        "positive-sum",
+        "under-degree"
+      ],
+      "ordered_candidates": "4",
+      "single_modulus_passes": {
+        "7": "1",
+        "8": "1",
+        "9": "1"
+      },
+      "joint_passes": "1",
+      "joint_survival_fraction": "1/4",
+      "counts": {
+        "ordered": "1",
+        "side_orbits": "1",
+        "storage_orbits": "1",
+        "primitive": "0",
+        "nontrivial": "1",
+        "cancellation_reduced": "1",
+        "indecomposable": "1",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "29705",
+      "certificate_check_ns": "156677",
+      "baseline_exact_search_ns": "24226",
+      "filter_and_exact_checks_ns": "129335",
+      "cpu_ns": "215049",
+      "peak_traced_python_bytes": "2196",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "2"
+          ],
+          []
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-fixed-square-H8",
+      "case": "fixed-square",
+      "n": "2",
+      "p": "1",
+      "q": "0",
+      "c": "4",
+      "domain": "positive",
+      "height": "8",
+      "labels": [
+        "inhomogeneous",
+        "positive-sum",
+        "under-degree"
+      ],
+      "ordered_candidates": "8",
+      "single_modulus_passes": {
+        "7": "2",
+        "8": "2",
+        "9": "2"
+      },
+      "joint_passes": "1",
+      "joint_survival_fraction": "1/8",
+      "counts": {
+        "ordered": "1",
+        "side_orbits": "1",
+        "storage_orbits": "1",
+        "primitive": "0",
+        "nontrivial": "1",
+        "cancellation_reduced": "1",
+        "indecomposable": "1",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "28294",
+      "certificate_check_ns": "229525",
+      "baseline_exact_search_ns": "37216",
+      "filter_and_exact_checks_ns": "443418",
+      "cpu_ns": "544078",
+      "peak_traced_python_bytes": "2196",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "2"
+          ],
+          []
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-pythagorean-H2",
+      "case": "pythagorean",
+      "n": "2",
+      "p": "2",
+      "q": "1",
+      "c": "0",
+      "domain": "positive",
+      "height": "2",
+      "labels": [
+        "homogeneous",
+        "single-target",
+        "over-degree"
+      ],
+      "ordered_candidates": "8",
+      "single_modulus_passes": {
+        "7": "1",
+        "8": "0",
+        "9": "0"
+      },
+      "joint_passes": "0",
+      "joint_survival_fraction": "0/8",
+      "counts": {
+        "ordered": "0",
+        "side_orbits": "0",
+        "storage_orbits": "0",
+        "primitive": "0",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "72941",
+      "certificate_check_ns": "265631",
+      "baseline_exact_search_ns": "40791",
+      "filter_and_exact_checks_ns": "283347",
+      "cpu_ns": "379093",
+      "peak_traced_python_bytes": "1642",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": []
+    },
+    {
+      "experiment_id": "EXP-P1-pythagorean-H4",
+      "case": "pythagorean",
+      "n": "2",
+      "p": "2",
+      "q": "1",
+      "c": "0",
+      "domain": "positive",
+      "height": "4",
+      "labels": [
+        "homogeneous",
+        "single-target",
+        "over-degree"
+      ],
+      "ordered_candidates": "64",
+      "single_modulus_passes": {
+        "7": "7",
+        "8": "12",
+        "9": "7"
+      },
+      "joint_passes": "0",
+      "joint_survival_fraction": "0/64",
+      "counts": {
+        "ordered": "0",
+        "side_orbits": "0",
+        "storage_orbits": "0",
+        "primitive": "0",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "64477",
+      "certificate_check_ns": "214393",
+      "baseline_exact_search_ns": "303608",
+      "filter_and_exact_checks_ns": "2068347",
+      "cpu_ns": "2407436",
+      "peak_traced_python_bytes": "1642",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": []
+    },
+    {
+      "experiment_id": "EXP-P1-pythagorean-H8",
+      "case": "pythagorean",
+      "n": "2",
+      "p": "2",
+      "q": "1",
+      "c": "0",
+      "domain": "positive",
+      "height": "8",
+      "labels": [
+        "homogeneous",
+        "single-target",
+        "over-degree"
+      ],
+      "ordered_candidates": "512",
+      "single_modulus_passes": {
+        "7": "73",
+        "8": "96",
+        "9": "56"
+      },
+      "joint_passes": "2",
+      "joint_survival_fraction": "2/512",
+      "counts": {
+        "ordered": "2",
+        "side_orbits": "1",
+        "storage_orbits": "1",
+        "primitive": "2",
+        "nontrivial": "2",
+        "cancellation_reduced": "2",
+        "indecomposable": "2",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "2"
+      },
+      "generation_ns": "91988",
+      "certificate_check_ns": "272331",
+      "baseline_exact_search_ns": "1948767",
+      "filter_and_exact_checks_ns": "16736942",
+      "cpu_ns": "18844462",
+      "peak_traced_python_bytes": "2212",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "3",
+            "4"
+          ],
+          [
+            "5"
+          ]
+        ],
+        [
+          [
+            "4",
+            "3"
+          ],
+          [
+            "5"
+          ]
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-matched-diagonal-H2",
+      "case": "matched-diagonal",
+      "n": "2",
+      "p": "1",
+      "q": "1",
+      "c": "0",
+      "domain": "positive",
+      "height": "2",
+      "labels": [
+        "homogeneous",
+        "single-target",
+        "balanced",
+        "degree-matched"
+      ],
+      "ordered_candidates": "4",
+      "single_modulus_passes": {
+        "7": "2",
+        "8": "2",
+        "9": "2"
+      },
+      "joint_passes": "2",
+      "joint_survival_fraction": "2/4",
+      "counts": {
+        "ordered": "2",
+        "side_orbits": "2",
+        "storage_orbits": "2",
+        "primitive": "1",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "2",
+        "trivial": "2",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "60742",
+      "certificate_check_ns": "238810",
+      "baseline_exact_search_ns": "28743",
+      "filter_and_exact_checks_ns": "135364",
+      "cpu_ns": "283792",
+      "peak_traced_python_bytes": "2404",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "2"
+          ],
+          [
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-matched-diagonal-H4",
+      "case": "matched-diagonal",
+      "n": "2",
+      "p": "1",
+      "q": "1",
+      "c": "0",
+      "domain": "positive",
+      "height": "4",
+      "labels": [
+        "homogeneous",
+        "single-target",
+        "balanced",
+        "degree-matched"
+      ],
+      "ordered_candidates": "16",
+      "single_modulus_passes": {
+        "7": "6",
+        "8": "6",
+        "9": "4"
+      },
+      "joint_passes": "4",
+      "joint_survival_fraction": "4/16",
+      "counts": {
+        "ordered": "4",
+        "side_orbits": "4",
+        "storage_orbits": "4",
+        "primitive": "1",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "4",
+        "trivial": "4",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "46831",
+      "certificate_check_ns": "171658",
+      "baseline_exact_search_ns": "65839",
+      "filter_and_exact_checks_ns": "487244",
+      "cpu_ns": "799547",
+      "peak_traced_python_bytes": "2820",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "2"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "3"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "4"
+          ],
+          [
+            "4"
+          ]
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-matched-diagonal-H8",
+      "case": "matched-diagonal",
+      "n": "2",
+      "p": "1",
+      "q": "1",
+      "c": "0",
+      "domain": "positive",
+      "height": "8",
+      "labels": [
+        "homogeneous",
+        "single-target",
+        "balanced",
+        "degree-matched"
+      ],
+      "ordered_candidates": "64",
+      "single_modulus_passes": {
+        "7": "18",
+        "8": "24",
+        "9": "16"
+      },
+      "joint_passes": "8",
+      "joint_survival_fraction": "8/64",
+      "counts": {
+        "ordered": "8",
+        "side_orbits": "8",
+        "storage_orbits": "8",
+        "primitive": "1",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "8",
+        "trivial": "8",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "47792",
+      "certificate_check_ns": "429586",
+      "baseline_exact_search_ns": "244538",
+      "filter_and_exact_checks_ns": "1944720",
+      "cpu_ns": "2515406",
+      "peak_traced_python_bytes": "4196",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "2"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "3"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "4"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "5"
+          ],
+          [
+            "5"
+          ]
+        ],
+        [
+          [
+            "6"
+          ],
+          [
+            "6"
+          ]
+        ],
+        [
+          [
+            "7"
+          ],
+          [
+            "7"
+          ]
+        ],
+        [
+          [
+            "8"
+          ],
+          [
+            "8"
+          ]
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-fermat-cubic-H2",
+      "case": "fermat-cubic",
+      "n": "3",
+      "p": "2",
+      "q": "1",
+      "c": "0",
+      "domain": "positive",
+      "height": "2",
+      "labels": [
+        "homogeneous",
+        "single-target",
+        "degree-matched"
+      ],
+      "ordered_candidates": "8",
+      "single_modulus_passes": {
+        "7": "0",
+        "8": "3",
+        "9": "0"
+      },
+      "joint_passes": "0",
+      "joint_survival_fraction": "0/8",
+      "counts": {
+        "ordered": "0",
+        "side_orbits": "0",
+        "storage_orbits": "0",
+        "primitive": "0",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "93852",
+      "certificate_check_ns": "331949",
+      "baseline_exact_search_ns": "45268",
+      "filter_and_exact_checks_ns": "253532",
+      "cpu_ns": "331092",
+      "peak_traced_python_bytes": "1642",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": []
+    },
+    {
+      "experiment_id": "EXP-P1-fermat-cubic-H4",
+      "case": "fermat-cubic",
+      "n": "3",
+      "p": "2",
+      "q": "1",
+      "c": "0",
+      "domain": "positive",
+      "height": "4",
+      "labels": [
+        "homogeneous",
+        "single-target",
+        "degree-matched"
+      ],
+      "ordered_candidates": "64",
+      "single_modulus_passes": {
+        "7": "0",
+        "8": "16",
+        "9": "15"
+      },
+      "joint_passes": "0",
+      "joint_survival_fraction": "0/64",
+      "counts": {
+        "ordered": "0",
+        "side_orbits": "0",
+        "storage_orbits": "0",
+        "primitive": "0",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "69153",
+      "certificate_check_ns": "223777",
+      "baseline_exact_search_ns": "278770",
+      "filter_and_exact_checks_ns": "1960024",
+      "cpu_ns": "2272595",
+      "peak_traced_python_bytes": "1642",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": []
+    },
+    {
+      "experiment_id": "EXP-P1-fermat-cubic-H8",
+      "case": "fermat-cubic",
+      "n": "3",
+      "p": "2",
+      "q": "1",
+      "c": "0",
+      "domain": "positive",
+      "height": "8",
+      "labels": [
+        "homogeneous",
+        "single-target",
+        "degree-matched"
+      ],
+      "ordered_candidates": "512",
+      "single_modulus_passes": {
+        "7": "75",
+        "8": "112",
+        "9": "116"
+      },
+      "joint_passes": "0",
+      "joint_survival_fraction": "0/512",
+      "counts": {
+        "ordered": "0",
+        "side_orbits": "0",
+        "storage_orbits": "0",
+        "primitive": "0",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "68454",
+      "certificate_check_ns": "240222",
+      "baseline_exact_search_ns": "2177381",
+      "filter_and_exact_checks_ns": "16119572",
+      "cpu_ns": "18334794",
+      "peak_traced_python_bytes": "1642",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": []
+    },
+    {
+      "experiment_id": "EXP-P1-equal-cubes-H2",
+      "case": "equal-cubes",
+      "n": "3",
+      "p": "2",
+      "q": "2",
+      "c": "0",
+      "domain": "positive",
+      "height": "2",
+      "labels": [
+        "homogeneous",
+        "balanced",
+        "over-degree"
+      ],
+      "ordered_candidates": "16",
+      "single_modulus_passes": {
+        "7": "16",
+        "8": "6",
+        "9": "6"
+      },
+      "joint_passes": "6",
+      "joint_survival_fraction": "6/16",
+      "counts": {
+        "ordered": "6",
+        "side_orbits": "3",
+        "storage_orbits": "3",
+        "primitive": "5",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "6",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "102776",
+      "certificate_check_ns": "343959",
+      "baseline_exact_search_ns": "81112",
+      "filter_and_exact_checks_ns": "548507",
+      "cpu_ns": "932044",
+      "peak_traced_python_bytes": "3940",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ],
+        [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "1"
+          ]
+        ],
+        [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "2",
+            "1"
+          ]
+        ],
+        [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "2",
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-equal-cubes-H4",
+      "case": "equal-cubes",
+      "n": "3",
+      "p": "2",
+      "q": "2",
+      "c": "0",
+      "domain": "positive",
+      "height": "4",
+      "labels": [
+        "homogeneous",
+        "balanced",
+        "over-degree"
+      ],
+      "ordered_candidates": "256",
+      "single_modulus_passes": {
+        "7": "118",
+        "8": "54",
+        "9": "62"
+      },
+      "joint_passes": "28",
+      "joint_survival_fraction": "28/256",
+      "counts": {
+        "ordered": "28",
+        "side_orbits": "10",
+        "storage_orbits": "10",
+        "primitive": "21",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "28",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "110807",
+      "certificate_check_ns": "318290",
+      "baseline_exact_search_ns": "1042521",
+      "filter_and_exact_checks_ns": "8622575",
+      "cpu_ns": "10927382",
+      "peak_traced_python_bytes": "11308",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ],
+        [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "1",
+            "3"
+          ]
+        ],
+        [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "3",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ]
+        ],
+        [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "4",
+            "1"
+          ]
+        ],
+        [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "2",
+            "1"
+          ]
+        ],
+        [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "2",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "3"
+          ],
+          [
+            "2",
+            "3"
+          ]
+        ],
+        [
+          [
+            "2",
+            "3"
+          ],
+          [
+            "3",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "4"
+          ],
+          [
+            "2",
+            "4"
+          ]
+        ],
+        [
+          [
+            "2",
+            "4"
+          ],
+          [
+            "4",
+            "2"
+          ]
+        ],
+        [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "1",
+            "3"
+          ]
+        ],
+        [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "3",
+            "1"
+          ]
+        ],
+        [
+          [
+            "3",
+            "2"
+          ],
+          [
+            "2",
+            "3"
+          ]
+        ],
+        [
+          [
+            "3",
+            "2"
+          ],
+          [
+            "3",
+            "2"
+          ]
+        ],
+        [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "3",
+            "3"
+          ]
+        ],
+        [
+          [
+            "3",
+            "4"
+          ],
+          [
+            "3",
+            "4"
+          ]
+        ],
+        [
+          [
+            "3",
+            "4"
+          ],
+          [
+            "4",
+            "3"
+          ]
+        ],
+        [
+          [
+            "4",
+            "1"
+          ],
+          [
+            "1",
+            "4"
+          ]
+        ],
+        [
+          [
+            "4",
+            "1"
+          ],
+          [
+            "4",
+            "1"
+          ]
+        ],
+        [
+          [
+            "4",
+            "2"
+          ],
+          [
+            "2",
+            "4"
+          ]
+        ],
+        [
+          [
+            "4",
+            "2"
+          ],
+          [
+            "4",
+            "2"
+          ]
+        ],
+        [
+          [
+            "4",
+            "3"
+          ],
+          [
+            "3",
+            "4"
+          ]
+        ],
+        [
+          [
+            "4",
+            "3"
+          ],
+          [
+            "4",
+            "3"
+          ]
+        ],
+        [
+          [
+            "4",
+            "4"
+          ],
+          [
+            "4",
+            "4"
+          ]
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-equal-cubes-H8",
+      "case": "equal-cubes",
+      "n": "3",
+      "p": "2",
+      "q": "2",
+      "c": "0",
+      "domain": "positive",
+      "height": "8",
+      "labels": [
+        "homogeneous",
+        "balanced",
+        "over-degree"
+      ],
+      "ordered_candidates": "4096",
+      "single_modulus_passes": {
+        "7": "1062",
+        "8": "704",
+        "9": "934"
+      },
+      "joint_passes": "178",
+      "joint_survival_fraction": "178/4096",
+      "counts": {
+        "ordered": "120",
+        "side_orbits": "36",
+        "storage_orbits": "36",
+        "primitive": "85",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "120",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "112699",
+      "certificate_check_ns": "333213",
+      "baseline_exact_search_ns": "19878867",
+      "filter_and_exact_checks_ns": "149766296",
+      "cpu_ns": "175504763",
+      "peak_traced_python_bytes": "59380",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ],
+        [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "1",
+            "3"
+          ]
+        ],
+        [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "3",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ]
+        ],
+        [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "4",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "5"
+          ],
+          [
+            "1",
+            "5"
+          ]
+        ],
+        [
+          [
+            "1",
+            "5"
+          ],
+          [
+            "5",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "6"
+          ],
+          [
+            "1",
+            "6"
+          ]
+        ],
+        [
+          [
+            "1",
+            "6"
+          ],
+          [
+            "6",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "7"
+          ],
+          [
+            "1",
+            "7"
+          ]
+        ],
+        [
+          [
+            "1",
+            "7"
+          ],
+          [
+            "7",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "8"
+          ],
+          [
+            "1",
+            "8"
+          ]
+        ],
+        [
+          [
+            "1",
+            "8"
+          ],
+          [
+            "8",
+            "1"
+          ]
+        ],
+        [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "2",
+            "1"
+          ]
+        ],
+        [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "2",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "3"
+          ],
+          [
+            "2",
+            "3"
+          ]
+        ],
+        [
+          [
+            "2",
+            "3"
+          ],
+          [
+            "3",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "4"
+          ],
+          [
+            "2",
+            "4"
+          ]
+        ],
+        [
+          [
+            "2",
+            "4"
+          ],
+          [
+            "4",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "5"
+          ],
+          [
+            "2",
+            "5"
+          ]
+        ],
+        [
+          [
+            "2",
+            "5"
+          ],
+          [
+            "5",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "6"
+          ],
+          [
+            "2",
+            "6"
+          ]
+        ],
+        [
+          [
+            "2",
+            "6"
+          ],
+          [
+            "6",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "7"
+          ],
+          [
+            "2",
+            "7"
+          ]
+        ],
+        [
+          [
+            "2",
+            "7"
+          ],
+          [
+            "7",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "8"
+          ],
+          [
+            "2",
+            "8"
+          ]
+        ],
+        [
+          [
+            "2",
+            "8"
+          ],
+          [
+            "8",
+            "2"
+          ]
+        ],
+        [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "1",
+            "3"
+          ]
+        ],
+        [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "3",
+            "1"
+          ]
+        ],
+        [
+          [
+            "3",
+            "2"
+          ],
+          [
+            "2",
+            "3"
+          ]
+        ],
+        [
+          [
+            "3",
+            "2"
+          ],
+          [
+            "3",
+            "2"
+          ]
+        ],
+        [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "3",
+            "3"
+          ]
+        ],
+        [
+          [
+            "3",
+            "4"
+          ],
+          [
+            "3",
+            "4"
+          ]
+        ],
+        [
+          [
+            "3",
+            "4"
+          ],
+          [
+            "4",
+            "3"
+          ]
+        ],
+        [
+          [
+            "3",
+            "5"
+          ],
+          [
+            "3",
+            "5"
+          ]
+        ],
+        [
+          [
+            "3",
+            "5"
+          ],
+          [
+            "5",
+            "3"
+          ]
+        ],
+        [
+          [
+            "3",
+            "6"
+          ],
+          [
+            "3",
+            "6"
+          ]
+        ],
+        [
+          [
+            "3",
+            "6"
+          ],
+          [
+            "6",
+            "3"
+          ]
+        ],
+        [
+          [
+            "3",
+            "7"
+          ],
+          [
+            "3",
+            "7"
+          ]
+        ],
+        [
+          [
+            "3",
+            "7"
+          ],
+          [
+            "7",
+            "3"
+          ]
+        ],
+        [
+          [
+            "3",
+            "8"
+          ],
+          [
+            "3",
+            "8"
+          ]
+        ],
+        [
+          [
+            "3",
+            "8"
+          ],
+          [
+            "8",
+            "3"
+          ]
+        ],
+        [
+          [
+            "4",
+            "1"
+          ],
+          [
+            "1",
+            "4"
+          ]
+        ],
+        [
+          [
+            "4",
+            "1"
+          ],
+          [
+            "4",
+            "1"
+          ]
+        ],
+        [
+          [
+            "4",
+            "2"
+          ],
+          [
+            "2",
+            "4"
+          ]
+        ],
+        [
+          [
+            "4",
+            "2"
+          ],
+          [
+            "4",
+            "2"
+          ]
+        ],
+        [
+          [
+            "4",
+            "3"
+          ],
+          [
+            "3",
+            "4"
+          ]
+        ],
+        [
+          [
+            "4",
+            "3"
+          ],
+          [
+            "4",
+            "3"
+          ]
+        ],
+        [
+          [
+            "4",
+            "4"
+          ],
+          [
+            "4",
+            "4"
+          ]
+        ],
+        [
+          [
+            "4",
+            "5"
+          ],
+          [
+            "4",
+            "5"
+          ]
+        ],
+        [
+          [
+            "4",
+            "5"
+          ],
+          [
+            "5",
+            "4"
+          ]
+        ],
+        [
+          [
+            "4",
+            "6"
+          ],
+          [
+            "4",
+            "6"
+          ]
+        ],
+        [
+          [
+            "4",
+            "6"
+          ],
+          [
+            "6",
+            "4"
+          ]
+        ],
+        [
+          [
+            "4",
+            "7"
+          ],
+          [
+            "4",
+            "7"
+          ]
+        ],
+        [
+          [
+            "4",
+            "7"
+          ],
+          [
+            "7",
+            "4"
+          ]
+        ],
+        [
+          [
+            "4",
+            "8"
+          ],
+          [
+            "4",
+            "8"
+          ]
+        ],
+        [
+          [
+            "4",
+            "8"
+          ],
+          [
+            "8",
+            "4"
+          ]
+        ],
+        [
+          [
+            "5",
+            "1"
+          ],
+          [
+            "1",
+            "5"
+          ]
+        ],
+        [
+          [
+            "5",
+            "1"
+          ],
+          [
+            "5",
+            "1"
+          ]
+        ],
+        [
+          [
+            "5",
+            "2"
+          ],
+          [
+            "2",
+            "5"
+          ]
+        ],
+        [
+          [
+            "5",
+            "2"
+          ],
+          [
+            "5",
+            "2"
+          ]
+        ],
+        [
+          [
+            "5",
+            "3"
+          ],
+          [
+            "3",
+            "5"
+          ]
+        ],
+        [
+          [
+            "5",
+            "3"
+          ],
+          [
+            "5",
+            "3"
+          ]
+        ],
+        [
+          [
+            "5",
+            "4"
+          ],
+          [
+            "4",
+            "5"
+          ]
+        ],
+        [
+          [
+            "5",
+            "4"
+          ],
+          [
+            "5",
+            "4"
+          ]
+        ],
+        [
+          [
+            "5",
+            "5"
+          ],
+          [
+            "5",
+            "5"
+          ]
+        ],
+        [
+          [
+            "5",
+            "6"
+          ],
+          [
+            "5",
+            "6"
+          ]
+        ],
+        [
+          [
+            "5",
+            "6"
+          ],
+          [
+            "6",
+            "5"
+          ]
+        ],
+        [
+          [
+            "5",
+            "7"
+          ],
+          [
+            "5",
+            "7"
+          ]
+        ],
+        [
+          [
+            "5",
+            "7"
+          ],
+          [
+            "7",
+            "5"
+          ]
+        ],
+        [
+          [
+            "5",
+            "8"
+          ],
+          [
+            "5",
+            "8"
+          ]
+        ],
+        [
+          [
+            "5",
+            "8"
+          ],
+          [
+            "8",
+            "5"
+          ]
+        ],
+        [
+          [
+            "6",
+            "1"
+          ],
+          [
+            "1",
+            "6"
+          ]
+        ],
+        [
+          [
+            "6",
+            "1"
+          ],
+          [
+            "6",
+            "1"
+          ]
+        ],
+        [
+          [
+            "6",
+            "2"
+          ],
+          [
+            "2",
+            "6"
+          ]
+        ],
+        [
+          [
+            "6",
+            "2"
+          ],
+          [
+            "6",
+            "2"
+          ]
+        ],
+        [
+          [
+            "6",
+            "3"
+          ],
+          [
+            "3",
+            "6"
+          ]
+        ],
+        [
+          [
+            "6",
+            "3"
+          ],
+          [
+            "6",
+            "3"
+          ]
+        ],
+        [
+          [
+            "6",
+            "4"
+          ],
+          [
+            "4",
+            "6"
+          ]
+        ],
+        [
+          [
+            "6",
+            "4"
+          ],
+          [
+            "6",
+            "4"
+          ]
+        ],
+        [
+          [
+            "6",
+            "5"
+          ],
+          [
+            "5",
+            "6"
+          ]
+        ],
+        [
+          [
+            "6",
+            "5"
+          ],
+          [
+            "6",
+            "5"
+          ]
+        ],
+        [
+          [
+            "6",
+            "6"
+          ],
+          [
+            "6",
+            "6"
+          ]
+        ],
+        [
+          [
+            "6",
+            "7"
+          ],
+          [
+            "6",
+            "7"
+          ]
+        ],
+        [
+          [
+            "6",
+            "7"
+          ],
+          [
+            "7",
+            "6"
+          ]
+        ],
+        [
+          [
+            "6",
+            "8"
+          ],
+          [
+            "6",
+            "8"
+          ]
+        ],
+        [
+          [
+            "6",
+            "8"
+          ],
+          [
+            "8",
+            "6"
+          ]
+        ],
+        [
+          [
+            "7",
+            "1"
+          ],
+          [
+            "1",
+            "7"
+          ]
+        ],
+        [
+          [
+            "7",
+            "1"
+          ],
+          [
+            "7",
+            "1"
+          ]
+        ],
+        [
+          [
+            "7",
+            "2"
+          ],
+          [
+            "2",
+            "7"
+          ]
+        ],
+        [
+          [
+            "7",
+            "2"
+          ],
+          [
+            "7",
+            "2"
+          ]
+        ],
+        [
+          [
+            "7",
+            "3"
+          ],
+          [
+            "3",
+            "7"
+          ]
+        ],
+        [
+          [
+            "7",
+            "3"
+          ],
+          [
+            "7",
+            "3"
+          ]
+        ],
+        [
+          [
+            "7",
+            "4"
+          ],
+          [
+            "4",
+            "7"
+          ]
+        ],
+        [
+          [
+            "7",
+            "4"
+          ],
+          [
+            "7",
+            "4"
+          ]
+        ],
+        [
+          [
+            "7",
+            "5"
+          ],
+          [
+            "5",
+            "7"
+          ]
+        ],
+        [
+          [
+            "7",
+            "5"
+          ],
+          [
+            "7",
+            "5"
+          ]
+        ],
+        [
+          [
+            "7",
+            "6"
+          ],
+          [
+            "6",
+            "7"
+          ]
+        ],
+        [
+          [
+            "7",
+            "6"
+          ],
+          [
+            "7",
+            "6"
+          ]
+        ],
+        [
+          [
+            "7",
+            "7"
+          ],
+          [
+            "7",
+            "7"
+          ]
+        ],
+        [
+          [
+            "7",
+            "8"
+          ],
+          [
+            "7",
+            "8"
+          ]
+        ],
+        [
+          [
+            "7",
+            "8"
+          ],
+          [
+            "8",
+            "7"
+          ]
+        ],
+        [
+          [
+            "8",
+            "1"
+          ],
+          [
+            "1",
+            "8"
+          ]
+        ],
+        [
+          [
+            "8",
+            "1"
+          ],
+          [
+            "8",
+            "1"
+          ]
+        ],
+        [
+          [
+            "8",
+            "2"
+          ],
+          [
+            "2",
+            "8"
+          ]
+        ],
+        [
+          [
+            "8",
+            "2"
+          ],
+          [
+            "8",
+            "2"
+          ]
+        ],
+        [
+          [
+            "8",
+            "3"
+          ],
+          [
+            "3",
+            "8"
+          ]
+        ],
+        [
+          [
+            "8",
+            "3"
+          ],
+          [
+            "8",
+            "3"
+          ]
+        ],
+        [
+          [
+            "8",
+            "4"
+          ],
+          [
+            "4",
+            "8"
+          ]
+        ],
+        [
+          [
+            "8",
+            "4"
+          ],
+          [
+            "8",
+            "4"
+          ]
+        ],
+        [
+          [
+            "8",
+            "5"
+          ],
+          [
+            "5",
+            "8"
+          ]
+        ],
+        [
+          [
+            "8",
+            "5"
+          ],
+          [
+            "8",
+            "5"
+          ]
+        ],
+        [
+          [
+            "8",
+            "6"
+          ],
+          [
+            "6",
+            "8"
+          ]
+        ],
+        [
+          [
+            "8",
+            "6"
+          ],
+          [
+            "8",
+            "6"
+          ]
+        ],
+        [
+          [
+            "8",
+            "7"
+          ],
+          [
+            "7",
+            "8"
+          ]
+        ],
+        [
+          [
+            "8",
+            "7"
+          ],
+          [
+            "8",
+            "7"
+          ]
+        ],
+        [
+          [
+            "8",
+            "8"
+          ],
+          [
+            "8",
+            "8"
+          ]
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-equal-fourth-H2",
+      "case": "equal-fourth",
+      "n": "4",
+      "p": "2",
+      "q": "2",
+      "c": "0",
+      "domain": "positive",
+      "height": "2",
+      "labels": [
+        "homogeneous",
+        "balanced",
+        "degree-matched"
+      ],
+      "ordered_candidates": "16",
+      "single_modulus_passes": {
+        "7": "6",
+        "8": "6",
+        "9": "6"
+      },
+      "joint_passes": "6",
+      "joint_survival_fraction": "6/16",
+      "counts": {
+        "ordered": "6",
+        "side_orbits": "3",
+        "storage_orbits": "3",
+        "primitive": "5",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "6",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "139430",
+      "certificate_check_ns": "435536",
+      "baseline_exact_search_ns": "85038",
+      "filter_and_exact_checks_ns": "545081",
+      "cpu_ns": "944844",
+      "peak_traced_python_bytes": "3940",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ],
+        [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "1"
+          ]
+        ],
+        [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "2",
+            "1"
+          ]
+        ],
+        [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "2",
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-equal-fourth-H4",
+      "case": "equal-fourth",
+      "n": "4",
+      "p": "2",
+      "q": "2",
+      "c": "0",
+      "domain": "positive",
+      "height": "4",
+      "labels": [
+        "homogeneous",
+        "balanced",
+        "degree-matched"
+      ],
+      "ordered_candidates": "256",
+      "single_modulus_passes": {
+        "7": "54",
+        "8": "96",
+        "9": "40"
+      },
+      "joint_passes": "28",
+      "joint_survival_fraction": "28/256",
+      "counts": {
+        "ordered": "28",
+        "side_orbits": "10",
+        "storage_orbits": "10",
+        "primitive": "21",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "28",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "94973",
+      "certificate_check_ns": "442958",
+      "baseline_exact_search_ns": "1485509",
+      "filter_and_exact_checks_ns": "8431085",
+      "cpu_ns": "11179626",
+      "peak_traced_python_bytes": "10276",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ],
+        [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "1",
+            "3"
+          ]
+        ],
+        [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "3",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ]
+        ],
+        [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "4",
+            "1"
+          ]
+        ],
+        [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "2",
+            "1"
+          ]
+        ],
+        [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "2",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "3"
+          ],
+          [
+            "2",
+            "3"
+          ]
+        ],
+        [
+          [
+            "2",
+            "3"
+          ],
+          [
+            "3",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "4"
+          ],
+          [
+            "2",
+            "4"
+          ]
+        ],
+        [
+          [
+            "2",
+            "4"
+          ],
+          [
+            "4",
+            "2"
+          ]
+        ],
+        [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "1",
+            "3"
+          ]
+        ],
+        [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "3",
+            "1"
+          ]
+        ],
+        [
+          [
+            "3",
+            "2"
+          ],
+          [
+            "2",
+            "3"
+          ]
+        ],
+        [
+          [
+            "3",
+            "2"
+          ],
+          [
+            "3",
+            "2"
+          ]
+        ],
+        [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "3",
+            "3"
+          ]
+        ],
+        [
+          [
+            "3",
+            "4"
+          ],
+          [
+            "3",
+            "4"
+          ]
+        ],
+        [
+          [
+            "3",
+            "4"
+          ],
+          [
+            "4",
+            "3"
+          ]
+        ],
+        [
+          [
+            "4",
+            "1"
+          ],
+          [
+            "1",
+            "4"
+          ]
+        ],
+        [
+          [
+            "4",
+            "1"
+          ],
+          [
+            "4",
+            "1"
+          ]
+        ],
+        [
+          [
+            "4",
+            "2"
+          ],
+          [
+            "2",
+            "4"
+          ]
+        ],
+        [
+          [
+            "4",
+            "2"
+          ],
+          [
+            "4",
+            "2"
+          ]
+        ],
+        [
+          [
+            "4",
+            "3"
+          ],
+          [
+            "3",
+            "4"
+          ]
+        ],
+        [
+          [
+            "4",
+            "3"
+          ],
+          [
+            "4",
+            "3"
+          ]
+        ],
+        [
+          [
+            "4",
+            "4"
+          ],
+          [
+            "4",
+            "4"
+          ]
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-equal-fourth-H8",
+      "case": "equal-fourth",
+      "n": "4",
+      "p": "2",
+      "q": "2",
+      "c": "0",
+      "domain": "positive",
+      "height": "8",
+      "labels": [
+        "homogeneous",
+        "balanced",
+        "degree-matched"
+      ],
+      "ordered_candidates": "4096",
+      "single_modulus_passes": {
+        "7": "686",
+        "8": "1536",
+        "9": "640"
+      },
+      "joint_passes": "132",
+      "joint_survival_fraction": "132/4096",
+      "counts": {
+        "ordered": "120",
+        "side_orbits": "36",
+        "storage_orbits": "36",
+        "primitive": "85",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "120",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "154935",
+      "certificate_check_ns": "311179",
+      "baseline_exact_search_ns": "22216320",
+      "filter_and_exact_checks_ns": "142257511",
+      "cpu_ns": "170380091",
+      "peak_traced_python_bytes": "40036",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ],
+        [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "1",
+            "3"
+          ]
+        ],
+        [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "3",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "4"
+          ]
+        ],
+        [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "4",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "5"
+          ],
+          [
+            "1",
+            "5"
+          ]
+        ],
+        [
+          [
+            "1",
+            "5"
+          ],
+          [
+            "5",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "6"
+          ],
+          [
+            "1",
+            "6"
+          ]
+        ],
+        [
+          [
+            "1",
+            "6"
+          ],
+          [
+            "6",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "7"
+          ],
+          [
+            "1",
+            "7"
+          ]
+        ],
+        [
+          [
+            "1",
+            "7"
+          ],
+          [
+            "7",
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "8"
+          ],
+          [
+            "1",
+            "8"
+          ]
+        ],
+        [
+          [
+            "1",
+            "8"
+          ],
+          [
+            "8",
+            "1"
+          ]
+        ],
+        [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "2",
+            "1"
+          ]
+        ],
+        [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "2",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "3"
+          ],
+          [
+            "2",
+            "3"
+          ]
+        ],
+        [
+          [
+            "2",
+            "3"
+          ],
+          [
+            "3",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "4"
+          ],
+          [
+            "2",
+            "4"
+          ]
+        ],
+        [
+          [
+            "2",
+            "4"
+          ],
+          [
+            "4",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "5"
+          ],
+          [
+            "2",
+            "5"
+          ]
+        ],
+        [
+          [
+            "2",
+            "5"
+          ],
+          [
+            "5",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "6"
+          ],
+          [
+            "2",
+            "6"
+          ]
+        ],
+        [
+          [
+            "2",
+            "6"
+          ],
+          [
+            "6",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "7"
+          ],
+          [
+            "2",
+            "7"
+          ]
+        ],
+        [
+          [
+            "2",
+            "7"
+          ],
+          [
+            "7",
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "8"
+          ],
+          [
+            "2",
+            "8"
+          ]
+        ],
+        [
+          [
+            "2",
+            "8"
+          ],
+          [
+            "8",
+            "2"
+          ]
+        ],
+        [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "1",
+            "3"
+          ]
+        ],
+        [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "3",
+            "1"
+          ]
+        ],
+        [
+          [
+            "3",
+            "2"
+          ],
+          [
+            "2",
+            "3"
+          ]
+        ],
+        [
+          [
+            "3",
+            "2"
+          ],
+          [
+            "3",
+            "2"
+          ]
+        ],
+        [
+          [
+            "3",
+            "3"
+          ],
+          [
+            "3",
+            "3"
+          ]
+        ],
+        [
+          [
+            "3",
+            "4"
+          ],
+          [
+            "3",
+            "4"
+          ]
+        ],
+        [
+          [
+            "3",
+            "4"
+          ],
+          [
+            "4",
+            "3"
+          ]
+        ],
+        [
+          [
+            "3",
+            "5"
+          ],
+          [
+            "3",
+            "5"
+          ]
+        ],
+        [
+          [
+            "3",
+            "5"
+          ],
+          [
+            "5",
+            "3"
+          ]
+        ],
+        [
+          [
+            "3",
+            "6"
+          ],
+          [
+            "3",
+            "6"
+          ]
+        ],
+        [
+          [
+            "3",
+            "6"
+          ],
+          [
+            "6",
+            "3"
+          ]
+        ],
+        [
+          [
+            "3",
+            "7"
+          ],
+          [
+            "3",
+            "7"
+          ]
+        ],
+        [
+          [
+            "3",
+            "7"
+          ],
+          [
+            "7",
+            "3"
+          ]
+        ],
+        [
+          [
+            "3",
+            "8"
+          ],
+          [
+            "3",
+            "8"
+          ]
+        ],
+        [
+          [
+            "3",
+            "8"
+          ],
+          [
+            "8",
+            "3"
+          ]
+        ],
+        [
+          [
+            "4",
+            "1"
+          ],
+          [
+            "1",
+            "4"
+          ]
+        ],
+        [
+          [
+            "4",
+            "1"
+          ],
+          [
+            "4",
+            "1"
+          ]
+        ],
+        [
+          [
+            "4",
+            "2"
+          ],
+          [
+            "2",
+            "4"
+          ]
+        ],
+        [
+          [
+            "4",
+            "2"
+          ],
+          [
+            "4",
+            "2"
+          ]
+        ],
+        [
+          [
+            "4",
+            "3"
+          ],
+          [
+            "3",
+            "4"
+          ]
+        ],
+        [
+          [
+            "4",
+            "3"
+          ],
+          [
+            "4",
+            "3"
+          ]
+        ],
+        [
+          [
+            "4",
+            "4"
+          ],
+          [
+            "4",
+            "4"
+          ]
+        ],
+        [
+          [
+            "4",
+            "5"
+          ],
+          [
+            "4",
+            "5"
+          ]
+        ],
+        [
+          [
+            "4",
+            "5"
+          ],
+          [
+            "5",
+            "4"
+          ]
+        ],
+        [
+          [
+            "4",
+            "6"
+          ],
+          [
+            "4",
+            "6"
+          ]
+        ],
+        [
+          [
+            "4",
+            "6"
+          ],
+          [
+            "6",
+            "4"
+          ]
+        ],
+        [
+          [
+            "4",
+            "7"
+          ],
+          [
+            "4",
+            "7"
+          ]
+        ],
+        [
+          [
+            "4",
+            "7"
+          ],
+          [
+            "7",
+            "4"
+          ]
+        ],
+        [
+          [
+            "4",
+            "8"
+          ],
+          [
+            "4",
+            "8"
+          ]
+        ],
+        [
+          [
+            "4",
+            "8"
+          ],
+          [
+            "8",
+            "4"
+          ]
+        ],
+        [
+          [
+            "5",
+            "1"
+          ],
+          [
+            "1",
+            "5"
+          ]
+        ],
+        [
+          [
+            "5",
+            "1"
+          ],
+          [
+            "5",
+            "1"
+          ]
+        ],
+        [
+          [
+            "5",
+            "2"
+          ],
+          [
+            "2",
+            "5"
+          ]
+        ],
+        [
+          [
+            "5",
+            "2"
+          ],
+          [
+            "5",
+            "2"
+          ]
+        ],
+        [
+          [
+            "5",
+            "3"
+          ],
+          [
+            "3",
+            "5"
+          ]
+        ],
+        [
+          [
+            "5",
+            "3"
+          ],
+          [
+            "5",
+            "3"
+          ]
+        ],
+        [
+          [
+            "5",
+            "4"
+          ],
+          [
+            "4",
+            "5"
+          ]
+        ],
+        [
+          [
+            "5",
+            "4"
+          ],
+          [
+            "5",
+            "4"
+          ]
+        ],
+        [
+          [
+            "5",
+            "5"
+          ],
+          [
+            "5",
+            "5"
+          ]
+        ],
+        [
+          [
+            "5",
+            "6"
+          ],
+          [
+            "5",
+            "6"
+          ]
+        ],
+        [
+          [
+            "5",
+            "6"
+          ],
+          [
+            "6",
+            "5"
+          ]
+        ],
+        [
+          [
+            "5",
+            "7"
+          ],
+          [
+            "5",
+            "7"
+          ]
+        ],
+        [
+          [
+            "5",
+            "7"
+          ],
+          [
+            "7",
+            "5"
+          ]
+        ],
+        [
+          [
+            "5",
+            "8"
+          ],
+          [
+            "5",
+            "8"
+          ]
+        ],
+        [
+          [
+            "5",
+            "8"
+          ],
+          [
+            "8",
+            "5"
+          ]
+        ],
+        [
+          [
+            "6",
+            "1"
+          ],
+          [
+            "1",
+            "6"
+          ]
+        ],
+        [
+          [
+            "6",
+            "1"
+          ],
+          [
+            "6",
+            "1"
+          ]
+        ],
+        [
+          [
+            "6",
+            "2"
+          ],
+          [
+            "2",
+            "6"
+          ]
+        ],
+        [
+          [
+            "6",
+            "2"
+          ],
+          [
+            "6",
+            "2"
+          ]
+        ],
+        [
+          [
+            "6",
+            "3"
+          ],
+          [
+            "3",
+            "6"
+          ]
+        ],
+        [
+          [
+            "6",
+            "3"
+          ],
+          [
+            "6",
+            "3"
+          ]
+        ],
+        [
+          [
+            "6",
+            "4"
+          ],
+          [
+            "4",
+            "6"
+          ]
+        ],
+        [
+          [
+            "6",
+            "4"
+          ],
+          [
+            "6",
+            "4"
+          ]
+        ],
+        [
+          [
+            "6",
+            "5"
+          ],
+          [
+            "5",
+            "6"
+          ]
+        ],
+        [
+          [
+            "6",
+            "5"
+          ],
+          [
+            "6",
+            "5"
+          ]
+        ],
+        [
+          [
+            "6",
+            "6"
+          ],
+          [
+            "6",
+            "6"
+          ]
+        ],
+        [
+          [
+            "6",
+            "7"
+          ],
+          [
+            "6",
+            "7"
+          ]
+        ],
+        [
+          [
+            "6",
+            "7"
+          ],
+          [
+            "7",
+            "6"
+          ]
+        ],
+        [
+          [
+            "6",
+            "8"
+          ],
+          [
+            "6",
+            "8"
+          ]
+        ],
+        [
+          [
+            "6",
+            "8"
+          ],
+          [
+            "8",
+            "6"
+          ]
+        ],
+        [
+          [
+            "7",
+            "1"
+          ],
+          [
+            "1",
+            "7"
+          ]
+        ],
+        [
+          [
+            "7",
+            "1"
+          ],
+          [
+            "7",
+            "1"
+          ]
+        ],
+        [
+          [
+            "7",
+            "2"
+          ],
+          [
+            "2",
+            "7"
+          ]
+        ],
+        [
+          [
+            "7",
+            "2"
+          ],
+          [
+            "7",
+            "2"
+          ]
+        ],
+        [
+          [
+            "7",
+            "3"
+          ],
+          [
+            "3",
+            "7"
+          ]
+        ],
+        [
+          [
+            "7",
+            "3"
+          ],
+          [
+            "7",
+            "3"
+          ]
+        ],
+        [
+          [
+            "7",
+            "4"
+          ],
+          [
+            "4",
+            "7"
+          ]
+        ],
+        [
+          [
+            "7",
+            "4"
+          ],
+          [
+            "7",
+            "4"
+          ]
+        ],
+        [
+          [
+            "7",
+            "5"
+          ],
+          [
+            "5",
+            "7"
+          ]
+        ],
+        [
+          [
+            "7",
+            "5"
+          ],
+          [
+            "7",
+            "5"
+          ]
+        ],
+        [
+          [
+            "7",
+            "6"
+          ],
+          [
+            "6",
+            "7"
+          ]
+        ],
+        [
+          [
+            "7",
+            "6"
+          ],
+          [
+            "7",
+            "6"
+          ]
+        ],
+        [
+          [
+            "7",
+            "7"
+          ],
+          [
+            "7",
+            "7"
+          ]
+        ],
+        [
+          [
+            "7",
+            "8"
+          ],
+          [
+            "7",
+            "8"
+          ]
+        ],
+        [
+          [
+            "7",
+            "8"
+          ],
+          [
+            "8",
+            "7"
+          ]
+        ],
+        [
+          [
+            "8",
+            "1"
+          ],
+          [
+            "1",
+            "8"
+          ]
+        ],
+        [
+          [
+            "8",
+            "1"
+          ],
+          [
+            "8",
+            "1"
+          ]
+        ],
+        [
+          [
+            "8",
+            "2"
+          ],
+          [
+            "2",
+            "8"
+          ]
+        ],
+        [
+          [
+            "8",
+            "2"
+          ],
+          [
+            "8",
+            "2"
+          ]
+        ],
+        [
+          [
+            "8",
+            "3"
+          ],
+          [
+            "3",
+            "8"
+          ]
+        ],
+        [
+          [
+            "8",
+            "3"
+          ],
+          [
+            "8",
+            "3"
+          ]
+        ],
+        [
+          [
+            "8",
+            "4"
+          ],
+          [
+            "4",
+            "8"
+          ]
+        ],
+        [
+          [
+            "8",
+            "4"
+          ],
+          [
+            "8",
+            "4"
+          ]
+        ],
+        [
+          [
+            "8",
+            "5"
+          ],
+          [
+            "5",
+            "8"
+          ]
+        ],
+        [
+          [
+            "8",
+            "5"
+          ],
+          [
+            "8",
+            "5"
+          ]
+        ],
+        [
+          [
+            "8",
+            "6"
+          ],
+          [
+            "6",
+            "8"
+          ]
+        ],
+        [
+          [
+            "8",
+            "6"
+          ],
+          [
+            "8",
+            "6"
+          ]
+        ],
+        [
+          [
+            "8",
+            "7"
+          ],
+          [
+            "7",
+            "8"
+          ]
+        ],
+        [
+          [
+            "8",
+            "7"
+          ],
+          [
+            "8",
+            "7"
+          ]
+        ],
+        [
+          [
+            "8",
+            "8"
+          ],
+          [
+            "8",
+            "8"
+          ]
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-sixth-five-one-H2",
+      "case": "sixth-five-one",
+      "n": "6",
+      "p": "5",
+      "q": "1",
+      "c": "0",
+      "domain": "positive",
+      "height": "2",
+      "labels": [
+        "homogeneous",
+        "single-target",
+        "degree-matched"
+      ],
+      "ordered_candidates": "64",
+      "single_modulus_passes": {
+        "7": "0",
+        "8": "6",
+        "9": "0"
+      },
+      "joint_passes": "0",
+      "joint_survival_fraction": "0/64",
+      "counts": {
+        "ordered": "0",
+        "side_orbits": "0",
+        "storage_orbits": "0",
+        "primitive": "0",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "146739",
+      "certificate_check_ns": "500404",
+      "baseline_exact_search_ns": "280262",
+      "filter_and_exact_checks_ns": "2040144",
+      "cpu_ns": "2355819",
+      "peak_traced_python_bytes": "1842",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": []
+    },
+    {
+      "experiment_id": "EXP-P1-sixth-five-one-H4",
+      "case": "sixth-five-one",
+      "n": "6",
+      "p": "5",
+      "q": "1",
+      "c": "0",
+      "domain": "positive",
+      "height": "4",
+      "labels": [
+        "homogeneous",
+        "single-target",
+        "degree-matched"
+      ],
+      "ordered_candidates": "4096",
+      "single_modulus_passes": {
+        "7": "0",
+        "8": "384",
+        "9": "46"
+      },
+      "joint_passes": "0",
+      "joint_survival_fraction": "0/4096",
+      "counts": {
+        "ordered": "0",
+        "side_orbits": "0",
+        "storage_orbits": "0",
+        "primitive": "0",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "101523",
+      "certificate_check_ns": "326532",
+      "baseline_exact_search_ns": "21717428",
+      "filter_and_exact_checks_ns": "136359773",
+      "cpu_ns": "158257834",
+      "peak_traced_python_bytes": "1698",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": []
+    },
+    {
+      "experiment_id": "EXP-P1-sixth-five-one-H8",
+      "case": "sixth-five-one",
+      "n": "6",
+      "p": "5",
+      "q": "1",
+      "c": "0",
+      "domain": "positive",
+      "height": "8",
+      "labels": [
+        "homogeneous",
+        "single-target",
+        "degree-matched"
+      ],
+      "ordered_candidates": "262144",
+      "single_modulus_passes": {
+        "7": "246",
+        "8": "24576",
+        "9": "2944"
+      },
+      "joint_passes": "0",
+      "joint_survival_fraction": "0/262144",
+      "counts": {
+        "ordered": "0",
+        "side_orbits": "0",
+        "storage_orbits": "0",
+        "primitive": "0",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "127573",
+      "certificate_check_ns": "452381",
+      "baseline_exact_search_ns": "1671818421",
+      "filter_and_exact_checks_ns": "9155064405",
+      "cpu_ns": "10822196004",
+      "peak_traced_python_bytes": "1734",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": []
+    },
+    {
+      "experiment_id": "EXP-P1-sixth-fermat-H2",
+      "case": "sixth-fermat",
+      "n": "6",
+      "p": "2",
+      "q": "1",
+      "c": "0",
+      "domain": "positive",
+      "height": "2",
+      "labels": [
+        "homogeneous",
+        "single-target",
+        "under-degree"
+      ],
+      "ordered_candidates": "8",
+      "single_modulus_passes": {
+        "7": "0",
+        "8": "3",
+        "9": "0"
+      },
+      "joint_passes": "0",
+      "joint_survival_fraction": "0/8",
+      "counts": {
+        "ordered": "0",
+        "side_orbits": "0",
+        "storage_orbits": "0",
+        "primitive": "0",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "103625",
+      "certificate_check_ns": "301433",
+      "baseline_exact_search_ns": "50035",
+      "filter_and_exact_checks_ns": "325040",
+      "cpu_ns": "413054",
+      "peak_traced_python_bytes": "1642",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": []
+    },
+    {
+      "experiment_id": "EXP-P1-sixth-fermat-H4",
+      "case": "sixth-fermat",
+      "n": "6",
+      "p": "2",
+      "q": "1",
+      "c": "0",
+      "domain": "positive",
+      "height": "4",
+      "labels": [
+        "homogeneous",
+        "single-target",
+        "under-degree"
+      ],
+      "ordered_candidates": "64",
+      "single_modulus_passes": {
+        "7": "0",
+        "8": "24",
+        "9": "19"
+      },
+      "joint_passes": "0",
+      "joint_survival_fraction": "0/64",
+      "counts": {
+        "ordered": "0",
+        "side_orbits": "0",
+        "storage_orbits": "0",
+        "primitive": "0",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "62304",
+      "certificate_check_ns": "364810",
+      "baseline_exact_search_ns": "324198",
+      "filter_and_exact_checks_ns": "2038211",
+      "cpu_ns": "2395428",
+      "peak_traced_python_bytes": "1642",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": []
+    },
+    {
+      "experiment_id": "EXP-P1-sixth-fermat-H8",
+      "case": "sixth-fermat",
+      "n": "6",
+      "p": "2",
+      "q": "1",
+      "c": "0",
+      "domain": "positive",
+      "height": "8",
+      "labels": [
+        "homogeneous",
+        "single-target",
+        "under-degree"
+      ],
+      "ordered_candidates": "512",
+      "single_modulus_passes": {
+        "7": "99",
+        "8": "192",
+        "9": "152"
+      },
+      "joint_passes": "4",
+      "joint_survival_fraction": "4/512",
+      "counts": {
+        "ordered": "0",
+        "side_orbits": "0",
+        "storage_orbits": "0",
+        "primitive": "0",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "56194",
+      "certificate_check_ns": "206280",
+      "baseline_exact_search_ns": "2842333",
+      "filter_and_exact_checks_ns": "16358249",
+      "cpu_ns": "19245377",
+      "peak_traced_python_bytes": "1642",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": []
+    },
+    {
+      "experiment_id": "EXP-P1-nonzero-cubic-H2",
+      "case": "nonzero-cubic",
+      "n": "3",
+      "p": "2",
+      "q": "1",
+      "c": "1",
+      "domain": "positive",
+      "height": "2",
+      "labels": [
+        "inhomogeneous",
+        "degree-matched"
+      ],
+      "ordered_candidates": "8",
+      "single_modulus_passes": {
+        "7": "8",
+        "8": "3",
+        "9": "3"
+      },
+      "joint_passes": "3",
+      "joint_survival_fraction": "3/8",
+      "counts": {
+        "ordered": "3",
+        "side_orbits": "2",
+        "storage_orbits": "2",
+        "primitive": "3",
+        "nontrivial": "3",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "85328",
+      "certificate_check_ns": "269557",
+      "baseline_exact_search_ns": "45628",
+      "filter_and_exact_checks_ns": "272430",
+      "cpu_ns": "462517",
+      "peak_traced_python_bytes": "2612",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "2"
+          ]
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-nonzero-cubic-H4",
+      "case": "nonzero-cubic",
+      "n": "3",
+      "p": "2",
+      "q": "1",
+      "c": "1",
+      "domain": "positive",
+      "height": "4",
+      "labels": [
+        "inhomogeneous",
+        "degree-matched"
+      ],
+      "ordered_candidates": "64",
+      "single_modulus_passes": {
+        "7": "33",
+        "8": "11",
+        "9": "17"
+      },
+      "joint_passes": "7",
+      "joint_survival_fraction": "7/64",
+      "counts": {
+        "ordered": "7",
+        "side_orbits": "4",
+        "storage_orbits": "4",
+        "primitive": "7",
+        "nontrivial": "7",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "71288",
+      "certificate_check_ns": "228956",
+      "baseline_exact_search_ns": "251489",
+      "filter_and_exact_checks_ns": "2107205",
+      "cpu_ns": "2598380",
+      "peak_traced_python_bytes": "4116",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "4",
+            "1"
+          ],
+          [
+            "4"
+          ]
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-nonzero-cubic-H8",
+      "case": "nonzero-cubic",
+      "n": "3",
+      "p": "2",
+      "q": "1",
+      "c": "1",
+      "domain": "positive",
+      "height": "8",
+      "labels": [
+        "inhomogeneous",
+        "degree-matched"
+      ],
+      "ordered_candidates": "512",
+      "single_modulus_passes": {
+        "7": "147",
+        "8": "64",
+        "9": "117"
+      },
+      "joint_passes": "19",
+      "joint_survival_fraction": "19/512",
+      "counts": {
+        "ordered": "15",
+        "side_orbits": "8",
+        "storage_orbits": "8",
+        "primitive": "15",
+        "nontrivial": "15",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "75954",
+      "certificate_check_ns": "291449",
+      "baseline_exact_search_ns": "2347557",
+      "filter_and_exact_checks_ns": "16748598",
+      "cpu_ns": "19610970",
+      "peak_traced_python_bytes": "5844",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1"
+          ]
+        ],
+        [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "1",
+            "5"
+          ],
+          [
+            "5"
+          ]
+        ],
+        [
+          [
+            "1",
+            "6"
+          ],
+          [
+            "6"
+          ]
+        ],
+        [
+          [
+            "1",
+            "7"
+          ],
+          [
+            "7"
+          ]
+        ],
+        [
+          [
+            "1",
+            "8"
+          ],
+          [
+            "8"
+          ]
+        ],
+        [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "2"
+          ]
+        ],
+        [
+          [
+            "3",
+            "1"
+          ],
+          [
+            "3"
+          ]
+        ],
+        [
+          [
+            "4",
+            "1"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "5",
+            "1"
+          ],
+          [
+            "5"
+          ]
+        ],
+        [
+          [
+            "6",
+            "1"
+          ],
+          [
+            "6"
+          ]
+        ],
+        [
+          [
+            "7",
+            "1"
+          ],
+          [
+            "7"
+          ]
+        ],
+        [
+          [
+            "8",
+            "1"
+          ],
+          [
+            "8"
+          ]
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-positive-fixed-H2",
+      "case": "positive-fixed",
+      "n": "2",
+      "p": "3",
+      "q": "0",
+      "c": "3",
+      "domain": "positive",
+      "height": "2",
+      "labels": [
+        "inhomogeneous",
+        "positive-sum",
+        "over-degree"
+      ],
+      "ordered_candidates": "8",
+      "single_modulus_passes": {
+        "7": "1",
+        "8": "1",
+        "9": "2"
+      },
+      "joint_passes": "1",
+      "joint_survival_fraction": "1/8",
+      "counts": {
+        "ordered": "1",
+        "side_orbits": "1",
+        "storage_orbits": "1",
+        "primitive": "1",
+        "nontrivial": "1",
+        "cancellation_reduced": "1",
+        "indecomposable": "1",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "1"
+      },
+      "generation_ns": "92991",
+      "certificate_check_ns": "258601",
+      "baseline_exact_search_ns": "44087",
+      "filter_and_exact_checks_ns": "253682",
+      "cpu_ns": "364862",
+      "peak_traced_python_bytes": "1676",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1",
+            "1",
+            "1"
+          ],
+          []
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-positive-fixed-H4",
+      "case": "positive-fixed",
+      "n": "2",
+      "p": "3",
+      "q": "0",
+      "c": "3",
+      "domain": "positive",
+      "height": "4",
+      "labels": [
+        "inhomogeneous",
+        "positive-sum",
+        "over-degree"
+      ],
+      "ordered_candidates": "64",
+      "single_modulus_passes": {
+        "7": "7",
+        "8": "8",
+        "9": "9"
+      },
+      "joint_passes": "1",
+      "joint_survival_fraction": "1/64",
+      "counts": {
+        "ordered": "1",
+        "side_orbits": "1",
+        "storage_orbits": "1",
+        "primitive": "1",
+        "nontrivial": "1",
+        "cancellation_reduced": "1",
+        "indecomposable": "1",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "1"
+      },
+      "generation_ns": "63134",
+      "certificate_check_ns": "266641",
+      "baseline_exact_search_ns": "230999",
+      "filter_and_exact_checks_ns": "1994906",
+      "cpu_ns": "2292515",
+      "peak_traced_python_bytes": "1676",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1",
+            "1",
+            "1"
+          ],
+          []
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-positive-fixed-H8",
+      "case": "positive-fixed",
+      "n": "2",
+      "p": "3",
+      "q": "0",
+      "c": "3",
+      "domain": "positive",
+      "height": "8",
+      "labels": [
+        "inhomogeneous",
+        "positive-sum",
+        "over-degree"
+      ],
+      "ordered_candidates": "512",
+      "single_modulus_passes": {
+        "7": "87",
+        "8": "64",
+        "9": "72"
+      },
+      "joint_passes": "1",
+      "joint_survival_fraction": "1/512",
+      "counts": {
+        "ordered": "1",
+        "side_orbits": "1",
+        "storage_orbits": "1",
+        "primitive": "1",
+        "nontrivial": "1",
+        "cancellation_reduced": "1",
+        "indecomposable": "1",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "1"
+      },
+      "generation_ns": "66089",
+      "certificate_check_ns": "225901",
+      "baseline_exact_search_ns": "1987685",
+      "filter_and_exact_checks_ns": "17996438",
+      "cpu_ns": "20086456",
+      "peak_traced_python_bytes": "1676",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1",
+            "1",
+            "1"
+          ],
+          []
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-cubic-local-obstruction-H2",
+      "case": "cubic-local-obstruction",
+      "n": "3",
+      "p": "3",
+      "q": "0",
+      "c": "4",
+      "domain": "positive",
+      "height": "2",
+      "labels": [
+        "inhomogeneous",
+        "positive-sum",
+        "degree-matched"
+      ],
+      "ordered_candidates": "8",
+      "single_modulus_passes": {
+        "7": "0",
+        "8": "0",
+        "9": "0"
+      },
+      "joint_passes": "0",
+      "joint_survival_fraction": "0/8",
+      "counts": {
+        "ordered": "0",
+        "side_orbits": "0",
+        "storage_orbits": "0",
+        "primitive": "0",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "170146",
+      "certificate_check_ns": "298930",
+      "baseline_exact_search_ns": "44787",
+      "filter_and_exact_checks_ns": "248014",
+      "cpu_ns": "326765",
+      "peak_traced_python_bytes": "1642",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": []
+    },
+    {
+      "experiment_id": "EXP-P1-cubic-local-obstruction-H4",
+      "case": "cubic-local-obstruction",
+      "n": "3",
+      "p": "3",
+      "q": "0",
+      "c": "4",
+      "domain": "positive",
+      "height": "4",
+      "labels": [
+        "inhomogeneous",
+        "positive-sum",
+        "degree-matched"
+      ],
+      "ordered_candidates": "64",
+      "single_modulus_passes": {
+        "7": "1",
+        "8": "12",
+        "9": "0"
+      },
+      "joint_passes": "0",
+      "joint_survival_fraction": "0/64",
+      "counts": {
+        "ordered": "0",
+        "side_orbits": "0",
+        "storage_orbits": "0",
+        "primitive": "0",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "69374",
+      "certificate_check_ns": "224067",
+      "baseline_exact_search_ns": "241744",
+      "filter_and_exact_checks_ns": "1969988",
+      "cpu_ns": "2246487",
+      "peak_traced_python_bytes": "1642",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": []
+    },
+    {
+      "experiment_id": "EXP-P1-cubic-local-obstruction-H8",
+      "case": "cubic-local-obstruction",
+      "n": "3",
+      "p": "3",
+      "q": "0",
+      "c": "4",
+      "domain": "positive",
+      "height": "8",
+      "labels": [
+        "inhomogeneous",
+        "positive-sum",
+        "degree-matched"
+      ],
+      "ordered_candidates": "512",
+      "single_modulus_passes": {
+        "7": "27",
+        "8": "48",
+        "9": "0"
+      },
+      "joint_passes": "0",
+      "joint_survival_fraction": "0/512",
+      "counts": {
+        "ordered": "0",
+        "side_orbits": "0",
+        "storage_orbits": "0",
+        "primitive": "0",
+        "nontrivial": "0",
+        "cancellation_reduced": "0",
+        "indecomposable": "0",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "0"
+      },
+      "generation_ns": "71038",
+      "certificate_check_ns": "231348",
+      "baseline_exact_search_ns": "2096810",
+      "filter_and_exact_checks_ns": "16061261",
+      "cpu_ns": "18204711",
+      "peak_traced_python_bytes": "1642",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": []
+    },
+    {
+      "experiment_id": "EXP-P1-four-squares-H2",
+      "case": "four-squares",
+      "n": "2",
+      "p": "4",
+      "q": "0",
+      "c": "7",
+      "domain": "positive",
+      "height": "2",
+      "labels": [
+        "inhomogeneous",
+        "positive-sum",
+        "over-degree"
+      ],
+      "ordered_candidates": "16",
+      "single_modulus_passes": {
+        "7": "4",
+        "8": "4",
+        "9": "5"
+      },
+      "joint_passes": "4",
+      "joint_survival_fraction": "4/16",
+      "counts": {
+        "ordered": "4",
+        "side_orbits": "1",
+        "storage_orbits": "1",
+        "primitive": "4",
+        "nontrivial": "4",
+        "cancellation_reduced": "4",
+        "indecomposable": "4",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "4"
+      },
+      "generation_ns": "99931",
+      "certificate_check_ns": "328416",
+      "baseline_exact_search_ns": "74603",
+      "filter_and_exact_checks_ns": "512443",
+      "cpu_ns": "738928",
+      "peak_traced_python_bytes": "2716",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1",
+            "1",
+            "1",
+            "2"
+          ],
+          []
+        ],
+        [
+          [
+            "1",
+            "1",
+            "2",
+            "1"
+          ],
+          []
+        ],
+        [
+          [
+            "1",
+            "2",
+            "1",
+            "1"
+          ],
+          []
+        ],
+        [
+          [
+            "2",
+            "1",
+            "1",
+            "1"
+          ],
+          []
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-four-squares-H4",
+      "case": "four-squares",
+      "n": "2",
+      "p": "4",
+      "q": "0",
+      "c": "7",
+      "domain": "positive",
+      "height": "4",
+      "labels": [
+        "inhomogeneous",
+        "positive-sum",
+        "over-degree"
+      ],
+      "ordered_candidates": "256",
+      "single_modulus_passes": {
+        "7": "44",
+        "8": "32",
+        "9": "31"
+      },
+      "joint_passes": "4",
+      "joint_survival_fraction": "4/256",
+      "counts": {
+        "ordered": "4",
+        "side_orbits": "1",
+        "storage_orbits": "1",
+        "primitive": "4",
+        "nontrivial": "4",
+        "cancellation_reduced": "4",
+        "indecomposable": "4",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "4"
+      },
+      "generation_ns": "86520",
+      "certificate_check_ns": "301404",
+      "baseline_exact_search_ns": "908649",
+      "filter_and_exact_checks_ns": "8033325",
+      "cpu_ns": "9092366",
+      "peak_traced_python_bytes": "2500",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1",
+            "1",
+            "1",
+            "2"
+          ],
+          []
+        ],
+        [
+          [
+            "1",
+            "1",
+            "2",
+            "1"
+          ],
+          []
+        ],
+        [
+          [
+            "1",
+            "2",
+            "1",
+            "1"
+          ],
+          []
+        ],
+        [
+          [
+            "2",
+            "1",
+            "1",
+            "1"
+          ],
+          []
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-four-squares-H8",
+      "case": "four-squares",
+      "n": "2",
+      "p": "4",
+      "q": "0",
+      "c": "7",
+      "domain": "positive",
+      "height": "8",
+      "labels": [
+        "inhomogeneous",
+        "positive-sum",
+        "over-degree"
+      ],
+      "ordered_candidates": "4096",
+      "single_modulus_passes": {
+        "7": "665",
+        "8": "512",
+        "9": "496"
+      },
+      "joint_passes": "4",
+      "joint_survival_fraction": "4/4096",
+      "counts": {
+        "ordered": "4",
+        "side_orbits": "1",
+        "storage_orbits": "1",
+        "primitive": "4",
+        "nontrivial": "4",
+        "cancellation_reduced": "4",
+        "indecomposable": "4",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "4"
+      },
+      "generation_ns": "119941",
+      "certificate_check_ns": "287573",
+      "baseline_exact_search_ns": "15592666",
+      "filter_and_exact_checks_ns": "137124752",
+      "cpu_ns": "153041455",
+      "peak_traced_python_bytes": "2500",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1",
+            "1",
+            "1",
+            "2"
+          ],
+          []
+        ],
+        [
+          [
+            "1",
+            "1",
+            "2",
+            "1"
+          ],
+          []
+        ],
+        [
+          [
+            "1",
+            "2",
+            "1",
+            "1"
+          ],
+          []
+        ],
+        [
+          [
+            "2",
+            "1",
+            "1",
+            "1"
+          ],
+          []
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-signed-cubic-H2",
+      "case": "signed-cubic",
+      "n": "3",
+      "p": "2",
+      "q": "1",
+      "c": "3",
+      "domain": "integer",
+      "height": "2",
+      "labels": [
+        "inhomogeneous",
+        "degree-matched"
+      ],
+      "ordered_candidates": "125",
+      "single_modulus_passes": {
+        "7": "8",
+        "8": "1",
+        "9": "8"
+      },
+      "joint_passes": "1",
+      "joint_survival_fraction": "1/125",
+      "counts": {
+        "ordered": "1",
+        "side_orbits": "1",
+        "storage_orbits": "1",
+        "primitive": "1",
+        "nontrivial": "1",
+        "cancellation_reduced": "1",
+        "indecomposable": "1",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "1"
+      },
+      "generation_ns": "98518",
+      "certificate_check_ns": "318401",
+      "baseline_exact_search_ns": "527144",
+      "filter_and_exact_checks_ns": "3895250",
+      "cpu_ns": "4522998",
+      "peak_traced_python_bytes": "1676",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "-1"
+          ]
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-signed-cubic-H4",
+      "case": "signed-cubic",
+      "n": "3",
+      "p": "2",
+      "q": "1",
+      "c": "3",
+      "domain": "integer",
+      "height": "4",
+      "labels": [
+        "inhomogeneous",
+        "degree-matched"
+      ],
+      "ordered_candidates": "729",
+      "single_modulus_passes": {
+        "7": "64",
+        "8": "91",
+        "9": "27"
+      },
+      "joint_passes": "1",
+      "joint_survival_fraction": "1/729",
+      "counts": {
+        "ordered": "1",
+        "side_orbits": "1",
+        "storage_orbits": "1",
+        "primitive": "1",
+        "nontrivial": "1",
+        "cancellation_reduced": "1",
+        "indecomposable": "1",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "1"
+      },
+      "generation_ns": "89916",
+      "certificate_check_ns": "260513",
+      "baseline_exact_search_ns": "3128784",
+      "filter_and_exact_checks_ns": "23364385",
+      "cpu_ns": "26594453",
+      "peak_traced_python_bytes": "1676",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "-1"
+          ]
+        ]
+      ]
+    },
+    {
+      "experiment_id": "EXP-P1-signed-cubic-H8",
+      "case": "signed-cubic",
+      "n": "3",
+      "p": "2",
+      "q": "1",
+      "c": "3",
+      "domain": "integer",
+      "height": "8",
+      "labels": [
+        "inhomogeneous",
+        "degree-matched"
+      ],
+      "ordered_candidates": "4913",
+      "single_modulus_passes": {
+        "7": "343",
+        "8": "614",
+        "9": "216"
+      },
+      "joint_passes": "4",
+      "joint_survival_fraction": "4/4913",
+      "counts": {
+        "ordered": "4",
+        "side_orbits": "3",
+        "storage_orbits": "3",
+        "primitive": "4",
+        "nontrivial": "4",
+        "cancellation_reduced": "4",
+        "indecomposable": "4",
+        "trivial": "0",
+        "primitive_nontrivial_reduced": "4"
+      },
+      "generation_ns": "136335",
+      "certificate_check_ns": "538902",
+      "baseline_exact_search_ns": "24118092",
+      "filter_and_exact_checks_ns": "164402425",
+      "cpu_ns": "188747242",
+      "peak_traced_python_bytes": "2484",
+      "completeness": "complete_box",
+      "comparison": "ordered full box, all solution classes retained",
+      "solutions": [
+        [
+          [
+            "-5",
+            "4"
+          ],
+          [
+            "-4"
+          ]
+        ],
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "-1"
+          ]
+        ],
+        [
+          [
+            "4",
+            "-5"
+          ],
+          [
+            "-4"
+          ]
+        ],
+        [
+          [
+            "4",
+            "4"
+          ],
+          [
+            "5"
+          ]
+        ]
+      ]
+    }
+  ],
+  "dependent_modulus_example": {
+    "mod2": 4,
+    "mod4": 2,
+    "joint": 2,
+    "candidates": 8
+  },
+  "application_order": [
+    {
+      "order": [
+        7,
+        8,
+        9
+      ],
+      "predicate_evaluations": 4770,
+      "passes": 8,
+      "nanoseconds": "5896316"
+    },
+    {
+      "order": [
+        7,
+        9,
+        8
+      ],
+      "predicate_evaluations": 4729,
+      "passes": 8,
+      "nanoseconds": "5933891"
+    },
+    {
+      "order": [
+        8,
+        7,
+        9
+      ],
+      "predicate_evaluations": 4961,
+      "passes": 8,
+      "nanoseconds": "5926710"
+    },
+    {
+      "order": [
+        8,
+        9,
+        7
+      ],
+      "predicate_evaluations": 4958,
+      "passes": 8,
+      "nanoseconds": "6281515"
+    },
+    {
+      "order": [
+        9,
+        7,
+        8
+      ],
+      "predicate_evaluations": 4687,
+      "passes": 8,
+      "nanoseconds": "6235014"
+    },
+    {
+      "order": [
+        9,
+        8,
+        7
+      ],
+      "predicate_evaluations": 4725,
+      "passes": 8,
+      "nanoseconds": "5532827"
+    }
+  ],
+  "limitations": [
+    "small complete boxes only",
+    "single-run instrumentation-dependent timings",
+    "Python traced memory excludes native/runtime allocations",
+    "no generic solver or unknown-region coverage claim"
+  ]
+}

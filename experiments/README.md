@@ -5,3 +5,7 @@
 The schema checks structure, not mathematical truth. A semantic validator must additionally check bounds, term counts, defined handling of degree zero, nonzero-c normalization, SHA/input consistency, shard identity uniqueness and complete planned-shard coverage. In particular, a JSON Schema `uniqueItems` check cannot establish that different shard descriptions cover disjoint integer regions.
 
 Store the immutable manifest and result hashes for every completed or interrupted experiment, including searches returning no solutions. See [the reproducibility policy](../docs/reproducibility-policy.md) before implementing a runner. The present schema is a design artifact, not a deployed experiment system.
+
+## Phase 1 bounded comparisons
+
+Run `python experiments/run_phase1.py` from the root. This is a 48-case complete reference comparison, not a high-performance solver. Actual solution sets, classifications, time/memory metadata and source hashes are saved in [datasets/phase-1](../datasets/phase-1/README.md). Recheck with `python verification/check_phase1_artifacts.py`. The small comparison format is separate from the future distributed-search manifest; the latter still requires semantic coverage/restart validation before use.

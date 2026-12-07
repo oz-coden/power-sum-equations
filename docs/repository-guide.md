@@ -1,16 +1,20 @@
-# リポジトリ案内
+# リポジトリの読み方
 
-| パス | 内容 |
+初めて読む場合は[README](../README.md)、[Phase 1要約](../research/phase-1/executive-summary.md)、[計数定義](../research/phase-1/counting-functions.md)の順を推奨する。
+
+| 情報 | 格納先・追跡方法 |
 |---|---|
-| `research/phase-0/` | 調査、定義案、課題、資源計画、検証報告 |
-| `research/references/` | 文献と主張のCSV。原文取得状況も記録 |
-| `research/theory/` | 証明を明示した命題 |
-| `research/log/` | 調査の検索語・取得失敗・重要な訂正 |
-| `datasets/` | 選択した既知解と境界検証例 |
-| `verification/` | 厳密検算、有限剰余差分検査、参照整合性検査 |
-| `experiments/` | 将来実験の機械可読契約。現時点で大規模実験結果はない |
-| `docs/` | 研究方針、記法、再現性、管理規則 |
+| 調査済み文献 | research/references/references.csv。確認範囲も読む |
+| 数学的主張 | claims.csvのC番号から証明T/文献Rへ |
+| 採用定義 | Phase 0確定記録→formal-definitions、Phase 1の追加説明 |
+| 通常の証明 | research/theory/、特にT101–T115 |
+| 参照計算 | powersum/、verification/test_phase1.py |
+| 別経路検査 | verification/certificate_checker.py、check_phase1_artifacts.py |
+| 形式化の実物 | formal/PowerSum.lean。範囲は形式証明評価を参照 |
+| 実験 | EXP-P1のID→datasets/phase-1/comparison.jsonの行と保存解集合 |
+| 次の作業 | research/phase-1/phase-2-plan.md |
+| 権利と引用 | LICENSE.md、docs/licensing.md、CITATION.cff |
 
-Phase 0 は `research/phase-0` からmainへのPRで監査する。空リポジトリには比較元に必要な初期READMEのみを先に作成した。研究成果は全て作業ブランチ上でレビューする。独立監査の完了まで本PRの自己検証を最終確定としない。
+Phase 0の監査対象報告は履歴として維持する。現在の確定状態は[acceptance.md](../research/phase-0/acceptance.md)。Phase 1は監査前の自己検証資料であり、mainへのマージは独立監査後とする。
 
-新しい解を追加するときは既存の固定パラメータ・正規形・原始性の意味を変えず、別IDを付ける。引用した発見者と投稿者を分ける。変更後はルートREADMEの検査コマンドを実行する。実験で発見した新しい解はCSV追加の前に別検算器へ通す。
+空の将来ディレクトリは用意しない。独立した予想が生じた時点でconjectureレコードを追加する。現段階では新しい予想の存在を装うファイルを作らない。CIと検査の操作は[verification/README.md](../verification/README.md)。

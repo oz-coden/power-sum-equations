@@ -1,0 +1,313 @@
+{
+  "status": "PASS",
+  "scope": "author-side bounded self-verification; not independent audit",
+  "executed_at_utc": "2026-12-07T22:54:21.245081+00:00",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "accepted_phase0_merge": "684da2f2a9bcccf39b86fa30742389abbb22d5bb",
+  "phase0_unchanged_files": 19,
+  "old_ledger_rows_preserved": true,
+  "experiment_implementation_commit": "266103b04ec18b08b5d467c44a735c6fead898e9",
+  "checks": [
+    {
+      "command": [
+        "verification/verify.py"
+      ],
+      "wall_seconds": 0.048111,
+      "result": {
+        "status": "PASS",
+        "solutions": 27
+      }
+    },
+    {
+      "command": [
+        "verification/independent_check.py"
+      ],
+      "wall_seconds": 0.026708,
+      "result": {
+        "status": "PASS",
+        "solutions": 27,
+        "method": "repeated multiplication"
+      }
+    },
+    {
+      "command": [
+        "verification/check_foundations.py"
+      ],
+      "wall_seconds": 0.554519,
+      "result": {
+        "status": "PASS",
+        "residue_differential_cases": 840,
+        "sixth_unit_patterns": 192,
+        "intersection_patterns": 125,
+        "bounded_sieve_equations": 72,
+        "boundary_cases": 176,
+        "negative_validator_cases": 10,
+        "pythagorean_family_instances": 50
+      }
+    },
+    {
+      "command": [
+        "verification/check_definitions.py"
+      ],
+      "wall_seconds": 1.184207,
+      "result": {
+        "status": "PASS",
+        "explicit_boundary_cases": 16,
+        "subset_differential_cases": 49756,
+        "guarded_implication_cases": 48972,
+        "height_order_problems": 18,
+        "dataset_records_retained": 27
+      }
+    },
+    {
+      "command": [
+        "verification/check_repository.py"
+      ],
+      "wall_seconds": 0.048609,
+      "result": {
+        "status": "PASS",
+        "references": 47,
+        "claims": 71,
+        "solutions": 27,
+        "markdown_files": 57,
+        "local_links": 128,
+        "scope": "ledger and local links; schema JSON parse, not full JSON Schema validation"
+      }
+    },
+    {
+      "command": [
+        "verification/resource_estimates.py"
+      ],
+      "wall_seconds": 0.019422,
+      "result": {
+        "region": "us-central1",
+        "currency": "USD",
+        "rate_status": "official indexed reference; reprice before execution",
+        "hours_per_month_assumed": 730,
+        "vm_24h": {
+          "e2-standard-4": "3.21654816",
+          "e2-highmem-4": "4.33918368",
+          "n2-standard-4": "4.661664",
+          "c3-standard-4": "4.838592"
+        },
+        "stages": {
+          "C0": "0.52986684",
+          "C1": "0.53609136",
+          "C2": "12.86619264",
+          "example_disks": "0.9336986301369863013698630137",
+          "subtotal_excluding_network_tax_other_services": "14.86584947013698630136986302"
+        },
+        "unordered_triple_memory_assuming_32_bytes": [
+          {
+            "B": "1000",
+            "records": "167167000",
+            "bytes": "5349344000"
+          },
+          {
+            "B": "10000",
+            "records": "166716670000",
+            "bytes": "5334933440000"
+          }
+        ],
+        "sixth_power_bits": [
+          {
+            "B": "1000",
+            "term_bits": 60,
+            "six_terms_bits": 63
+          },
+          {
+            "B": "250000",
+            "term_bits": 108,
+            "six_terms_bits": 111
+          },
+          {
+            "B": "1000000",
+            "term_bits": 120,
+            "six_terms_bits": 123
+          },
+          {
+            "B": "32673727",
+            "term_bits": 150,
+            "six_terms_bits": 153
+          }
+        ]
+      }
+    },
+    {
+      "command": [
+        "-m",
+        "unittest",
+        "verification.test_phase1",
+        "-v"
+      ],
+      "wall_seconds": 0.304198,
+      "result": {
+        "status": "PASS",
+        "unittest_output": "test_all_legacy_records (verification.test_phase1.Phase1Tests.test_all_legacy_records) ... ok\ntest_certificate_against_direct_residues (verification.test_phase1.Phase1Tests.test_certificate_against_direct_residues) ... ok\ntest_closed_boundary_counts (verification.test_phase1.Phase1Tests.test_closed_boundary_counts) ... ok\ntest_congruence_composition_and_crt (verification.test_phase1.Phase1Tests.test_congruence_composition_and_crt) ... ok\ntest_corrupt_certificates_rejected (verification.test_phase1.Phase1Tests.test_corrupt_certificates_rejected) ... ok\ntest_counts_against_recursive_oracle (verification.test_phase1.Phase1Tests.test_counts_against_recursive_oracle) ... ok\ntest_gcd_count_decomposition (verification.test_phase1.Phase1Tests.test_gcd_count_decomposition) ... ok\ntest_nonuniform_and_huge_bounds (verification.test_phase1.Phase1Tests.test_nonuniform_and_huge_bounds) ... ok\ntest_parameter_validation (verification.test_phase1.Phase1Tests.test_parameter_validation) ... ok\ntest_sixth_lower_bound_and_generalization (verification.test_phase1.Phase1Tests.test_sixth_lower_bound_and_generalization) ... ok\ntest_strict_json_parser (verification.test_phase1.Phase1Tests.test_strict_json_parser) ... ok\ntest_supplementary_domains (verification.test_phase1.Phase1Tests.test_supplementary_domains) ... ok\ntest_transformations_and_orbit_conventions (verification.test_phase1.Phase1Tests.test_transformations_and_orbit_conventions) ... ok\ntest_valuation_minimum (verification.test_phase1.Phase1Tests.test_valuation_minimum) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.249s\n\nOK"
+      }
+    },
+    {
+      "command": [
+        "verification/check_phase1_artifacts.py",
+        "--cff-schema",
+        "PINNED_OFFICIAL_CFF_1.2.0_SCHEMA"
+      ],
+      "wall_seconds": 0.518118,
+      "result": {
+        "status": "PASS",
+        "certificates": 6,
+        "complete_box_oracles": 48,
+        "ordered_candidates": 289448,
+        "cff": "official CFF 1.2.0 schema PASS",
+        "experiment_source_hashes": 7
+      }
+    },
+    {
+      "command": [
+        "verification/check_formal.py"
+      ],
+      "wall_seconds": 0.719732,
+      "result": {
+        "status": "PASS",
+        "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+        "theorems": 9,
+        "axiom_reports": [
+          "'PowerSum.sum_mod' depends on axioms: [propext]",
+          "'PowerSum.pow_mod' depends on axioms: [propext]",
+          "'PowerSum.excluded_target' does not depend on any axioms",
+          "'PowerSum.unit_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PowerSum.divisible_power' depends on axioms: [propext]",
+          "'PowerSum.sixth_mod7' does not depend on any axioms",
+          "'PowerSum.sixth_mod8' does not depend on any axioms",
+          "'PowerSum.sixth_mod9' does not depend on any axioms",
+          "'PowerSum.three_cubes_mod9' does not depend on any axioms"
+        ],
+        "scope": "component lemmas only; no formal proof of Python implementation"
+      }
+    },
+    {
+      "command": [
+        "verification/check_smt.py"
+      ],
+      "wall_seconds": 0.107101,
+      "result": {
+        "status": "PASS",
+        "z3_version": "4.15.4",
+        "results": [
+          {
+            "modulus": 7,
+            "negation": "unsat"
+          },
+          {
+            "modulus": 8,
+            "negation": "unsat"
+          },
+          {
+            "modulus": 9,
+            "negation": "unsat"
+          }
+        ],
+        "scope": "integer unit-count model; solver result, no independent proof replay"
+      }
+    }
+  ],
+  "input_sha256": {
+    ".github/workflows/verify.yml": "f7d6cf3adefb71065598dc818ea8b531de8193a3a39c85e53bc74210251cd4ff",
+    "CITATION.cff": "cf7bc91134db02da5d3bd8301d972448c85715fd4a8589699a4391ff49b79099",
+    "LICENSE.md": "3f71a9efe3722836d50fdcf213140762d7548cb5ce08f953f4a7bdef80fb220f",
+    "LICENSES/CC-BY-4.0.md": "6c54f3fe14cec221735be2e7d7281c36af5fb1205ff5946270290b39a88a1529",
+    "LICENSES/MIT.txt": "87f7191a2a1de601e26859dbb65a58dfea222864701a767cbb193151da5626ae",
+    "README.md": "89e6b824742ab7415e650d5bc69b39a5927cdcef430113eb8dea590115883a5a",
+    "datasets/README.md": "a6eb8ab8f0b93551c2fbef2b78729fc986bf66404125185d39e15b7cd5dc1c3e",
+    "datasets/known-solutions.csv": "3c78ee01bb0e2c8d46b7aca7e46b0c9864037e8e8e2b730f7c238473b5ba8f50",
+    "datasets/phase-1/README.md": "c13e695e15095bc50825acfeac7978bc36d680b39ff86af42d710b3369ba62fa",
+    "datasets/phase-1/certificates/sixth-mod504.json": "921c282b77bd0979c85fbd76cdebb3dc8a992ecbf8166019c93eb47524dda874",
+    "datasets/phase-1/certificates/sixth-mod7.json": "34d0debf1cc99578b915aafe3ec382de868e1a05c9896b17400fd838c10441bf",
+    "datasets/phase-1/certificates/sixth-mod8.json": "58e5ce409f54f9a4eec8a6b845bd3a0c0c332c70d2bcb64e7a730e54b12a15f1",
+    "datasets/phase-1/certificates/sixth-mod9.json": "12ab5ad91c001369aa153af7fa31213d4522d727a5e2dff0b3c6cd8a2af92597",
+    "datasets/phase-1/certificates/sixth-structure.json": "08f851619786d3d0b32a52f63e8a9886ceaeb4d78c6cdc33cae3456c82c4a198",
+    "datasets/phase-1/certificates/three-cubes-mod9.json": "a8f57b3f9294e25b1fd06fcd49dd9f5dab5ade311b0d887760ba963337b5a797",
+    "datasets/phase-1/comparison.csv": "6fab9b6b494cb7878d303518b2e51522ea1459ea7e9366150e26eb681fa57767",
+    "datasets/phase-1/comparison.json": "a006e2df84442f40b33d753badc946f514de0ae86135ffa116c845330e4f6841",
+    "docs/licensing.md": "fbca95547d998e2d7ffbcae7a7cfbdc199d1ddc0a7a19b0eb501900d0dfd5f10",
+    "docs/notation.md": "a2035cbf68aec13e9b767a3842c3dc2025962704c6751259e969fbc6b6798675",
+    "docs/repository-guide.md": "f36088d7c0456cbdf89cbd7dfcd3f546902ca2edb0a9f52fd36061ac6795a157",
+    "docs/reproducibility-policy.md": "f5f7c7d0d8a88bd3aa5fb9928a5366026a30db6e0974b0a036c8da1ce13f381d",
+    "docs/research-policy.md": "ac292b7aa7254ef173869f062cf314e73d32b01c916ab93d261de150bbd7fb36",
+    "experiments/README.md": "48cbdc9dd6e45cb5d85c9cbd925df8d8415eeb6577322b06f3f2b670d8b109ed",
+    "experiments/manifest.schema.json": "3cd86346cc78a5117aa7e8eda2c57df782b6ab3fe86e19e2c6eb4e14fd5b743d",
+    "experiments/run_phase1.py": "2e2ec7acc9b47b27fec37f4819a5d508ef27be65d78cb39f7efcd5c9b2b1cc81",
+    "formal/PowerSum.lean": "4c297434ec2a2e1942b494d311c2fe6e38be131fac0510223119abda636c0746",
+    "formal/README.md": "b2e5d71d277ef700cdf73152943ea0c4eb4b62d0f7448833ef088a707810a4bc",
+    "powersum/__init__.py": "f24cea4101c084d68426da8590437ea243c5ee7ee5fd5bd46715c945d5a99274",
+    "powersum/__main__.py": "baedceeaa56df6f09f24ec589286b2237aa488ccbd204e594ea33453073bd1b3",
+    "powersum/counting.py": "be243a74b41dbf6f7b53d718af382883c3f4388a5e761cf0e046db2eb71fe99f",
+    "powersum/model.py": "ce480b5a792eaedc2d6696451ca5934bf722ba53b6508f7a805ee7aa804fe2e6",
+    "powersum/modular.py": "cfb1b18bde0a9063665588266abdc4c7dae2cbb5a374fb3404a11814c7a22af9",
+    "requirements-validation.txt": "63325cde7228cc58baf28e05ed4f7d02a4aac19a4ebee388f9fbde367423f614",
+    "research/README.md": "6c50e268ececfb99f9b2eab3cf26cec1601b1f3e0aa4969c716fdbd48a9bcf53",
+    "research/log/phase-0-source-search.md": "39b60e15d6fd6813c9eec2f72071f520fdc2a6f0a0a51f1f83ee493e2ee86e5d",
+    "research/phase-0/README.md": "2e36bf6abe2041fd6bc09ccdfdc719b77e75bbf52b293a9a7af5f198370c3b7a",
+    "research/phase-0/acceptance.md": "61bcedfa783f5f0fde41a356a4c2cdd23c8c902e71745867dbc8a362e73f7140",
+    "research/phase-0/audit-response.md": "3aec3fa4236e5fe9a184eba1aa30e0da47a3272bbed190c01129c48cfecc79ef",
+    "research/phase-0/computational-resource-plan.md": "8c8798099dfb7a2737d2a25da014840481fd590aff310c272b3b8f7024843449",
+    "research/phase-0/executive-summary.md": "67a398e1c3527955887ebede6c81e2068c02aae991391f753f3fc465c754920a",
+    "research/phase-0/existing-projects.md": "4e4f8a8785d312db6f360284ca57a955f65b531fde2855071ea3b725ba5df8b7",
+    "research/phase-0/formal-definitions.md": "2c1b78ef60814fd065763e477e9809d79663b8ea5727b9778709a02972858dd4",
+    "research/phase-0/known-results.md": "06e99811504faffbe3e50db0c5c66f3fd1aba7fb9f04df9829168109eadad7e0",
+    "research/phase-0/limitations.md": "a5750c2fd06fc7a7c8ef76a9118db39ac05ae2691ae924decc178e94420295ee",
+    "research/phase-0/mathematical-background.md": "4a5f1df969b62e9fab5c9822abf7984abdee67a69c36aee5f0cd55596aef5ce6",
+    "research/phase-0/modular-conditions.md": "20429a5d79a6c6acf2019141f479edd1f1d935feedb03879936cc8d35aec3f2a",
+    "research/phase-0/open-problems.md": "b158e5b9d021fd4c169798a09d20bba143a082afccee2c142690ce67fdb95519",
+    "research/phase-0/requirements-matrix.md": "ec7b3ca059b0a8c46dcd047fd5ac8147d2a3ed581ab310d451f2d00658496890",
+    "research/phase-0/research-gap-analysis.md": "9b768815cfeeec6d4cff9969b1de078992680fc5f00a392b1a540f36369a7d0b",
+    "research/phase-0/research-questions.md": "36160ac5d920abcb4cdf9281acf16eebb3173f25d2a4accc34053fad7d063840",
+    "research/phase-0/roadmap.md": "9cc17bf05276083eeb2ba17c7baa9aa4dd123fe1b74a7aa423bd51028be2efc6",
+    "research/phase-0/search-algorithms.md": "8ebc3261aaa075e9b29eb3c130362ac49786e935ec41349688274ae7232dbdce",
+    "research/phase-0/sixth-power-status.md": "4fb769c7d763df9bc4e336126f8672d34e32df89834dbc568aaacf9b0eeffa49",
+    "research/phase-0/verification-report.md": "2fb371766e9a21633ce6846b1167078fc97125c286eec84458685e2ebe4c8ff4",
+    "research/phase-1/README.md": "3b1ef4b147512358f2f6c4d1d502a1071270189ca6f85690a0e3c3ff176cdab9",
+    "research/phase-1/boundary-cases.md": "f721073acf0c6ef0b9c023ad57997920bf85037c7d13b1af5e9c1c85acf6a7d0",
+    "research/phase-1/certificate-design.md": "a8bdf7ae3f3b6c168c9132a76d062174b78cb004dd41c6706aaa80bb34f5e2b2",
+    "research/phase-1/comparative-experiments.md": "2d08fd4f65f5ca89c3ebea6a586d4f601e423d6b10f89bfe94170049bd54205e",
+    "research/phase-1/counting-functions.md": "d50490c22f31cb7b2ae71230debdf6a4989d31289893f9c82497cc917b9735b4",
+    "research/phase-1/degree-variable-relationship.md": "55b17722d1f47e49849ea0756e224500f7ceb93e0198f2643914a51633630143",
+    "research/phase-1/distribution-heuristics.md": "4884d309ad5601724e6e3fd63473207ff82ecb13256e181e280f1d472f1fb34e",
+    "research/phase-1/equation-classification.md": "947a0206bff568f70d00335b451a3c11dc5c0c8b38a6091a6c35d91731fb5f01",
+    "research/phase-1/executive-summary.md": "98ec5b308c9bfef68231fb2eebf018c6163d5346bd7218f5e6ca897ca757fe1c",
+    "research/phase-1/formal-verification-study.md": "dbfde7421d3eb99694a386c5a18100564b2155cba2c054bbb3f8cce25f10f027",
+    "research/phase-1/limitations.md": "c2711e4c1afca4a72295cb98ca1ea403acc3977769b1c7378dd3f7aa27bc9360",
+    "research/phase-1/modular-condition-composition.md": "d023e2518c91aa0533f9003b6b7a3176edf7085eb58478b7ff65eceefc81c331",
+    "research/phase-1/modular-condition-generation.md": "0b4f3a7b21171a78bf16ee8cb2f8b7fcd00543a56ed7c9eb23447f813046f532",
+    "research/phase-1/modular-theory.md": "27049b8b015811b71d9a1969505225c1127362b7aa281c6892a511b2940d72c6",
+    "research/phase-1/phase-2-plan.md": "dfb63809144583ab6f984193f48efcb3f252ee4365d1b2a9795e4a31ceb4680b",
+    "research/phase-1/research-gap-update.md": "6a016c4cc037fd12cd8ce553f83c54665141ad8627f954879a278cbaf8b2f942",
+    "research/phase-1/sixth-power-analysis.md": "889eede2c047c8c42c90b11908587b69b8e86ac98027918c4391ab3c18b2d7f2",
+    "research/phase-1/structural-properties.md": "0e3782917b5532d0830e16ad78416d8bb3d822f8eda7634e3a03dd974761a725",
+    "research/phase-1/transformations.md": "c1070c582dfe17f1eaa3bf377a220da7d12892dbd2e7f106957360e5a88aa797",
+    "research/phase-1/verification-report.md": "887ff9f2b38e0e72052e370f75da0296c7691e1670eff12ec729549a1fa359c1",
+    "research/references/README.md": "a1fed43cac70fb9b785c996cc1c3d842364b3cb03e16f37422ea396dc39d765c",
+    "research/references/claims.csv": "9a586507577b0556e55b88368fd946a36297a44396b1e0897329d518ce734056",
+    "research/references/references.csv": "337f75d8d11d3167fc73351dc3fbb47ce1c44c12673d694a8aec561c68509ab2",
+    "research/theory/elementary-propositions.md": "c75ac0994db36be3feebe256e213e25901444fcac1e6114bb5b89b6c32cdf442",
+    "research/theory/phase1-propositions.md": "8ab08dfd9a03a7b6aea13e35cdfbe52b21dc352f8145ff653257115d357aa61b",
+    "verification/README.md": "0d1c0c64c090ee4b73f67d166004ed864cf2b9b7a4c9edfa945947269c5eba0b",
+    "verification/audit-response-checks.json": "c10ba143bd5dcd689cf3806fe82a2c316072b1ab727f293b95e9413a8f3dcf7b",
+    "verification/certificate_checker.py": "7fb56b4a352d7cd8e764d535973b70fc6a25f6d72638da58603a7c63882a51a7",
+    "verification/check_definitions.py": "6cb87a8e53a43f17397db53e38b74e8643db8c1385dd96804608c19ffa8a9bda",
+    "verification/check_formal.py": "1187c612045b17bbba47a137600134cc058d4bb6c8a7b2a1318f934f955e5903",
+    "verification/check_foundations.py": "0554b76c1d73dbfcf63f927e9f1f910aaf65063c54523ec8514e70c5e9a13ac3",
+    "verification/check_phase1_artifacts.py": "6052753108b22a6b1f7cc4bc12c004e3018b2bd98200ca1f56378fe1896d9c70",
+    "verification/check_repository.py": "254e77457563b13360635e97f0d200f941178fe24903bad322e7670cc4b1794e",
+    "verification/check_smt.py": "d18e150f92d107c65044cda53d3578707458ebc812bf9c48f3615822348152f0",
+    "verification/condition-certificate.schema.json": "3836468bb9ae4851c666b2018de794eadc8fa182401f15353d01620c3d5058ea",
+    "verification/independent_check.py": "1b11b24c2a908b4293d02c95f2c908fe07bc3739a9db2df1af2731357bc769be",
+    "verification/latest-report.json": "5d67d969593749e4421e40d773b83de0bb778223d95ee8e3057a92c8c0c6bdd0",
+    "verification/resource_estimates.py": "1302144305d103770ed66c7a0e12f9ddf5f27778dc49c969ca711effcd8b37ef",
+    "verification/run_all.py": "7269b673d7d02ad8c5e4536d0e1cae69ddc754ce449cea1a72592458eb1ad248",
+    "verification/run_phase1.py": "e99e5b11f94cfd13c678f9b343928f93e7a62b5b2304e76f534490eb4cdc0047",
+    "verification/test_phase1.py": "9c5b520bc55ee15b79510ca257862a528eddd203ebf8271e1df887d15c21fd33",
+    "verification/verify.py": "3eceedce98168e0e0f39614385250a8d9a0f51d4d8a81beeedb449a06fe21520"
+  }
+}

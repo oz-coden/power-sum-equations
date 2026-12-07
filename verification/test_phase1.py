@@ -17,7 +17,7 @@ from powersum.model import (Equation, reference_solutions, properties, normal_fo
                             exchange, scale, gcd_reduce, append_common, cancel_common, count_solutions)
 from powersum.modular import generate, request_for, sixth_structure_certificate, enumerate_residue_tuples, passes_congruences
 from powersum.counting import linear_box_count, degree_zero_count, crt_pair
-from certificate_checker import check, load_json
+from verification.certificate_checker import check, load_json
 
 
 def mul_power(a, n):
