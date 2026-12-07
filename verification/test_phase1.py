@@ -9,6 +9,7 @@ from collections import Counter
 from pathlib import Path
 import sys
 import unittest
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -16,7 +17,7 @@ from powersum.model import (Equation, reference_solutions, properties, normal_fo
                             exchange, scale, gcd_reduce, append_common, cancel_common, count_solutions)
 from powersum.modular import generate, request_for, sixth_structure_certificate, enumerate_residue_tuples, passes_congruences
 from powersum.counting import linear_box_count, degree_zero_count, crt_pair
-from certificate_checker import check
+from certificate_checker import check, load_json
 
 
 def mul_power(a, n):
@@ -241,6 +242,46 @@ class Phase1Tests(unittest.TestCase):
         with self.assertRaises(ValueError): request_for(Equation(2,0,0),7,primitive=True)
         with self.assertRaises(ValueError): request_for(Equation(2,1,0),1)
         with self.assertRaises(ValueError): reference_solutions(Equation(6,5,1),1000)
+
+    def test_strict_json_parser(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'invalid.json'
+            for text in ['{"a":1,"a":2}','{"a":NaN}','{"a":Infinity}']:
+                path.write_text(text)
+                with self.assertRaises(ValueError): load_json(path)
+
+    def test_sixth_lower_bound_and_generalization(self):
+        sums=[]
+        for positions in it.product(range(5),repeat=3):
+            minimum=[math.prod(ell for j,ell in enumerate((2,3,7)) if positions[j]!=i) for i in range(5)]
+            sums.append(sum(mul_power(a,6) for a in minimum))
+        self.assertEqual(min(sums),11071405801)
+        self.assertLess(47**6,min(sums))
+        self.assertEqual(next(f for f in range(48,100) if math.gcd(f,42)==1),53)
+        # The same unit-count proof applies to n divisible by 6 and <=6 summands.
+        for n in [6,12,18]:
+            for p in range(1,7):
+                for ell,m in [(2,8),(3,9),(7,7)]:
+                    self.assertTrue(all(pow(r,n,m)==int(r%ell!=0) for r in range(m)))
+                    for bits in it.product((0,1),repeat=p+1):
+                        if any(bits) and (sum(bits[:-1])-bits[-1])%m==0:
+                            self.assertEqual((sum(bits[:-1]),bits[-1]),(1,1))
+
+    def test_valuation_minimum(self):
+        # Include -c as an additional term; a unique minimum valuation cannot sum to 0.
+        def valuation(a,ell):
+            out=0
+            while a%ell==0:
+                a//=ell;out+=1
+            return out
+        for n in range(1,5):
+            for z in it.product(range(1,5),repeat=3):
+                terms=[mul_power(z[0],n),mul_power(z[1],n),-mul_power(z[2],n)]
+                c=sum(terms)
+                if c:terms.append(-c)
+                for ell in [2,3,5,7]:
+                    vals=[valuation(abs(t),ell) for t in terms]
+                    self.assertGreaterEqual(vals.count(min(vals)),2)
 
 
 if __name__ == '__main__':

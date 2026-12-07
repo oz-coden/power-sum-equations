@@ -68,7 +68,8 @@ def run_case(label,eq,height):
          'generation_ns':str(generation_ns),'certificate_check_ns':str(checking_ns),
          'baseline_exact_search_ns':str(exact_ns),'filter_and_exact_checks_ns':str(filter_ns),
          'cpu_ns':str(time.process_time_ns()-cpu_start),'peak_traced_python_bytes':str(peak),
-         'completeness':'complete_box','comparison':'ordered full box, all solution classes retained'}
+         'completeness':'complete_box','comparison':'ordered full box, all solution classes retained',
+         'solutions':[[list(map(str,x)),list(map(str,y))] for x,y in sorted(solutions)]}
     return row
 
 
@@ -121,7 +122,7 @@ def main():
     (args.output_dir/'comparison.json').write_text(json.dumps(report,indent=2)+'\n')
     csvrows=[]
     for row in rows:
-        flat={k:v for k,v in row.items() if k not in ['labels','counts','single_modulus_passes']}
+        flat={k:v for k,v in row.items() if k not in ['labels','counts','single_modulus_passes','solutions']}
         flat.update({'count_'+k:v for k,v in row['counts'].items()})
         flat.update({'pass_mod'+k:v for k,v in row['single_modulus_passes'].items()})
         csvrows.append(flat)
