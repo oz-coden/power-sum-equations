@@ -1,0 +1,165 @@
+{
+  "status": "PASS",
+  "scope": "Phase 0 bounded self-verification; not independent audit or unknown-region search",
+  "executed_at_utc": "2026-12-07T16:01:08.404860+00:00",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "checks": [
+    {
+      "script": "verify.py",
+      "wall_seconds": 0.041851,
+      "result": {
+        "status": "PASS",
+        "solutions": 27
+      }
+    },
+    {
+      "script": "independent_check.py",
+      "wall_seconds": 0.023707,
+      "result": {
+        "status": "PASS",
+        "solutions": 27,
+        "method": "repeated multiplication"
+      }
+    },
+    {
+      "script": "check_foundations.py",
+      "wall_seconds": 0.550276,
+      "result": {
+        "status": "PASS",
+        "residue_differential_cases": 840,
+        "sixth_unit_patterns": 192,
+        "intersection_patterns": 125,
+        "bounded_sieve_equations": 72,
+        "boundary_cases": 176,
+        "negative_validator_cases": 10,
+        "pythagorean_family_instances": 50
+      }
+    },
+    {
+      "script": "check_definitions.py",
+      "wall_seconds": 1.109668,
+      "result": {
+        "status": "PASS",
+        "explicit_boundary_cases": 16,
+        "subset_differential_cases": 49756,
+        "guarded_implication_cases": 48972,
+        "height_order_problems": 18,
+        "dataset_records_retained": 27
+      }
+    },
+    {
+      "script": "check_repository.py",
+      "wall_seconds": 0.034132,
+      "result": {
+        "status": "PASS",
+        "references": 40,
+        "claims": 50,
+        "solutions": 27,
+        "markdown_files": 30,
+        "local_links": 59,
+        "scope": "ledger and local links; schema JSON parse, not full JSON Schema validation"
+      }
+    },
+    {
+      "script": "resource_estimates.py",
+      "wall_seconds": 0.019813,
+      "result": {
+        "region": "us-central1",
+        "currency": "USD",
+        "rate_status": "official indexed reference; reprice before execution",
+        "hours_per_month_assumed": 730,
+        "vm_24h": {
+          "e2-standard-4": "3.21654816",
+          "e2-highmem-4": "4.33918368",
+          "n2-standard-4": "4.661664",
+          "c3-standard-4": "4.838592"
+        },
+        "stages": {
+          "C0": "0.52986684",
+          "C1": "0.53609136",
+          "C2": "12.86619264",
+          "example_disks": "0.9336986301369863013698630137",
+          "subtotal_excluding_network_tax_other_services": "14.86584947013698630136986302"
+        },
+        "unordered_triple_memory_assuming_32_bytes": [
+          {
+            "B": "1000",
+            "records": "167167000",
+            "bytes": "5349344000"
+          },
+          {
+            "B": "10000",
+            "records": "166716670000",
+            "bytes": "5334933440000"
+          }
+        ],
+        "sixth_power_bits": [
+          {
+            "B": "1000",
+            "term_bits": 60,
+            "six_terms_bits": 63
+          },
+          {
+            "B": "250000",
+            "term_bits": 108,
+            "six_terms_bits": 111
+          },
+          {
+            "B": "1000000",
+            "term_bits": 120,
+            "six_terms_bits": 123
+          },
+          {
+            "B": "32673727",
+            "term_bits": 150,
+            "six_terms_bits": 153
+          }
+        ]
+      }
+    }
+  ],
+  "input_sha256": {
+    "README.md": "b9676af4e42d8632d7bbe476a54be81e737f24a2ff536944863286f0c62298a7",
+    "datasets/README.md": "a6eb8ab8f0b93551c2fbef2b78729fc986bf66404125185d39e15b7cd5dc1c3e",
+    "datasets/known-solutions.csv": "3c78ee01bb0e2c8d46b7aca7e46b0c9864037e8e8e2b730f7c238473b5ba8f50",
+    "docs/notation.md": "76df6b495991eb759984a749a1e4507a3efa10d50b2cde6a31344b6fb65e62e6",
+    "docs/repository-guide.md": "236cef30b3b19174ab5f2e9f7013ea840261201edb7b7e60e0e416fe3c0c0309",
+    "docs/reproducibility-policy.md": "e4b47c8d7706249a386aa6338cbc22d547c9258096dd2452f2842ad34744b085",
+    "docs/research-policy.md": "88b12035034421a41564720c1ade37edff86ac2534c2ffb536fe283b003ad945",
+    "experiments/README.md": "93b4d587799cd1763429d9f5f7ecd4b51a9c439270122f38c01c4d860f7e874a",
+    "experiments/manifest.schema.json": "3cd86346cc78a5117aa7e8eda2c57df782b6ab3fe86e19e2c6eb4e14fd5b743d",
+    "research/README.md": "e4ad786a72166d09a2e81b9ed47f6b1b43e844ca798d93678f5992a894325529",
+    "research/log/phase-0-source-search.md": "39b60e15d6fd6813c9eec2f72071f520fdc2a6f0a0a51f1f83ee493e2ee86e5d",
+    "research/phase-0/README.md": "2e36bf6abe2041fd6bc09ccdfdc719b77e75bbf52b293a9a7af5f198370c3b7a",
+    "research/phase-0/audit-response.md": "3aec3fa4236e5fe9a184eba1aa30e0da47a3272bbed190c01129c48cfecc79ef",
+    "research/phase-0/computational-resource-plan.md": "8c8798099dfb7a2737d2a25da014840481fd590aff310c272b3b8f7024843449",
+    "research/phase-0/executive-summary.md": "67a398e1c3527955887ebede6c81e2068c02aae991391f753f3fc465c754920a",
+    "research/phase-0/existing-projects.md": "4e4f8a8785d312db6f360284ca57a955f65b531fde2855071ea3b725ba5df8b7",
+    "research/phase-0/formal-definitions.md": "2c1b78ef60814fd065763e477e9809d79663b8ea5727b9778709a02972858dd4",
+    "research/phase-0/known-results.md": "06e99811504faffbe3e50db0c5c66f3fd1aba7fb9f04df9829168109eadad7e0",
+    "research/phase-0/limitations.md": "a5750c2fd06fc7a7c8ef76a9118db39ac05ae2691ae924decc178e94420295ee",
+    "research/phase-0/mathematical-background.md": "4a5f1df969b62e9fab5c9822abf7984abdee67a69c36aee5f0cd55596aef5ce6",
+    "research/phase-0/modular-conditions.md": "20429a5d79a6c6acf2019141f479edd1f1d935feedb03879936cc8d35aec3f2a",
+    "research/phase-0/open-problems.md": "b158e5b9d021fd4c169798a09d20bba143a082afccee2c142690ce67fdb95519",
+    "research/phase-0/requirements-matrix.md": "ec7b3ca059b0a8c46dcd047fd5ac8147d2a3ed581ab310d451f2d00658496890",
+    "research/phase-0/research-gap-analysis.md": "9b768815cfeeec6d4cff9969b1de078992680fc5f00a392b1a540f36369a7d0b",
+    "research/phase-0/research-questions.md": "36160ac5d920abcb4cdf9281acf16eebb3173f25d2a4accc34053fad7d063840",
+    "research/phase-0/roadmap.md": "9cc17bf05276083eeb2ba17c7baa9aa4dd123fe1b74a7aa423bd51028be2efc6",
+    "research/phase-0/search-algorithms.md": "8ebc3261aaa075e9b29eb3c130362ac49786e935ec41349688274ae7232dbdce",
+    "research/phase-0/sixth-power-status.md": "4fb769c7d763df9bc4e336126f8672d34e32df89834dbc568aaacf9b0eeffa49",
+    "research/phase-0/verification-report.md": "2fb371766e9a21633ce6846b1167078fc97125c286eec84458685e2ebe4c8ff4",
+    "research/references/README.md": "a1fed43cac70fb9b785c996cc1c3d842364b3cb03e16f37422ea396dc39d765c",
+    "research/references/claims.csv": "99d9fc87b170b6135fc16cb464c74789906fa371ab1c36f7b983128ec2d3e1e8",
+    "research/references/references.csv": "c827d15c2dc27c95e77604e22c3455a8fb72aeaa3d04b2d1b924b742b47aff18",
+    "research/theory/elementary-propositions.md": "c75ac0994db36be3feebe256e213e25901444fcac1e6114bb5b89b6c32cdf442",
+    "verification/README.md": "00c535d283cc78419f9b2ca479b4ea4b4a4260f3e04d470b867c6d24c64d9922",
+    "verification/check_definitions.py": "6cb87a8e53a43f17397db53e38b74e8643db8c1385dd96804608c19ffa8a9bda",
+    "verification/check_foundations.py": "0554b76c1d73dbfcf63f927e9f1f910aaf65063c54523ec8514e70c5e9a13ac3",
+    "verification/check_repository.py": "254e77457563b13360635e97f0d200f941178fe24903bad322e7670cc4b1794e",
+    "verification/independent_check.py": "1b11b24c2a908b4293d02c95f2c908fe07bc3739a9db2df1af2731357bc769be",
+    "verification/resource_estimates.py": "1302144305d103770ed66c7a0e12f9ddf5f27778dc49c969ca711effcd8b37ef",
+    "verification/run_all.py": "7269b673d7d02ad8c5e4536d0e1cae69ddc754ce449cea1a72592458eb1ad248",
+    "verification/verify.py": "3eceedce98168e0e0f39614385250a8d9a0f51d4d8a81beeedb449a06fe21520"
+  }
+}

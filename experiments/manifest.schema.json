@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/oz-coden/power-sum-equations/blob/research/phase-0/experiments/manifest.schema.json",
+  "title": "Power-Sum Equations experiment manifest, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "experiment_id", "equation", "domain", "search_region", "normalization", "constraint_ids", "algorithm", "implementation", "environment", "argv", "random_seed", "started_at_utc", "finished_at_utc", "wall_seconds", "cpu_seconds", "peak_rss_bytes", "cost", "planned_shards", "completed_shards", "solution_artifacts", "verification", "completeness", "limitations"],
+  "properties": {
+    "schema_version": {"const": "1"},
+    "experiment_id": {"type": "string", "pattern": "^EXP-[A-Za-z0-9._-]+$"},
+    "equation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["n", "p", "q", "c"],
+      "properties": {
+        "n": {"type": "integer", "minimum": 0},
+        "p": {"type": "integer", "minimum": 0},
+        "q": {"type": "integer", "minimum": 0},
+        "c": {"$ref": "#/$defs/decimal_integer"}
+      }
+    },
+    "domain": {"enum": ["positive", "nonnegative", "integer"]},
+    "search_region": {
+      "type": "object", "required": ["description", "coordinate_bounds", "height_lower_exclusive", "height_upper_inclusive"],
+      "properties": {
+        "description": {"type": "string"},
+        "coordinate_bounds": {"type": "array", "items": {"type": "object", "required": ["coordinate", "lower_inclusive", "upper_inclusive"], "properties": {"coordinate": {"type": "string"}, "lower_inclusive": {"$ref": "#/$defs/decimal_integer"}, "upper_inclusive": {"$ref": "#/$defs/decimal_integer"}}}},
+        "height_lower_exclusive": {"$ref": "#/$defs/decimal_integer"},
+        "height_upper_inclusive": {"$ref": "#/$defs/decimal_integer"}
+      }
+    },
+    "normalization": {"type": "object", "required": ["policy_version", "primitive_only", "cancellation_reduced_only"], "properties": {"policy_version": {"type": "string"}, "primitive_only": {"type": "boolean"}, "cancellation_reduced_only": {"type": "boolean"}}},
+    "constraint_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "algorithm": {"type": "string"},
+    "implementation": {"type": "object", "required": ["commit_sha", "dirty", "file_sha256", "build_options"], "properties": {"commit_sha": {"type": ["string", "null"], "pattern": "^[0-9a-f]{40}$"}, "dirty": {"type": "boolean"}, "file_sha256": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}, "build_options": {"type": "array", "items": {"type": "string"}}}},
+    "environment": {"type": "object", "required": ["os", "cpu", "logical_cpus", "ram_bytes", "runtime", "region", "machine_type"], "properties": {"os": {"type": "string"}, "cpu": {"type": "string"}, "logical_cpus": {"type": "integer", "minimum": 1}, "ram_bytes": {"$ref": "#/$defs/unsigned_integer"}, "runtime": {"type": "string"}, "region": {"type": ["string", "null"]}, "machine_type": {"type": ["string", "null"]}}},
+    "argv": {"type": "array", "items": {"type": "string"}},
+    "random_seed": {"type": ["string", "null"]},
+    "started_at_utc": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "finished_at_utc": {"type": ["string", "null"], "format": "date-time", "pattern": "Z$"},
+    "wall_seconds": {"$ref": "#/$defs/nullable_nonnegative_decimal"},
+    "cpu_seconds": {"$ref": "#/$defs/nullable_nonnegative_decimal"},
+    "peak_rss_bytes": {"type": ["string", "null"], "pattern": "^(0|[1-9][0-9]*)$"},
+    "cost": {"type": "object", "required": ["currency", "estimated", "measured", "as_of", "assumptions"], "properties": {"currency": {"type": "string"}, "estimated": {"$ref": "#/$defs/nullable_nonnegative_decimal"}, "measured": {"$ref": "#/$defs/nullable_nonnegative_decimal"}, "as_of": {"type": "string"}, "assumptions": {"type": "array", "items": {"type": "string"}}}},
+    "planned_shards": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "completed_shards": {"type": "array", "items": {"type": "object", "required": ["shard_id", "region_description", "status", "implementation_sha", "expected_candidates", "processed_candidates", "result_sha256"], "properties": {"shard_id": {"type": "string"}, "region_description": {"type": "string"}, "status": {"const": "complete"}, "implementation_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"}, "expected_candidates": {"$ref": "#/$defs/unsigned_integer"}, "processed_candidates": {"$ref": "#/$defs/unsigned_integer"}, "result_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}},
+    "solution_artifacts": {"type": "array", "items": {"type": "object", "required": ["path_or_url", "sha256"], "properties": {"path_or_url": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}},
+    "verification": {"type": "object", "required": ["identity_status", "independent_checker", "coverage_status"], "properties": {"identity_status": {"enum": ["pass", "fail", "pending"]}, "independent_checker": {"type": ["string", "null"]}, "coverage_status": {"type": "string"}}},
+    "completeness": {"enum": ["complete_box", "partial", "sampled", "identity_verification_only"]},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "decimal_integer": {"type": "string", "pattern": "^(0|-?[1-9][0-9]*)$"},
+    "unsigned_integer": {"type": "string", "pattern": "^(0|[1-9][0-9]*)$"},
+    "nullable_nonnegative_decimal": {"type": ["string", "null"], "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"}
+  }
+}

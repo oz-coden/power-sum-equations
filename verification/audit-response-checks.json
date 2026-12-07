@@ -1,0 +1,622 @@
+{
+  "status": "PASS_FOR_REPAIR_SELF_VALIDATION",
+  "baseline_sha": "bdd8174c83ca90f5df8186e61a5331c563ea0ea2",
+  "new_independent_audit": false,
+  "original_audit_package": {
+    "filename": "power-sum-phase0-audit.zip",
+    "sha256": "8a8043eb3bbf66017cee8977b75581859fc91a59c8a2b517532ed3bd431cf339",
+    "code_sha256": {
+      "independent_audit.py": "77c1f1640a574b8036bbd13b03bd5442d819aa722a288c2176c5bd5c0a552966",
+      "run_cpp_check.py": "db5a8361c563f5003dd152f315197ed9b65aeb97f9ae37290095573d1b1125c3",
+      "exact_crosscheck.cpp": "5708b6bec5c7db4ab1ab67b7313c9b64c7ce64698792cea4f47e846c6afb4d5c"
+    },
+    "code_matches_package": true
+  },
+  "unchanged_inputs_sha256": {
+    "datasets/known-solutions.csv": "3c78ee01bb0e2c8d46b7aca7e46b0c9864037e8e8e2b730f7c238473b5ba8f50",
+    "verification/verify.py": "3eceedce98168e0e0f39614385250a8d9a0f51d4d8a81beeedb449a06fe21520"
+  },
+  "independent_python_rerun": {
+    "target_sha": "bdd8174c83ca90f5df8186e61a5331c563ea0ea2",
+    "python": "3.12.16",
+    "dataset": [
+      {
+        "id": "S001",
+        "residual": "0",
+        "gcd": "1",
+        "height": "5",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "literature_example"
+      },
+      {
+        "id": "S002",
+        "residual": "0",
+        "gcd": "2",
+        "height": "10",
+        "primitive": "false",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "validation_fixture"
+      },
+      {
+        "id": "S003",
+        "residual": "0",
+        "gcd": "2",
+        "height": "2",
+        "primitive": "false",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "validation_fixture"
+      },
+      {
+        "id": "S004",
+        "residual": "0",
+        "gcd": "1",
+        "height": "3",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "validation_fixture"
+      },
+      {
+        "id": "S005",
+        "residual": "0",
+        "gcd": "1",
+        "height": "6",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "literature_example"
+      },
+      {
+        "id": "S006",
+        "residual": "0",
+        "gcd": "1",
+        "height": "12",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "literature_example"
+      },
+      {
+        "id": "S007",
+        "residual": "0",
+        "gcd": "1",
+        "height": "158",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "literature_example"
+      },
+      {
+        "id": "S008",
+        "residual": "0",
+        "gcd": "1",
+        "height": "422481",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "literature_example"
+      },
+      {
+        "id": "S009",
+        "residual": "0",
+        "gcd": "1",
+        "height": "20615673",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "literature_example"
+      },
+      {
+        "id": "S010",
+        "residual": "0",
+        "gcd": "1",
+        "height": "144",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "literature_example"
+      },
+      {
+        "id": "S011",
+        "residual": "0",
+        "gcd": "1",
+        "height": "85359",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "literature_example"
+      },
+      {
+        "id": "S012",
+        "residual": "0",
+        "gcd": "1",
+        "height": "14132",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "literature_example"
+      },
+      {
+        "id": "S013",
+        "residual": "0",
+        "gcd": "1",
+        "height": "1956878",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "literature_example"
+      },
+      {
+        "id": "S014",
+        "residual": "0",
+        "gcd": "1",
+        "height": "23",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "literature_example"
+      },
+      {
+        "id": "S015",
+        "residual": "0",
+        "gcd": "1",
+        "height": "1117",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "literature_example"
+      },
+      {
+        "id": "S016",
+        "residual": "0",
+        "gcd": "1",
+        "height": "1141",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "literature_example"
+      },
+      {
+        "id": "S017",
+        "residual": "0",
+        "gcd": "1",
+        "height": "32673727",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "literature_example"
+      },
+      {
+        "id": "S018",
+        "residual": "0",
+        "gcd": "1",
+        "height": "126",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "literature_example"
+      },
+      {
+        "id": "S019",
+        "residual": "0",
+        "gcd": "1",
+        "height": "73",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "literature_example"
+      },
+      {
+        "id": "S020",
+        "residual": "0",
+        "gcd": "1",
+        "height": "568",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "literature_example"
+      },
+      {
+        "id": "S021",
+        "residual": "0",
+        "gcd": "1",
+        "height": "1409",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "literature_example"
+      },
+      {
+        "id": "S022",
+        "residual": "0",
+        "gcd": "1",
+        "height": "13",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": true,
+        "kind": "validation_fixture"
+      },
+      {
+        "id": "S023",
+        "residual": "0",
+        "gcd": "1",
+        "height": "4",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "validation_fixture"
+      },
+      {
+        "id": "S024",
+        "residual": "0",
+        "gcd": null,
+        "height": null,
+        "primitive": "not_applicable",
+        "nontrivial": false,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "validation_fixture"
+      },
+      {
+        "id": "S025",
+        "residual": "0",
+        "gcd": "1",
+        "height": "5",
+        "primitive": "true",
+        "nontrivial": false,
+        "cancellation_reduced": false,
+        "proper_zero_subset": true,
+        "kind": "validation_fixture"
+      },
+      {
+        "id": "S026",
+        "residual": "0",
+        "gcd": "5",
+        "height": "5",
+        "primitive": "false",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "validation_fixture"
+      },
+      {
+        "id": "S027",
+        "residual": "0",
+        "gcd": "1",
+        "height": "80538738812075974",
+        "primitive": "true",
+        "nontrivial": true,
+        "cancellation_reduced": true,
+        "proper_zero_subset": false,
+        "kind": "literature_example"
+      }
+    ],
+    "counterexamples": [
+      {
+        "id": "M01",
+        "n": 2,
+        "p": 1,
+        "q": 1,
+        "c": "0",
+        "x": [
+          "1"
+        ],
+        "y": [
+          "1"
+        ],
+        "indecomposable_by_written_definition": true,
+        "cancellation_reduced": false,
+        "nontrivial": false
+      },
+      {
+        "id": "L01",
+        "n": 0,
+        "p": 1,
+        "q": 1,
+        "c": "0",
+        "solutions": [
+          {
+            "x": [
+              "1"
+            ],
+            "y": [
+              "2"
+            ],
+            "W": "1",
+            "H": "2"
+          },
+          {
+            "x": [
+              "1"
+            ],
+            "y": [
+              "3"
+            ],
+            "W": "1",
+            "H": "3"
+          }
+        ]
+      }
+    ],
+    "validator_gaps": [
+      {
+        "record": "S002",
+        "changed_field": "kind",
+        "value": "not_a_kind",
+        "accepted": true
+      },
+      {
+        "record": "S002",
+        "changed_field": "kind",
+        "value": "literature_example",
+        "accepted": true
+      }
+    ],
+    "counts": {
+      "literature_example": 19,
+      "dataset_rows": 27,
+      "validation_fixture": 8,
+      "normalization_orbits": 994,
+      "cancellation_and_side_swap": 994,
+      "gcd_scaling_instances": 846,
+      "sut_dp_vs_bitset": 3696,
+      "nonuniform_domain_residue_checks": 500,
+      "full_box_three_way_cases": 448,
+      "sixth_unit_patterns": 192,
+      "prime_power_lift_implications": 425,
+      "intersection_patterns": 125,
+      "pythagorean_family_instances": 500,
+      "invalid_integer_rejections": 10,
+      "invalid_record_rejections": 19,
+      "invalid_dataset_rejections": 4,
+      "huge_and_boundary_sut_records": 4,
+      "undefined_zero_power_rejected": 1
+    },
+    "status": "CHECKS_PASS_WITH_DOCUMENTED_DEFINITION_COUNTEREXAMPLE"
+  },
+  "cpp_gmp_rerun": {
+    "status": "PASS",
+    "records": 27,
+    "results": [
+      {
+        "id": "S001",
+        "residual": "0",
+        "gcd": "1",
+        "height": "5"
+      },
+      {
+        "id": "S002",
+        "residual": "0",
+        "gcd": "2",
+        "height": "10"
+      },
+      {
+        "id": "S003",
+        "residual": "0",
+        "gcd": "2",
+        "height": "2"
+      },
+      {
+        "id": "S004",
+        "residual": "0",
+        "gcd": "1",
+        "height": "3"
+      },
+      {
+        "id": "S005",
+        "residual": "0",
+        "gcd": "1",
+        "height": "6"
+      },
+      {
+        "id": "S006",
+        "residual": "0",
+        "gcd": "1",
+        "height": "12"
+      },
+      {
+        "id": "S007",
+        "residual": "0",
+        "gcd": "1",
+        "height": "158"
+      },
+      {
+        "id": "S008",
+        "residual": "0",
+        "gcd": "1",
+        "height": "422481"
+      },
+      {
+        "id": "S009",
+        "residual": "0",
+        "gcd": "1",
+        "height": "20615673"
+      },
+      {
+        "id": "S010",
+        "residual": "0",
+        "gcd": "1",
+        "height": "144"
+      },
+      {
+        "id": "S011",
+        "residual": "0",
+        "gcd": "1",
+        "height": "85359"
+      },
+      {
+        "id": "S012",
+        "residual": "0",
+        "gcd": "1",
+        "height": "14132"
+      },
+      {
+        "id": "S013",
+        "residual": "0",
+        "gcd": "1",
+        "height": "1956878"
+      },
+      {
+        "id": "S014",
+        "residual": "0",
+        "gcd": "1",
+        "height": "23"
+      },
+      {
+        "id": "S015",
+        "residual": "0",
+        "gcd": "1",
+        "height": "1117"
+      },
+      {
+        "id": "S016",
+        "residual": "0",
+        "gcd": "1",
+        "height": "1141"
+      },
+      {
+        "id": "S017",
+        "residual": "0",
+        "gcd": "1",
+        "height": "32673727"
+      },
+      {
+        "id": "S018",
+        "residual": "0",
+        "gcd": "1",
+        "height": "126"
+      },
+      {
+        "id": "S019",
+        "residual": "0",
+        "gcd": "1",
+        "height": "73"
+      },
+      {
+        "id": "S020",
+        "residual": "0",
+        "gcd": "1",
+        "height": "568"
+      },
+      {
+        "id": "S021",
+        "residual": "0",
+        "gcd": "1",
+        "height": "1409"
+      },
+      {
+        "id": "S022",
+        "residual": "0",
+        "gcd": "1",
+        "height": "13"
+      },
+      {
+        "id": "S023",
+        "residual": "0",
+        "gcd": "1",
+        "height": "4"
+      },
+      {
+        "id": "S024",
+        "residual": "0",
+        "gcd": "0",
+        "height": "0"
+      },
+      {
+        "id": "S025",
+        "residual": "0",
+        "gcd": "1",
+        "height": "5"
+      },
+      {
+        "id": "S026",
+        "residual": "0",
+        "gcd": "5",
+        "height": "5"
+      },
+      {
+        "id": "S027",
+        "residual": "0",
+        "gcd": "1",
+        "height": "80538738812075974"
+      }
+    ]
+  },
+  "interpretation": "Original audit code is unchanged. Its old unconditional-implication counterexamples remain valid for the preserved raw predicate; the repaired guarded implication is checked separately. These reruns are not a new independent PASS.",
+  "execution_context": {
+    "git_head_at_execution": "bdd8174c83ca90f5df8186e61a5331c563ea0ea2",
+    "dirty_tree": true,
+    "tested_source_sha256": {
+      "README.md": "b9676af4e42d8632d7bbe476a54be81e737f24a2ff536944863286f0c62298a7",
+      "datasets/README.md": "a6eb8ab8f0b93551c2fbef2b78729fc986bf66404125185d39e15b7cd5dc1c3e",
+      "datasets/known-solutions.csv": "3c78ee01bb0e2c8d46b7aca7e46b0c9864037e8e8e2b730f7c238473b5ba8f50",
+      "docs/notation.md": "76df6b495991eb759984a749a1e4507a3efa10d50b2cde6a31344b6fb65e62e6",
+      "docs/repository-guide.md": "236cef30b3b19174ab5f2e9f7013ea840261201edb7b7e60e0e416fe3c0c0309",
+      "docs/reproducibility-policy.md": "e4b47c8d7706249a386aa6338cbc22d547c9258096dd2452f2842ad34744b085",
+      "docs/research-policy.md": "88b12035034421a41564720c1ade37edff86ac2534c2ffb536fe283b003ad945",
+      "experiments/README.md": "93b4d587799cd1763429d9f5f7ecd4b51a9c439270122f38c01c4d860f7e874a",
+      "experiments/manifest.schema.json": "3cd86346cc78a5117aa7e8eda2c57df782b6ab3fe86e19e2c6eb4e14fd5b743d",
+      "research/README.md": "e4ad786a72166d09a2e81b9ed47f6b1b43e844ca798d93678f5992a894325529",
+      "research/log/phase-0-source-search.md": "39b60e15d6fd6813c9eec2f72071f520fdc2a6f0a0a51f1f83ee493e2ee86e5d",
+      "research/phase-0/README.md": "2e36bf6abe2041fd6bc09ccdfdc719b77e75bbf52b293a9a7af5f198370c3b7a",
+      "research/phase-0/audit-response.md": "3aec3fa4236e5fe9a184eba1aa30e0da47a3272bbed190c01129c48cfecc79ef",
+      "research/phase-0/computational-resource-plan.md": "8c8798099dfb7a2737d2a25da014840481fd590aff310c272b3b8f7024843449",
+      "research/phase-0/executive-summary.md": "67a398e1c3527955887ebede6c81e2068c02aae991391f753f3fc465c754920a",
+      "research/phase-0/existing-projects.md": "4e4f8a8785d312db6f360284ca57a955f65b531fde2855071ea3b725ba5df8b7",
+      "research/phase-0/formal-definitions.md": "2c1b78ef60814fd065763e477e9809d79663b8ea5727b9778709a02972858dd4",
+      "research/phase-0/known-results.md": "06e99811504faffbe3e50db0c5c66f3fd1aba7fb9f04df9829168109eadad7e0",
+      "research/phase-0/limitations.md": "a5750c2fd06fc7a7c8ef76a9118db39ac05ae2691ae924decc178e94420295ee",
+      "research/phase-0/mathematical-background.md": "4a5f1df969b62e9fab5c9822abf7984abdee67a69c36aee5f0cd55596aef5ce6",
+      "research/phase-0/modular-conditions.md": "20429a5d79a6c6acf2019141f479edd1f1d935feedb03879936cc8d35aec3f2a",
+      "research/phase-0/open-problems.md": "b158e5b9d021fd4c169798a09d20bba143a082afccee2c142690ce67fdb95519",
+      "research/phase-0/requirements-matrix.md": "ec7b3ca059b0a8c46dcd047fd5ac8147d2a3ed581ab310d451f2d00658496890",
+      "research/phase-0/research-gap-analysis.md": "9b768815cfeeec6d4cff9969b1de078992680fc5f00a392b1a540f36369a7d0b",
+      "research/phase-0/research-questions.md": "36160ac5d920abcb4cdf9281acf16eebb3173f25d2a4accc34053fad7d063840",
+      "research/phase-0/roadmap.md": "9cc17bf05276083eeb2ba17c7baa9aa4dd123fe1b74a7aa423bd51028be2efc6",
+      "research/phase-0/search-algorithms.md": "8ebc3261aaa075e9b29eb3c130362ac49786e935ec41349688274ae7232dbdce",
+      "research/phase-0/sixth-power-status.md": "4fb769c7d763df9bc4e336126f8672d34e32df89834dbc568aaacf9b0eeffa49",
+      "research/phase-0/verification-report.md": "2fb371766e9a21633ce6846b1167078fc97125c286eec84458685e2ebe4c8ff4",
+      "research/references/README.md": "a1fed43cac70fb9b785c996cc1c3d842364b3cb03e16f37422ea396dc39d765c",
+      "research/references/claims.csv": "99d9fc87b170b6135fc16cb464c74789906fa371ab1c36f7b983128ec2d3e1e8",
+      "research/references/references.csv": "c827d15c2dc27c95e77604e22c3455a8fb72aeaa3d04b2d1b924b742b47aff18",
+      "research/theory/elementary-propositions.md": "c75ac0994db36be3feebe256e213e25901444fcac1e6114bb5b89b6c32cdf442",
+      "verification/README.md": "00c535d283cc78419f9b2ca479b4ea4b4a4260f3e04d470b867c6d24c64d9922",
+      "verification/check_definitions.py": "6cb87a8e53a43f17397db53e38b74e8643db8c1385dd96804608c19ffa8a9bda",
+      "verification/check_foundations.py": "0554b76c1d73dbfcf63f927e9f1f910aaf65063c54523ec8514e70c5e9a13ac3",
+      "verification/check_repository.py": "254e77457563b13360635e97f0d200f941178fe24903bad322e7670cc4b1794e",
+      "verification/independent_check.py": "1b11b24c2a908b4293d02c95f2c908fe07bc3739a9db2df1af2731357bc769be",
+      "verification/resource_estimates.py": "1302144305d103770ed66c7a0e12f9ddf5f27778dc49c969ca711effcd8b37ef",
+      "verification/run_all.py": "7269b673d7d02ad8c5e4536d0e1cae69ddc754ce449cea1a72592458eb1ad248",
+      "verification/verify.py": "3eceedce98168e0e0f39614385250a8d9a0f51d4d8a81beeedb449a06fe21520",
+      ".github/workflows/verify.yml": "139487408f59106376799fd87f389a993ef260245adc8bd17ffddd7eea9ad19c"
+    },
+    "note": "Tests preceded the repair commit. Exact source hashes identify the working revision; baseline HEAD is not a claim that only the old tree was tested."
+  }
+}
