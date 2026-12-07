@@ -1,7 +1,7 @@
 {
   "status": "PASS",
   "scope": "author-side bounded self-verification; not independent audit",
-  "executed_at_utc": "2026-12-07T22:54:21.245081+00:00",
+  "executed_at_utc": "2026-12-07T22:57:30.723157+00:00",
   "python": "3.12.16",
   "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
   "accepted_phase0_merge": "684da2f2a9bcccf39b86fa30742389abbb22d5bb",
@@ -13,7 +13,7 @@
       "command": [
         "verification/verify.py"
       ],
-      "wall_seconds": 0.048111,
+      "wall_seconds": 0.051892,
       "result": {
         "status": "PASS",
         "solutions": 27
@@ -23,7 +23,7 @@
       "command": [
         "verification/independent_check.py"
       ],
-      "wall_seconds": 0.026708,
+      "wall_seconds": 0.028469,
       "result": {
         "status": "PASS",
         "solutions": 27,
@@ -34,7 +34,7 @@
       "command": [
         "verification/check_foundations.py"
       ],
-      "wall_seconds": 0.554519,
+      "wall_seconds": 0.530522,
       "result": {
         "status": "PASS",
         "residue_differential_cases": 840,
@@ -50,7 +50,7 @@
       "command": [
         "verification/check_definitions.py"
       ],
-      "wall_seconds": 1.184207,
+      "wall_seconds": 1.131009,
       "result": {
         "status": "PASS",
         "explicit_boundary_cases": 16,
@@ -64,7 +64,7 @@
       "command": [
         "verification/check_repository.py"
       ],
-      "wall_seconds": 0.048609,
+      "wall_seconds": 0.036913,
       "result": {
         "status": "PASS",
         "references": 47,
@@ -79,7 +79,7 @@
       "command": [
         "verification/resource_estimates.py"
       ],
-      "wall_seconds": 0.019422,
+      "wall_seconds": 0.025906,
       "result": {
         "region": "us-central1",
         "currency": "USD",
@@ -141,10 +141,10 @@
         "verification.test_phase1",
         "-v"
       ],
-      "wall_seconds": 0.304198,
+      "wall_seconds": 0.301484,
       "result": {
         "status": "PASS",
-        "unittest_output": "test_all_legacy_records (verification.test_phase1.Phase1Tests.test_all_legacy_records) ... ok\ntest_certificate_against_direct_residues (verification.test_phase1.Phase1Tests.test_certificate_against_direct_residues) ... ok\ntest_closed_boundary_counts (verification.test_phase1.Phase1Tests.test_closed_boundary_counts) ... ok\ntest_congruence_composition_and_crt (verification.test_phase1.Phase1Tests.test_congruence_composition_and_crt) ... ok\ntest_corrupt_certificates_rejected (verification.test_phase1.Phase1Tests.test_corrupt_certificates_rejected) ... ok\ntest_counts_against_recursive_oracle (verification.test_phase1.Phase1Tests.test_counts_against_recursive_oracle) ... ok\ntest_gcd_count_decomposition (verification.test_phase1.Phase1Tests.test_gcd_count_decomposition) ... ok\ntest_nonuniform_and_huge_bounds (verification.test_phase1.Phase1Tests.test_nonuniform_and_huge_bounds) ... ok\ntest_parameter_validation (verification.test_phase1.Phase1Tests.test_parameter_validation) ... ok\ntest_sixth_lower_bound_and_generalization (verification.test_phase1.Phase1Tests.test_sixth_lower_bound_and_generalization) ... ok\ntest_strict_json_parser (verification.test_phase1.Phase1Tests.test_strict_json_parser) ... ok\ntest_supplementary_domains (verification.test_phase1.Phase1Tests.test_supplementary_domains) ... ok\ntest_transformations_and_orbit_conventions (verification.test_phase1.Phase1Tests.test_transformations_and_orbit_conventions) ... ok\ntest_valuation_minimum (verification.test_phase1.Phase1Tests.test_valuation_minimum) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.249s\n\nOK"
+        "unittest_output": "test_all_legacy_records (verification.test_phase1.Phase1Tests.test_all_legacy_records) ... ok\ntest_certificate_against_direct_residues (verification.test_phase1.Phase1Tests.test_certificate_against_direct_residues) ... ok\ntest_closed_boundary_counts (verification.test_phase1.Phase1Tests.test_closed_boundary_counts) ... ok\ntest_congruence_composition_and_crt (verification.test_phase1.Phase1Tests.test_congruence_composition_and_crt) ... ok\ntest_corrupt_certificates_rejected (verification.test_phase1.Phase1Tests.test_corrupt_certificates_rejected) ... ok\ntest_counts_against_recursive_oracle (verification.test_phase1.Phase1Tests.test_counts_against_recursive_oracle) ... ok\ntest_gcd_count_decomposition (verification.test_phase1.Phase1Tests.test_gcd_count_decomposition) ... ok\ntest_nonuniform_and_huge_bounds (verification.test_phase1.Phase1Tests.test_nonuniform_and_huge_bounds) ... ok\ntest_parameter_validation (verification.test_phase1.Phase1Tests.test_parameter_validation) ... ok\ntest_sixth_lower_bound_and_generalization (verification.test_phase1.Phase1Tests.test_sixth_lower_bound_and_generalization) ... ok\ntest_strict_json_parser (verification.test_phase1.Phase1Tests.test_strict_json_parser) ... ok\ntest_supplementary_domains (verification.test_phase1.Phase1Tests.test_supplementary_domains) ... ok\ntest_transformations_and_orbit_conventions (verification.test_phase1.Phase1Tests.test_transformations_and_orbit_conventions) ... ok\ntest_valuation_minimum (verification.test_phase1.Phase1Tests.test_valuation_minimum) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.227s\n\nOK"
       }
     },
     {
@@ -153,7 +153,7 @@
         "--cff-schema",
         "PINNED_OFFICIAL_CFF_1.2.0_SCHEMA"
       ],
-      "wall_seconds": 0.518118,
+      "wall_seconds": 0.553427,
       "result": {
         "status": "PASS",
         "certificates": 6,
@@ -167,7 +167,7 @@
       "command": [
         "verification/check_formal.py"
       ],
-      "wall_seconds": 0.719732,
+      "wall_seconds": 0.800003,
       "result": {
         "status": "PASS",
         "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
@@ -190,7 +190,7 @@
       "command": [
         "verification/check_smt.py"
       ],
-      "wall_seconds": 0.107101,
+      "wall_seconds": 0.09524,
       "result": {
         "status": "PASS",
         "z3_version": "4.15.4",
@@ -269,7 +269,7 @@
     "research/phase-0/verification-report.md": "2fb371766e9a21633ce6846b1167078fc97125c286eec84458685e2ebe4c8ff4",
     "research/phase-1/README.md": "3b1ef4b147512358f2f6c4d1d502a1071270189ca6f85690a0e3c3ff176cdab9",
     "research/phase-1/boundary-cases.md": "f721073acf0c6ef0b9c023ad57997920bf85037c7d13b1af5e9c1c85acf6a7d0",
-    "research/phase-1/certificate-design.md": "a8bdf7ae3f3b6c168c9132a76d062174b78cb004dd41c6706aaa80bb34f5e2b2",
+    "research/phase-1/certificate-design.md": "26af94d1215d7be551349310d90d5e6690af44366e7a9dd6bf4f5f8e5eaaa5bf",
     "research/phase-1/comparative-experiments.md": "2d08fd4f65f5ca89c3ebea6a586d4f601e423d6b10f89bfe94170049bd54205e",
     "research/phase-1/counting-functions.md": "d50490c22f31cb7b2ae71230debdf6a4989d31289893f9c82497cc917b9735b4",
     "research/phase-1/degree-variable-relationship.md": "55b17722d1f47e49849ea0756e224500f7ceb93e0198f2643914a51633630143",
@@ -286,7 +286,7 @@
     "research/phase-1/sixth-power-analysis.md": "889eede2c047c8c42c90b11908587b69b8e86ac98027918c4391ab3c18b2d7f2",
     "research/phase-1/structural-properties.md": "0e3782917b5532d0830e16ad78416d8bb3d822f8eda7634e3a03dd974761a725",
     "research/phase-1/transformations.md": "c1070c582dfe17f1eaa3bf377a220da7d12892dbd2e7f106957360e5a88aa797",
-    "research/phase-1/verification-report.md": "887ff9f2b38e0e72052e370f75da0296c7691e1670eff12ec729549a1fa359c1",
+    "research/phase-1/verification-report.md": "4745a6b05ff553c402d9268bfeb9c4e268b68a8d223ca1ad99f9026ef55b4afa",
     "research/references/README.md": "a1fed43cac70fb9b785c996cc1c3d842364b3cb03e16f37422ea396dc39d765c",
     "research/references/claims.csv": "9a586507577b0556e55b88368fd946a36297a44396b1e0897329d518ce734056",
     "research/references/references.csv": "337f75d8d11d3167fc73351dc3fbb47ce1c44c12673d694a8aec561c68509ab2",
@@ -307,7 +307,7 @@
     "verification/resource_estimates.py": "1302144305d103770ed66c7a0e12f9ddf5f27778dc49c969ca711effcd8b37ef",
     "verification/run_all.py": "7269b673d7d02ad8c5e4536d0e1cae69ddc754ce449cea1a72592458eb1ad248",
     "verification/run_phase1.py": "e99e5b11f94cfd13c678f9b343928f93e7a62b5b2304e76f534490eb4cdc0047",
-    "verification/test_phase1.py": "9c5b520bc55ee15b79510ca257862a528eddd203ebf8271e1df887d15c21fd33",
+    "verification/test_phase1.py": "76dac67776c3cbed54ffa05d057f1e3b6125716cc3f3ff7cfe551e3735224364",
     "verification/verify.py": "3eceedce98168e0e0f39614385250a8d9a0f51d4d8a81beeedb449a06fe21520"
   }
 }
