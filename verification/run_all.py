@@ -18,7 +18,7 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "verification/latest-report.json")
     args = parser.parse_args()
     checks = []
-    for filename in ("verify.py", "independent_check.py", "check_foundations.py", "check_repository.py", "resource_estimates.py"):
+    for filename in ("verify.py", "independent_check.py", "check_foundations.py", "check_definitions.py", "check_repository.py", "resource_estimates.py"):
         started = time.monotonic()
         completed = subprocess.run([sys.executable, str(ROOT / "verification" / filename)], cwd=ROOT, capture_output=True, text=True, check=True)
         checks.append({"script": filename, "wall_seconds": round(time.monotonic() - started, 6), "result": json.loads(completed.stdout)})

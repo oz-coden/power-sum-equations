@@ -15,4 +15,5 @@ jobs:
       - run: python verification/verify.py
       - run: python verification/independent_check.py
       - run: python verification/check_foundations.py
+      - run: python verification/check_definitions.py
       - run: python verification/check_repository.py

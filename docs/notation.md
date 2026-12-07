@@ -10,6 +10,7 @@
 | \(\ell\) | 素数。項数pと混同しない |
 | primitive | 全基数のgcd=1 |
 | cancellation_reduced | 両側の基数に共通項がない |
+| indecomposable | 両側を合わせた添字集合に、非空真部分集合のゼロ和部分恒等式がない。CSVの列・受理条件には用いない |
 | MITM | meet-in-the-middle |
 
 CSVはUTF-8、先頭行が列名、引用規則はRFC 4180に準じる。整数列は10進文字列として読む。`x_json`,`y_json` は**10進文字列のJSON配列**であり、JSON数値配列ではない。`normal_form` はキーx,yを持つcompact JSON。参照IDの複数値はセミコロン区切り。真偽列は `true/false`、原始性適用外は `not_applicable`、不明な書誌・年は空欄。
@@ -17,3 +18,5 @@ CSVはUTF-8、先頭行が列名、引用規則はRFC 4180に準じる。整数�
 `exact_verified` は本プロジェクトの検算器が等式と関連メタデータを検算した意味であり、最小性・優先権・先行探索の完全性を証明した意味ではない。`kind=validation_fixture` は境界や誤正規化を検査する例で、非自明原始解の発見リストに混ぜて件数を報告しない。
 
 このデータ契約はn=0でも正基数に限定し、0^0の評価を拒否する。空タプルのheightは空欄、JSON報告ではnull。正規化の詳細は [formal-definitions.md](../research/phase-0/formal-definitions.md)。
+
+分解不能性は非自明性・相殺なしと独立に評価する。空タプルと両側単項の自明等式にも定義を適用し、前者は空虚に真、後者は唯一のゼロ和が全体なので真とする。`indecomposable` から `cancellation_reduced` を導く際は非自明な非空解という前提が必要。n=0でも基数ではなく各項の値で部分恒等式を判定する。共通和順と高さ順の一致は、同じ固定問題の正基数・n>=1・p>=1・q=1・c=0に限る。

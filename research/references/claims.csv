@@ -47,3 +47,5 @@ C045,実quota・容量はクラウド実行前に個別確認が必要,Observati
 C046,VM runtime limitとworkerの時間上限を組み合わせる,Observation,proposed execution controls,R029,resource-plan stop policy,plan only,deployment未実施,project_plan,
 C047,Pearson例の6乗値は128bitを超える,Observation,S017,,resource_estimates.py; exact verification report,integer bit_length computed,,project_computation,
 C048,剰余条件生成・完全性証明書の組合せを優先研究とする,Observation,research proposal,R006;R039,research-gap-analysis.md,prior-art overlap acknowledged,新規性未確定,project_plan,
+C049,非自明な非空の正基数解では分解不能性は相殺なしの十分条件で逆は成り立たない,Proposition,positive;n>=0;nonempty;nontrivial,,research/phase-0/formal-definitions.md 自明性と既約性,proof by a cancelling pair; check_definitions.py,空タプルと両側単項の自明等式を含意の前提から除外,project_proof_standard,indecomposable自体は全解で定義しCSV受理条件には加えない
+C050,固定した正基数のn>=1・p>=1・q=1・c=0では共通和順と高さ順が一致する,Proposition,positive;n>=1;p>=1;q=1;c=0;fixed parameters,,research/phase-0/formal-definitions.md スケーリング、正規形、高さ,proof W=H^n and monotonicity; check_definitions.py,n=0・多項対多項・非零cへ一般化しない,project_proof_standard,"既存の(X,Y) tie-breakを保持する"

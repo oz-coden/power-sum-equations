@@ -13,7 +13,7 @@ The core domain is positive integer bases, nonnegative term counts and integer c
 
 The project studies necessary conditions, safe modular filters, search-space reduction, algorithm selection and verifiable finite-search coverage. Mathematical proofs, known results, conjectures and finite computational observations are recorded separately. Software is a research tool; solving a particular open problem is not a required success criterion.
 
-**Current stage:** Phase 0 research foundation, submitted for independent review. The working report recommends proceeding to Phase 1 definitions and necessary conditions, subject to review. No cloud resources or large searches were started in this phase.
+**Current stage:** Phase 0 audit-response revision, submitted for an independent diff review. Author-side validation reports READY FOR RE-AUDIT; this does not replace the independent audit's CONDITIONAL PASS with a PASS. See the [audit response](research/phase-0/audit-response.md) for the three required corrections and acceptance checks.
 
 ## Start here
 
@@ -50,6 +50,7 @@ Python 3.12+ and its standard library are sufficient:
 python verification/verify.py
 python verification/independent_check.py
 python verification/check_foundations.py
+python verification/check_definitions.py
 python verification/check_repository.py
 python verification/resource_estimates.py
 ```

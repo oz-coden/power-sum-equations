@@ -7,7 +7,7 @@
 | 一般式と既存数学問題の関係 | mathematical-background / known-results | 充足 |
 | 数学的定義・境界ケース | formal-definitions / elementary-propositions | 定義案と証明を整備、Phase 1で確定 |
 | 既知と未解決の区別 | known-results / open-problems | 充足。未取得情報を別のU項目に分離 |
-| 主要文献・主張の追跡 | references.csv / claims.csv | 40資料・48主張。原文確認範囲を明記 |
+| 主要文献・主張の追跡 | references.csv / claims.csv | 40資料・50主張。原文確認範囲を明記 |
 | 6変数6次の最新状況 | sixth-power-status | 最新著者資料まで確認。世界探索下限は未保証 |
 | 既知解の機械可読化 | known-solutions.csv | 27件（境界fixtures含む） |
 | 厳密整数検算 | verify / independent_check | 全27件を2経路で検算 |
