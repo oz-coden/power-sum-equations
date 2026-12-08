@@ -1,0 +1,51 @@
+reference_id,research_role,equation_family,domain_warning,guarantee_use,source_inspection_status,next_action
+R001,nonexistence,FLT,定義域・高さ・同一視の条件を個別に確認,C001;T214;positive FLT and explicit nonnegative corollary,publisher_metadata,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R002,nonexistence,FLT companion,定義域・高さ・同一視の条件を個別に確認,C001;T214;positive FLT and explicit nonnegative corollary,publisher_metadata,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R003,theory_and_family_relations,ESLP; LPS; gcd; common-sum bounds,定義域・高さ・同一視の条件を個別に確認,必要条件/既知結果の参照。自動規則へ未登録,selected_original_pages_via_mirror,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R004,witnesses_and_coverage,fifth-power counterexample,定義域・高さ・同一視の条件を個別に確認,厳密証人は再検算。最小性・被覆は元の確認範囲のみ,crossref_metadata_and_indexed_original_excerpt,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R005,theory_and_family_relations,sixth-power search; modular restrictions,定義域・高さ・同一視の条件を個別に確認,必要条件/既知結果の参照。自動規則へ未登録,indexed_original_opening_only,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R006,theory_and_family_relations,modular sieve; distributed search,定義域・高さ・同一視の条件を個別に確認,必要条件/既知結果の参照。自動規則へ未登録,selected_fulltext_sections_1_3,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R007,existence,infinite primitive solutions; quartic minimum,定義域・高さ・同一視の条件を個別に確認,C003;infinite primitive positive quartic family,selected_original_pages_via_mirror,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R008,mathematical_background,three cubes; CRT; local densities; independent computation,定義域・高さ・同一視の条件を個別に確認,必要条件/既知結果の参照。自動規則へ未登録,selected_fulltext_sections_1_3_5,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R009,witnesses_and_coverage,signed fifth powers; MITM; partitioning,定義域・高さ・同一視の条件を個別に確認,厳密証人は再検算。最小性・被覆は元の確認範囲のみ,selected_fulltext_sections_2_6,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R010,theory_and_family_relations,"Waring local solvability; g(k),G(k)",定義域・高さ・同一視の条件を個別に確認,必要条件/既知結果の参照。自動規則へ未登録,selected_original_pages_1_2,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R011,theory_and_family_relations,asymptotic representation counts,定義域・高さ・同一視の条件を個別に確認,必要条件/既知結果の参照。自動規則へ未登録,publisher_abstract,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R012,theory_and_family_relations,PTE simultaneous moment equations,定義域・高さ・同一視の条件を個別に確認,必要条件/既知結果の参照。自動規則へ未登録,selected_original_pages_1_2,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R013,theory_and_family_relations,PTE; GPTE; multi-degree distinction,定義域・高さ・同一視の条件を個別に確認,必要条件/既知結果の参照。自動規則へ未登録,selected_fulltext_definitions,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R014,theory_and_family_relations,local-global counterexample with coefficients,定義域・高さ・同一視の条件を個別に確認,必要条件/既知結果の参照。自動規則へ未登録,selected_original_pages_1_2,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R015,witnesses_and_coverage,six sixth powers versus one; current status of five,定義域・高さ・同一視の条件を個別に確認,厳密証人は再検算。最小性・被覆は元の確認範囲のみ,one_page_author_pdf_read,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R016,witnesses_and_coverage,recent identities; category status; reported coverage,定義域・高さ・同一視の条件を個別に確認,厳密証人は再検算。最小性・被覆は元の確認範囲のみ,live_page_read,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R017,witnesses_and_coverage,historical tables; common-sum bounds,定義域・高さ・同一視の条件を個別に確認,厳密証人は再検算。最小性・被覆は元の確認範囲のみ,live_page_read,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R018,search_prior_art,low-memory enumeration,定義域・高さ・同一視の条件を個別に確認,Phase3探索比較。自動解析を新規原理としない,institutional_metadata_and_abstract,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R019,search_prior_art,heap-like sorted pair-sum enumeration,定義域・高さ・同一視の条件を個別に確認,Phase3探索比較。自動解析を新規原理としない,indexed_author_page_excerpt,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R020,theory_and_family_relations,lattice reduction; near misses,定義域・高さ・同一視の条件を個別に確認,必要条件/既知結果の参照。自動規則へ未登録,selected_fulltext_sections_1_2,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R021,search_prior_art,CUDA equal sums searches,定義域・高さ・同一視の条件を個別に確認,Phase3探索比較。自動解析を新規原理としない,readme_read,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R022,search_prior_art,quartic search; factorization approach,定義域・高さ・同一視の条件を個別に確認,Phase3探索比較。自動解析を新規原理としない,readme_read,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R023,resource_and_stop_policy,trial restrictions; GPU; quota,旧参考値。現在の価格・実残高・期限を表さない,将来の実行前再確認。今回の実行許可ではない,live_page_read,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R024,resource_and_stop_policy,us-central1 on-demand CPU reference prices,旧参考値。現在の価格・実残高・期限を表さない,将来の実行前再確認。今回の実行許可ではない,indexed_official_rows,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R025,resource_and_stop_policy,preemption; capacity; free tier distinction,旧参考値。現在の価格・実残高・期限を表さない,将来の実行前再確認。今回の実行許可ではない,selected_live_sections,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R026,resource_and_stop_policy,units; disk charges; SKU currency,旧参考値。現在の価格・実残高・期限を表さない,将来の実行前再確認。今回の実行許可ではない,selected_live_sections,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R027,resource_and_stop_policy,alerts-only budgets do not cap spending,旧参考値。現在の価格・実残高・期限を表さない,将来の実行前再確認。今回の実行許可ではない,indexed_official_sections,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R028,resource_and_stop_policy,quota and allocation distinction,旧参考値。現在の価格・実残高・期限を表さない,将来の実行前再確認。今回の実行許可ではない,selected_live_sections,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R029,resource_and_stop_policy,runtime stop configuration,旧参考値。現在の価格・実残高・期限を表さない,将来の実行前再確認。今回の実行許可ではない,live_page_available,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R030,resource_and_stop_policy,spot reference only,旧参考値。現在の価格・実残高・期限を表さない,将来の実行前再確認。今回の実行許可ではない,indexed_official_rows,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R031,resource_and_stop_policy,standard/balanced PD reference,旧参考値。現在の価格・実残高・期限を表さない,将来の実行前再確認。今回の実行許可ではない,indexed_official_rows,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R032,resource_and_stop_policy,persistent resources not stopped by caps,旧参考値。現在の価格・実残高・期限を表さない,将来の実行前再確認。今回の実行許可ではない,selected_live_sections,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R033,witnesses_and_coverage,small examples; historical 730000 attribution,定義域・高さ・同一視の条件を個別に確認,厳密証人は再検算。最小性・被覆は元の確認範囲のみ,live_page_read,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R034,verification_and_rule_application,formal counterexamples,定義域・高さ・同一視の条件を個別に確認,型・独立検査・形式化・規則適用の先行研究,indexed_official_documentation,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R035,verification_and_rule_application,arbitrary precision integer arithmetic,定義域・高さ・同一視の条件を個別に確認,型・独立検査・形式化・規則適用の先行研究,indexed_official_manual,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R036,verification_and_rule_application,Python arbitrary precision int,定義域・高さ・同一視の条件を個別に確認,型・独立検査・形式化・規則適用の先行研究,selected_live_sections,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R037,licensing,licensing choices only,保有する権利の範囲に限る,既存MIT/CC BY4.0方針を維持,live_pages_read,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R038,search_prior_art,historical distributed search,定義域・高さ・同一視の条件を個別に確認,Phase3探索比較。自動解析を新規原理としない,unavailable,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R039,search_prior_art,direct prior modular reachability analyzer,定義域・高さ・同一視の条件を個別に確認,Phase3探索比較。自動解析を新規原理としない,readme_and_analyzer_source_read,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R040,search_prior_art,C/GMP/primesieve cubic-specific implementation,定義域・高さ・同一視の条件を個別に確認,Phase3探索比較。自動解析を新規原理としない,readme_read,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R041,theory_and_family_relations,circle method; many-variable conditions,定義域・高さ・同一視の条件を個別に確認,必要条件/既知結果の参照。自動規則へ未登録,selected_original_intro_theorem_and_references,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R042,verification_and_rule_application,prior verified generator/checker separation,定義域・高さ・同一視の条件を個別に確認,型・独立検査・形式化・規則適用の先行研究,publisher_fulltext_intro_selected_sections,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R043,verification_and_rule_application,formal kernel; propext; component proof scope,定義域・高さ・同一視の条件を個別に確認,型・独立検査・形式化・規則適用の先行研究,selected_live_sections_and_toolchain_executed,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R044,verification_and_rule_application,SMT model encoding and UNSAT checks,定義域・高さ・同一視の条件を個別に確認,型・独立検査・形式化・規則適用の先行研究,live_guide_read_and_solver_executed,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R045,verification_and_rule_application,CITATION.cff validation,定義域・高さ・同一視の条件を個別に確認,型・独立検査・形式化・規則適用の先行研究,tagged_schema_downloaded_and_validation_executed,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R046,licensing,own research text and dataset licensing,保有する権利の範囲に限る,既存MIT/CC BY4.0方針を維持,legalcode_selected_sections_read,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R047,licensing,source code license,保有する権利の範囲に限る,既存MIT/CC BY4.0方針を維持,official_fulltext_read,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R048,existence,Lagrange four-square theorem; nonnegative representation,定義域・高さ・同一視の条件を個別に確認,K201;T221;nn四平方から定数全域への存在伝播,official_declarations_and_source_summary_read,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R049,theory_and_family_relations,Pythagorean classification; primitive parity; zero cases,定義域・高さ・同一視の条件を個別に確認,必要条件/既知結果の参照。自動規則へ未登録,official_declarations_and_proof_overview_read,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R050,verification_and_rule_application,theorem rule application; proof search prior art,定義域・高さ・同一視の条件を個別に確認,型・独立検査・形式化・規則適用の先行研究,official_readme_rule_search_sections_read,元の未確認事項を維持。必要な依存先から本文/版を再確認

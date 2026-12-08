@@ -1,4 +1,4 @@
-"""Small exact reference tools for power-sum research (not a fast search engine)."""
-from .model import Equation, properties, normal_form
+"""Current version 2 reference API; powersum.model retains explicit v1 compatibility."""
+from .v2 import Equation, Subject, properties, normal_form
 
-__all__ = ["Equation", "properties", "normal_form"]
+__all__ = ["Equation", "Subject", "properties", "normal_form"]

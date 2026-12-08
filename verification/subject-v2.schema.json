@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "zero_power",
+    "equation",
+    "domain",
+    "height",
+    "quotient",
+    "filters"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2"
+    },
+    "zero_power": {
+      "const": "one"
+    },
+    "equation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n",
+        "p",
+        "q",
+        "c"
+      ],
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "p": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "q": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "c": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)$"
+        }
+      }
+    },
+    "domain": {
+      "enum": [
+        "nonnegative",
+        "positive",
+        "integer"
+      ]
+    },
+    "height": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "quotient": {
+      "enum": [
+        "ordered",
+        "side",
+        "storage"
+      ]
+    },
+    "filters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nonzero",
+        "primitive",
+        "nontrivial",
+        "cancellation_reduced",
+        "indecomposable"
+      ],
+      "properties": {
+        "nonzero": {
+          "type": "boolean"
+        },
+        "primitive": {
+          "type": "boolean"
+        },
+        "nontrivial": {
+          "type": "boolean"
+        },
+        "cancellation_reduced": {
+          "type": "boolean"
+        },
+        "indecomposable": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
 """Set-based finite residue generation and explicit request-bound certificates."""
 from itertools import product
 from math import gcd
+import re
 from .model import Equation
 
 MAX_MODULUS = 512
@@ -14,12 +15,14 @@ def residue_domains(eq, modulus, bounds=None):
         raise ValueError("Degree zero certificate requires the positive domain")
     if bounds is None:
         return [list(range(modulus)) for _ in range(eq.k)]
-    if len(bounds) != eq.k:
+    if type(bounds) is not list or len(bounds) != eq.k:
         raise ValueError("One closed interval per coordinate required")
     result = []
     for interval in bounds:
-        if set(interval) != {"lower", "upper"}:
+        if type(interval) is not dict or set(interval) != {"lower", "upper"}:
             raise ValueError("Invalid interval keys")
+        if any(type(interval[k]) is not str or not re.fullmatch(r"0|-?[1-9][0-9]*", interval[k]) for k in ("lower", "upper")):
+            raise ValueError("Bounds must be canonical decimal strings")
         lo, hi = int(interval["lower"]), int(interval["upper"])
         if str(lo) != interval["lower"] or str(hi) != interval["upper"]:
             raise ValueError("Bounds must be canonical decimal strings")
@@ -37,11 +40,26 @@ def request_for(eq, modulus, *, primitive=False, bounds=None):
             "domain": eq.domain, "modulus": modulus, "primitive": primitive, "bounds": bounds}
 
 
-def generate(request):
+def validate_request(request):
+    """Canonical v1 request contract shared by generation and auxiliary enumeration."""
+    if type(request) is not dict or set(request) != {"equation", "domain", "modulus", "primitive", "bounds"}:
+        raise ValueError("Unexpected request fields")
     pars = request["equation"]
+    if type(pars) is not dict or set(pars) != {"n", "p", "q", "c"}:
+        raise ValueError("Invalid equation fields")
+    if type(pars["c"]) is not str or not re.fullmatch(r"0|-?[1-9][0-9]*", pars["c"]):
+        raise ValueError("Canonical decimal constant required")
+    if type(request["domain"]) is not str:
+        raise ValueError("Invalid domain type")
     eq = Equation(pars["n"], pars["p"], pars["q"], int(pars["c"]), request["domain"])
-    if request != request_for(eq, request["modulus"], primitive=request["primitive"], bounds=request["bounds"]):
+    canonical = request_for(eq, request["modulus"], primitive=request["primitive"], bounds=request["bounds"])
+    if request != canonical:
         raise ValueError("Noncanonical request")
+    return eq
+
+
+def generate(request):
+    eq = validate_request(request)
     m = request["modulus"]
     residues = residue_domains(eq, m, request["bounds"])
     states, layers, images = {(0, m)}, [[[0, m]]], []
@@ -64,8 +82,9 @@ def generate(request):
 
 def enumerate_residue_tuples(request, cap=100_000):
     """Explicit finite good/bad residue tuples, only when below the stated cap."""
-    pars = request["equation"]
-    eq = Equation(pars["n"], pars["p"], pars["q"], int(pars["c"]), request["domain"])
+    eq = validate_request(request)
+    if type(cap) is not int or cap < 0:
+        raise ValueError("Enumeration cap must be a nonnegative integer")
     domains = residue_domains(eq, request["modulus"], request["bounds"])
     total = 1
     for domain in domains:
@@ -101,6 +120,9 @@ def sixth_structure_certificate():
 def passes_congruences(eq, x, y, moduli, primitive=False):
     """Tuple filter; no probabilistic product of individual survival rates."""
     eq.validate_bases(x, y)
+    moduli = tuple(moduli)
+    if type(primitive) is not bool or any(type(m) is not int or m < 2 for m in moduli):
+        raise ValueError("Boolean primitive flag and integer moduli >=2 required")
     values = (*x, *y)
     for m in moduli:
         if (sum(pow(a, eq.n, m) for a in x)-sum(pow(a, eq.n, m) for a in y)-eq.c) % m:

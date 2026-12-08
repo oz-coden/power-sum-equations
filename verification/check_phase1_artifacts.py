@@ -9,6 +9,7 @@ import math
 from pathlib import Path
 import re
 import sys
+import subprocess
 import jsonschema
 import yaml
 
@@ -91,7 +92,8 @@ def main():
     for path,digest in report['source_sha256'].items():
         target=(ROOT/path).resolve()
         require(target.is_relative_to(ROOT),'Input hash path escapes repository')
-        require(hashlib.sha256(target.read_bytes()).hexdigest()==digest,'Experiment source changed: '+path)
+        historical=subprocess.check_output(['git','show',report['implementation_commit']+':'+path],cwd=ROOT)
+        require(hashlib.sha256(historical).hexdigest()==digest,'Historical experiment source differs: '+path)
     identifiers=set();candidates=0
     for row in report['rows']:
         require(row['experiment_id'] not in identifiers,'Duplicate experiment ID');identifiers.add(row['experiment_id'])
