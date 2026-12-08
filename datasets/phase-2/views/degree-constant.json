@@ -62,6 +62,7 @@
             },
             "display": "×",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T201",
@@ -117,6 +118,7 @@
             },
             "display": "○",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T202",
@@ -172,6 +174,7 @@
             },
             "display": "×",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T211",
@@ -227,6 +230,7 @@
             },
             "display": "？",
             "unknown_reason": "method_inconclusive",
+            "open_problem": null,
             "claims": [],
             "necessary_conditions": [],
             "witnesses": [],
@@ -272,6 +276,7 @@
             },
             "display": "×",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T201",
@@ -327,6 +332,7 @@
             },
             "display": "○",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T202",
@@ -382,6 +388,7 @@
             },
             "display": "1",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T211",
@@ -457,6 +464,7 @@
             },
             "display": "？",
             "unknown_reason": "method_inconclusive",
+            "open_problem": null,
             "claims": [],
             "necessary_conditions": [],
             "witnesses": [],
@@ -502,6 +510,7 @@
             },
             "display": "○",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T201",
@@ -559,6 +568,7 @@
             },
             "display": "○＝",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T220",
@@ -671,6 +681,7 @@
             },
             "display": "○＝",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T220",
@@ -772,6 +783,7 @@
             },
             "display": "○＝",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T220",
@@ -873,6 +885,7 @@
             },
             "display": "×",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T201",
@@ -928,6 +941,7 @@
             },
             "display": "○",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T202",
@@ -983,6 +997,7 @@
             },
             "display": "1",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T211",
@@ -1058,6 +1073,7 @@
             },
             "display": "？",
             "unknown_reason": "method_inconclusive",
+            "open_problem": null,
             "claims": [],
             "necessary_conditions": [],
             "witnesses": [],
@@ -1103,6 +1119,7 @@
             },
             "display": "×",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T201",
@@ -1158,6 +1175,7 @@
             },
             "display": "○",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T202",
@@ -1213,6 +1231,7 @@
             },
             "display": "×",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T211",
@@ -1268,6 +1287,7 @@
             },
             "display": "？",
             "unknown_reason": "method_inconclusive",
+            "open_problem": null,
             "claims": [],
             "necessary_conditions": [],
             "witnesses": [],
@@ -1313,6 +1333,7 @@
             },
             "display": "×",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T201",
@@ -1368,6 +1389,7 @@
             },
             "display": "○",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T202",
@@ -1423,6 +1445,7 @@
             },
             "display": "1",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T211",
@@ -1498,6 +1521,7 @@
             },
             "display": "？",
             "unknown_reason": "method_inconclusive",
+            "open_problem": null,
             "claims": [],
             "necessary_conditions": [],
             "witnesses": [],
@@ -1543,6 +1567,7 @@
             },
             "display": "×",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T201",
@@ -1598,6 +1623,7 @@
             },
             "display": "○",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T202",
@@ -1653,6 +1679,7 @@
             },
             "display": "1",
             "unknown_reason": null,
+            "open_problem": null,
             "claims": [
               {
                 "proof_id": "T211",
@@ -1728,6 +1755,7 @@
             },
             "display": "？",
             "unknown_reason": "method_inconclusive",
+            "open_problem": null,
             "claims": [],
             "necessary_conditions": [],
             "witnesses": [],

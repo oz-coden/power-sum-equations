@@ -1,0 +1,2234 @@
+{
+  "T201": {
+    "disabled": [
+      "T201"
+    ],
+    "affected_nodes": [
+      "C072",
+      "C073",
+      "C074",
+      "C078",
+      "C080",
+      "C081",
+      "C085",
+      "T201",
+      "T202",
+      "T203",
+      "T207",
+      "T209",
+      "T210",
+      "T214"
+    ],
+    "affected_inference_rules": [],
+    "map_cells": {
+      "MAP001": [
+        "T201"
+      ],
+      "MAP002": [
+        "T201"
+      ],
+      "MAP003": [
+        "T201"
+      ],
+      "MAP004": [
+        "T201"
+      ],
+      "MAP005": [
+        "T201"
+      ],
+      "MAP006": [
+        "T201"
+      ],
+      "MAP007": [
+        "T202"
+      ],
+      "MAP008": [
+        "T202"
+      ],
+      "MAP009": [
+        "T202"
+      ],
+      "MAP010": [
+        "T202",
+        "T207"
+      ],
+      "MAP011": [
+        "T202",
+        "T207"
+      ],
+      "MAP012": [
+        "T202"
+      ],
+      "MAP013": [
+        "T207"
+      ],
+      "MAP016": [
+        "T207"
+      ],
+      "MAP026": [
+        "T207"
+      ],
+      "MAP031": [
+        "T214"
+      ],
+      "MAP032": [
+        "T207",
+        "T214"
+      ],
+      "MAP033": [
+        "T207",
+        "T214"
+      ],
+      "MAP034": [
+        "T214"
+      ],
+      "MAP035": [
+        "T214"
+      ],
+      "MAP036": [
+        "T214"
+      ],
+      "MAP041": [
+        "T207"
+      ]
+    },
+    "view_members": {
+      "all-sign-splits.json": [
+        {
+          "row": 0,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "member": 1,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 1,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 1,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 1,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 1,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 2,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 1,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 2,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 1,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 2,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 1,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 2,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 1,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 2,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 3,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 1,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 2,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 3,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 1,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 2,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 3,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 1,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 2,
+          "proofs": [
+            "T207",
+            "T214"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 3,
+          "proofs": [
+            "T207"
+          ]
+        }
+      ],
+      "degree-constant.json": [
+        {
+          "row": 0,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T202"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T202"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T202"
+          ]
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T202"
+          ]
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T202"
+          ]
+        },
+        {
+          "row": 6,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 6,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T202"
+          ]
+        }
+      ],
+      "degree-positive.json": [
+        {
+          "row": 0,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T202"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T202"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T202"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T202"
+          ]
+        }
+      ],
+      "degree-variables.json": [
+        {
+          "row": 1,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207",
+            "T214"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "member": 0,
+          "proofs": [
+            "T207",
+            "T214"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "member": 0,
+          "proofs": [
+            "T207",
+            "T214"
+          ]
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 4,
+          "column": 4,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 4,
+          "column": 5,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        }
+      ],
+      "exists-sign-split.json": [
+        {
+          "row": 0,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "member": 1,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 1,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 1,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 1,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 1,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 2,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 1,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 2,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 1,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 2,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 1,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 2,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 1,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 2,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 3,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 1,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 2,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 3,
+          "proofs": [
+            "T202",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 1,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 2,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 3,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 1,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 2,
+          "proofs": [
+            "T207",
+            "T214"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 3,
+          "proofs": [
+            "T207"
+          ]
+        }
+      ],
+      "positive-negative.json": [
+        {
+          "row": 0,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207",
+            "T214"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        }
+      ],
+      "variables-constant.json": [
+        {
+          "row": 0,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T201"
+          ]
+        }
+      ]
+    },
+    "inference_certificates": {},
+    "local_certificates": [],
+    "scope": "declared mathematical dependencies; provenance citations are not proof premises",
+    "automatic_disabling_performed": false
+  },
+  "T206": {
+    "disabled": [
+      "T206"
+    ],
+    "affected_nodes": [
+      "C077",
+      "C078",
+      "C081",
+      "C087",
+      "C092",
+      "T206",
+      "T207",
+      "T210",
+      "T216",
+      "T221"
+    ],
+    "affected_inference_rules": [
+      "scale",
+      "scale_infinite"
+    ],
+    "map_cells": {
+      "MAP010": [
+        "T207"
+      ],
+      "MAP011": [
+        "T207"
+      ],
+      "MAP013": [
+        "T206",
+        "T207"
+      ],
+      "MAP016": [
+        "T206",
+        "T207"
+      ],
+      "MAP026": [
+        "T206",
+        "T207"
+      ],
+      "MAP030": [
+        "T221"
+      ],
+      "MAP032": [
+        "T206",
+        "T207"
+      ],
+      "MAP033": [
+        "T206",
+        "T207"
+      ],
+      "MAP039": [
+        "T206"
+      ],
+      "MAP041": [
+        "T206",
+        "T207"
+      ]
+    },
+    "view_members": {
+      "all-sign-splits.json": [
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 1,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 1,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 1,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 1,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 2,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 1,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 2,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 1,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 2,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 1,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 2,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 3,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 1,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 2,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 3,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 1,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 2,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 3,
+          "proofs": [
+            "T207"
+          ]
+        }
+      ],
+      "degree-constant.json": [
+        {
+          "row": 2,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        }
+      ],
+      "degree-variables.json": [
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 4,
+          "column": 4,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 4,
+          "column": 5,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        }
+      ],
+      "exists-sign-split.json": [
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 1,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 1,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 1,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 1,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 2,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 1,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 2,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 1,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 2,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 1,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 2,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 3,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 1,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 2,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 3,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 1,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 2,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 3,
+          "proofs": [
+            "T207"
+          ]
+        }
+      ],
+      "positive-negative.json": [
+        {
+          "row": 0,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T206",
+            "T207"
+          ]
+        }
+      ],
+      "variables-constant.json": [
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "member": 0,
+          "proofs": [
+            "T207"
+          ]
+        }
+      ]
+    },
+    "inference_certificates": {
+      "scaling-infinity.json": [
+        "scale_infinite"
+      ],
+      "scaling.json": [
+        "scale"
+      ]
+    },
+    "local_certificates": [],
+    "scope": "declared mathematical dependencies; provenance citations are not proof premises",
+    "automatic_disabling_performed": false
+  }
+}

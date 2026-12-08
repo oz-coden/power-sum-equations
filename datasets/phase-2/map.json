@@ -34,6 +34,7 @@
         },
         "display": "1",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T201",
@@ -74,6 +75,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -110,6 +116,7 @@
         },
         "display": "×",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T201",
@@ -134,6 +141,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -170,6 +182,7 @@
         },
         "display": "○",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T201",
@@ -194,6 +207,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -230,6 +248,7 @@
         },
         "display": "×",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T201",
@@ -254,6 +273,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -290,6 +314,7 @@
         },
         "display": "○",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T201",
@@ -314,6 +339,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -350,6 +380,7 @@
         },
         "display": "1",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T218",
@@ -405,6 +436,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -441,6 +477,7 @@
         },
         "display": "○",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T202",
@@ -465,6 +502,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -501,6 +543,7 @@
         },
         "display": "4",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T202",
@@ -541,6 +584,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -577,6 +625,7 @@
         },
         "display": "2",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T202",
@@ -617,6 +666,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -655,6 +709,7 @@
         },
         "display": "1",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T207",
@@ -708,6 +763,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -744,6 +804,7 @@
         },
         "display": "×",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T207",
@@ -795,6 +856,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -831,6 +897,7 @@
         },
         "display": "4",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T202",
@@ -871,6 +938,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -909,6 +981,7 @@
         },
         "display": "○＝",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T220",
@@ -977,6 +1050,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -1015,6 +1093,7 @@
         },
         "display": "○＝",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T220",
@@ -1041,6 +1120,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -1079,6 +1163,7 @@
         },
         "display": "1＝",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T220",
@@ -1125,6 +1210,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -1163,6 +1253,7 @@
         },
         "display": "○＝",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T220",
@@ -1231,6 +1322,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -1267,6 +1363,7 @@
         },
         "display": "×",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T220",
@@ -1291,6 +1388,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -1327,6 +1429,7 @@
         },
         "display": "×",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T211",
@@ -1351,6 +1454,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -1387,6 +1495,7 @@
         },
         "display": "1",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T211",
@@ -1431,6 +1540,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -1467,6 +1581,7 @@
         },
         "display": "×",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T211",
@@ -1491,6 +1606,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -1527,6 +1647,7 @@
         },
         "display": "1",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T211",
@@ -1571,6 +1692,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -1607,6 +1733,7 @@
         },
         "display": "×",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T211",
@@ -1631,6 +1758,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -1667,6 +1799,7 @@
         },
         "display": "2",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T211",
@@ -1719,6 +1852,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -1755,6 +1893,7 @@
         },
         "display": "1",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T211",
@@ -1799,6 +1938,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -1835,6 +1979,7 @@
         },
         "display": "1",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T211",
@@ -1879,6 +2024,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -1915,6 +2065,7 @@
         },
         "display": "○",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T207",
@@ -2009,6 +2160,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -2045,6 +2201,7 @@
         },
         "display": "○",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T213",
@@ -2108,6 +2265,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -2144,6 +2306,7 @@
         },
         "display": "13",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T218",
@@ -2297,6 +2460,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -2333,6 +2501,7 @@
         },
         "display": "1↑/81↓",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T215",
@@ -2375,6 +2544,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -2411,6 +2585,7 @@
         },
         "display": "○",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T221",
@@ -2437,6 +2612,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -2473,6 +2653,7 @@
         },
         "display": "×",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T214",
@@ -2500,6 +2681,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -2538,6 +2724,7 @@
         },
         "display": "○",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T207",
@@ -2619,6 +2806,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -2657,6 +2849,7 @@
         },
         "display": "○",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T207",
@@ -2738,6 +2931,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -2776,6 +2974,7 @@
         },
         "display": "2",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T214",
@@ -2835,6 +3034,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -2873,6 +3077,7 @@
         },
         "display": "1",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T214",
@@ -2923,6 +3128,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -2959,6 +3169,7 @@
         },
         "display": "×",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T214",
@@ -2986,6 +3197,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -3022,6 +3238,7 @@
         },
         "display": "×",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T215",
@@ -3066,6 +3283,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -3102,6 +3324,7 @@
         },
         "display": "○",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "C003",
@@ -3164,6 +3387,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -3200,6 +3428,7 @@
         },
         "display": "○",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T218",
@@ -3261,6 +3490,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -3297,6 +3531,7 @@
         },
         "display": "2↑",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T218",
@@ -3347,6 +3582,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -3383,6 +3623,7 @@
         },
         "display": "○",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T207",
@@ -3490,6 +3731,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -3526,6 +3772,7 @@
         },
         "display": "5↑",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T218",
@@ -3616,6 +3863,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -3652,6 +3904,14 @@
         },
         "display": "？",
         "unknown_reason": "open_in_cited_literature",
+        "open_problem": {
+          "claim_id": "C007",
+          "reference_ids": [
+            "R006",
+            "R015",
+            "R016"
+          ]
+        },
         "claims": [],
         "necessary_conditions": [
           {
@@ -3669,6 +3929,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -3705,6 +3970,7 @@
         },
         "display": "×",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T112",
@@ -3736,6 +4002,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -3772,6 +4043,7 @@
         },
         "display": "16",
         "unknown_reason": null,
+        "open_problem": null,
         "claims": [
           {
             "proof_id": "T218",
@@ -4000,6 +4272,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     },
@@ -4036,6 +4313,7 @@
         },
         "display": "？",
         "unknown_reason": "method_inconclusive",
+        "open_problem": null,
         "claims": [],
         "necessary_conditions": [
           {
@@ -4053,6 +4331,11 @@
           "date": "2026-12-08",
           "event": "initial v2 catalogue",
           "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026"
+        },
+        {
+          "date": "2026-12-08",
+          "event": "audit corrections and regeneration",
+          "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990"
         }
       ]
     }
