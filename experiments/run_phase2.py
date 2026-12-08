@@ -12,7 +12,7 @@ from powersum.local_v2 import request_for,generate
 from experiments.phase2_examples import examples
 from verification.map_checker import check as check_map
 from verification.view_checker import check as check_view
-from verification.dependencies import impact,validate_review
+from verification.dependencies import impact,validate_review,IMPACT_ROOTS
 from verification.inference_checker import check as check_inference
 from verification.local_v2_checker import check as check_local
 
@@ -44,6 +44,7 @@ def main():
     critical.extend([*sorted((ROOT/'verification').glob('*.py')),*sorted((ROOT/'research/theory').glob('*.md')),*sorted((ROOT/'formal').glob('*.lean')),
                      ROOT/'research/references/dependency-review.csv',ROOT/'research/references/inference-rules.json',
                      ROOT/'datasets/phase-2/remediation-before.json',
+                     ROOT/'datasets/phase-2/dependency-remediation-before.json',
                      ROOT/'requirements-validation.txt',ROOT/'.github/workflows/verify.yml',
                      ROOT/'powersum/model.py',ROOT/'verification/certificate_checker.py',ROOT/'datasets/known-solutions.csv',ROOT/'research/references/references.csv',ROOT/'research/references/claims.csv',ROOT/'research/references/field-integration.csv',*sorted((ROOT/'verification').glob('*v2.schema.json'))])
     hashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(critical))}
@@ -98,7 +99,7 @@ def main():
         req=request_for(s,m);cert=generate(req);verdict=check_local(cert,req)
         (localdir/(name+'.json')).write_text(json.dumps({'request':req,'certificate':cert,'verification':verdict},indent=2)+'\n')
     validate_review()
-    (out/'dependency-impact.json').write_text(json.dumps({k:impact([k],data_dir=out) for k in ['T201','T206']},ensure_ascii=False,indent=2)+'\n')
+    (out/'dependency-impact.json').write_text(json.dumps({k:impact([k],data_dir=out) for k in IMPACT_ROOTS},ensure_ascii=False,indent=2)+'\n')
     graph=json.loads((ROOT/'research/references/propositions.json').read_text());affected=invalidate_dependents(graph['nodes'],['C001'])
     metadata={'schema_version':'2','executed_at_utc':datetime.now(timezone.utc).isoformat(),'implementation_commit':commit,'source_sha256':hashes,'python':platform.python_version(),
               'map_cells':len(records),'views':len(views),'inference_certificates':len(proofs),'local_certificates':len(local_subjects),'dependency_nodes':len(graph['nodes']),

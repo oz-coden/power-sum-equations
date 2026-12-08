@@ -4,7 +4,7 @@ Run from the root with Python 3.12+. Install `requirements-validation.txt` for s
 
 ```sh
 python -m pip install -r requirements-validation.txt
-python -m unittest verification.test_phase1 verification.test_phase2 verification.test_phase2_remediation -v
+python -m unittest verification.test_phase1 verification.test_phase2 verification.test_phase2_remediation verification.test_dependency_remediation -v
 python -m verification.check_phase2_artifacts
 ```
 
@@ -26,6 +26,8 @@ The CFF file must match SHA-256 `0b8d22140da702d766df318dcff3a91af2f39521298dcf3
 | `test_phase1.py` | 14 legacy groups using the explicit v1 API |
 | `test_phase2.py` | 14 v2 groups: 1,800 boxes, 2,400 certificates, 3,600 global guard cases, 1,440 finite map cases, transformations and negative tests |
 | `test_phase2_remediation.py` | 10 audit-response groups: all 32 predicate conjunctions, all quotients/domains, real enumeration-cap boundaries, quantifier coverage, schema/reference/CLI mutations and seeded differential checks |
+| `test_dependency_remediation.py` | 10 residual-finding groups: typed map/view references, source citations, all-node BFS, ASCII/Japanese IDs, review mutations, schema reference inventory and unchanged catalogue mathematics |
+| `reproduce_dependency_findings.py` | Residual M01/N-L01 replay at a selected checkout; `--expect-fixed` asserts repaired outcomes |
 | `reproduce_phase2_findings.py` | Seven original findings against any selected checkout; `--expect-fixed` asserts the repaired outcomes |
 | `check_phase1_artifacts.py` | Regenerate all 48 old solution sets and recheck six old certificates; source hashes bind historical commit blobs |
 | `check_phase2_artifacts.py` | 46 map records, seven views/189 member records, 19 inference and four local certificates, three schemas, DAG and reference integration |

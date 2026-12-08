@@ -18,9 +18,10 @@ Regeneration records the current implementation revision. Mathematical outputs m
 | `certificates/*.json` | External expected subject, bounded derivation and independent replay verdict |
 | `local/*.json` | External request, residue/gcd/nonzero evidence and replay verdict |
 | `metadata.json` | Implementation, hashes, environment, dependency impact example and scope |
-| `dependency-impact.json` | T201/T206 reverse dependencies into propositions, cells, view members and certificates |
+| `dependency-impact.json` | Seven-root typed references (guarantee, necessary condition, open problem, source citation) into propositions, cells, view members and certificates |
+| `dependency-remediation-before.json` | Residual M01/N-L01 at the clean re-audited target, bound to historical input hashes |
 | `remediation-before.json` | Seven findings reproduced at the immutable original audit target, with selected input hashes |
 
-The initial independent audit was FAIL. Corrected catalogue values, scope guards, public validation and additional tests are documented in [the remediation record](../../research/phase-2/audit-remediation.md). Author-side successful regeneration is not independent audit approval.
+The initial independent audit and the first re-audit were FAIL. Corrected catalogue values, scope guards, public validation and additional tests are documented in [the remediation record](../../research/phase-2/audit-remediation.md). Residual M01/N-L01 corrections are recorded in [dependency remediation](../../research/phase-2/dependency-remediation.md). Author-side successful regeneration is not independent audit approval.
 
 No randomness or cloud resource was used; measured cloud cost is zero. These are standard rederivations and known-theorem corollaries, without confirmed mathematical novelty or a performance claim. Source-code version binding is not authentication that a computation occurred. Own contributions are CC BY 4.0 only where applicable rights exist; mathematical facts/numerical identities have no added legal restriction.

@@ -50,7 +50,7 @@ Lean旧9・新7補題、Z3旧3モデルの範囲は維持する。新Leanのzero
 
 実装commitと全入力hashは[metadata.json](../../datasets/phase-2/metadata.json)を正本とする。新しいview/dependency検査、37命題のreview表、16規則の対応、通常証明・補足・形式ソース、固定依存とCI契約も入力hashへ加える。保存時の実装commitと成果物・報告の最終HEADは別であり、両者を混同しない。
 
-依存の影響は[dependency-impact.json](../../datasets/phase-2/dependency-impact.json)へ保存し、再計算で検査する。影響したclaimだけを特定する索引であり、残る正当な保証まで誤りとするものではない。宣言DAGの非巡回性は、自然言語の依存が完全である証明ではない。
+依存の影響は[dependency-impact.json](../../datasets/phase-2/dependency-impact.json)へ保存し、再計算で検査する。初回修正時点では保証claimだけを対象としていたが、再監査でmetadataの漏れが判明した。[残存指摘の修正](dependency-remediation.md)で保証・必要条件・未解決情報・引用へ拡張し、残る正当な保証まで誤りとすることはしない。宣言DAGの非巡回性は、自然言語の依存が完全である証明ではない。
 
 Phase 0/1の保護55ファイル、27既知レコード、48完全箱、元の台帳prefix、旧証明書を維持する。追加文献や未確認の新規性・安全性を確定結果として登録しない。ライセンス・引用方針は従来どおり。
 

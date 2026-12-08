@@ -5,7 +5,7 @@ from pathlib import Path
 import jsonschema
 from .map_checker import check as map_check
 from .view_checker import check as view_check
-from .dependencies import validate_review,impact
+from .dependencies import validate_review,impact,IMPACT_ROOTS
 from .local_v2_checker import check as local_check
 from .inference_checker import check as inference_check
 from .subject_contract import require
@@ -95,7 +95,15 @@ def main():
     require(sorted(bad)==metadata['invalidation_example']['affected'],'Dependency impact mismatch')
     validate_review()
     recorded=json.loads((data/'dependency-impact.json').read_text())
-    require(recorded=={k:impact([k]) for k in ['T201','T206']},'Artifact reverse-dependency index mismatch')
+    require(recorded=={k:impact([k]) for k in IMPACT_ROOTS},'Artifact reverse-dependency index mismatch')
+    dependency_baseline=json.loads((data/'dependency-remediation-before.json').read_text())
+    dependency_audited='0daec6a9127ff7c109af07e599b97b0e05663052'
+    require(dependency_baseline['checked_sha']==dependency_audited and dependency_baseline['working_tree_dirty'] is False,'Residual finding baseline')
+    for path,digest in dependency_baseline['selected_input_sha256'].items():
+        historical=subprocess.check_output(['git','show',dependency_audited+':'+path],cwd=ROOT)
+        require(hashlib.sha256(historical).hexdigest()==digest,'Residual baseline input hash')
+    require(all(not v['references'] for v in dependency_baseline['map_impacts'][:-1]) and not dependency_baseline['view_impacts'],'Residual M01 reproduction')
+    require(dependency_baseline['unknown_ID_review']=={'T999を用いる。':'accepted','T999 を用いる。':'rejected'},'N-L01 reproduction')
     baseline=json.loads((data/'remediation-before.json').read_text())
     audited='15909dcffbc8fdacf714c252369e6d70493896c5'
     require(baseline['checked_sha']==audited and baseline['working_tree_dirty'] is False,'Audited counterexample baseline')

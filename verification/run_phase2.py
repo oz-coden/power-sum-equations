@@ -13,7 +13,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='powersum-phase2-validation-') as scratch:
         legacy=Path(scratch)/'phase1-rerun.json'
         commands=[[sys.executable,'verification/run_phase1.py','--cff-schema',str(args.cff_schema),'--output',str(legacy)],
-                  [sys.executable,'-m','unittest','verification.test_phase2','verification.test_phase2_remediation','-v'],
+                  [sys.executable,'-m','unittest','verification.test_phase2','verification.test_phase2_remediation','verification.test_dependency_remediation','-v'],
                   [sys.executable,'-m','verification.check_phase2_artifacts'],[sys.executable,'verification/check_formal2.py'],
                   [sys.executable,'verification/reproduce_phase2_findings.py','--expect-fixed']]
         for cmd in commands:
