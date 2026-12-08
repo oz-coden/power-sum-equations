@@ -1,12 +1,12 @@
 {
   "status": "PASS",
   "scope": "author-side validation for independent Phase2 audit; not independent audit or unknown-region search",
-  "executed_at_utc": "2026-12-08T08:47:40.905706+00:00",
+  "executed_at_utc": "2026-12-08T18:01:35.238762+00:00",
   "python": "3.12.16",
   "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
   "phase1_audited_sha": "261f1f2df0d2824c0804e128b967fc75ef045360",
   "phase1_merge": "06bc12be7d831407ac596cb29105a5da8bacf02a",
-  "implementation_commit": "539a25a456b9c4ff59812517d63c1a40cfdec990",
+  "implementation_commit": "6b90123b54e4fec42b2feaf06f6ae8b14d434e64",
   "protected_snapshot_files": 55,
   "old_ledger_rows_preserved": true,
   "legacy_command_groups": 10,
@@ -17,12 +17,12 @@
         "verification/run_phase1.py",
         "--cff-schema"
       ],
-      "wall_seconds": 3.452092,
+      "wall_seconds": 3.568674,
       "result": {
         "status": "PASS",
         "checks": 10,
         "phase0_unchanged_files": 19,
-        "hashed_inputs": 191
+        "hashed_inputs": 195
       }
     },
     {
@@ -31,12 +31,13 @@
         "unittest",
         "verification.test_phase2",
         "verification.test_phase2_remediation",
+        "verification.test_dependency_remediation",
         "-v"
       ],
-      "wall_seconds": 18.533447,
+      "wall_seconds": 21.16876,
       "result": {
         "status": "PASS",
-        "unittest_output": "test_finite_map_counts (verification.test_phase2.Phase2Tests.test_finite_map_counts) ... ok\ntest_global_map_guards_and_bounds (verification.test_phase2.Phase2Tests.test_global_map_guards_and_bounds) ... ok\ntest_inference_examples_and_bounded_propagation (verification.test_phase2.Phase2Tests.test_inference_examples_and_bounded_propagation) ... ok\ntest_inference_rejects_invalid_derivations (verification.test_phase2.Phase2Tests.test_inference_rejects_invalid_derivations) ... ok\ntest_linear_and_constant_sets (verification.test_phase2.Phase2Tests.test_linear_and_constant_sets) ... ok\ntest_local_v2_direct_and_independent (verification.test_phase2.Phase2Tests.test_local_v2_direct_and_independent) ... ok\ntest_local_v2_malformed (verification.test_phase2.Phase2Tests.test_local_v2_malformed) ... ok\ntest_low_request_validation_and_cli (verification.test_phase2.Phase2Tests.test_low_request_validation_and_cli) ... ok\ntest_maps_contradictions_views_and_tampering (verification.test_phase2.Phase2Tests.test_maps_contradictions_views_and_tampering) ... ok\ntest_proposition_dependencies (verification.test_phase2.Phase2Tests.test_proposition_dependencies) ... ok\ntest_subject_strict_types (verification.test_phase2.Phase2Tests.test_subject_strict_types) ... ok\ntest_support_and_gcd_counts (verification.test_phase2.Phase2Tests.test_support_and_gcd_counts) ... ok\ntest_transformations (verification.test_phase2.Phase2Tests.test_transformations) ... ok\ntest_v2_boxes_and_zero_convention (verification.test_phase2.Phase2Tests.test_v2_boxes_and_zero_convention) ... ok\ntest_H01_all_domains_quotients_predicate_conjunctions (verification.test_phase2_remediation.RemediationTests.test_H01_all_domains_quotients_predicate_conjunctions) ... ok\ntest_H02_quantifier_contract_and_coverage (verification.test_phase2_remediation.RemediationTests.test_H02_quantifier_contract_and_coverage) ... ok\ntest_H02_unknown_member_aggregation (verification.test_phase2_remediation.RemediationTests.test_H02_unknown_member_aggregation) ... ok\ntest_H03_signed_scopes_all_predicate_conjunctions (verification.test_phase2_remediation.RemediationTests.test_H03_signed_scopes_all_predicate_conjunctions) ... ok\ntest_H04_empty_and_nonempty_zero_padding (verification.test_phase2_remediation.RemediationTests.test_H04_empty_and_nonempty_zero_padding) ... ok\ntest_L01_status_and_literature_scope (verification.test_phase2_remediation.RemediationTests.test_L01_status_and_literature_scope) ... ok\ntest_M01_declared_dependencies_and_artifact_impacts (verification.test_phase2_remediation.RemediationTests.test_M01_declared_dependencies_and_artifact_impacts) ... ok\ntest_M02_complete_public_validation_and_CLI (verification.test_phase2_remediation.RemediationTests.test_M02_complete_public_validation_and_CLI) ... ok\ntest_direct_enumeration_budget_boundaries (verification.test_phase2_remediation.RemediationTests.test_direct_enumeration_budget_boundaries) ... ok\ntest_randomized_scope_bounds_and_guarantee_merges (verification.test_phase2_remediation.RemediationTests.test_randomized_scope_bounds_and_guarantee_merges) ... ok\n\n----------------------------------------------------------------------\nRan 24 tests in 18.372s\n\nOK"
+        "unittest_output": "test_finite_map_counts (verification.test_phase2.Phase2Tests.test_finite_map_counts) ... ok\ntest_global_map_guards_and_bounds (verification.test_phase2.Phase2Tests.test_global_map_guards_and_bounds) ... ok\ntest_inference_examples_and_bounded_propagation (verification.test_phase2.Phase2Tests.test_inference_examples_and_bounded_propagation) ... ok\ntest_inference_rejects_invalid_derivations (verification.test_phase2.Phase2Tests.test_inference_rejects_invalid_derivations) ... ok\ntest_linear_and_constant_sets (verification.test_phase2.Phase2Tests.test_linear_and_constant_sets) ... ok\ntest_local_v2_direct_and_independent (verification.test_phase2.Phase2Tests.test_local_v2_direct_and_independent) ... ok\ntest_local_v2_malformed (verification.test_phase2.Phase2Tests.test_local_v2_malformed) ... ok\ntest_low_request_validation_and_cli (verification.test_phase2.Phase2Tests.test_low_request_validation_and_cli) ... ok\ntest_maps_contradictions_views_and_tampering (verification.test_phase2.Phase2Tests.test_maps_contradictions_views_and_tampering) ... ok\ntest_proposition_dependencies (verification.test_phase2.Phase2Tests.test_proposition_dependencies) ... ok\ntest_subject_strict_types (verification.test_phase2.Phase2Tests.test_subject_strict_types) ... ok\ntest_support_and_gcd_counts (verification.test_phase2.Phase2Tests.test_support_and_gcd_counts) ... ok\ntest_transformations (verification.test_phase2.Phase2Tests.test_transformations) ... ok\ntest_v2_boxes_and_zero_convention (verification.test_phase2.Phase2Tests.test_v2_boxes_and_zero_convention) ... ok\ntest_H01_all_domains_quotients_predicate_conjunctions (verification.test_phase2_remediation.RemediationTests.test_H01_all_domains_quotients_predicate_conjunctions) ... ok\ntest_H02_quantifier_contract_and_coverage (verification.test_phase2_remediation.RemediationTests.test_H02_quantifier_contract_and_coverage) ... ok\ntest_H02_unknown_member_aggregation (verification.test_phase2_remediation.RemediationTests.test_H02_unknown_member_aggregation) ... ok\ntest_H03_signed_scopes_all_predicate_conjunctions (verification.test_phase2_remediation.RemediationTests.test_H03_signed_scopes_all_predicate_conjunctions) ... ok\ntest_H04_empty_and_nonempty_zero_padding (verification.test_phase2_remediation.RemediationTests.test_H04_empty_and_nonempty_zero_padding) ... ok\ntest_L01_status_and_literature_scope (verification.test_phase2_remediation.RemediationTests.test_L01_status_and_literature_scope) ... ok\ntest_M01_declared_dependencies_and_artifact_impacts (verification.test_phase2_remediation.RemediationTests.test_M01_declared_dependencies_and_artifact_impacts) ... ok\ntest_M02_complete_public_validation_and_CLI (verification.test_phase2_remediation.RemediationTests.test_M02_complete_public_validation_and_CLI) ... ok\ntest_direct_enumeration_budget_boundaries (verification.test_phase2_remediation.RemediationTests.test_direct_enumeration_budget_boundaries) ... ok\ntest_randomized_scope_bounds_and_guarantee_merges (verification.test_phase2_remediation.RemediationTests.test_randomized_scope_bounds_and_guarantee_merges) ... ok\ntest_all_node_closures_against_independent_BFS (verification.test_dependency_remediation.DependencyRemediationTests.test_all_node_closures_against_independent_BFS) ... ok\ntest_ascii_ID_boundaries_and_Markdown (verification.test_dependency_remediation.DependencyRemediationTests.test_ascii_ID_boundaries_and_Markdown) ... ok\ntest_reference_roles_and_corrupt_review_rejection (verification.test_dependency_remediation.DependencyRemediationTests.test_reference_roles_and_corrupt_review_rejection) ... ok\ntest_required_map_impacts_are_typed_and_localized (verification.test_dependency_remediation.DependencyRemediationTests.test_required_map_impacts_are_typed_and_localized) ... ok\ntest_saved_mathematics_and_cli (verification.test_dependency_remediation.DependencyRemediationTests.test_saved_mathematics_and_cli) ... ok\ntest_schema_ID_inventory_and_pointer_resolution (verification.test_dependency_remediation.DependencyRemediationTests.test_schema_ID_inventory_and_pointer_resolution) ... ok\ntest_source_changes_do_not_disable_mathematical_nodes (verification.test_dependency_remediation.DependencyRemediationTests.test_source_changes_do_not_disable_mathematical_nodes) ... ok\ntest_unknown_ID_rejected_without_Japanese_space (verification.test_dependency_remediation.DependencyRemediationTests.test_unknown_ID_rejected_without_Japanese_space) ... ok\ntest_unknown_artifact_references_are_not_silently_ignored (verification.test_dependency_remediation.DependencyRemediationTests.test_unknown_artifact_references_are_not_silently_ignored) ... ok\ntest_valid_unsaved_views_cover_metadata_and_guarantees (verification.test_dependency_remediation.DependencyRemediationTests.test_valid_unsaved_views_cover_metadata_and_guarantees) ... ok\n\n----------------------------------------------------------------------\nRan 34 tests in 21.041s\n\nOK"
       }
     },
     {
@@ -44,7 +45,7 @@
         "-m",
         "verification.check_phase2_artifacts"
       ],
-      "wall_seconds": 0.755377,
+      "wall_seconds": 0.699304,
       "result": {
         "status": "PASS",
         "map_cells": 46,
@@ -56,14 +57,14 @@
         "dependency_nodes": 137,
         "integrated_references": 50,
         "schemas": 3,
-        "source_hashes": 57
+        "source_hashes": 60
       }
     },
     {
       "command": [
         "verification/check_formal2.py"
       ],
-      "wall_seconds": 0.3613,
+      "wall_seconds": 0.720438,
       "result": {
         "status": "PASS",
         "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
@@ -85,10 +86,10 @@
         "verification/reproduce_phase2_findings.py",
         "--expect-fixed"
       ],
-      "wall_seconds": 0.148521,
+      "wall_seconds": 0.186835,
       "result": {
-        "checked_sha": "8fffcf3b093e5819a88b87b382f65776d92bc7e8",
-        "working_tree_dirty": false,
+        "checked_sha": "6b90123b54e4fec42b2feaf06f6ae8b14d434e64",
+        "working_tree_dirty": true,
         "scope": "author-side seven-finding regression; not independent audit",
         "selected_input_sha256": {
           "powersum/maps.py": "01742307ee328ed23f24fdb81f79c3acf3f0898ad314baf440d9687fc9604b66",
@@ -185,7 +186,7 @@
       "command": [
         "verification/verify.py"
       ],
-      "wall_seconds": 0.039484,
+      "wall_seconds": 0.027784,
       "result": {
         "status": "PASS",
         "solutions": 27
@@ -195,7 +196,7 @@
       "command": [
         "verification/independent_check.py"
       ],
-      "wall_seconds": 0.03654,
+      "wall_seconds": 0.020198,
       "result": {
         "status": "PASS",
         "solutions": 27,
@@ -206,7 +207,7 @@
       "command": [
         "verification/check_foundations.py"
       ],
-      "wall_seconds": 0.516397,
+      "wall_seconds": 0.566454,
       "result": {
         "status": "PASS",
         "residue_differential_cases": 840,
@@ -222,7 +223,7 @@
       "command": [
         "verification/check_definitions.py"
       ],
-      "wall_seconds": 1.066626,
+      "wall_seconds": 1.009472,
       "result": {
         "status": "PASS",
         "explicit_boundary_cases": 16,
@@ -236,14 +237,14 @@
       "command": [
         "verification/check_repository.py"
       ],
-      "wall_seconds": 0.058972,
+      "wall_seconds": 0.037578,
       "result": {
         "status": "PASS",
         "references": 50,
         "claims": 94,
         "solutions": 27,
-        "markdown_files": 87,
-        "local_links": 194,
+        "markdown_files": 88,
+        "local_links": 202,
         "scope": "ledger and local links; schema JSON parse, not full JSON Schema validation"
       }
     },
@@ -251,7 +252,7 @@
       "command": [
         "verification/resource_estimates.py"
       ],
-      "wall_seconds": 0.019215,
+      "wall_seconds": 0.02887,
       "result": {
         "region": "us-central1",
         "currency": "USD",
@@ -313,10 +314,10 @@
         "verification.test_phase1",
         "-v"
       ],
-      "wall_seconds": 0.295924,
+      "wall_seconds": 0.303396,
       "result": {
         "status": "PASS",
-        "unittest_output": "test_all_legacy_records (verification.test_phase1.Phase1Tests.test_all_legacy_records) ... ok\ntest_certificate_against_direct_residues (verification.test_phase1.Phase1Tests.test_certificate_against_direct_residues) ... ok\ntest_closed_boundary_counts (verification.test_phase1.Phase1Tests.test_closed_boundary_counts) ... ok\ntest_congruence_composition_and_crt (verification.test_phase1.Phase1Tests.test_congruence_composition_and_crt) ... ok\ntest_corrupt_certificates_rejected (verification.test_phase1.Phase1Tests.test_corrupt_certificates_rejected) ... ok\ntest_counts_against_recursive_oracle (verification.test_phase1.Phase1Tests.test_counts_against_recursive_oracle) ... ok\ntest_gcd_count_decomposition (verification.test_phase1.Phase1Tests.test_gcd_count_decomposition) ... ok\ntest_nonuniform_and_huge_bounds (verification.test_phase1.Phase1Tests.test_nonuniform_and_huge_bounds) ... ok\ntest_parameter_validation (verification.test_phase1.Phase1Tests.test_parameter_validation) ... ok\ntest_sixth_lower_bound_and_generalization (verification.test_phase1.Phase1Tests.test_sixth_lower_bound_and_generalization) ... ok\ntest_strict_json_parser (verification.test_phase1.Phase1Tests.test_strict_json_parser) ... ok\ntest_supplementary_domains (verification.test_phase1.Phase1Tests.test_supplementary_domains) ... ok\ntest_transformations_and_orbit_conventions (verification.test_phase1.Phase1Tests.test_transformations_and_orbit_conventions) ... ok\ntest_valuation_minimum (verification.test_phase1.Phase1Tests.test_valuation_minimum) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.237s\n\nOK"
+        "unittest_output": "test_all_legacy_records (verification.test_phase1.Phase1Tests.test_all_legacy_records) ... ok\ntest_certificate_against_direct_residues (verification.test_phase1.Phase1Tests.test_certificate_against_direct_residues) ... ok\ntest_closed_boundary_counts (verification.test_phase1.Phase1Tests.test_closed_boundary_counts) ... ok\ntest_congruence_composition_and_crt (verification.test_phase1.Phase1Tests.test_congruence_composition_and_crt) ... ok\ntest_corrupt_certificates_rejected (verification.test_phase1.Phase1Tests.test_corrupt_certificates_rejected) ... ok\ntest_counts_against_recursive_oracle (verification.test_phase1.Phase1Tests.test_counts_against_recursive_oracle) ... ok\ntest_gcd_count_decomposition (verification.test_phase1.Phase1Tests.test_gcd_count_decomposition) ... ok\ntest_nonuniform_and_huge_bounds (verification.test_phase1.Phase1Tests.test_nonuniform_and_huge_bounds) ... ok\ntest_parameter_validation (verification.test_phase1.Phase1Tests.test_parameter_validation) ... ok\ntest_sixth_lower_bound_and_generalization (verification.test_phase1.Phase1Tests.test_sixth_lower_bound_and_generalization) ... ok\ntest_strict_json_parser (verification.test_phase1.Phase1Tests.test_strict_json_parser) ... ok\ntest_supplementary_domains (verification.test_phase1.Phase1Tests.test_supplementary_domains) ... ok\ntest_transformations_and_orbit_conventions (verification.test_phase1.Phase1Tests.test_transformations_and_orbit_conventions) ... ok\ntest_valuation_minimum (verification.test_phase1.Phase1Tests.test_valuation_minimum) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.232s\n\nOK"
       }
     },
     {
@@ -325,7 +326,7 @@
         "--cff-schema",
         "PINNED_OFFICIAL_CFF_1.2.0_SCHEMA"
       ],
-      "wall_seconds": 0.543282,
+      "wall_seconds": 0.545,
       "result": {
         "status": "PASS",
         "certificates": 6,
@@ -339,7 +340,7 @@
       "command": [
         "verification/check_formal.py"
       ],
-      "wall_seconds": 0.625854,
+      "wall_seconds": 0.816315,
       "result": {
         "status": "PASS",
         "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
@@ -362,7 +363,7 @@
       "command": [
         "verification/check_smt.py"
       ],
-      "wall_seconds": 0.120133,
+      "wall_seconds": 0.094389,
       "result": {
         "status": "PASS",
         "z3_version": "4.15.4",
@@ -402,7 +403,7 @@
     "datasets/phase-1/certificates/three-cubes-mod9.json": "a8f57b3f9294e25b1fd06fcd49dd9f5dab5ade311b0d887760ba963337b5a797",
     "datasets/phase-1/comparison.csv": "6fab9b6b494cb7878d303518b2e51522ea1459ea7e9366150e26eb681fa57767",
     "datasets/phase-1/comparison.json": "a006e2df84442f40b33d753badc946f514de0ae86135ffa116c845330e4f6841",
-    "datasets/phase-2/README.md": "a2efe5b3638342529da08adda4283e9a63cec856cab62f797b5d4db8b220a3eb",
+    "datasets/phase-2/README.md": "84bb3e0587b2c4beeeacc46280ca5c8c2a79686c0b445237743af782e8e23932",
     "datasets/phase-2/certificates/cancellation.json": "859c6fed8f54027a70363314be18a6fc4252beded0a474922b77770aa628d79b",
     "datasets/phase-2/certificates/common-addition.json": "8a782db2b860502328022bc5da6b82be71c0c40411970af972a5d37993e63ae4",
     "datasets/phase-2/certificates/common-infinity.json": "7c2578e2d88bb591850418838ac6135f3202b26af6662fbf49100925eb2776fb",
@@ -422,15 +423,16 @@
     "datasets/phase-2/certificates/witness.json": "e7c0ddf3ad2afe42ca53558d9c6fd0769a7f6d7544d3f14e9bae5e87b49e91bc",
     "datasets/phase-2/certificates/zero-padding.json": "a70da88664241e48a6a3ea15762b2b7bb36ac4eeb0dfe0ec6e2f09685ad608b6",
     "datasets/phase-2/certificates/zero-removal.json": "ed18532754b7029c0cdbe0932f0a83095cd69e4c0525fbc9121aa86bcd5faec7",
-    "datasets/phase-2/dependency-impact.json": "6b137c4f26be832cd99814416eedc409205fef44d19f259fb94fde2a43e714c0",
+    "datasets/phase-2/dependency-impact.json": "c5b5da0c958aa5d23da060807e977140c10aacf8c58b4e373249d9c0dda30666",
+    "datasets/phase-2/dependency-remediation-before.json": "54b54431c8ea731a1eca8ecf1bf5392889d1986f64d2127eaae3766979c00297",
     "datasets/phase-2/local/degree-zero-nonzero.json": "ced43a42fd4a67fb2c84831a0a58edf7e71b9557345b3b5cc0776450d4005a1d",
     "datasets/phase-2/local/empty-primitive.json": "bf87f2b97dce38942d1e692c55bd683bb73360e93da53d35254484dfd3c099e2",
     "datasets/phase-2/local/sixth-primitive-bounded.json": "a2d34813dbae346df747d65446716d40823e8ceb9cfaa4c5a5b075ea3522b5fb",
     "datasets/phase-2/local/three-cubes-obstruction.json": "b293cbaffd548034c996f297a288a37da3627cebe2279ab36c618a6259cf0a2b",
-    "datasets/phase-2/map.json": "a39c304ba7cd72f78f79e61f1b5e388dd046940e24538f2dea63b328e22e3610",
-    "datasets/phase-2/metadata.json": "be61e77a6a51e03d5c1ea67c9e2f2b19e77d437bdf37aca00c8b5f8445f4c9f5",
+    "datasets/phase-2/map.json": "ddfb5e87b1df1eabff9a94a40a8dff2c5ec91a28f7f1d0aea91143b41486cd99",
+    "datasets/phase-2/metadata.json": "aa6fb5fc6f4bb8c9035184d6d2209bf746a37763516364bbc113bbbc81ca2aaa",
     "datasets/phase-2/remediation-before.json": "76a32b4c5732f897090de9b2e21e6d6532444714c08ea65612b1944dc57eea8f",
-    "datasets/phase-2/remediation-changes.json": "b90dc0ad809a78012b3b083d5b22c23a35068f086892773e5d20c1a475cec0cb",
+    "datasets/phase-2/remediation-changes.json": "9a585d88fbb3c55f61c3994338aa79c9c7403f4e77abd184760d0a67701eccb9",
     "datasets/phase-2/views/all-sign-splits.json": "ef5547961383d98763f5108b403aa32e68dea62b657ceaa06c30236dcfa8b72f",
     "datasets/phase-2/views/all-sign-splits.md": "a9e063be6694cd3d6de62f42cd27e24038ea360740fb585e934c275bb8612cf0",
     "datasets/phase-2/views/degree-constant.json": "376c9b6995919cdb49cce2198700a0c45d3bdd876e606df4fb172e17100c0ce3",
@@ -454,7 +456,7 @@
     "experiments/manifest.schema.json": "3cd86346cc78a5117aa7e8eda2c57df782b6ab3fe86e19e2c6eb4e14fd5b743d",
     "experiments/phase2_examples.py": "7ff78f7457aee46ac84bd76b2dad5860d1f1b5c73cc3acfd4036fb454de6b570",
     "experiments/run_phase1.py": "2e2ec7acc9b47b27fec37f4819a5d508ef27be65d78cb39f7efcd5c9b2b1cc81",
-    "experiments/run_phase2.py": "e142577730e80338b3651bf9e3303ed1737d30b5a92d07fc00ba082c07c7ad7a",
+    "experiments/run_phase2.py": "403fd3d56d5d2e31779576b1726e6231cfa6416644ad3e182394ed7b46de9501",
     "formal/Phase2.lean": "e1b85523213e072345ec353000f9b8ec6a94e29ac03ea326dc95590830975f55",
     "formal/PowerSum.lean": "4c297434ec2a2e1942b494d311c2fe6e38be131fac0510223119abda636c0746",
     "formal/README.md": "eef85b3a31134aa477974591f54c7a39161326a53c996f074df1fc1f61a84a1b",
@@ -513,12 +515,13 @@
     "research/phase-1/transformations.md": "c1070c582dfe17f1eaa3bf377a220da7d12892dbd2e7f106957360e5a88aa797",
     "research/phase-1/verification-report.md": "4745a6b05ff553c402d9268bfeb9c4e268b68a8d223ca1ad99f9026ef55b4afa",
     "research/phase-2/README.md": "6395cd20884527bdef878434c1e9630af596f07c343ab353a1ab6b53d98d6af8",
-    "research/phase-2/audit-remediation.md": "8f0dd777a27e4bfe69cdc28653ca250a87ec65022765f47124fdd555fd5fbf06",
+    "research/phase-2/audit-remediation.md": "a052b056ddc63ab6e85e24a6a6222260b1331416731b906f902e312decf7fd6d",
     "research/phase-2/audit-response.md": "7f8c4bf84e7c80193599aab30db70eedf22f80d8a23c6aa821acb6097208b621",
     "research/phase-2/constant-sets.md": "d9d2cfddb59ceb13cf0ddade5385aab28899ebcd38ff375f44400e73bca62fe1",
     "research/phase-2/definition-migration.md": "d581c231783ab35ac12d9c4b374cd20281d389e6d9c521f00fad1006b26c1de6",
-    "research/phase-2/dependencies.md": "2af3be9d1cad2cd4a775188cabd90948c75ef3a96b88d33acd34edf319b1afdf",
-    "research/phase-2/executive-summary.md": "717b470c752b11e8b076911004a4ae8c02c33491ea8a9f9861734182707ca717",
+    "research/phase-2/dependencies.md": "09219ae13e97d7941757c913227756e5c9a33fb40441827c56ee02c1f5e0fe23",
+    "research/phase-2/dependency-remediation.md": "6ae65dacec14599e74959aa795ae5b30ae6b555aaf8857c73663b10c77da9607",
+    "research/phase-2/executive-summary.md": "4ae8ef6f57c72efffb745a2cfd78587be0e3dd0bc234f9daf8759cb763fe2e71",
     "research/phase-2/experimental-mathematics-plan.md": "8a78c0bcfb70748066de7c6919abf5b40281b94dd327664d7bb0621b49283ac5",
     "research/phase-2/formal-verification.md": "4ea7e6600b0a6ad6ad0ead6f67aafa90f567ebac63a2470c77be565a10a41fb0",
     "research/phase-2/guarantees-and-maps.md": "dcb69ee0a41af1e189cd7cf909d8329ba36d93de6cc3b493b9926c538d727179",
@@ -528,21 +531,21 @@
     "research/phase-2/propagation-rules.md": "4178506a12ca5cddc44faa01a94ce311794d247ae072d0283a1faa0d5fb31d6d",
     "research/phase-2/rederivation-study.md": "b5111d57b4257197032b29f1abe13bb3ef120d2565626136e332f345a4aee4a1",
     "research/phase-2/research-direction.md": "a250db81ddba9bacff6cf69448c0a1ee3a13ba08636c19de4bec3e860b3d74c9",
-    "research/phase-2/roadmap.md": "65ce182f43469ce4cbba806b51d1de698d7d3aa6f4d518b92a7d13a4f4c9871b",
+    "research/phase-2/roadmap.md": "ab671101613e586c7108a95ee0ce7ce8ed680bbd62b3152982b2eca98bebde96",
     "research/phase-2/solution-sets.md": "750c5ad32444903da17fc5333ab49a11973549c4c19ab8b88070171ae64267e5",
-    "research/phase-2/verification-report.md": "4b55e372100817d686282a1f85c8304c4b81a6e3d91893bb83ef757a75678cc6",
+    "research/phase-2/verification-report.md": "bf7dc811d9a66c1b6fb59734f12dbf2e30d27cde64e7260720f78500d4d19569",
     "research/references/README.md": "122870833f54903b646f3fd30665080b75ce8fcab7bea6f2323dddd6f4dcba4b",
     "research/references/claims.csv": "7e2a602c839f3daf031b09ee5b92629b0da7ba74ee8804b3adea714f59ea81cf",
-    "research/references/dependency-review.csv": "8347f72af9dca33b0040f8e3d1fb5e27c72387f168ce007b08c06ab499d46323",
+    "research/references/dependency-review.csv": "94b4d650efad1ac7cefce653261290c19129fd85e22be5c4d73693b99696f62c",
     "research/references/field-integration.csv": "3a5ea0d4d927bc799239c0d9a2f6c6eb32c4af41b1f6421be476a889d5872464",
-    "research/references/inference-rules.json": "ee70eedc5e8004c5ef0001c26f644974d3a83903e9d15508fea5dfb7bb41f65c",
+    "research/references/inference-rules.json": "266132d949e3ec9586771155a26081bd408e7b623cb7051ea191e8dfd0304654",
     "research/references/propositions.json": "8e375d588e70a26bf8b2777196de623d828dfb536368d1eb48fe41a178e1b74e",
     "research/references/references.csv": "7957b7edff76e5703f46a6073aae2b880e0eb3b70bbe59e8f3eb82f28563abc6",
     "research/theory/elementary-propositions.md": "c75ac0994db36be3feebe256e213e25901444fcac1e6114bb5b89b6c32cdf442",
     "research/theory/legacy-clarifications.md": "7c5fa28d935f9886637d2dc902a95ff4c6ff5c27437d0e80b7fb964531e74e10",
     "research/theory/phase1-propositions.md": "8ab08dfd9a03a7b6aea13e35cdfbe52b21dc352f8145ff653257115d357aa61b",
     "research/theory/phase2-propositions.md": "d661e7725b0056f184890574c1058e221a861852b66f63eb9ec27c8e3abe0c55",
-    "verification/README.md": "1498566b3a8a52542bc8fcb36d949c0a1a3331f41812e9155b717c69556be57c",
+    "verification/README.md": "cb4f599b79c5df43e911f321cc6b508aa16850614a319179fe7da785a035774c",
     "verification/audit-response-checks.json": "c10ba143bd5dcd689cf3806fe82a2c316072b1ab727f293b95e9413a8f3dcf7b",
     "verification/certificate_checker.py": "7fb56b4a352d7cd8e764d535973b70fc6a25f6d72638da58603a7c63882a51a7",
     "verification/check_definitions.py": "6cb87a8e53a43f17397db53e38b74e8643db8c1385dd96804608c19ffa8a9bda",
@@ -550,12 +553,12 @@
     "verification/check_formal2.py": "7ecf286db4dc925f3488a7e8d6172e1fb8dd95acad305e23db0d8544e554c3b2",
     "verification/check_foundations.py": "0554b76c1d73dbfcf63f927e9f1f910aaf65063c54523ec8514e70c5e9a13ac3",
     "verification/check_phase1_artifacts.py": "ec8b165f558c9186506300ea907accd05659bd95a44b53716f1fa4bcef8336d0",
-    "verification/check_phase2_artifacts.py": "b93256bc749111f3dada6ee4ff8e4166d8e57aa3a94d4a0b1350ec54c2f9c6dc",
+    "verification/check_phase2_artifacts.py": "d14033bcc77e92e8b9eaa72a791d3b31f1da24291106136e595ae763976abed8",
     "verification/check_repository.py": "254e77457563b13360635e97f0d200f941178fe24903bad322e7670cc4b1794e",
     "verification/check_smt.py": "d18e150f92d107c65044cda53d3578707458ebc812bf9c48f3615822348152f0",
     "verification/condition-certificate.schema.json": "3836468bb9ae4851c666b2018de794eadc8fa182401f15353d01620c3d5058ea",
     "verification/condition-v2.schema.json": "0a3370a8abc63e0800d406aaf586473a329df2774368bdc671346b1c78902fce",
-    "verification/dependencies.py": "7abdb52a25fbca29decd8c3ca20cbba17809ab3be711abe176655be1e424d2f9",
+    "verification/dependencies.py": "3044a940952cc81303528b06111ab42deacddc8db690f097d785e1d42aa388ed",
     "verification/independent_check.py": "1b11b24c2a908b4293d02c95f2c908fe07bc3739a9db2df1af2731357bc769be",
     "verification/inference_checker.py": "79fbaeb9fb830578c198b4dae52112c65585894f94e07dafc09713849eaac47d",
     "verification/latest-report.json": "5d67d969593749e4421e40d773b83de0bb778223d95ee8e3057a92c8c0c6bdd0",
@@ -563,13 +566,15 @@
     "verification/map-record-v2.schema.json": "72db17598c7d318e0c8c2bdc19bc06fc2ce581a624a63d2ceeda14abc3e2df9c",
     "verification/map_checker.py": "b0a8a7e02571b671cc28e4bfc454f91624202d0b14d6f65bc79d47604a076838",
     "verification/phase1-report.json": "e0f26b44eb295d76fd5a8191b08e780fac43e73aa1258e8bb913b21d6976302b",
+    "verification/reproduce_dependency_findings.py": "a57c7d6cbc77816b506e977f7589a1edc98f047cfed5743807d440e1c96364b3",
     "verification/reproduce_phase2_findings.py": "43af2a5eca74bc5d4c0b8df305fe3a17a41c690f6725f7de77a33c77ff4fab44",
     "verification/resource_estimates.py": "1302144305d103770ed66c7a0e12f9ddf5f27778dc49c969ca711effcd8b37ef",
     "verification/run_all.py": "7269b673d7d02ad8c5e4536d0e1cae69ddc754ce449cea1a72592458eb1ad248",
     "verification/run_phase1.py": "e99e5b11f94cfd13c678f9b343928f93e7a62b5b2304e76f534490eb4cdc0047",
-    "verification/run_phase2.py": "2453ae7672f210e4f9a0ce00b91426b67ca887bd4725487d9268a16f4ce6e885",
+    "verification/run_phase2.py": "0db4ede9abd8e6b24c292c2a334c91cb8bea8ba3d58cfc7706c50aa8eab6fded",
     "verification/subject-v2.schema.json": "8e2747e966d93d172818c393ea1ee5ee0ee7ab478aeb776f7c97179de1fdbff1",
     "verification/subject_contract.py": "21ba435237487efa190288571870ab9d7baed16a0e9e9614a8bb6772c637619a",
+    "verification/test_dependency_remediation.py": "2cb58d2b4e403e6dea3c849ebbc47775aa448d02600ac3483b9668fe65569920",
     "verification/test_phase1.py": "76dac67776c3cbed54ffa05d057f1e3b6125716cc3f3ff7cfe551e3735224364",
     "verification/test_phase2.py": "07dc76f87bd6c97b30c77881286fd57516e7c66f39526b60496958d6d68e4dc8",
     "verification/test_phase2_remediation.py": "4bdbd7f76d9dee2fd5a111055b87c13a431170bdf0a8517deef57d80be379504",
