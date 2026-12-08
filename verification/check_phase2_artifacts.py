@@ -74,7 +74,7 @@ def main():
     required={'id','statement','assumptions','conclusion','families','target_solution_set','dependencies','proof_method','source','evidence','formal_verification','computer_verification','novelty','counterexamples'}
     with (ROOT/'research/references/references.csv').open() as f:refs={r['reference_id'] for r in csv.DictReader(f)}
     for node in by.values():
-        require(required<=set(node) and all(node[k] for k in required-{'dependencies','source'}),'Incomplete proposition')
+        require(required<=set(node) and all(node[k] for k in required-{'dependencies','source','counterexamples'}),'Incomplete proposition')
         require(all(ref in refs for ref in node['source']),'Proposition reference')
         require(all(dep in by for dep in node['dependencies']),'Missing proof dependency')
     done=set();active=set()

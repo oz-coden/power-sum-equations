@@ -223,6 +223,9 @@ class Phase2Tests(unittest.TestCase):
         self.assertEqual(query(S(E(6,5,1),primitive=True))['display'],'5↑')
         self.assertEqual(query(S(E(6,5,1,0,'positive')))['unknown_reason'],'open_in_cited_literature')
         self.assertEqual(query(S(E(2,4,1,-17)))['display'],'○')
+        fifth=query(S(E(5,4,1,0,'positive')))
+        self.assertTrue(any('R004' in claim['reference_ids'] for claim in fifth['claims']))
+        self.assertTrue(map_check(fifth)['valid'])
 
     def test_finite_map_counts(self):
         checked=0

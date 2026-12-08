@@ -60,7 +60,7 @@ def query(subject,finite_cap=100_000):
     integer(finite_cap,'finite cap',0)
     if subject.equation.n>64 or subject.equation.k>8:raise ValueError('Map prototype reference cap n<=64, k<=8')
     e=subject.equation;n,p,q,c=e.n,e.p,e.q,e.c;f={k:getattr(subject,k) for k in FILTERS}
-    claims=[];witnesses={};necessary=[];failed=[]
+    claims=[];witnesses={};necessary=[];failed=[];witness_refs=set()
     def add(rule,g,refs=(),construction=None):
         claims.append({'proof_id':rule,'reference_ids':list(refs),'guarantee':g,'construction':construction})
     def exact(rule,solutions,refs=(),**structure):
@@ -165,9 +165,11 @@ def query(subject,finite_cap=100_000):
         for row in csv.DictReader(stream):
             if tuple(int(row[k]) for k in ('n','p','q','c'))!=(n,p,q,c):continue
             x,y=[tuple(map(int,json.loads(row[k]))) for k in ('x_json','y_json')]
-            if subject.contains(x,y):witnesses[subject.key(x,y)]=[list(map(str,x)),list(map(str,y))]
+            if subject.contains(x,y):
+                witnesses[subject.key(x,y)]=[list(map(str,x)),list(map(str,y))]
+                witness_refs.update(filter(None,row['reference_ids'].split(';')))
     if witnesses:
-        add('T218',guarantee(len(witnesses)),construction='Distinct exact witnesses under the requested quotient')
+        add('T218',guarantee(len(witnesses)),sorted(witness_refs),construction='Distinct exact witnesses under the requested quotient; curated provenance in datasets/known-solutions.csv')
         if n>=1 and c==0 and not subject.primitive and any(any(int(a) for side in w for a in side) for w in witnesses.values()):
             add('T206',guarantee(1,None,True),construction='Positive integer multiples of a nonzero witness')
     return _result(subject,claims,witnesses,necessary,failed)

@@ -1,5 +1,6 @@
 """Independent guards and arithmetic for the narrow initial guarantee catalogue."""
-import itertools,json,math
+import itertools,json,math,csv
+from pathlib import Path
 from .subject_contract import parse_subject,require,verify_witness,power,FILTERS,number
 
 
@@ -143,6 +144,16 @@ def check(record):
         elif rule=='T206':
             require(H is None and n>=1 and c==0 and not f['primitive'] and any(any((*x,*y)) for x,y in witnesses),'Scaling infinity scope');expected=g(1,None,True)
         elif rule=='T218':
+            expected_refs=set()
+            if H is None:
+                with (Path(__file__).resolve().parents[1]/'datasets/known-solutions.csv').open() as stream:
+                    for row in csv.DictReader(stream):
+                        if tuple(int(row[t]) for t in ('n','p','q','c'))!=(n,p,q,c):continue
+                        w=[json.loads(row[t]) for t in ['x_json','y_json']]
+                        try:x,y=verify_witness(s,w)
+                        except ValueError:continue
+                        if canonical(s,x,y) in witnesses:expected_refs.update(filter(None,row['reference_ids'].split(';')))
+            require(claim['reference_ids']==sorted(expected_refs),'Curated witness source mismatch')
             if H is None or v['upper'] is None:expected=g(len(witnesses))
             else:
                 sols=direct(s,H);require(sols==witnesses,'Finite map witness coverage');expected=g(len(sols),len(sols))

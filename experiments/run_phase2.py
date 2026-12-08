@@ -32,7 +32,7 @@ def main():
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     critical=[*sorted((ROOT/'powersum').glob('*.py')),*sorted((ROOT/'verification').glob('*v2*.py')),ROOT/'verification/subject_contract.py',ROOT/'verification/inference_checker.py',ROOT/'verification/map_checker.py',Path(__file__),ROOT/'experiments/phase2_examples.py',ROOT/'research/references/propositions.json']
     # Historical-data checking and raw JSON parsers are also trusted inputs.
-    critical.extend([ROOT/'powersum/model.py',ROOT/'verification/certificate_checker.py',*sorted((ROOT/'verification').glob('*v2.schema.json'))])
+    critical.extend([ROOT/'powersum/model.py',ROOT/'verification/certificate_checker.py',ROOT/'datasets/known-solutions.csv',ROOT/'research/references/references.csv',ROOT/'research/references/claims.csv',ROOT/'research/references/field-integration.csv',*sorted((ROOT/'verification').glob('*v2.schema.json'))])
     hashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(critical))}
     records=[]
     for index,s in enumerate(subjects(),1):
