@@ -1,0 +1,245 @@
+{
+  "expected_subject": {
+    "schema_version": "2",
+    "zero_power": "one",
+    "equation": {
+      "n": 2,
+      "p": 1,
+      "q": 2,
+      "c": "-15"
+    },
+    "domain": "nonnegative",
+    "height": null,
+    "quotient": "ordered",
+    "filters": {
+      "nonzero": false,
+      "primitive": false,
+      "nontrivial": false,
+      "cancellation_reduced": false,
+      "indecomposable": false
+    }
+  },
+  "certificate": {
+    "schema_version": "2",
+    "kind": "guarantee-derivation",
+    "nodes": [
+      {
+        "id": "high",
+        "rule": "witness",
+        "parents": [],
+        "subject": {
+          "schema_version": "2",
+          "zero_power": "one",
+          "equation": {
+            "n": 4,
+            "p": 1,
+            "q": 0,
+            "c": "16"
+          },
+          "domain": "nonnegative",
+          "height": null,
+          "quotient": "ordered",
+          "filters": {
+            "nonzero": false,
+            "primitive": false,
+            "nontrivial": false,
+            "cancellation_reduced": false,
+            "indecomposable": false
+          }
+        },
+        "parameters": {
+          "witness": [
+            [
+              "2"
+            ],
+            []
+          ]
+        },
+        "claim": {
+          "kind": "exists",
+          "witness": [
+            [
+              "2"
+            ],
+            []
+          ]
+        }
+      },
+      {
+        "id": "pad",
+        "rule": "pad_zero",
+        "parents": [
+          "high"
+        ],
+        "subject": {
+          "schema_version": "2",
+          "zero_power": "one",
+          "equation": {
+            "n": 4,
+            "p": 2,
+            "q": 0,
+            "c": "16"
+          },
+          "domain": "nonnegative",
+          "height": null,
+          "quotient": "ordered",
+          "filters": {
+            "nonzero": false,
+            "primitive": false,
+            "nontrivial": false,
+            "cancellation_reduced": false,
+            "indecomposable": false
+          }
+        },
+        "parameters": {
+          "a": 1,
+          "b": 0
+        },
+        "claim": {
+          "kind": "exists",
+          "witness": [
+            [
+              "2",
+              "0"
+            ],
+            []
+          ]
+        }
+      },
+      {
+        "id": "lower",
+        "rule": "lower_degree",
+        "parents": [
+          "pad"
+        ],
+        "subject": {
+          "schema_version": "2",
+          "zero_power": "one",
+          "equation": {
+            "n": 2,
+            "p": 2,
+            "q": 0,
+            "c": "16"
+          },
+          "domain": "nonnegative",
+          "height": null,
+          "quotient": "ordered",
+          "filters": {
+            "nonzero": false,
+            "primitive": false,
+            "nontrivial": false,
+            "cancellation_reduced": false,
+            "indecomposable": false
+          }
+        },
+        "parameters": {
+          "d": 2
+        },
+        "claim": {
+          "kind": "exists",
+          "witness": [
+            [
+              "4",
+              "0"
+            ],
+            []
+          ]
+        }
+      },
+      {
+        "id": "exchange",
+        "rule": "exchange",
+        "parents": [
+          "lower"
+        ],
+        "subject": {
+          "schema_version": "2",
+          "zero_power": "one",
+          "equation": {
+            "n": 2,
+            "p": 0,
+            "q": 2,
+            "c": "-16"
+          },
+          "domain": "nonnegative",
+          "height": null,
+          "quotient": "ordered",
+          "filters": {
+            "nonzero": false,
+            "primitive": false,
+            "nontrivial": false,
+            "cancellation_reduced": false,
+            "indecomposable": false
+          }
+        },
+        "parameters": {},
+        "claim": {
+          "kind": "exists",
+          "witness": [
+            [],
+            [
+              "4",
+              "0"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "target",
+        "rule": "single",
+        "parents": [
+          "exchange"
+        ],
+        "subject": {
+          "schema_version": "2",
+          "zero_power": "one",
+          "equation": {
+            "n": 2,
+            "p": 1,
+            "q": 2,
+            "c": "-15"
+          },
+          "domain": "nonnegative",
+          "height": null,
+          "quotient": "ordered",
+          "filters": {
+            "nonzero": false,
+            "primitive": false,
+            "nontrivial": false,
+            "cancellation_reduced": false,
+            "indecomposable": false
+          }
+        },
+        "parameters": {
+          "base": "1",
+          "sign": 1
+        },
+        "claim": {
+          "kind": "exists",
+          "witness": [
+            [
+              "1"
+            ],
+            [
+              "4",
+              "0"
+            ]
+          ]
+        }
+      }
+    ],
+    "root": "target",
+    "generation": {
+      "method": "bounded explicit rule plan",
+      "implementation": "powersum/inference.py"
+    }
+  },
+  "verification": {
+    "valid": true,
+    "guarantee": "exists",
+    "nodes_checked": 5,
+    "provenance_authenticated": false,
+    "formal_verification": false,
+    "finite_search_coverage_established": false
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "2",
+  "executed_at_utc": "2026-12-08T03:24:58.368506+00:00",
+  "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026",
+  "source_sha256": {
+    "datasets/known-solutions.csv": "3c78ee01bb0e2c8d46b7aca7e46b0c9864037e8e8e2b730f7c238473b5ba8f50",
+    "experiments/phase2_examples.py": "7ff78f7457aee46ac84bd76b2dad5860d1f1b5c73cc3acfd4036fb454de6b570",
+    "experiments/run_phase2.py": "90bd6a8fe11a31f43333a9aefc6841d3fb01839d75add8d91abecff82cf064d5",
+    "powersum/__init__.py": "c0899eb63527bc7dc46c169956e1364520cfdc34ab029bf8cc98f2a2bf8ccc15",
+    "powersum/__main__.py": "60bd62868b6b73236ab5920b3f1888d8ae0dfa338fb8dc86e48cddfcc284c39c",
+    "powersum/counting.py": "be243a74b41dbf6f7b53d718af382883c3f4388a5e761cf0e046db2eb71fe99f",
+    "powersum/inference.py": "2ebeb22b2514e66ab920b18d2b55cd1f519d98b513759fa3ed32a3e39ff50a34",
+    "powersum/local_v2.py": "38eb0ba5a1befb6e3db17111ac645ff71c5a1545f812070367162f5e2a16fab1",
+    "powersum/map_cli.py": "a6425c090f7416a3db4db459046868b49dc0fd3c71f9201d75672f8a100b6da8",
+    "powersum/map_views.py": "e8df3a685153fde68d5049bc510fdcb5fedddf8e124d790dd8ecf6d154cc98fd",
+    "powersum/maps.py": "273cff44e2aad795865b29e1e2291125bb091bb9022b6f5d77dd8b6161e599d5",
+    "powersum/model.py": "ce480b5a792eaedc2d6696451ca5934bf722ba53b6508f7a805ee7aa804fe2e6",
+    "powersum/modular.py": "c3294ffd05f2b1f7deb9a773c2d5e4da58e78a1a9136c4f4af9b7b31941c7b10",
+    "powersum/v2.py": "240770b4876f383a0c71ad9cf85e28a213de55ee8a1fc5ef2c49a8790f73ebff",
+    "research/references/claims.csv": "c62318105b539f2dfd2d2e3437900b81cf4aeee41603f1bfdedd4b3ac9bf9f55",
+    "research/references/field-integration.csv": "3a5ea0d4d927bc799239c0d9a2f6c6eb32c4af41b1f6421be476a889d5872464",
+    "research/references/propositions.json": "3a8ea4079c80d8538592018b640de591f4eb1cd3ed51382a940f3ada233d2b4c",
+    "research/references/references.csv": "7957b7edff76e5703f46a6073aae2b880e0eb3b70bbe59e8f3eb82f28563abc6",
+    "verification/certificate_checker.py": "7fb56b4a352d7cd8e764d535973b70fc6a25f6d72638da58603a7c63882a51a7",
+    "verification/condition-v2.schema.json": "0a3370a8abc63e0800d406aaf586473a329df2774368bdc671346b1c78902fce",
+    "verification/inference_checker.py": "79fbaeb9fb830578c198b4dae52112c65585894f94e07dafc09713849eaac47d",
+    "verification/local_v2_checker.py": "8e222e40c20f2ce02dc72f242b9a6409a281500e2c08f6a43f5cc76a02ab894f",
+    "verification/map-record-v2.schema.json": "69fdeae488c8fcbf2c780c10b8270f28b571c0019da37bcf239c63596ebf5ec3",
+    "verification/map_checker.py": "a0263e63be4482dc6497627fb3e74d7571e1e645f3072780a2ff2ae33c6bb5c1",
+    "verification/subject-v2.schema.json": "8e2747e966d93d172818c393ea1ee5ee0ee7ab478aeb776f7c97179de1fdbff1",
+    "verification/subject_contract.py": "21ba435237487efa190288571870ab9d7baed16a0e9e9614a8bb6772c637619a"
+  },
+  "python": "3.12.16",
+  "map_cells": 46,
+  "views": 7,
+  "inference_certificates": 19,
+  "local_certificates": 4,
+  "dependency_nodes": 137,
+  "invalidation_example": {
+    "disabled": "C001",
+    "affected": [
+      "C001",
+      "C059",
+      "C085",
+      "T109",
+      "T214"
+    ]
+  },
+  "random_seed": null,
+  "cloud_resources_used": false,
+  "measured_cloud_cost": "0",
+  "scope": "initial theorem catalogue and small reference examples; no exhaustive parameter coverage or large unknown-region search"
+}

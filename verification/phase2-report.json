@@ -1,0 +1,467 @@
+{
+  "status": "PASS",
+  "scope": "author-side validation for independent Phase2 audit; not independent audit or unknown-region search",
+  "executed_at_utc": "2026-12-08T03:25:34.180427+00:00",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "phase1_audited_sha": "261f1f2df0d2824c0804e128b967fc75ef045360",
+  "phase1_merge": "06bc12be7d831407ac596cb29105a5da8bacf02a",
+  "implementation_commit": "edc489decb07257a9499f541c9fe952f1a2ad026",
+  "protected_snapshot_files": 55,
+  "old_ledger_rows_preserved": true,
+  "legacy_command_groups": 10,
+  "additional_command_groups": 3,
+  "checks": [
+    {
+      "command": [
+        "verification/run_phase1.py",
+        "--cff-schema"
+      ],
+      "wall_seconds": 3.642042,
+      "result": {
+        "status": "PASS",
+        "checks": 10,
+        "phase0_unchanged_files": 19,
+        "hashed_inputs": 179
+      }
+    },
+    {
+      "command": [
+        "-m",
+        "unittest",
+        "verification.test_phase2",
+        "-v"
+      ],
+      "wall_seconds": 1.562425,
+      "result": {
+        "status": "PASS",
+        "unittest_output": "test_finite_map_counts (verification.test_phase2.Phase2Tests.test_finite_map_counts) ... ok\ntest_global_map_guards_and_bounds (verification.test_phase2.Phase2Tests.test_global_map_guards_and_bounds) ... ok\ntest_inference_examples_and_bounded_propagation (verification.test_phase2.Phase2Tests.test_inference_examples_and_bounded_propagation) ... ok\ntest_inference_rejects_invalid_derivations (verification.test_phase2.Phase2Tests.test_inference_rejects_invalid_derivations) ... ok\ntest_linear_and_constant_sets (verification.test_phase2.Phase2Tests.test_linear_and_constant_sets) ... ok\ntest_local_v2_direct_and_independent (verification.test_phase2.Phase2Tests.test_local_v2_direct_and_independent) ... ok\ntest_local_v2_malformed (verification.test_phase2.Phase2Tests.test_local_v2_malformed) ... ok\ntest_low_request_validation_and_cli (verification.test_phase2.Phase2Tests.test_low_request_validation_and_cli) ... ok\ntest_maps_contradictions_views_and_tampering (verification.test_phase2.Phase2Tests.test_maps_contradictions_views_and_tampering) ... ok\ntest_proposition_dependencies (verification.test_phase2.Phase2Tests.test_proposition_dependencies) ... ok\ntest_subject_strict_types (verification.test_phase2.Phase2Tests.test_subject_strict_types) ... ok\ntest_support_and_gcd_counts (verification.test_phase2.Phase2Tests.test_support_and_gcd_counts) ... ok\ntest_transformations (verification.test_phase2.Phase2Tests.test_transformations) ... ok\ntest_v2_boxes_and_zero_convention (verification.test_phase2.Phase2Tests.test_v2_boxes_and_zero_convention) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 1.502s\n\nOK"
+      }
+    },
+    {
+      "command": [
+        "-m",
+        "verification.check_phase2_artifacts"
+      ],
+      "wall_seconds": 0.326007,
+      "result": {
+        "status": "PASS",
+        "map_cells": 46,
+        "map_claims": 86,
+        "views": 7,
+        "view_member_records": 189,
+        "inference_certificates": 19,
+        "local_certificates": 4,
+        "dependency_nodes": 137,
+        "integrated_references": 50,
+        "schemas": 3,
+        "source_hashes": 26
+      }
+    },
+    {
+      "command": [
+        "verification/check_formal2.py"
+      ],
+      "wall_seconds": 0.325896,
+      "result": {
+        "status": "PASS",
+        "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+        "theorems": 7,
+        "axiom_reports": [
+          "'PowerSumV2.zero_power' does not depend on any axioms",
+          "'PowerSumV2.degree_zero_sum' depends on axioms: [propext, Quot.sound]",
+          "'PowerSumV2.append_sum' depends on axioms: [propext]",
+          "'PowerSumV2.zero_extension' depends on axioms: [propext]",
+          "'PowerSumV2.degree_map' depends on axioms: [propext]",
+          "'PowerSumV2.scaling_power' depends on axioms: [propext]",
+          "'PowerSumV2.square_difference_mod4' does not depend on any axioms"
+        ],
+        "scope": "component statements only; not a verified Python implementation or full cardinality/map proof"
+      }
+    }
+  ],
+  "legacy_results": [
+    {
+      "command": [
+        "verification/verify.py"
+      ],
+      "wall_seconds": 0.034702,
+      "result": {
+        "status": "PASS",
+        "solutions": 27
+      }
+    },
+    {
+      "command": [
+        "verification/independent_check.py"
+      ],
+      "wall_seconds": 0.027724,
+      "result": {
+        "status": "PASS",
+        "solutions": 27,
+        "method": "repeated multiplication"
+      }
+    },
+    {
+      "command": [
+        "verification/check_foundations.py"
+      ],
+      "wall_seconds": 0.534323,
+      "result": {
+        "status": "PASS",
+        "residue_differential_cases": 840,
+        "sixth_unit_patterns": 192,
+        "intersection_patterns": 125,
+        "bounded_sieve_equations": 72,
+        "boundary_cases": 176,
+        "negative_validator_cases": 10,
+        "pythagorean_family_instances": 50
+      }
+    },
+    {
+      "command": [
+        "verification/check_definitions.py"
+      ],
+      "wall_seconds": 0.995674,
+      "result": {
+        "status": "PASS",
+        "explicit_boundary_cases": 16,
+        "subset_differential_cases": 49756,
+        "guarded_implication_cases": 48972,
+        "height_order_problems": 18,
+        "dataset_records_retained": 27
+      }
+    },
+    {
+      "command": [
+        "verification/check_repository.py"
+      ],
+      "wall_seconds": 0.03979,
+      "result": {
+        "status": "PASS",
+        "references": 50,
+        "claims": 94,
+        "solutions": 27,
+        "markdown_files": 84,
+        "local_links": 165,
+        "scope": "ledger and local links; schema JSON parse, not full JSON Schema validation"
+      }
+    },
+    {
+      "command": [
+        "verification/resource_estimates.py"
+      ],
+      "wall_seconds": 0.017681,
+      "result": {
+        "region": "us-central1",
+        "currency": "USD",
+        "rate_status": "official indexed reference; reprice before execution",
+        "hours_per_month_assumed": 730,
+        "vm_24h": {
+          "e2-standard-4": "3.21654816",
+          "e2-highmem-4": "4.33918368",
+          "n2-standard-4": "4.661664",
+          "c3-standard-4": "4.838592"
+        },
+        "stages": {
+          "C0": "0.52986684",
+          "C1": "0.53609136",
+          "C2": "12.86619264",
+          "example_disks": "0.9336986301369863013698630137",
+          "subtotal_excluding_network_tax_other_services": "14.86584947013698630136986302"
+        },
+        "unordered_triple_memory_assuming_32_bytes": [
+          {
+            "B": "1000",
+            "records": "167167000",
+            "bytes": "5349344000"
+          },
+          {
+            "B": "10000",
+            "records": "166716670000",
+            "bytes": "5334933440000"
+          }
+        ],
+        "sixth_power_bits": [
+          {
+            "B": "1000",
+            "term_bits": 60,
+            "six_terms_bits": 63
+          },
+          {
+            "B": "250000",
+            "term_bits": 108,
+            "six_terms_bits": 111
+          },
+          {
+            "B": "1000000",
+            "term_bits": 120,
+            "six_terms_bits": 123
+          },
+          {
+            "B": "32673727",
+            "term_bits": 150,
+            "six_terms_bits": 153
+          }
+        ]
+      }
+    },
+    {
+      "command": [
+        "-m",
+        "unittest",
+        "verification.test_phase1",
+        "-v"
+      ],
+      "wall_seconds": 0.280901,
+      "result": {
+        "status": "PASS",
+        "unittest_output": "test_all_legacy_records (verification.test_phase1.Phase1Tests.test_all_legacy_records) ... ok\ntest_certificate_against_direct_residues (verification.test_phase1.Phase1Tests.test_certificate_against_direct_residues) ... ok\ntest_closed_boundary_counts (verification.test_phase1.Phase1Tests.test_closed_boundary_counts) ... ok\ntest_congruence_composition_and_crt (verification.test_phase1.Phase1Tests.test_congruence_composition_and_crt) ... ok\ntest_corrupt_certificates_rejected (verification.test_phase1.Phase1Tests.test_corrupt_certificates_rejected) ... ok\ntest_counts_against_recursive_oracle (verification.test_phase1.Phase1Tests.test_counts_against_recursive_oracle) ... ok\ntest_gcd_count_decomposition (verification.test_phase1.Phase1Tests.test_gcd_count_decomposition) ... ok\ntest_nonuniform_and_huge_bounds (verification.test_phase1.Phase1Tests.test_nonuniform_and_huge_bounds) ... ok\ntest_parameter_validation (verification.test_phase1.Phase1Tests.test_parameter_validation) ... ok\ntest_sixth_lower_bound_and_generalization (verification.test_phase1.Phase1Tests.test_sixth_lower_bound_and_generalization) ... ok\ntest_strict_json_parser (verification.test_phase1.Phase1Tests.test_strict_json_parser) ... ok\ntest_supplementary_domains (verification.test_phase1.Phase1Tests.test_supplementary_domains) ... ok\ntest_transformations_and_orbit_conventions (verification.test_phase1.Phase1Tests.test_transformations_and_orbit_conventions) ... ok\ntest_valuation_minimum (verification.test_phase1.Phase1Tests.test_valuation_minimum) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.237s\n\nOK"
+      }
+    },
+    {
+      "command": [
+        "verification/check_phase1_artifacts.py",
+        "--cff-schema",
+        "PINNED_OFFICIAL_CFF_1.2.0_SCHEMA"
+      ],
+      "wall_seconds": 0.494609,
+      "result": {
+        "status": "PASS",
+        "certificates": 6,
+        "complete_box_oracles": 48,
+        "ordered_candidates": 289448,
+        "cff": "official CFF 1.2.0 schema PASS",
+        "experiment_source_hashes": 7
+      }
+    },
+    {
+      "command": [
+        "verification/check_formal.py"
+      ],
+      "wall_seconds": 1.016141,
+      "result": {
+        "status": "PASS",
+        "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+        "theorems": 9,
+        "axiom_reports": [
+          "'PowerSum.sum_mod' depends on axioms: [propext]",
+          "'PowerSum.pow_mod' depends on axioms: [propext]",
+          "'PowerSum.excluded_target' does not depend on any axioms",
+          "'PowerSum.unit_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'PowerSum.divisible_power' depends on axioms: [propext]",
+          "'PowerSum.sixth_mod7' does not depend on any axioms",
+          "'PowerSum.sixth_mod8' does not depend on any axioms",
+          "'PowerSum.sixth_mod9' does not depend on any axioms",
+          "'PowerSum.three_cubes_mod9' does not depend on any axioms"
+        ],
+        "scope": "component lemmas only; no formal proof of Python implementation"
+      }
+    },
+    {
+      "command": [
+        "verification/check_smt.py"
+      ],
+      "wall_seconds": 0.083109,
+      "result": {
+        "status": "PASS",
+        "z3_version": "4.15.4",
+        "results": [
+          {
+            "modulus": 7,
+            "negation": "unsat"
+          },
+          {
+            "modulus": 8,
+            "negation": "unsat"
+          },
+          {
+            "modulus": 9,
+            "negation": "unsat"
+          }
+        ],
+        "scope": "integer unit-count model; solver result, no independent proof replay"
+      }
+    }
+  ],
+  "input_sha256": {
+    ".github/workflows/verify.yml": "b1535d41af8862d2a97222773627540a3ecf95ed749940a6db1c6eb2d23fc8cb",
+    "CITATION.cff": "cf7bc91134db02da5d3bd8301d972448c85715fd4a8589699a4391ff49b79099",
+    "LICENSE.md": "3f71a9efe3722836d50fdcf213140762d7548cb5ce08f953f4a7bdef80fb220f",
+    "LICENSES/CC-BY-4.0.md": "6c54f3fe14cec221735be2e7d7281c36af5fb1205ff5946270290b39a88a1529",
+    "LICENSES/MIT.txt": "87f7191a2a1de601e26859dbb65a58dfea222864701a767cbb193151da5626ae",
+    "README.md": "870d84708b6bde1f856b483b615157de7ab2b67ffc527c7cdf7696efa97d3605",
+    "datasets/README.md": "a6eb8ab8f0b93551c2fbef2b78729fc986bf66404125185d39e15b7cd5dc1c3e",
+    "datasets/known-solutions.csv": "3c78ee01bb0e2c8d46b7aca7e46b0c9864037e8e8e2b730f7c238473b5ba8f50",
+    "datasets/phase-1/README.md": "c13e695e15095bc50825acfeac7978bc36d680b39ff86af42d710b3369ba62fa",
+    "datasets/phase-1/certificates/sixth-mod504.json": "921c282b77bd0979c85fbd76cdebb3dc8a992ecbf8166019c93eb47524dda874",
+    "datasets/phase-1/certificates/sixth-mod7.json": "34d0debf1cc99578b915aafe3ec382de868e1a05c9896b17400fd838c10441bf",
+    "datasets/phase-1/certificates/sixth-mod8.json": "58e5ce409f54f9a4eec8a6b845bd3a0c0c332c70d2bcb64e7a730e54b12a15f1",
+    "datasets/phase-1/certificates/sixth-mod9.json": "12ab5ad91c001369aa153af7fa31213d4522d727a5e2dff0b3c6cd8a2af92597",
+    "datasets/phase-1/certificates/sixth-structure.json": "08f851619786d3d0b32a52f63e8a9886ceaeb4d78c6cdc33cae3456c82c4a198",
+    "datasets/phase-1/certificates/three-cubes-mod9.json": "a8f57b3f9294e25b1fd06fcd49dd9f5dab5ade311b0d887760ba963337b5a797",
+    "datasets/phase-1/comparison.csv": "6fab9b6b494cb7878d303518b2e51522ea1459ea7e9366150e26eb681fa57767",
+    "datasets/phase-1/comparison.json": "a006e2df84442f40b33d753badc946f514de0ae86135ffa116c845330e4f6841",
+    "datasets/phase-2/README.md": "49a6934317582fedc16a3ba25c8500cc1f749ab60a6c8f9f137be37a95c6a060",
+    "datasets/phase-2/certificates/cancellation.json": "859c6fed8f54027a70363314be18a6fc4252beded0a474922b77770aa628d79b",
+    "datasets/phase-2/certificates/common-addition.json": "8a782db2b860502328022bc5da6b82be71c0c40411970af972a5d37993e63ae4",
+    "datasets/phase-2/certificates/common-infinity.json": "7c2578e2d88bb591850418838ac6135f3202b26af6662fbf49100925eb2776fb",
+    "datasets/phase-2/certificates/composition.json": "6172775b60863b2030d5e106130154b5dcdfc9735512c3fda25f52cb2ed64c64",
+    "datasets/phase-2/certificates/degree-lowering.json": "1e8730311b9d27d3b8076b3a440b60c62a4d566863be235360a2cdc605b93472",
+    "datasets/phase-2/certificates/degree-zero-single.json": "4866667141281cf200cd7161c2b42da87ec8c88b75e5040724e18b56d9050941",
+    "datasets/phase-2/certificates/empty-degree-contrapositive.json": "3513275050bbd23f08ec1fa6ac5eb3129b82b49ecdce9d6c9462c13ea00027e8",
+    "datasets/phase-2/certificates/empty-exchange.json": "096ab7fc7dd061987efdf93b5d7ab0efc1cb4b341a9d22e32b8d9e8615a8bbb3",
+    "datasets/phase-2/certificates/empty-padding-contrapositive.json": "6ac179e62eba4211f94445e0739618e54011b868acb1fb963a7cd45198a0eea2",
+    "datasets/phase-2/certificates/exchange.json": "2c7ac358f58d2c49bc53a9bec3b155e4c6bf589520507975e3dc2ea0b7e20d98",
+    "datasets/phase-2/certificates/finite-local-obstruction.json": "b24bc8b17c314337bad3248557d82b32d4a269b44afe1db016bb4b491693769f",
+    "datasets/phase-2/certificates/local-obstruction.json": "28e15d6e10951b0385af970098e0274427576ad90d96b82abd1d6cad26ecdd2c",
+    "datasets/phase-2/certificates/multi-rule-chain.json": "239c3061c624321f50de1babc2dded35d8e7ad183cdec9d30262aca2f52ef76b",
+    "datasets/phase-2/certificates/scaling-infinity.json": "4760e687b572a0613fe9d653c3f6469ee9d8199261d82e26a95481e12c5d76d3",
+    "datasets/phase-2/certificates/scaling.json": "391ac5a8354e497fc41fff8138e5c82ba8a5fa29fad543a50f9a9bc57832669a",
+    "datasets/phase-2/certificates/single-addition.json": "174f223d2746ef2371bf969dd1618ada47a7709fa54a24a1b6a0b1ef4645b2f1",
+    "datasets/phase-2/certificates/witness.json": "e7c0ddf3ad2afe42ca53558d9c6fd0769a7f6d7544d3f14e9bae5e87b49e91bc",
+    "datasets/phase-2/certificates/zero-padding.json": "a70da88664241e48a6a3ea15762b2b7bb36ac4eeb0dfe0ec6e2f09685ad608b6",
+    "datasets/phase-2/certificates/zero-removal.json": "ed18532754b7029c0cdbe0932f0a83095cd69e4c0525fbc9121aa86bcd5faec7",
+    "datasets/phase-2/local/degree-zero-nonzero.json": "ced43a42fd4a67fb2c84831a0a58edf7e71b9557345b3b5cc0776450d4005a1d",
+    "datasets/phase-2/local/empty-primitive.json": "bf87f2b97dce38942d1e692c55bd683bb73360e93da53d35254484dfd3c099e2",
+    "datasets/phase-2/local/sixth-primitive-bounded.json": "a2d34813dbae346df747d65446716d40823e8ceb9cfaa4c5a5b075ea3522b5fb",
+    "datasets/phase-2/local/three-cubes-obstruction.json": "b293cbaffd548034c996f297a288a37da3627cebe2279ab36c618a6259cf0a2b",
+    "datasets/phase-2/map.json": "eafe40d85b1dccf72b0d649c3d7068ed421144af556c628b0b41e305afd53ee9",
+    "datasets/phase-2/metadata.json": "8f18fbc6cd1b48afdd6e76d2798e6a35b9f1921de7377147318e6b0df88529e8",
+    "datasets/phase-2/views/all-sign-splits.json": "e616ad651d325e54ae11d2995dd6371ada2ee404a10110ba2f1041b2d39cdcca",
+    "datasets/phase-2/views/all-sign-splits.md": "a9e063be6694cd3d6de62f42cd27e24038ea360740fb585e934c275bb8612cf0",
+    "datasets/phase-2/views/degree-constant.json": "1624668ffbd8c44f2d766428644e0607df9515ffb3202c62895889f8e25952ae",
+    "datasets/phase-2/views/degree-constant.md": "d7dede4c54ff8feb60c07b81b25c8fd1fdb0187a25c83298fb86d4c878eba98c",
+    "datasets/phase-2/views/degree-positive.json": "691d6a168bfb636cf38f4afed9aa9abaaf66d859053877a1c90354eded4fe93c",
+    "datasets/phase-2/views/degree-positive.md": "46fd7bafa07d0afae06a6290715667f35076025af7a3cc2ba96b129cd13141c2",
+    "datasets/phase-2/views/degree-variables.json": "ed14855a0230ce82f381c5f1b4cd14b25c85e7441c2f30f3fc27ebc454b48e15",
+    "datasets/phase-2/views/degree-variables.md": "b1362def27deca178176ef3cc571fae28b9af0f6e20bce68fb633f9c4fca46ab",
+    "datasets/phase-2/views/exists-sign-split.json": "0bf375344667f289d4fac81e7e6a4c4befd2aa5f1d81dcf9577b8a83bbf8cbd9",
+    "datasets/phase-2/views/exists-sign-split.md": "5fafddd28706459b3f249ebcc85549f4928b5f44a887a22590835d3089647575",
+    "datasets/phase-2/views/positive-negative.json": "214698111525acdb99d04e8cba9f2442b3ef6897ff6c7408acb11f2374bdad1f",
+    "datasets/phase-2/views/positive-negative.md": "e9d3cc49bf87583f20906dd17e826421f87576db26bfe8336270f425d9e91311",
+    "datasets/phase-2/views/variables-constant.json": "62f48982a6859af933248b7926c601bb14a874f4a6854651bd23c0f43171914b",
+    "datasets/phase-2/views/variables-constant.md": "3acab759b0f03d6bfcec99a9b39d1125d1569ffdd1036b2e66f1fb94312995cc",
+    "docs/licensing.md": "fbca95547d998e2d7ffbcae7a7cfbdc199d1ddc0a7a19b0eb501900d0dfd5f10",
+    "docs/notation.md": "b0d288fd11a94e83c37a7ca8e0eac4ed7318391c07dd97f59ffd2eeeb6756e7a",
+    "docs/repository-guide.md": "6b81989f80ff2666f6f95339e79699b1436011073953725c16f0d9e2e74fa300",
+    "docs/reproducibility-policy.md": "c9395d74a8e3c8c8e44d4f6f4755c2bfba49f728db0d30da5961e4f98fbb0925",
+    "docs/research-policy.md": "deebf068c7a39c9dd5d9dac50677d809d242c2cb6dea719868063a05d02c4616",
+    "experiments/README.md": "6823b8e1a54a3de7042692dd89964602d4bcf1d80d8a530151f1970ba820bc38",
+    "experiments/manifest.schema.json": "3cd86346cc78a5117aa7e8eda2c57df782b6ab3fe86e19e2c6eb4e14fd5b743d",
+    "experiments/phase2_examples.py": "7ff78f7457aee46ac84bd76b2dad5860d1f1b5c73cc3acfd4036fb454de6b570",
+    "experiments/run_phase1.py": "2e2ec7acc9b47b27fec37f4819a5d508ef27be65d78cb39f7efcd5c9b2b1cc81",
+    "experiments/run_phase2.py": "90bd6a8fe11a31f43333a9aefc6841d3fb01839d75add8d91abecff82cf064d5",
+    "formal/Phase2.lean": "9d72c4227977b9ffd3d082402da62812a73837ca98eb317d18059f99c7f8046b",
+    "formal/PowerSum.lean": "4c297434ec2a2e1942b494d311c2fe6e38be131fac0510223119abda636c0746",
+    "formal/README.md": "eef85b3a31134aa477974591f54c7a39161326a53c996f074df1fc1f61a84a1b",
+    "powersum/__init__.py": "c0899eb63527bc7dc46c169956e1364520cfdc34ab029bf8cc98f2a2bf8ccc15",
+    "powersum/__main__.py": "60bd62868b6b73236ab5920b3f1888d8ae0dfa338fb8dc86e48cddfcc284c39c",
+    "powersum/counting.py": "be243a74b41dbf6f7b53d718af382883c3f4388a5e761cf0e046db2eb71fe99f",
+    "powersum/inference.py": "2ebeb22b2514e66ab920b18d2b55cd1f519d98b513759fa3ed32a3e39ff50a34",
+    "powersum/local_v2.py": "38eb0ba5a1befb6e3db17111ac645ff71c5a1545f812070367162f5e2a16fab1",
+    "powersum/map_cli.py": "a6425c090f7416a3db4db459046868b49dc0fd3c71f9201d75672f8a100b6da8",
+    "powersum/map_views.py": "e8df3a685153fde68d5049bc510fdcb5fedddf8e124d790dd8ecf6d154cc98fd",
+    "powersum/maps.py": "273cff44e2aad795865b29e1e2291125bb091bb9022b6f5d77dd8b6161e599d5",
+    "powersum/model.py": "ce480b5a792eaedc2d6696451ca5934bf722ba53b6508f7a805ee7aa804fe2e6",
+    "powersum/modular.py": "c3294ffd05f2b1f7deb9a773c2d5e4da58e78a1a9136c4f4af9b7b31941c7b10",
+    "powersum/v2.py": "240770b4876f383a0c71ad9cf85e28a213de55ee8a1fc5ef2c49a8790f73ebff",
+    "requirements-validation.txt": "63325cde7228cc58baf28e05ed4f7d02a4aac19a4ebee388f9fbde367423f614",
+    "research/README.md": "49ef0734e3a1fe32515a9354ac605f1c9aa915582260c5c41a943a8d815df62a",
+    "research/log/phase-0-source-search.md": "39b60e15d6fd6813c9eec2f72071f520fdc2a6f0a0a51f1f83ee493e2ee86e5d",
+    "research/phase-0/README.md": "2e36bf6abe2041fd6bc09ccdfdc719b77e75bbf52b293a9a7af5f198370c3b7a",
+    "research/phase-0/acceptance.md": "61bcedfa783f5f0fde41a356a4c2cdd23c8c902e71745867dbc8a362e73f7140",
+    "research/phase-0/audit-response.md": "3aec3fa4236e5fe9a184eba1aa30e0da47a3272bbed190c01129c48cfecc79ef",
+    "research/phase-0/computational-resource-plan.md": "8c8798099dfb7a2737d2a25da014840481fd590aff310c272b3b8f7024843449",
+    "research/phase-0/executive-summary.md": "67a398e1c3527955887ebede6c81e2068c02aae991391f753f3fc465c754920a",
+    "research/phase-0/existing-projects.md": "4e4f8a8785d312db6f360284ca57a955f65b531fde2855071ea3b725ba5df8b7",
+    "research/phase-0/formal-definitions.md": "2c1b78ef60814fd065763e477e9809d79663b8ea5727b9778709a02972858dd4",
+    "research/phase-0/known-results.md": "06e99811504faffbe3e50db0c5c66f3fd1aba7fb9f04df9829168109eadad7e0",
+    "research/phase-0/limitations.md": "a5750c2fd06fc7a7c8ef76a9118db39ac05ae2691ae924decc178e94420295ee",
+    "research/phase-0/mathematical-background.md": "4a5f1df969b62e9fab5c9822abf7984abdee67a69c36aee5f0cd55596aef5ce6",
+    "research/phase-0/modular-conditions.md": "20429a5d79a6c6acf2019141f479edd1f1d935feedb03879936cc8d35aec3f2a",
+    "research/phase-0/open-problems.md": "b158e5b9d021fd4c169798a09d20bba143a082afccee2c142690ce67fdb95519",
+    "research/phase-0/requirements-matrix.md": "ec7b3ca059b0a8c46dcd047fd5ac8147d2a3ed581ab310d451f2d00658496890",
+    "research/phase-0/research-gap-analysis.md": "9b768815cfeeec6d4cff9969b1de078992680fc5f00a392b1a540f36369a7d0b",
+    "research/phase-0/research-questions.md": "36160ac5d920abcb4cdf9281acf16eebb3173f25d2a4accc34053fad7d063840",
+    "research/phase-0/roadmap.md": "9cc17bf05276083eeb2ba17c7baa9aa4dd123fe1b74a7aa423bd51028be2efc6",
+    "research/phase-0/search-algorithms.md": "8ebc3261aaa075e9b29eb3c130362ac49786e935ec41349688274ae7232dbdce",
+    "research/phase-0/sixth-power-status.md": "4fb769c7d763df9bc4e336126f8672d34e32df89834dbc568aaacf9b0eeffa49",
+    "research/phase-0/verification-report.md": "2fb371766e9a21633ce6846b1167078fc97125c286eec84458685e2ebe4c8ff4",
+    "research/phase-1/README.md": "3b1ef4b147512358f2f6c4d1d502a1071270189ca6f85690a0e3c3ff176cdab9",
+    "research/phase-1/acceptance.md": "4a24784dfa177e928ee1081cfcd563c74eb5021a1c662cbf217150a37c0c89e0",
+    "research/phase-1/boundary-cases.md": "f721073acf0c6ef0b9c023ad57997920bf85037c7d13b1af5e9c1c85acf6a7d0",
+    "research/phase-1/certificate-design.md": "26af94d1215d7be551349310d90d5e6690af44366e7a9dd6bf4f5f8e5eaaa5bf",
+    "research/phase-1/comparative-experiments.md": "2d08fd4f65f5ca89c3ebea6a586d4f601e423d6b10f89bfe94170049bd54205e",
+    "research/phase-1/counting-functions.md": "d50490c22f31cb7b2ae71230debdf6a4989d31289893f9c82497cc917b9735b4",
+    "research/phase-1/degree-variable-relationship.md": "55b17722d1f47e49849ea0756e224500f7ceb93e0198f2643914a51633630143",
+    "research/phase-1/distribution-heuristics.md": "4884d309ad5601724e6e3fd63473207ff82ecb13256e181e280f1d472f1fb34e",
+    "research/phase-1/equation-classification.md": "947a0206bff568f70d00335b451a3c11dc5c0c8b38a6091a6c35d91731fb5f01",
+    "research/phase-1/executive-summary.md": "98ec5b308c9bfef68231fb2eebf018c6163d5346bd7218f5e6ca897ca757fe1c",
+    "research/phase-1/formal-verification-study.md": "dbfde7421d3eb99694a386c5a18100564b2155cba2c054bbb3f8cce25f10f027",
+    "research/phase-1/limitations.md": "c2711e4c1afca4a72295cb98ca1ea403acc3977769b1c7378dd3f7aa27bc9360",
+    "research/phase-1/modular-condition-composition.md": "d023e2518c91aa0533f9003b6b7a3176edf7085eb58478b7ff65eceefc81c331",
+    "research/phase-1/modular-condition-generation.md": "0b4f3a7b21171a78bf16ee8cb2f8b7fcd00543a56ed7c9eb23447f813046f532",
+    "research/phase-1/modular-theory.md": "27049b8b015811b71d9a1969505225c1127362b7aa281c6892a511b2940d72c6",
+    "research/phase-1/phase-2-plan.md": "dfb63809144583ab6f984193f48efcb3f252ee4365d1b2a9795e4a31ceb4680b",
+    "research/phase-1/research-gap-update.md": "6a016c4cc037fd12cd8ce553f83c54665141ad8627f954879a278cbaf8b2f942",
+    "research/phase-1/sixth-power-analysis.md": "889eede2c047c8c42c90b11908587b69b8e86ac98027918c4391ab3c18b2d7f2",
+    "research/phase-1/structural-properties.md": "0e3782917b5532d0830e16ad78416d8bb3d822f8eda7634e3a03dd974761a725",
+    "research/phase-1/transformations.md": "c1070c582dfe17f1eaa3bf377a220da7d12892dbd2e7f106957360e5a88aa797",
+    "research/phase-1/verification-report.md": "4745a6b05ff553c402d9268bfeb9c4e268b68a8d223ca1ad99f9026ef55b4afa",
+    "research/phase-2/README.md": "af2ef1807660cf33f92cd6e178a5a999df14b5ebd4c8deb199d80b98f0b7c0d7",
+    "research/phase-2/audit-response.md": "7f8c4bf84e7c80193599aab30db70eedf22f80d8a23c6aa821acb6097208b621",
+    "research/phase-2/constant-sets.md": "d9d2cfddb59ceb13cf0ddade5385aab28899ebcd38ff375f44400e73bca62fe1",
+    "research/phase-2/definition-migration.md": "d581c231783ab35ac12d9c4b374cd20281d389e6d9c521f00fad1006b26c1de6",
+    "research/phase-2/dependencies.md": "92ce89e6caf708e819de86b0da8c1b67fcbe216ba209db79ab32fe9b18d7e392",
+    "research/phase-2/executive-summary.md": "8bf48ed192a9e35818ec672e5bfbb9226498991400f3af5a73ed57d7a52740dc",
+    "research/phase-2/formal-verification.md": "4ea7e6600b0a6ad6ad0ead6f67aafa90f567ebac63a2470c77be565a10a41fb0",
+    "research/phase-2/guarantees-and-maps.md": "0c30a2d22a273deed1d029ba3e339fde1d1aca5027170c24a368d3f7387dddbf",
+    "research/phase-2/inference-and-certificates.md": "d52d495c4ef4d4b527e696b86e054065da936884c054ca33885a96954170bbb4",
+    "research/phase-2/limitations.md": "8f0b358bc58f757870c3f938a386f554ceafc8f960e7fe6943b915ad6911f25d",
+    "research/phase-2/literature-integration.md": "000077614305cc5fa3e282b1f6dd9dd0bde65b39648a2dd9f294d7f03a754f92",
+    "research/phase-2/propagation-rules.md": "a6400ad1ff27023acf1616976f3ccbb9c7a160895ea0c9611c2e96abc11a7f5d",
+    "research/phase-2/rederivation-study.md": "b5111d57b4257197032b29f1abe13bb3ef120d2565626136e332f345a4aee4a1",
+    "research/phase-2/research-direction.md": "a250db81ddba9bacff6cf69448c0a1ee3a13ba08636c19de4bec3e860b3d74c9",
+    "research/phase-2/roadmap.md": "ed59b9e44237ec6f01ee3e4f40280fafa58e57a07b1b094fc09b111cdc5c990c",
+    "research/phase-2/solution-sets.md": "750c5ad32444903da17fc5333ab49a11973549c4c19ab8b88070171ae64267e5",
+    "research/phase-2/verification-report.md": "b2f8f8305e345443b1aa31a3b0d3473b125821a220c75b65b68d68a93dd1c035",
+    "research/references/README.md": "122870833f54903b646f3fd30665080b75ce8fcab7bea6f2323dddd6f4dcba4b",
+    "research/references/claims.csv": "c62318105b539f2dfd2d2e3437900b81cf4aeee41603f1bfdedd4b3ac9bf9f55",
+    "research/references/field-integration.csv": "3a5ea0d4d927bc799239c0d9a2f6c6eb32c4af41b1f6421be476a889d5872464",
+    "research/references/propositions.json": "3a8ea4079c80d8538592018b640de591f4eb1cd3ed51382a940f3ada233d2b4c",
+    "research/references/references.csv": "7957b7edff76e5703f46a6073aae2b880e0eb3b70bbe59e8f3eb82f28563abc6",
+    "research/theory/elementary-propositions.md": "c75ac0994db36be3feebe256e213e25901444fcac1e6114bb5b89b6c32cdf442",
+    "research/theory/phase1-propositions.md": "8ab08dfd9a03a7b6aea13e35cdfbe52b21dc352f8145ff653257115d357aa61b",
+    "research/theory/phase2-propositions.md": "fa757694770c9a5d3cc33e82636da5a6c4f3f2f04919f5a7f728b41e663dc420",
+    "verification/README.md": "82073c9f6592a5d6a2d63940a0dc1c1bfccab107b9758ab026a30cd90756790a",
+    "verification/audit-response-checks.json": "c10ba143bd5dcd689cf3806fe82a2c316072b1ab727f293b95e9413a8f3dcf7b",
+    "verification/certificate_checker.py": "7fb56b4a352d7cd8e764d535973b70fc6a25f6d72638da58603a7c63882a51a7",
+    "verification/check_definitions.py": "6cb87a8e53a43f17397db53e38b74e8643db8c1385dd96804608c19ffa8a9bda",
+    "verification/check_formal.py": "1187c612045b17bbba47a137600134cc058d4bb6c8a7b2a1318f934f955e5903",
+    "verification/check_formal2.py": "7ecf286db4dc925f3488a7e8d6172e1fb8dd95acad305e23db0d8544e554c3b2",
+    "verification/check_foundations.py": "0554b76c1d73dbfcf63f927e9f1f910aaf65063c54523ec8514e70c5e9a13ac3",
+    "verification/check_phase1_artifacts.py": "ec8b165f558c9186506300ea907accd05659bd95a44b53716f1fa4bcef8336d0",
+    "verification/check_phase2_artifacts.py": "57479b96cab1dfbf57da7b8b81fe6ab7057224ca49003a8a7172098ef11ca067",
+    "verification/check_repository.py": "254e77457563b13360635e97f0d200f941178fe24903bad322e7670cc4b1794e",
+    "verification/check_smt.py": "d18e150f92d107c65044cda53d3578707458ebc812bf9c48f3615822348152f0",
+    "verification/condition-certificate.schema.json": "3836468bb9ae4851c666b2018de794eadc8fa182401f15353d01620c3d5058ea",
+    "verification/condition-v2.schema.json": "0a3370a8abc63e0800d406aaf586473a329df2774368bdc671346b1c78902fce",
+    "verification/independent_check.py": "1b11b24c2a908b4293d02c95f2c908fe07bc3739a9db2df1af2731357bc769be",
+    "verification/inference_checker.py": "79fbaeb9fb830578c198b4dae52112c65585894f94e07dafc09713849eaac47d",
+    "verification/latest-report.json": "5d67d969593749e4421e40d773b83de0bb778223d95ee8e3057a92c8c0c6bdd0",
+    "verification/local_v2_checker.py": "8e222e40c20f2ce02dc72f242b9a6409a281500e2c08f6a43f5cc76a02ab894f",
+    "verification/map-record-v2.schema.json": "69fdeae488c8fcbf2c780c10b8270f28b571c0019da37bcf239c63596ebf5ec3",
+    "verification/map_checker.py": "a0263e63be4482dc6497627fb3e74d7571e1e645f3072780a2ff2ae33c6bb5c1",
+    "verification/phase1-report.json": "e0f26b44eb295d76fd5a8191b08e780fac43e73aa1258e8bb913b21d6976302b",
+    "verification/resource_estimates.py": "1302144305d103770ed66c7a0e12f9ddf5f27778dc49c969ca711effcd8b37ef",
+    "verification/run_all.py": "7269b673d7d02ad8c5e4536d0e1cae69ddc754ce449cea1a72592458eb1ad248",
+    "verification/run_phase1.py": "e99e5b11f94cfd13c678f9b343928f93e7a62b5b2304e76f534490eb4cdc0047",
+    "verification/run_phase2.py": "3f1581555b4de7745e945cc3b83cd61de85762227d2ad227de46a20093d49cf4",
+    "verification/subject-v2.schema.json": "8e2747e966d93d172818c393ea1ee5ee0ee7ab478aeb776f7c97179de1fdbff1",
+    "verification/subject_contract.py": "21ba435237487efa190288571870ab9d7baed16a0e9e9614a8bb6772c637619a",
+    "verification/test_phase1.py": "76dac67776c3cbed54ffa05d057f1e3b6125716cc3f3ff7cfe551e3735224364",
+    "verification/test_phase2.py": "07dc76f87bd6c97b30c77881286fd57516e7c66f39526b60496958d6d68e4dc8",
+    "verification/verify.py": "3eceedce98168e0e0f39614385250a8d9a0f51d4d8a81beeedb449a06fe21520"
+  }
+}

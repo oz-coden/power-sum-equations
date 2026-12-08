@@ -14,3 +14,7 @@ Pinned Lean release: [v4.19.0](https://github.com/leanprover/lean4/releases/tag/
 The script rejects proof omissions and custom axiom declarations, compiles all nine theorems and inspects each axiom report. Standard foundational dependencies, where used, are `propext`, `Classical.choice`, `Quot.sound`; their use is reported rather than hidden. The residue-table statements are explicitly over Fin7/Fin8/Fin9. The integer-to-residue and subset-state arguments are documented as ordinary proofs in [T110–T112](../research/theory/phase1-propositions.md).
 
 See [the evaluation](../research/phase-1/formal-verification-study.md) for the boundary between finite SMT checks, kernel-checked lemmas and the mathematics claimed by the project.
+
+## Version 2 additions
+
+`Phase2.lean` adds seven Std-only component proofs: zero powers, degree-zero sums, concatenation, positive-degree zero extension, power-of-power, scaling powers and a finite square-difference mod4 obstruction. Run `python verification/check_formal2.py` with the same pinned `POWERSUM_LEAN`. The original nine proofs are preserved. These sixteen components are not an end-to-end formalization of cardinalities, map rules or Python. See [scope](../research/phase-2/formal-verification.md).

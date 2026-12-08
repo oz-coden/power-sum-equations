@@ -1,0 +1,99 @@
+{
+  "request": {
+    "schema_version": "2",
+    "subject": {
+      "schema_version": "2",
+      "zero_power": "one",
+      "equation": {
+        "n": 2,
+        "p": 0,
+        "q": 0,
+        "c": "0"
+      },
+      "domain": "nonnegative",
+      "height": null,
+      "quotient": "ordered",
+      "filters": {
+        "nonzero": false,
+        "primitive": true,
+        "nontrivial": false,
+        "cancellation_reduced": false,
+        "indecomposable": false
+      }
+    },
+    "modulus": 3
+  },
+  "certificate": {
+    "schema_version": "2",
+    "kind": "residue-gcd-nonzero",
+    "request": {
+      "schema_version": "2",
+      "subject": {
+        "schema_version": "2",
+        "zero_power": "one",
+        "equation": {
+          "n": 2,
+          "p": 0,
+          "q": 0,
+          "c": "0"
+        },
+        "domain": "nonnegative",
+        "height": null,
+        "quotient": "ordered",
+        "filters": {
+          "nonzero": false,
+          "primitive": true,
+          "nontrivial": false,
+          "cancellation_reduced": false,
+          "indecomposable": false
+        }
+      },
+      "modulus": 3
+    },
+    "evidence": {
+      "coordinate_options": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "images": [],
+      "layers": [
+        [
+          [
+            0,
+            3,
+            0
+          ]
+        ]
+      ]
+    },
+    "condition": {
+      "admissible_targets": [],
+      "target_feasible": false
+    },
+    "generation": {
+      "method": "set convolution",
+      "implementation": "powersum/local_v2.py"
+    }
+  },
+  "verification": {
+    "valid": true,
+    "guarantee": "local_obstruction",
+    "global_existence_established": false,
+    "finite_search_coverage_established": false,
+    "provenance_authenticated": false
+  }
+}

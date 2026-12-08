@@ -1,0 +1,129 @@
+{
+  "expected_subject": {
+    "schema_version": "2",
+    "zero_power": "one",
+    "equation": {
+      "n": 2,
+      "p": 2,
+      "q": 1,
+      "c": "0"
+    },
+    "domain": "nonnegative",
+    "height": null,
+    "quotient": "ordered",
+    "filters": {
+      "nonzero": false,
+      "primitive": false,
+      "nontrivial": false,
+      "cancellation_reduced": false,
+      "indecomposable": false
+    }
+  },
+  "certificate": {
+    "schema_version": "2",
+    "kind": "guarantee-derivation",
+    "nodes": [
+      {
+        "id": "seed",
+        "rule": "witness",
+        "parents": [],
+        "subject": {
+          "schema_version": "2",
+          "zero_power": "one",
+          "equation": {
+            "n": 2,
+            "p": 2,
+            "q": 1,
+            "c": "0"
+          },
+          "domain": "nonnegative",
+          "height": null,
+          "quotient": "ordered",
+          "filters": {
+            "nonzero": false,
+            "primitive": true,
+            "nontrivial": false,
+            "cancellation_reduced": false,
+            "indecomposable": false
+          }
+        },
+        "parameters": {
+          "witness": [
+            [
+              "3",
+              "4"
+            ],
+            [
+              "5"
+            ]
+          ]
+        },
+        "claim": {
+          "kind": "exists",
+          "witness": [
+            [
+              "3",
+              "4"
+            ],
+            [
+              "5"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "target",
+        "rule": "scale_infinite",
+        "parents": [
+          "seed"
+        ],
+        "subject": {
+          "schema_version": "2",
+          "zero_power": "one",
+          "equation": {
+            "n": 2,
+            "p": 2,
+            "q": 1,
+            "c": "0"
+          },
+          "domain": "nonnegative",
+          "height": null,
+          "quotient": "ordered",
+          "filters": {
+            "nonzero": false,
+            "primitive": false,
+            "nontrivial": false,
+            "cancellation_reduced": false,
+            "indecomposable": false
+          }
+        },
+        "parameters": {},
+        "claim": {
+          "kind": "infinite",
+          "witness": [
+            [
+              "3",
+              "4"
+            ],
+            [
+              "5"
+            ]
+          ]
+        }
+      }
+    ],
+    "root": "target",
+    "generation": {
+      "method": "bounded explicit rule plan",
+      "implementation": "powersum/inference.py"
+    }
+  },
+  "verification": {
+    "valid": true,
+    "guarantee": "infinite",
+    "nodes_checked": 2,
+    "provenance_authenticated": false,
+    "formal_verification": false,
+    "finite_search_coverage_established": false
+  }
+}

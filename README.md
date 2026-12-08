@@ -4,67 +4,77 @@
 
 一般化べき乗和方程式における整数解の存在性と計算機探索
 
-This independent research project studies how degree, variable count, positive and negative term counts, and a constant affect the existence and distribution of integer solutions to
+This independent research project studies mathematical regularities governing the existence, number, distribution and structure of solutions to
 
 \[
-E(n,p,q,c):\quad \sum_{i=1}^{p}x_i^n-\sum_{j=1}^{q}y_j^n=c,\qquad k=p+q.
+E(m,p,q,c):\quad\sum_{i=1}^{p}x_i^m-\sum_{j=1}^{q}y_j^m=c.
 \]
 
-The main domain is positive integer bases, with n,p,q nonnegative integers and c an integer. Degree zero, linear equations, empty sums, nonnegative bases and signed bases have explicit, separate contracts. The general formulation belongs to established diagonal Diophantine-equation research; its generalization is not claimed to be new.
+Degree m, the positive and negative term counts p,q, and the integer constant c are independent parameters. The total variable count is k=p+q. Code retains `n` for degree. The **current primary domain is nonnegative integers, with the explicit convention 0^0=1** and empty sums equal to zero. Repeated bases, common terms and scaled solutions are allowed. Positive-integer solutions and additional restrictions are separate, explicit solution sets.
 
-The primary goal is to understand mathematical regularities governing existence and distribution. Automated derivation of necessary conditions, proof assistance, search-space reduction and efficient exact searches support that goal. Computational methods may also have independent value in computer science. Finding a particular new identity, including five sixth powers summing to a sixth power, is not a required success criterion.
+The first objective is solvability itself. Three complementary approaches expand what can be guaranteed:
 
-**Current stage:** Phase 0 passed its independent diff audit and was merged. [Acceptance record](research/phase-0/acceptance.md). Phase 1 provides mathematical structure, local-condition certificates and complete small-box comparisons. Its author-side assessment is **READY for Phase 2 design**, subject to independent review before merging Phase 1. This is not authorization for large unknown-region searches.
+- **Existence:** sufficient conditions, constructive proofs, generating families, lower bounds, infinitude and propagation between equation families.
+- **Nonexistence:** obstructions, necessary conditions, upper bounds and structural restrictions, including sound contraposition between families.
+- **Undetermined cases:** exact searches, safe pruning, counterexamples, conjecture evaluation and independently checkable evidence.
 
-## Research materials
+Counting, distribution, primitive solutions, minimality and decomposition are additional research dimensions. General propositions and their special cases are studied with explicit proof dependencies. Software supports mathematics, while resulting computational and verification methods may have independent research value. Solving a particular open problem is not required for project success. The general equation format itself is not claimed to be new.
 
-- [Phase 1 overview](research/phase-1/README.md) and [executive summary (Japanese)](research/phase-1/executive-summary.md)
-- [Equation classes](research/phase-1/equation-classification.md), [counting functions](research/phase-1/counting-functions.md) and [proofs T101–T116](research/theory/phase1-propositions.md)
-- [Modular theory](research/phase-1/modular-theory.md), [certificates](research/phase-1/certificate-design.md) and [sixth-power analysis](research/phase-1/sixth-power-analysis.md)
-- [Experiments](research/phase-1/comparative-experiments.md), [formal component checks](research/phase-1/formal-verification-study.md), [verification report](research/phase-1/verification-report.md)
-- [Research questions and novelty assessment](research/phase-1/research-gap-update.md), [Phase 2 plan](research/phase-1/phase-2-plan.md) and [limitations](research/phase-1/limitations.md)
-- [Phase 0 literature survey](research/phase-0/README.md), [known results](research/phase-0/known-results.md) and [reference/claim ledgers](research/references/README.md)
+**Current stage:** [Phase 0](research/phase-0/acceptance.md) and [Phase 1](research/phase-1/acceptance.md) passed independent audits and were merged. Phase 2 revises the research direction and expands general theory. Its author-side assessment is **READY for independent audit**; Phase 2 is not merged before that audit. Large unknown-region searches are outside the current execution scope.
 
-## Relation to existing mathematics
+## Start here
 
-Homogeneous cases include equal sums of like powers, Fermat-type equations and the Euler/Lander–Parkin–Selfridge questions. One-sided sums connect to Waring's problem, while signed cubic representations connect to the sum-of-three-cubes problem. The Prouhet–Tarry–Escott problem imposes simultaneous equalities at multiple degrees and differs from a single equation here.
+- [Phase 2 overview](research/phase-2/README.md), [summary](research/phase-2/executive-summary.md) and [research direction](research/phase-2/research-direction.md)
+- [Definition migration](research/phase-2/definition-migration.md), [solution sets](research/phase-2/solution-sets.md), [proofs T201–T221](research/theory/phase2-propositions.md)
+- [Propagation rules](research/phase-2/propagation-rules.md), [representable constants](research/phase-2/constant-sets.md), [rederivation study](research/phase-2/rederivation-study.md)
+- [Guarantees and maps](research/phase-2/guarantees-and-maps.md), [inference certificates](research/phase-2/inference-and-certificates.md), [proof dependencies](research/phase-2/dependencies.md)
+- [Initial catalogue](datasets/phase-2/README.md), [verification report](research/phase-2/verification-report.md), [limitations](research/phase-2/limitations.md) and [roadmap](research/phase-2/roadmap.md)
+- [Literature/claim ledgers](research/references/README.md), [Phase 0 survey](research/phase-0/README.md) and [archived Phase 1](research/phase-1/README.md)
 
-The [Phase 0 focused review](research/phase-0/sixth-power-status.md) records the source-checked status of five sixth powers versus one on 7–8 December 2026. A six-summand identity is a different problem. Phase 1 derives necessary conditions without claiming a new solution, a new world search bound or a new general asymptotic formula.
+## Why the solution set matters
+
+For m≥1,c=0, the nonnegative all-zero point always exists. If both sides have terms, zero-padded cancellation families already give infinitely many solutions. This does not settle the positive-integer or cancellation-free problems.
+
+For example, x³+y³=z³ has no positive-integer solution by Fermat's Last Theorem, but its nonnegative solutions are the two rays (t,0;t) and (0,t;t). They give exactly two ordered primitive solutions, or one same-side permutation orbit. These are different guarantees about explicitly different sets.
+
+The project connects to diagonal Diophantine equations, equal sums of like powers, Euler/Lander–Parkin–Selfridge questions, Waring-type representation, local solvability and integer-point counting. Prouhet–Tarry–Escott imposes simultaneous equations at multiple degrees and differs from a single equation here. [Source integration](research/phase-2/literature-integration.md).
+
+## Use the reference tools
+
+Python 3.12+ is used. Install the validation dependencies when running schema/CFF/SMT checks:
+
+```sh
+python -m pip install -r requirements-validation.txt
+python -m powersum count --n 0 --p 1 --q 0 --c 1 --height 0
+python -m powersum.map_cli --n 3 --p 2 --q 1 --c 0 --primitive
+python -m powersum.map_cli --n 3 --p 2 --q 1 --c 0 --domain positive
+python -m unittest verification.test_phase1 verification.test_phase2 -v
+python -m verification.check_phase2_artifacts
+```
+
+The count example includes the base zero and returns one solution. The two map examples return exact count 2 and nonexistence respectively. `from powersum import Equation, Subject` uses version 2. The explicit `powersum.model` compatibility API retains version 1; see [migration](research/phase-2/definition-migration.md). Historical positive-domain results are preserved with their original assumptions and revisions.
+
+The saved Phase 2 catalogue uses implementation commit `edc489decb07257a9499f541c9fe952f1a2ad026` and 26 input hashes. Regenerate with `python experiments/run_phase2.py`; timings and metadata may change. [Verification instructions](verification/README.md) include the pinned official CFF schema and separate Lean 4.19.0 toolchain.
 
 ## Repository
 
 | Path | Contents |
 |---|---|
-| `research/phase-0/`, `research/phase-1/` | Survey, definitions, analysis, experiments and plans |
-| `research/references/`, `research/theory/` | Traceable references, claims and proofs |
-| `powersum/` | Small exact Python reference implementation |
-| `verification/` | Separate arithmetic paths, certificate replay and regression checks |
-| `formal/` | Nine Lean component proofs and a pinned toolchain |
-| `datasets/` | 27 legacy identity/fixture records and 48 complete small-box results |
-| `experiments/` | Reproducible bounded experiments; future manifest contract |
-| `docs/`, `LICENSES/` | Research policy, reproducibility, notation and licensing |
+| `research/phase-0/`, `phase-1/`, `phase-2/` | Accepted prior work and current theory, analysis and plans |
+| `research/theory/`, `research/references/` | Proofs, source/claim ledgers, integration and dependency graph |
+| `powersum/` | Versioned exact reference APIs, guarantees, map queries and bounded inference |
+| `verification/`, `formal/` | Separate checking paths, schemas, regressions and Lean component proofs |
+| `datasets/` | 27 original records, 48 Phase 1 boxes and the initial Phase 2 catalogue |
+| `experiments/` | Reproducible bounded examples and future search-manifest contract |
+| `docs/`, `LICENSES/` | Research, reproducibility, notation, rights and citation policy |
 
-## Reproduce
+## Integrity and limits
 
-Python 3.12+ is used. Core exact arithmetic uses the standard library; schema/CFF and SMT validation use pinned optional validation dependencies.
+Known results, ordinary proofs, conjectures and finite observations are distinguished. AI supports research, proof drafts, implementation and documentation; AI generation alone is not evidence of correctness. Author-side checks, independent AI audits and expert peer review are distinct.
 
-```sh
-python -m pip install -r requirements-validation.txt
-python -m unittest verification.test_phase1 -v
-python verification/check_phase1_artifacts.py
-python verification/run_all.py --output /tmp/powersum-phase0-regression.json
-python -m powersum count --n 2 --p 2 --q 1 --c 0 --height 8
-```
+Passing congruence conditions does not establish an integer solution. Finite negative results do not establish global nonexistence. Certificates here check local conditions and narrow derivations, not large-search coverage. Lean covers components, not the entire Python implementation. General rule application, modular analysis and certificate separation have prior art; mathematical novelty is not yet confirmed.
 
-The count example has two ordered solutions, one same-side permutation orbit. To regenerate the complete comparison, run `python experiments/run_phase1.py`. See [verification instructions](verification/README.md) for the official CFF schema and [Lean instructions](formal/README.md) for the separate formal toolchain.
-
-Exact bases, constants and stored counts use decimal strings at interchange boundaries. Solutions are verified with arbitrary-precision integers and separately implemented arithmetic. No floating-point equality is used as proof. The saved experiment uses commit `266103b04ec18b08b5d467c44a735c6fead898e9` and seven source hashes; all 48 solution sets are independently regenerated by the artifact checker.
-
-## Scope and research integrity
-
-Proofs, known results, conjectures and finite observations are distinguished. AI supports literature work, proof drafts, implementation and documentation; AI generation alone is never evidence of correctness. Author-side checks are distinct from independent audits and human peer review.
-
-Finite negative results do not imply global nonexistence. Congruence feasibility does not imply an integer solution. Certificates here establish necessary conditions or local obstructions, not complete-search coverage. Formal proofs cover components rather than the Python implementation. Timing results are single-run small-box observations, including slowdowns from additional filtering. See [limitations](research/phase-1/limitations.md).
+Cloud execution requires separate prior-range, coverage, restart, stopping and current budget/quota validation. Historical pricing and credit figures are not current account information.
 
 ## Citation and Attribution
 
@@ -74,8 +84,8 @@ Where attribution is required by an applicable license, please comply with its t
 
 For mathematical facts, ideas, and other materials not subject to copyright or similar rights, citation is encouraged as a matter of scholarly transparency, rather than imposed as an additional legal restriction.
 
-Use [CITATION.cff](CITATION.cff) or cite **oz-coden, Power-Sum Equations: Research on Generalized Power-Sum Equations**, the repository URL and the specific commit used. `oz-coden` is the public project identity, not an assertion of a legal name or institutional affiliation. No DOI or ORCID has been assigned in this repository.
+Use [CITATION.cff](CITATION.cff), the repository URL and the specific commit used. `oz-coden` is a verified public pseudonym; no legal name, affiliation, ORCID or DOI is inferred.
 
 ## Licenses
 
-Original source code, schemas and workflows are under the [MIT License](LICENSES/MIT.txt). Original research text and generated datasets are under [CC BY 4.0](LICENSES/CC-BY-4.0.md) to the extent applicable rights exist. Third-party materials retain their own terms. Mathematical facts, ideas and numerical solutions have no additional legal restrictions imposed by this project. [Scope and third-party notices](docs/licensing.md).
+Original source code, Lean code, schemas and workflows are [MIT](LICENSES/MIT.txt). Original research text and dataset contributions are [CC BY 4.0](LICENSES/CC-BY-4.0.md) to the extent applicable rights exist. Third-party materials retain their own terms. Mathematical facts and ideas acquire no additional legal restriction. [Scope and notices](docs/licensing.md).

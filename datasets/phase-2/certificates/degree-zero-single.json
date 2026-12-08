@@ -1,0 +1,119 @@
+{
+  "expected_subject": {
+    "schema_version": "2",
+    "zero_power": "one",
+    "equation": {
+      "n": 0,
+      "p": 1,
+      "q": 0,
+      "c": "1"
+    },
+    "domain": "nonnegative",
+    "height": null,
+    "quotient": "ordered",
+    "filters": {
+      "nonzero": false,
+      "primitive": false,
+      "nontrivial": false,
+      "cancellation_reduced": false,
+      "indecomposable": false
+    }
+  },
+  "certificate": {
+    "schema_version": "2",
+    "kind": "guarantee-derivation",
+    "nodes": [
+      {
+        "id": "empty",
+        "rule": "witness",
+        "parents": [],
+        "subject": {
+          "schema_version": "2",
+          "zero_power": "one",
+          "equation": {
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "c": "0"
+          },
+          "domain": "nonnegative",
+          "height": null,
+          "quotient": "ordered",
+          "filters": {
+            "nonzero": false,
+            "primitive": false,
+            "nontrivial": false,
+            "cancellation_reduced": false,
+            "indecomposable": false
+          }
+        },
+        "parameters": {
+          "witness": [
+            [],
+            []
+          ]
+        },
+        "claim": {
+          "kind": "exists",
+          "witness": [
+            [],
+            []
+          ]
+        }
+      },
+      {
+        "id": "target",
+        "rule": "single",
+        "parents": [
+          "empty"
+        ],
+        "subject": {
+          "schema_version": "2",
+          "zero_power": "one",
+          "equation": {
+            "n": 0,
+            "p": 1,
+            "q": 0,
+            "c": "1"
+          },
+          "domain": "nonnegative",
+          "height": null,
+          "quotient": "ordered",
+          "filters": {
+            "nonzero": false,
+            "primitive": false,
+            "nontrivial": false,
+            "cancellation_reduced": false,
+            "indecomposable": false
+          }
+        },
+        "parameters": {
+          "base": "0",
+          "sign": 1
+        },
+        "claim": {
+          "kind": "exists",
+          "witness": [
+            [
+              "0"
+            ],
+            []
+          ]
+        }
+      }
+    ],
+    "root": "target",
+    "generation": {
+      "method": "bounded explicit rule plan",
+      "implementation": "powersum/inference.py"
+    }
+  },
+  "verification": {
+    "valid": true,
+    "guarantee": "exists",
+    "nodes_checked": 2,
+    "provenance_authenticated": false,
+    "formal_verification": false,
+    "finite_search_coverage_established": false
+  }
+}
