@@ -51,3 +51,36 @@ python -m powersum.map_cli --n 2 --p 1 --q 1 --c 9 --height 8 --quotient side
 ```
 
 参照プロトタイプはn≤64,k≤8、直接箱は原則100,000候補まで。拒否/上限超過は数学的非存在でない。規則の網羅性や汎用定理証明能力を主張せず、適用できた保証と方法の限界を返す。
+
+## 監査後の適用条件と公開検査経路
+
+0次の有限計数はT201の商ごとの式を使う。A種類の基数からr個を選ぶ多重集合数B(A,r)により、sideはB(A,p)B(A,q)、正当に側交換できるstorageはM(M+1)/2。orderedのA^(p+q)を商へ流用しない。非零以外の追加述語は一般式の適用外であり、直接列挙できなければ未判定に留める。
+
+T220は有限箱でも正/非負域に限定する。補助整数域の直接列挙は[-H,H]を使い、偶数次数で反対符号の基数を取り逃さない。列挙上限を超えた場合に、適用外の定理で上界0を返さない。
+
+全符号分割を量化する場合、指定するパラメータはn/k/cだけとし、p/qの固定・軸指定との併用を拒否する。k=0でも空の一分割(p,q)=(0,0)を含む。独立view checkerが全k+1分割の一意な被覆と三値集約を検査する。
+
+`verification.map_checker.check(record, expected_subject=None)`は公開検査入口であり、schema、厳密型、ID・文献の参照契約、通常定理の適用条件、結合保証、表示・未判定理由を検査する。外部のexpected_subjectを与えれば対象の完全一致も検査する。内部の`_check_semantics`は事前条件のある非公開実装であり、完全検査として直接利用しない。
+
+```sh
+python -m verification.map_checker subject.json record.json
+python -m verification.view_checker view.json
+```
+
+CLIは重複key・NaN/Infinity等を拒否する共通readerを使い、完全検査を呼ぶ。公開検査は参照先の台帳との整合を確認するもので、文献の全証明や実行履歴を認証するものではない。生の`merge_guarantees`にはSubjectを持たせていないため、呼出側は同一Subjectの保証だけを渡す。query内部はこの条件を満たす。
+
+construction・verification・noveltyの説明用文字列を、数学的証明や実行履歴として認証するものではない。保証の検査対象は型付きSubject、実証人・適用条件から再計算した上下界/構造、参照契約、表示・状態である。
+
+## 未判定と検証範囲
+
+| 状態 | レコードの表現 |
+|---|---|
+| 未調査 | status=not_investigated、unknown_reason=not_investigated、確定claimなし |
+| 対象外 | status=out_of_scope、unknown_reason=out_of_scope |
+| 手法上の未判定 | existence=unknown、unknown_reason=method_inconclusive |
+| 資源上限 | existence=unknown、unknown_reason=resource_limit。現実装は箱列挙を開始する前の上限検査であり、途中までの完全被覆を意味しない |
+| 有限範囲の完全な非存在 | existence=no、upper=0、heightが有限。根拠は完全列挙またはその箱を覆う数学的障害 |
+| 大域の数学的非存在 | existence=no、upper=0、height=null、適用可能な通常定理または障害が根拠 |
+| 出典付き未解決 | unknown_reason=open_in_cited_literature、open_problemにclaim_id/reference_ids、出典と一致する大域Subjectだけ |
+
+open_problemは全レコードに必須で、該当しなければnull。現在の出典束縛はC007の正域6次5対1・無制限・ordered・追加フィルタなしに限定する。高さ60の有限照会へ付けない。他の述語・商の同値性を別に証明せずに引用対象を広げない。このmetadata追加により旧v2マップは再生成するが、Subjectと旧証明書の版・意味は変更しない。

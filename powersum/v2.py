@@ -107,6 +107,11 @@ def count(subject):
 
 
 def pad_zero(eq,x,y,a,b):
+    """T205 injection. Empty height/gcd become zero only if a term is added.
+
+    Nonempty sources preserve their height/gcd. Empty sources with no padding
+    stay empty with undefined (None) attributes. Nonzero membership is preserved.
+    """
     integer(a,'positive-side padding',0);integer(b,'negative-side padding',0)
     if eq.n<1 or eq.domain=='positive' or not eq.is_solution(x,y):raise ValueError('Zero padding requires positive degree and a zero-admitting domain')
     return replace(eq,p=eq.p+a,q=eq.q+b),tuple(x)+(0,)*a,tuple(y)+(0,)*b

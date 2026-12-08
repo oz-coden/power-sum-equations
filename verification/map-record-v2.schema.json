@@ -14,7 +14,8 @@
     "witnesses",
     "inapplicable_or_limited_methods",
     "novelty",
-    "verification"
+    "verification",
+    "open_problem"
   ],
   "properties": {
     "subject": {
@@ -182,9 +183,13 @@
       "type": "string"
     },
     "unknown_reason": {
-      "type": [
-        "string",
-        "null"
+      "enum": [
+        null,
+        "not_investigated",
+        "out_of_scope",
+        "method_inconclusive",
+        "resource_limit",
+        "open_in_cited_literature"
       ]
     },
     "claims": {
@@ -206,7 +211,8 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "uniqueItems": true
           },
           "guarantee": {
             "type": "object",
@@ -307,6 +313,33 @@
     },
     "verification": {
       "type": "string"
+    },
+    "open_problem": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "claim_id",
+            "reference_ids"
+          ],
+          "properties": {
+            "claim_id": {
+              "type": "string"
+            },
+            "reference_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

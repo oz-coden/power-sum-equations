@@ -20,7 +20,7 @@ The first objective is solvability itself. Three complementary approaches expand
 
 Counting, distribution, primitive solutions, minimality and decomposition are additional research dimensions. General propositions and their special cases are studied with explicit proof dependencies. Software supports mathematics, while resulting computational and verification methods may have independent research value. Solving a particular open problem is not required for project success. The general equation format itself is not claimed to be new.
 
-**Current stage:** [Phase 0](research/phase-0/acceptance.md) and [Phase 1](research/phase-1/acceptance.md) passed independent audits and were merged. Phase 2 revises the research direction and expands general theory. Its author-side assessment is **READY for independent audit**; Phase 2 is not merged before that audit. Large unknown-region searches are outside the current execution scope.
+**Current stage:** [Phase 0](research/phase-0/acceptance.md) and [Phase 1](research/phase-1/acceptance.md) passed independent audits and were merged. The initial Phase 2 independent audit was **FAIL**. This PR contains [corrections to all seven findings](research/phase-2/audit-remediation.md) and author-side regression evidence for independent re-audit. Phase 2 remains unmerged; Phase 3 and large unknown-region searches have not started.
 
 ## Start here
 
@@ -48,13 +48,15 @@ python -m pip install -r requirements-validation.txt
 python -m powersum count --n 0 --p 1 --q 0 --c 1 --height 0
 python -m powersum.map_cli --n 3 --p 2 --q 1 --c 0 --primitive
 python -m powersum.map_cli --n 3 --p 2 --q 1 --c 0 --domain positive
-python -m unittest verification.test_phase1 verification.test_phase2 -v
+python -m unittest verification.test_phase1 verification.test_phase2 verification.test_phase2_remediation -v
 python -m verification.check_phase2_artifacts
 ```
 
 The count example includes the base zero and returns one solution. The two map examples return exact count 2 and nonexistence respectively. `from powersum import Equation, Subject` uses version 2. The explicit `powersum.model` compatibility API retains version 1; see [migration](research/phase-2/definition-migration.md). Historical positive-domain results are preserved with their original assumptions and revisions.
 
-The saved Phase 2 catalogue uses implementation commit `edc489decb07257a9499f541c9fe952f1a2ad026` and 26 input hashes. Regenerate with `python experiments/run_phase2.py`; timings and metadata may change. [Verification instructions](verification/README.md) include the pinned official CFF schema and separate Lean 4.19.0 toolchain.
+The saved Phase 2 catalogue binds its implementation commit and expanded code/schema/theorem/data inputs in [metadata.json](datasets/phase-2/metadata.json). Regenerate from committed sources with `python experiments/run_phase2.py`; metadata may change. [Verification instructions](verification/README.md) include the pinned official CFF schema, Lean 4.19.0, seven-finding reproduction and complete public map/view checkers.
+
+Future work includes [experimental mathematics and interactive data analysis](research/phase-2/experimental-mathematics-plan.md), with explicit hypothesis/validation data, scope, provenance and bit-complexity definitions.
 
 ## Repository
 

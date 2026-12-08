@@ -1,14 +1,25 @@
 """Two-parameter slices with explicit hidden parameters and split quantifiers."""
-from .v2 import Equation,Subject,integer
+from .v2 import Equation,Subject,integer,FILTERS
 from .maps import query
 
 AXES={'n','p','q','c','k'}
 
 
 def slice_map(x_axis,y_axis,x_values,y_values,*,fixed,filters=None,domain='nonnegative',quotient='ordered',height=None,split_quantifier=None):
+    if type(x_axis) is not str or type(y_axis) is not str or type(fixed) is not dict:raise ValueError('Axis and fixed parameter types')
+    if domain not in ('nonnegative','positive','integer') or quotient not in ('ordered','side','storage'):raise ValueError('View domain/quotient')
+    if height is not None:integer(height,'height',0)
+    if filters is not None and (type(filters) is not dict or set(filters)-set(FILTERS) or any(type(v) is not bool for v in filters.values())):raise ValueError('View predicate flags')
     if x_axis not in AXES or y_axis not in AXES or x_axis==y_axis or set(fixed)-AXES or x_axis in fixed or y_axis in fixed:raise ValueError('Invalid or conflicting axes')
     if len(x_values)*len(y_values)>256:raise ValueError('Static slice cap')
     if split_quantifier not in (None,'exists_split','all_splits'):raise ValueError('Unknown split quantifier')
+    specified=set(fixed)|{x_axis,y_axis}
+    if split_quantifier is not None and specified!={'n','k','c'}:
+        raise ValueError('All sign splits require n,k,c and forbid fixed or axis p/q')
+    for axis,values in [(x_axis,x_values),(y_axis,y_values)]:
+        if type(values) not in (list,tuple) or not values or any(type(v) is not int or axis!='c' and v<0 for v in values) or len(set(values))!=len(values):
+            raise ValueError('Nonempty unique exact integer axis values required')
+    if any(type(v) is not int or k!='c' and v<0 for k,v in fixed.items()):raise ValueError('Fixed parameter types')
     cells=[]
     for y in y_values:
         row=[]

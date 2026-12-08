@@ -15,4 +15,4 @@
 | 検証操作 | verification/README.md、formal/README.md |
 | 権利・引用 | LICENSE.md、docs/licensing.md、CITATION.cff |
 
-Phase 0/1の確定記録を当時の報告と区別する。現在のPhase 2は独立監査前で、過去のPASSを流用しない。空の将来ディレクトリや仮の予想ファイルを増やさず、実際の命題/実験が生じた時点で追加する。
+Phase 0/1の確定記録を当時の報告と区別する。現在のPhase 2は初回独立監査FAILへの修正と再監査の段階で、過去のPASSを流用しない。空の将来ディレクトリや仮の予想ファイルを増やさず、実際の命題/実験が生じた時点で追加する。

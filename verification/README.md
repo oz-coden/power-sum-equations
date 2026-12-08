@@ -4,7 +4,7 @@ Run from the root with Python 3.12+. Install `requirements-validation.txt` for s
 
 ```sh
 python -m pip install -r requirements-validation.txt
-python -m unittest verification.test_phase1 verification.test_phase2 -v
+python -m unittest verification.test_phase1 verification.test_phase2 verification.test_phase2_remediation -v
 python -m verification.check_phase2_artifacts
 ```
 
@@ -14,7 +14,7 @@ For the full author-side report, download the official CFF 1.2.0 schema from `ht
 POWERSUM_LEAN=/path/to/lean python verification/run_phase2.py --cff-schema /path/to/schema.json
 ```
 
-The CFF file must match SHA-256 `0b8d22140da702d766df318dcff3a91af2f39521298dcf36d76315fd99cc169b`. The command runs the ten legacy command groups and three additional groups, writes `verification/phase2-report.json`, verifies accepted snapshot files against the Phase 1 merge, and preserves older reports. GitHub Actions repeats it and uploads a fresh report.
+The CFF file must match SHA-256 `0b8d22140da702d766df318dcff3a91af2f39521298dcf36d76315fd99cc169b`. The command runs the ten legacy command groups and four additional groups, writes `verification/phase2-report.json`, verifies accepted snapshot files against the Phase 1 merge, and preserves accepted older reports. GitHub Actions repeats it and uploads a fresh report. This is author-side validation, not independent re-audit.
 
 ## Scope
 
@@ -25,6 +25,8 @@ The CFF file must match SHA-256 `0b8d22140da702d766df318dcff3a91af2f39521298dcf3
 | `check_repository.py` | Ledger IDs and local links; old future-manifest structure only |
 | `test_phase1.py` | 14 legacy groups using the explicit v1 API |
 | `test_phase2.py` | 14 v2 groups: 1,800 boxes, 2,400 certificates, 3,600 global guard cases, 1,440 finite map cases, transformations and negative tests |
+| `test_phase2_remediation.py` | 10 audit-response groups: all 32 predicate conjunctions, all quotients/domains, real enumeration-cap boundaries, quantifier coverage, schema/reference/CLI mutations and seeded differential checks |
+| `reproduce_phase2_findings.py` | Seven original findings against any selected checkout; `--expect-fixed` asserts the repaired outcomes |
 | `check_phase1_artifacts.py` | Regenerate all 48 old solution sets and recheck six old certificates; source hashes bind historical commit blobs |
 | `check_phase2_artifacts.py` | 46 map records, seven views/189 member records, 19 inference and four local certificates, three schemas, DAG and reference integration |
 | `check_formal.py`, `check_formal2.py` | Nine old plus seven new Lean component proofs and axiom reports |
@@ -39,9 +41,13 @@ The independent v2 checkers import no `powersum` implementation. Arithmetic, coo
 ```sh
 python -m verification.local_v2_checker request.json certificate.json
 python -m verification.inference_checker subject.json derivation.json
+python -m verification.map_checker subject.json record.json
+python -m verification.view_checker view.json
 python verification/certificate_checker.py v1-request.json v1-certificate.json
 ```
 
 Always supply the expected subject/request independently. The stored bundles contain examples, not authenticated context. Generation strings are descriptive and not signed. The checkers reject corrupt layers, false conclusions, changed conventions, cyclic/missing parents and invalid transfers under the tested cases. Resource refusal is not nonexistence.
+
+The public map checker validates schema, exact types, ledger/source IDs and mathematical semantics; `_check_semantics` is an internal function with preconditions. CLI and artifact paths use the complete public entry point. The view checker independently checks full sign-split coverage and rejects contradictory fixed/axis p/q scope. See [the remediation record](../research/phase-2/audit-remediation.md).
 
 The future shard manifest still needs semantic coverage/restart checks. Local-condition and narrow derivation certificates do not establish large-search coverage. Ordinary proofs, finite counterexample checks, kernel-checked components and audits are separately identified in the research reports.

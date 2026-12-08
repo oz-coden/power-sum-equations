@@ -4,6 +4,8 @@ import csv,hashlib,json,re,subprocess
 from pathlib import Path
 import jsonschema
 from .map_checker import check as map_check
+from .view_checker import check as view_check
+from .dependencies import validate_review,impact
 from .local_v2_checker import check as local_check
 from .inference_checker import check as inference_check
 from .subject_contract import require
@@ -34,7 +36,7 @@ def main():
     require(len(records)==46,'Initial catalogue size')
     views=members=0
     for file in sorted((data/'views').glob('*.json')):
-        v=json.loads(file.read_text());require(v['schema_version']=='2','View semantics')
+        v=json.loads(file.read_text());view_check(v);require(v['schema_version']=='2','View semantics')
         require(len(v['cells'])==len(v['y_values']),'View row count')
         table=[line.strip() for line in file.with_suffix('.md').read_text().splitlines() if line.startswith('|')]
         require(len(table)==len(v['y_values'])+2,'Markdown row count')
@@ -91,6 +93,19 @@ def main():
         if more==bad:break
         bad=more
     require(sorted(bad)==metadata['invalidation_example']['affected'],'Dependency impact mismatch')
+    validate_review()
+    recorded=json.loads((data/'dependency-impact.json').read_text())
+    require(recorded=={k:impact([k]) for k in ['T201','T206']},'Artifact reverse-dependency index mismatch')
+    baseline=json.loads((data/'remediation-before.json').read_text())
+    audited='15909dcffbc8fdacf714c252369e6d70493896c5'
+    require(baseline['checked_sha']==audited and baseline['working_tree_dirty'] is False,'Audited counterexample baseline')
+    for path,digest in baseline['selected_input_sha256'].items():
+        historical=subprocess.check_output(['git','show',audited+':'+path],cwd=ROOT)
+        require(hashlib.sha256(historical).hexdigest()==digest,'Audited baseline input hash')
+    require(baseline['H01']['reported_count']=='1002001' and baseline['H01']['checker_accepts'] is True,'H01 original reproduction')
+    require([v['result'] for v in baseline['H02']]==['yes','no'] and baseline['H03']['existence']=='no','H02/H03 original reproduction')
+    require(baseline['H04']['nonempty_condition_explicit'] is False and all(baseline['M02']['invalid_records_accepted'].values()),'H04/M02 original reproduction')
+    require(baseline['L01']['unknown_reason']=='open_in_cited_literature','L01 original reproduction')
     with (ROOT/'research/references/field-integration.csv').open() as f:integrated=list(csv.DictReader(f))
     require(len(integrated)==len(refs)==50 and {r['reference_id'] for r in integrated}==refs,'Reference integration coverage')
     print(json.dumps({'status':'PASS','map_cells':len(records),'map_claims':claims,'views':views,'view_member_records':members,'inference_certificates':proofs,'local_certificates':locals_count,

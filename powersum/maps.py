@@ -7,6 +7,28 @@ from .v2 import Equation,Subject,FILTERS,count,nth_root,reference_solutions,inte
 ROOT=Path(__file__).resolve().parents[1]
 
 
+def degree_zero_count(subject):
+    """T201: finite all/nonzero cardinality under the requested quotient.
+
+    Multisets count same-side orbits. When storage also exchanges equal sides,
+    its representatives are unordered pairs of multisets, with repetition.
+    """
+    e=subject.equation;H=subject.height
+    if e.n!=0 or H is None or any(getattr(subject,k) for k in FILTERS if k!='nonzero'):
+        raise ValueError('Degree-zero count scope')
+    if e.c!=e.p-e.q:return 0
+    size=H if e.domain=='positive' else H+1 if e.domain=='nonnegative' else 2*H+1
+    def multisets(r):
+        return 1 if r==0 else math.comb(size+r-1,r) if size else 0
+    if subject.quotient=='ordered':total=size**e.k
+    elif subject.quotient=='storage' and e.p==e.q and e.c==0:
+        a=multisets(e.p);total=a*(a+1)//2
+    else:total=multisets(e.p)*multisets(e.q)
+    # Removing the all-zero tuple removes exactly one orbit, including the empty tuple.
+    if subject.nonzero and total and (e.domain!='positive' or e.k==0):total-=1
+    return total
+
+
 def guarantee(lower=0,upper=None,infinite=False,**structure):
     return {'lower':str(lower),'upper':None if upper is None else str(upper),'infinite':infinite,'structure':structure}
 
@@ -72,6 +94,10 @@ def query(subject,finite_cap=100_000):
     positive=e.domain=='positive';nn=e.domain=='nonnegative'
     if e.domain=='integer' and subject.height is None:
         return _result(subject,[],{},[],['Global signed-domain rules are outside this prototype'],'out_of_scope')
+    if e.k==0 and subject.height is not None:
+        exact('T201',[((),())] if c==0 else [])
+        if witnesses:add('T218',guarantee(len(witnesses)))
+        return _result(subject,claims,witnesses,necessary,failed)
     # Unit rays give primitive nonnegative witnesses, but do not prove primitive infinitude.
     if n>=1 and nn and c==0 and p and q:
         for i in range(p):
@@ -89,13 +115,12 @@ def query(subject,finite_cap=100_000):
         if values**e.k<=finite_cap:
             exact('T218',reference_solutions(e,subject.height,candidate_cap=finite_cap))
         else:failed.append('Finite Cartesian cap exceeded; no completeness conclusion from this method')
-        if n==0 and unfiltered('nonzero'):
-            total=values**e.k if c==p-q else 0
-            if total and subject.nonzero and (not positive or not e.k):total-=1
+        if n==0 and (unfiltered('nonzero') or c!=p-q):
+            total=degree_zero_count(subject) if c==p-q else 0
             add('T201',guarantee(total,total))
         if witnesses:add('T218',guarantee(len(witnesses)))
         # A nonzero-degree diagonal also has a symbolic finite count.
-        if n>=1 and p==q==1 and c==0:
+        if n>=1 and p==q==1 and c==0 and (positive or nn):
             low=1 if positive or subject.nonzero or subject.primitive or subject.indecomposable else 0
             total=max(0,subject.height-low+1)
             if subject.primitive:total=int(subject.height>=1)
@@ -178,11 +203,18 @@ def query(subject,finite_cap=100_000):
 def _result(subject,claims,witnesses,necessary,failed,status='investigated'):
     g=merge_guarantees([x['guarantee'] for x in claims]);exist='yes' if g['infinite'] or int(g['lower'])>0 else 'no' if g['upper']=='0' else 'unknown'
     reason=None
+    open_problem=None
     if exist=='unknown':
         e=subject.equation
-        reason='open_in_cited_literature' if e.n==6 and e.p==5 and e.q==1 and e.c==0 and e.domain=='positive' else 'method_inconclusive'
+        if status=='not_investigated':reason='not_investigated'
+        elif status=='out_of_scope':reason='out_of_scope'
+        elif subject.height is not None and failed:reason='resource_limit'
+        elif (e.n,e.p,e.q,e.c,e.domain)==(6,5,1,0,'positive') and subject.height is None and subject.quotient=='ordered' and not any(getattr(subject,k) for k in FILTERS):
+            reason='open_in_cited_literature'
+            open_problem={'claim_id':'C007','reference_ids':['R006','R015','R016']}
+        else:reason='method_inconclusive'
     return {'subject':subject.to_dict(),'status':status,'existence':exist,'guarantee':g,'display':display(g,status),
-            'unknown_reason':reason,'claims':claims,'necessary_conditions':necessary,'witnesses':sorted(witnesses.values()),
+            'unknown_reason':reason,'open_problem':open_problem,'claims':claims,'necessary_conditions':necessary,'witnesses':sorted(witnesses.values()),
             'inapplicable_or_limited_methods':failed,'novelty':'standard_rederivation_or_known_specialization',
             'verification':'written proofs plus finite implementation checks; not an independent audit'}
 

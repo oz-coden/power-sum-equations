@@ -1,0 +1,88 @@
+{
+  "checked_sha": "15909dcffbc8fdacf714c252369e6d70493896c5",
+  "working_tree_dirty": false,
+  "scope": "author-side seven-finding regression; not independent audit",
+  "selected_input_sha256": {
+    "powersum/maps.py": "273cff44e2aad795865b29e1e2291125bb091bb9022b6f5d77dd8b6161e599d5",
+    "powersum/map_views.py": "e8df3a685153fde68d5049bc510fdcb5fedddf8e124d790dd8ecf6d154cc98fd",
+    "powersum/v2.py": "240770b4876f383a0c71ad9cf85e28a213de55ee8a1fc5ef2c49a8790f73ebff",
+    "powersum/model.py": "ce480b5a792eaedc2d6696451ca5934bf722ba53b6508f7a805ee7aa804fe2e6",
+    "verification/map_checker.py": "a0263e63be4482dc6497627fb3e74d7571e1e645f3072780a2ff2ae33c6bb5c1",
+    "verification/subject_contract.py": "21ba435237487efa190288571870ab9d7baed16a0e9e9614a8bb6772c637619a",
+    "verification/map-record-v2.schema.json": "69fdeae488c8fcbf2c780c10b8270f28b571c0019da37bcf239c63596ebf5ec3",
+    "research/theory/phase2-propositions.md": "fa757694770c9a5d3cc33e82636da5a6c4f3f2f04919f5a7f728b41e663dc420",
+    "research/references/propositions.json": "3a8ea4079c80d8538592018b640de591f4eb1cd3ed51382a940f3ada233d2b4c",
+    "research/references/claims.csv": "c62318105b539f2dfd2d2e3437900b81cf4aeee41603f1bfdedd4b3ac9bf9f55",
+    "research/references/references.csv": "7957b7edff76e5703f46a6073aae2b880e0eb3b70bbe59e8f3eb82f28563abc6"
+  },
+  "H01": {
+    "reported_count": "1002001",
+    "correct_count": "501501",
+    "checker_accepts": true
+  },
+  "H02": [
+    {
+      "quantifier": "all_splits",
+      "input_rejected": false,
+      "result": "yes"
+    },
+    {
+      "quantifier": "exists_split",
+      "input_rejected": false,
+      "result": "no"
+    }
+  ],
+  "H03": {
+    "existence": "no",
+    "upper": "0",
+    "witness_verified": true,
+    "true_ordered_count": 2000
+  },
+  "H04": {
+    "before": {
+      "height": null,
+      "gcd": null
+    },
+    "after": {
+      "height": 0,
+      "gcd": 0
+    },
+    "nonempty_condition_explicit": false
+  },
+  "M01": {
+    "T201": [
+      "C072",
+      "C074",
+      "C080",
+      "C081",
+      "C085",
+      "T201",
+      "T203",
+      "T209",
+      "T210",
+      "T214"
+    ],
+    "T206": [
+      "C077",
+      "C078",
+      "C087",
+      "C092",
+      "T206",
+      "T207",
+      "T216",
+      "T221"
+    ]
+  },
+  "M02": {
+    "invalid_records_accepted": {
+      "integer_infinite": true,
+      "extra_field": true,
+      "invalid_status": true,
+      "unknown_reference": true
+    }
+  },
+  "L01": {
+    "unknown_reason": "open_in_cited_literature",
+    "open_problem": null
+  }
+}

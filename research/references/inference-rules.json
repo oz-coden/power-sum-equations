@@ -1,0 +1,108 @@
+{
+  "schema_version": "2",
+  "scope": "narrow implemented inference rules, ordinary mathematical dependencies",
+  "rules": [
+    {
+      "id": "witness",
+      "dependencies": [
+        "T218"
+      ]
+    },
+    {
+      "id": "local_obstruction",
+      "dependencies": [
+        "T217",
+        "T218"
+      ]
+    },
+    {
+      "id": "exchange",
+      "dependencies": [
+        "T204"
+      ]
+    },
+    {
+      "id": "pad_zero",
+      "dependencies": [
+        "T205"
+      ]
+    },
+    {
+      "id": "common",
+      "dependencies": [
+        "T204"
+      ]
+    },
+    {
+      "id": "scale",
+      "dependencies": [
+        "T206"
+      ]
+    },
+    {
+      "id": "single",
+      "dependencies": [
+        "T208"
+      ]
+    },
+    {
+      "id": "lower_degree",
+      "dependencies": [
+        "T208"
+      ]
+    },
+    {
+      "id": "remove_zero",
+      "dependencies": [
+        "T205"
+      ]
+    },
+    {
+      "id": "cancel",
+      "dependencies": [
+        "T205"
+      ]
+    },
+    {
+      "id": "compose",
+      "dependencies": [
+        "T205"
+      ]
+    },
+    {
+      "id": "scale_infinite",
+      "dependencies": [
+        "T206",
+        "T218"
+      ]
+    },
+    {
+      "id": "common_infinite",
+      "dependencies": [
+        "T204",
+        "T218"
+      ]
+    },
+    {
+      "id": "empty_by_padding",
+      "dependencies": [
+        "T205",
+        "T218"
+      ]
+    },
+    {
+      "id": "empty_by_degree",
+      "dependencies": [
+        "T208",
+        "T218"
+      ]
+    },
+    {
+      "id": "empty_exchange",
+      "dependencies": [
+        "T204",
+        "T218"
+      ]
+    }
+  ]
+}

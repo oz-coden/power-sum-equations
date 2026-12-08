@@ -1,6 +1,8 @@
 import Std
 
-/- Version 2 component proofs. They do not certify Python or the full map engine. -/
+/- Version 2 component proofs. They do not certify Python or the full map engine.
+   zero_extension preserves sums. Empty height/gcd metadata is not represented
+   here; it remains undefined, rather than zero, in the research contract. -/
 namespace PowerSumV2
 
 def sums (n : Nat) (xs : List Nat) : Nat := (xs.map (fun a => a ^ n)).sum

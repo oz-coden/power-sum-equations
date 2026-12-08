@@ -1,6 +1,8 @@
 """Independent guards and arithmetic for the narrow initial guarantee catalogue."""
 import itertools,json,math,csv
+from functools import lru_cache
 from pathlib import Path
+import jsonschema
 from .subject_contract import parse_subject,require,verify_witness,power,FILTERS,number
 
 
@@ -39,8 +41,51 @@ def root(a,n):
     return lo
 
 
-def check(record):
-    require(type(record) is dict and set(record)=={'subject','status','existence','guarantee','display','unknown_reason','claims','necessary_conditions','witnesses','inapplicable_or_limited_methods','novelty','verification'},'Map record fields')
+ROOT=Path(__file__).resolve().parents[1]
+
+
+@lru_cache(maxsize=1)
+def _contracts():
+    schema=json.loads((ROOT/'verification/map-record-v2.schema.json').read_text())
+    jsonschema.Draft202012Validator.check_schema(schema)
+    nodes={v['id']:v for v in json.loads((ROOT/'research/references/propositions.json').read_text())['nodes']}
+    with (ROOT/'research/references/references.csv').open() as stream:refs={v['reference_id'] for v in csv.DictReader(stream)}
+    with (ROOT/'research/references/claims.csv').open() as stream:claims={v['claim_id']:v for v in csv.DictReader(stream)}
+    return jsonschema.Draft202012Validator(schema),nodes,refs,claims
+
+
+def check(record,expected_subject=None):
+    """Public complete validation: schema, exact types, references, then semantics.
+
+    An optional external subject binds the result to a caller's intended problem.
+    References are checked against the pinned ledgers, not authenticated remotely.
+    """
+    validator,nodes,refs,claims=_contracts()
+    try:validator.validate(record)
+    except jsonschema.ValidationError as err:raise ValueError('Map schema: '+err.message) from err
+    parse_subject(record['subject'])  # JSON Schema accepts 2.0 as integer; this contract does not.
+    if expected_subject is not None:
+        parse_subject(expected_subject)
+        require(json.dumps(record['subject'],sort_keys=True)==json.dumps(expected_subject,sort_keys=True),'External map subject mismatch')
+    explicit_sources={'T214':['R001','R002'],'C003':['R007'],'T221':['R048'],'K201':['R048']}
+    for claim in record['claims']:
+        rule=claim['proof_id'];source=claim['reference_ids']
+        require(rule in nodes,'Unknown proposition/claim ID')
+        require(len(source)==len(set(source)) and all(r in refs for r in source),'Unknown or duplicate reference ID')
+        if rule!='T218':require(source==explicit_sources.get(rule,[]),'Incorrect rule reference contract')
+    require(all(item['proof_id'] in nodes for item in record['necessary_conditions']),'Unknown necessary-condition proof ID')
+    literature=record['open_problem']
+    if literature is not None:
+        require(literature['claim_id'] in claims and literature['claim_id'] in nodes,'Unknown literature claim')
+        row=claims[literature['claim_id']]
+        require(row['classification']=='Open Problem' and literature['reference_ids']==row['reference_ids'].split(';') and all(r in refs for r in literature['reference_ids']),'Literature source contract')
+    result=_check_semantics(record)
+    return {**result,'schema_validated':True,'reference_ids_checked':True,
+            'external_subject_bound':expected_subject is not None,'provenance_authenticated':False}
+
+
+def _check_semantics(record):
+    """Internal replay. Call check(), which validates its structural preconditions."""
     s=record['subject'];n,p,q,c,H=parse_subject(s);k=p+q;f=s['filters'];pos=s['domain']=='positive';nn=s['domain']=='nonnegative'
     witnesses=set()
     for w in record['witnesses']:
@@ -53,7 +98,7 @@ def check(record):
     if H is None and n>=1 and k>0 and (not p or not q) and (pos or nn):
         a=c if p else -c
         if a>=0 and (not pos or a>=k):expected_necessary.append({'condition':f'Every base <= {root(a,n)}','proof_id':'T215'})
-    if H is None and (n,p,q)==(3,3,0) and c%9 in (4,5):expected_necessary.append({'condition':'c mod 9 is not 4 or 5','proof_id':'T212'})
+    if H is None and (pos or nn) and (n,p,q)==(3,3,0) and c%9 in (4,5):expected_necessary.append({'condition':'c mod 9 is not 4 or 5','proof_id':'T212'})
     require(record['necessary_conditions']==expected_necessary,'False necessary-condition metadata')
     verified=[]
     for claim in record['claims']:
@@ -70,7 +115,19 @@ def check(record):
                     require(unrestricted('nonzero'),'Degree-zero predicate scope')
                     if H is None:expected=g(1,None,True)
                     else:
-                        total=(H if pos else H+1 if nn else 2*H+1)**k
+                        size=H if pos else H+1 if nn else 2*H+1
+                        # Independently derive the multiset coefficients by recurrence.
+                        def coefficient(r):
+                            a=1
+                            for j in range(1,r+1):a=a*(size+j-1)//j
+                            return a
+                        if s['quotient']=='ordered':total=size**k
+                        else:
+                            left,right=coefficient(p),coefficient(q)
+                            total=left*right
+                            if s['quotient']=='storage' and p==q and c==0:
+                                # Burnside: all pairs plus the pairs fixed by side exchange.
+                                total=(total+left)//2
                         if total and f['nonzero'] and not pos:total-=1
                         expected=g(total,total)
         elif rule=='T220':
@@ -179,4 +236,25 @@ def check(record):
     else:symbol='？'
     if symbol not in ['×','—','？'] and (infinite or lower) and structure.get('only_permutation_trivial'):symbol+='＝'
     require(record['display']==symbol,'Map symbol mismatch')
+    reason=record['unknown_reason'];literature=record['open_problem']
+    if record['status'] in ['not_investigated','out_of_scope']:
+        require(existence=='unknown' and not record['claims'] and not record['witnesses'] and reason==record['status'] and literature is None,'Uninvestigated/scope metadata')
+    elif existence!='unknown':require(reason is None and literature is None,'Determined set has unknown metadata')
+    elif reason=='open_in_cited_literature':
+        require((n,p,q,c)==(6,5,1,0) and pos and H is None and s['quotient']=='ordered' and not any(f.values()),'Literature subject scope')
+        require(literature=={'claim_id':'C007','reference_ids':['R006','R015','R016']},'Missing literature evidence')
+    else:
+        require(literature is None,'Literature metadata without matching status')
+        if reason=='resource_limit':
+            require(H is not None and bool(record['inapplicable_or_limited_methods']),'Resource-limited scope')
+        else:require(reason=='method_inconclusive','Unknown inconclusive reason')
     return {'valid':True,'claims_checked':len(verified),'literature_theorems_reproved':False,'formal_verification':False}
+
+
+if __name__=='__main__':
+    import argparse
+    from .certificate_checker import load_json
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('subject',type=Path);parser.add_argument('record',type=Path)
+    args=parser.parse_args()
+    print(json.dumps(check(load_json(args.record),load_json(args.subject))))
