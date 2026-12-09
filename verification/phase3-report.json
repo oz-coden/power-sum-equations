@@ -1,0 +1,1086 @@
+{
+  "status": "PASS",
+  "assessment": "implementation-owner self-verification; independent audit required",
+  "executed_at_utc": "2026-12-09T09:02:41.319861+00:00",
+  "phase2_audited_sha": "af2ab36af92ceed297762ea98f9c4294629a85b2",
+  "phase2_merge": "22b752d377c88d158a4f67c0535f92e3f770f4de",
+  "head_sha": "dc17a5ade0448a014c76e31cad1a6ab6db479c7d",
+  "data_implementation_sha": "c5f9c27f2562afbcc754a48a5e47400abcb3d1c6",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "legacy_stages": 14,
+  "new_stages": 5,
+  "checks": [
+    {
+      "command": [
+        "verification/run_phase2.py",
+        "--cff-schema",
+        "/workspace/scratch/bade10762253/cff-1.2.0.schema.json",
+        "--output",
+        "/tmp/tmphicc2rn2/old.json"
+      ],
+      "wall_seconds": 24.26554957999997,
+      "result": {
+        "status": "PASS",
+        "legacy_command_groups": 10,
+        "additional_command_groups": 4,
+        "protected_snapshot_files": 55,
+        "hashed_inputs": 230
+      }
+    },
+    {
+      "command": [
+        "-m",
+        "unittest",
+        "verification.test_phase3",
+        "-v"
+      ],
+      "wall_seconds": 3.06214139299982,
+      "result": {
+        "unittest_output": "test_all_small_sign_splits_domains_quotients (verification.test_phase3.Phase3Tests.test_all_small_sign_splits_domains_quotients) ... ok\ntest_all_stop_limits_and_cancellation (verification.test_phase3.Phase3Tests.test_all_stop_limits_and_cancellation) ... ok\ntest_coverage_gaps_overlaps_empty_endpoints (verification.test_phase3.Phase3Tests.test_coverage_gaps_overlaps_empty_endpoints) ... ok\ntest_duplicate_partial_sums (verification.test_phase3.Phase3Tests.test_duplicate_partial_sums) ... ok\ntest_easy_inverse_dominance_control (verification.test_phase3.Phase3Tests.test_easy_inverse_dominance_control) ... ok\ntest_empty_zero_and_zero_power (verification.test_phase3.Phase3Tests.test_empty_zero_and_zero_power) ... ok\ntest_existing_mathematical_map_agrees_with_search (verification.test_phase3.Phase3Tests.test_existing_mathematical_map_agrees_with_search) ... ok\ntest_extension_dependencies_and_cycle_rejection (verification.test_phase3.Phase3Tests.test_extension_dependencies_and_cycle_rejection) ... ok\ntest_height5_and_all_32_filters (verification.test_phase3.Phase3Tests.test_height5_and_all_32_filters) ... ok\ntest_interrupt_resume_every_shard_and_binding (verification.test_phase3.Phase3Tests.test_interrupt_resume_every_shard_and_binding) ... ok\ntest_large_integer_and_width_boundary (verification.test_phase3.Phase3Tests.test_large_integer_and_width_boundary) ... ok\ntest_mid_shard_discard_exception_and_atomicity (verification.test_phase3.Phase3Tests.test_mid_shard_discard_exception_and_atomicity) ... ok\ntest_modes_and_incomplete_guarantees (verification.test_phase3.Phase3Tests.test_modes_and_incomplete_guarantees) ... ok\ntest_orbit_weights_repeated_bases (verification.test_phase3.Phase3Tests.test_orbit_weights_repeated_bases) ... ok\ntest_partition_solution_union_quotients (verification.test_phase3.Phase3Tests.test_partition_solution_union_quotients) ... ok\ntest_pruning_does_not_multiply_independent_rates (verification.test_phase3.Phase3Tests.test_pruning_does_not_multiply_independent_rates) ... ok\ntest_reject_malformed_and_unsupported (verification.test_phase3.Phase3Tests.test_reject_malformed_and_unsupported) ... ok\ntest_tampered_results_rejected (verification.test_phase3.Phase3Tests.test_tampered_results_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 2.953s\n\nOK"
+      }
+    },
+    {
+      "command": [
+        "verification/check_phase3_data.py"
+      ],
+      "wall_seconds": 2.0868640290000258,
+      "result": {
+        "status": "PASS",
+        "rows": 16921,
+        "datasets": 13,
+        "fiber_families": 120,
+        "search_result_replays": 40,
+        "preserved_assets": 59,
+        "dependency_nodes_union": 152,
+        "independent_scope": "bounded exact replay; no new independent audit"
+      }
+    },
+    {
+      "command": [
+        "verification/check_formal3.py"
+      ],
+      "wall_seconds": 0.3183984789998249,
+      "result": {
+        "status": "PASS",
+        "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+        "theorems": 3,
+        "axiom_reports": [
+          "'PowerSumSearch.exclude_completion' depends on axioms: [propext, Quot.sound]",
+          "'PowerSumSearch.joint_necessary' does not depend on any axioms",
+          "'PowerSumSearch.disjoint_partition_unique' does not depend on any axioms"
+        ],
+        "scope": "component statements only; not a verified Python implementation or full cardinality/map proof"
+      }
+    },
+    {
+      "command": [
+        "-m",
+        "verification.hypothesis_checks"
+      ],
+      "wall_seconds": 0.039775628999905166,
+      "result": {
+        "status": "PASS",
+        "holdout_heights": [
+          5,
+          7
+        ],
+        "discovery_heights": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "independence_notice": "different height blocks remain mathematically related; no statistical independence claimed",
+        "counterexamples": [
+          "H302 finite bounds",
+          "H303 diagonal rays"
+        ],
+        "scope": "finite tests plus recorded ordinary explanations"
+      }
+    },
+    {
+      "command": [
+        "experiments/phase3_restart_demo.py",
+        "--output",
+        "/tmp/tmphicc2rn2/restart.json"
+      ],
+      "wall_seconds": 0.07488988299974153,
+      "result": {
+        "status": "PASS",
+        "complete": true,
+        "resumes": 6
+      }
+    }
+  ],
+  "legacy_results": {
+    "status": "PASS",
+    "scope": "author-side validation for independent Phase2 audit; not independent audit or unknown-region search",
+    "executed_at_utc": "2026-12-09T09:02:35.705004+00:00",
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "phase1_audited_sha": "261f1f2df0d2824c0804e128b967fc75ef045360",
+    "phase1_merge": "06bc12be7d831407ac596cb29105a5da8bacf02a",
+    "implementation_commit": "6b90123b54e4fec42b2feaf06f6ae8b14d434e64",
+    "protected_snapshot_files": 55,
+    "old_ledger_rows_preserved": true,
+    "legacy_command_groups": 10,
+    "additional_command_groups": 4,
+    "checks": [
+      {
+        "command": [
+          "verification/run_phase1.py",
+          "--cff-schema"
+        ],
+        "wall_seconds": 3.42062,
+        "result": {
+          "status": "PASS",
+          "checks": 10,
+          "phase0_unchanged_files": 19,
+          "hashed_inputs": 230
+        }
+      },
+      {
+        "command": [
+          "-m",
+          "unittest",
+          "verification.test_phase2",
+          "verification.test_phase2_remediation",
+          "verification.test_dependency_remediation",
+          "-v"
+        ],
+        "wall_seconds": 19.396265,
+        "result": {
+          "status": "PASS",
+          "unittest_output": "test_finite_map_counts (verification.test_phase2.Phase2Tests.test_finite_map_counts) ... ok\ntest_global_map_guards_and_bounds (verification.test_phase2.Phase2Tests.test_global_map_guards_and_bounds) ... ok\ntest_inference_examples_and_bounded_propagation (verification.test_phase2.Phase2Tests.test_inference_examples_and_bounded_propagation) ... ok\ntest_inference_rejects_invalid_derivations (verification.test_phase2.Phase2Tests.test_inference_rejects_invalid_derivations) ... ok\ntest_linear_and_constant_sets (verification.test_phase2.Phase2Tests.test_linear_and_constant_sets) ... ok\ntest_local_v2_direct_and_independent (verification.test_phase2.Phase2Tests.test_local_v2_direct_and_independent) ... ok\ntest_local_v2_malformed (verification.test_phase2.Phase2Tests.test_local_v2_malformed) ... ok\ntest_low_request_validation_and_cli (verification.test_phase2.Phase2Tests.test_low_request_validation_and_cli) ... ok\ntest_maps_contradictions_views_and_tampering (verification.test_phase2.Phase2Tests.test_maps_contradictions_views_and_tampering) ... ok\ntest_proposition_dependencies (verification.test_phase2.Phase2Tests.test_proposition_dependencies) ... ok\ntest_subject_strict_types (verification.test_phase2.Phase2Tests.test_subject_strict_types) ... ok\ntest_support_and_gcd_counts (verification.test_phase2.Phase2Tests.test_support_and_gcd_counts) ... ok\ntest_transformations (verification.test_phase2.Phase2Tests.test_transformations) ... ok\ntest_v2_boxes_and_zero_convention (verification.test_phase2.Phase2Tests.test_v2_boxes_and_zero_convention) ... ok\ntest_H01_all_domains_quotients_predicate_conjunctions (verification.test_phase2_remediation.RemediationTests.test_H01_all_domains_quotients_predicate_conjunctions) ... ok\ntest_H02_quantifier_contract_and_coverage (verification.test_phase2_remediation.RemediationTests.test_H02_quantifier_contract_and_coverage) ... ok\ntest_H02_unknown_member_aggregation (verification.test_phase2_remediation.RemediationTests.test_H02_unknown_member_aggregation) ... ok\ntest_H03_signed_scopes_all_predicate_conjunctions (verification.test_phase2_remediation.RemediationTests.test_H03_signed_scopes_all_predicate_conjunctions) ... ok\ntest_H04_empty_and_nonempty_zero_padding (verification.test_phase2_remediation.RemediationTests.test_H04_empty_and_nonempty_zero_padding) ... ok\ntest_L01_status_and_literature_scope (verification.test_phase2_remediation.RemediationTests.test_L01_status_and_literature_scope) ... ok\ntest_M01_declared_dependencies_and_artifact_impacts (verification.test_phase2_remediation.RemediationTests.test_M01_declared_dependencies_and_artifact_impacts) ... ok\ntest_M02_complete_public_validation_and_CLI (verification.test_phase2_remediation.RemediationTests.test_M02_complete_public_validation_and_CLI) ... ok\ntest_direct_enumeration_budget_boundaries (verification.test_phase2_remediation.RemediationTests.test_direct_enumeration_budget_boundaries) ... ok\ntest_randomized_scope_bounds_and_guarantee_merges (verification.test_phase2_remediation.RemediationTests.test_randomized_scope_bounds_and_guarantee_merges) ... ok\ntest_all_node_closures_against_independent_BFS (verification.test_dependency_remediation.DependencyRemediationTests.test_all_node_closures_against_independent_BFS) ... ok\ntest_ascii_ID_boundaries_and_Markdown (verification.test_dependency_remediation.DependencyRemediationTests.test_ascii_ID_boundaries_and_Markdown) ... ok\ntest_reference_roles_and_corrupt_review_rejection (verification.test_dependency_remediation.DependencyRemediationTests.test_reference_roles_and_corrupt_review_rejection) ... ok\ntest_required_map_impacts_are_typed_and_localized (verification.test_dependency_remediation.DependencyRemediationTests.test_required_map_impacts_are_typed_and_localized) ... ok\ntest_saved_mathematics_and_cli (verification.test_dependency_remediation.DependencyRemediationTests.test_saved_mathematics_and_cli) ... ok\ntest_schema_ID_inventory_and_pointer_resolution (verification.test_dependency_remediation.DependencyRemediationTests.test_schema_ID_inventory_and_pointer_resolution) ... ok\ntest_source_changes_do_not_disable_mathematical_nodes (verification.test_dependency_remediation.DependencyRemediationTests.test_source_changes_do_not_disable_mathematical_nodes) ... ok\ntest_unicode_numeric_extensions_are_not_partial_ids (verification.test_dependency_remediation.DependencyRemediationTests.test_unicode_numeric_extensions_are_not_partial_ids) ... ok\ntest_unknown_ID_rejected_without_Japanese_space (verification.test_dependency_remediation.DependencyRemediationTests.test_unknown_ID_rejected_without_Japanese_space) ... ok\ntest_unknown_artifact_references_are_not_silently_ignored (verification.test_dependency_remediation.DependencyRemediationTests.test_unknown_artifact_references_are_not_silently_ignored) ... ok\ntest_valid_unsaved_views_cover_metadata_and_guarantees (verification.test_dependency_remediation.DependencyRemediationTests.test_valid_unsaved_views_cover_metadata_and_guarantees) ... ok\n\n----------------------------------------------------------------------\nRan 35 tests in 19.255s\n\nOK"
+        }
+      },
+      {
+        "command": [
+          "-m",
+          "verification.check_phase2_artifacts"
+        ],
+        "wall_seconds": 0.731143,
+        "result": {
+          "status": "PASS",
+          "map_cells": 46,
+          "map_claims": 86,
+          "views": 7,
+          "view_member_records": 189,
+          "inference_certificates": 19,
+          "local_certificates": 4,
+          "dependency_nodes": 137,
+          "integrated_references": 53,
+          "schemas": 3,
+          "source_hashes": 60
+        }
+      },
+      {
+        "command": [
+          "verification/check_formal2.py"
+        ],
+        "wall_seconds": 0.359739,
+        "result": {
+          "status": "PASS",
+          "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+          "theorems": 7,
+          "axiom_reports": [
+            "'PowerSumV2.zero_power' does not depend on any axioms",
+            "'PowerSumV2.degree_zero_sum' depends on axioms: [propext, Quot.sound]",
+            "'PowerSumV2.append_sum' depends on axioms: [propext]",
+            "'PowerSumV2.zero_extension' depends on axioms: [propext]",
+            "'PowerSumV2.degree_map' depends on axioms: [propext]",
+            "'PowerSumV2.scaling_power' depends on axioms: [propext]",
+            "'PowerSumV2.square_difference_mod4' does not depend on any axioms"
+          ],
+          "scope": "component statements only; not a verified Python implementation or full cardinality/map proof"
+        }
+      },
+      {
+        "command": [
+          "verification/reproduce_phase2_findings.py",
+          "--expect-fixed"
+        ],
+        "wall_seconds": 0.137502,
+        "result": {
+          "checked_sha": "dc17a5ade0448a014c76e31cad1a6ab6db479c7d",
+          "working_tree_dirty": false,
+          "scope": "author-side seven-finding regression; not independent audit",
+          "selected_input_sha256": {
+            "powersum/maps.py": "01742307ee328ed23f24fdb81f79c3acf3f0898ad314baf440d9687fc9604b66",
+            "powersum/map_views.py": "1b454700b04fe3fb190d7a2e761158511165feef7f2affb07a5620e04de693d2",
+            "powersum/v2.py": "32a9cdd745dc5cd782f282262856cb7a0393a7d635fdbc46cf785938d0fe6206",
+            "powersum/model.py": "ce480b5a792eaedc2d6696451ca5934bf722ba53b6508f7a805ee7aa804fe2e6",
+            "verification/map_checker.py": "b0a8a7e02571b671cc28e4bfc454f91624202d0b14d6f65bc79d47604a076838",
+            "verification/subject_contract.py": "21ba435237487efa190288571870ab9d7baed16a0e9e9614a8bb6772c637619a",
+            "verification/map-record-v2.schema.json": "72db17598c7d318e0c8c2bdc19bc06fc2ce581a624a63d2ceeda14abc3e2df9c",
+            "research/theory/phase2-propositions.md": "d661e7725b0056f184890574c1058e221a861852b66f63eb9ec27c8e3abe0c55",
+            "research/references/propositions.json": "8e375d588e70a26bf8b2777196de623d828dfb536368d1eb48fe41a178e1b74e",
+            "research/references/claims.csv": "10cba5403f4befe360a29f682682fff40c77beb45f6536a44a8feceaae986da4",
+            "research/references/references.csv": "4433ad14a680ddbdd8e66cec5a1868ca917a7fe2c5ced5943fa1d52ed6a68203"
+          },
+          "H01": {
+            "reported_count": "501501",
+            "correct_count": "501501",
+            "checker_accepts": true
+          },
+          "H02": [
+            {
+              "quantifier": "all_splits",
+              "input_rejected": true
+            },
+            {
+              "quantifier": "exists_split",
+              "input_rejected": true
+            }
+          ],
+          "H03": {
+            "existence": "unknown",
+            "upper": null,
+            "witness_verified": true,
+            "true_ordered_count": 2000
+          },
+          "H04": {
+            "before": {
+              "height": null,
+              "gcd": null
+            },
+            "after": {
+              "height": 0,
+              "gcd": 0
+            },
+            "nonempty_condition_explicit": true
+          },
+          "M01": {
+            "T201": [
+              "C072",
+              "C073",
+              "C074",
+              "C078",
+              "C080",
+              "C081",
+              "C085",
+              "T201",
+              "T202",
+              "T203",
+              "T207",
+              "T209",
+              "T210",
+              "T214"
+            ],
+            "T206": [
+              "C077",
+              "C078",
+              "C081",
+              "C087",
+              "C092",
+              "T206",
+              "T207",
+              "T210",
+              "T216",
+              "T221"
+            ]
+          },
+          "M02": {
+            "invalid_records_accepted": {
+              "integer_infinite": false,
+              "extra_field": false,
+              "invalid_status": false,
+              "unknown_reference": false
+            }
+          },
+          "L01": {
+            "unknown_reason": "resource_limit",
+            "open_problem": null
+          }
+        }
+      }
+    ],
+    "legacy_results": [
+      {
+        "command": [
+          "verification/verify.py"
+        ],
+        "wall_seconds": 0.035893,
+        "result": {
+          "status": "PASS",
+          "solutions": 27
+        }
+      },
+      {
+        "command": [
+          "verification/independent_check.py"
+        ],
+        "wall_seconds": 0.039757,
+        "result": {
+          "status": "PASS",
+          "solutions": 27,
+          "method": "repeated multiplication"
+        }
+      },
+      {
+        "command": [
+          "verification/check_foundations.py"
+        ],
+        "wall_seconds": 0.540035,
+        "result": {
+          "status": "PASS",
+          "residue_differential_cases": 840,
+          "sixth_unit_patterns": 192,
+          "intersection_patterns": 125,
+          "bounded_sieve_equations": 72,
+          "boundary_cases": 176,
+          "negative_validator_cases": 10,
+          "pythagorean_family_instances": 50
+        }
+      },
+      {
+        "command": [
+          "verification/check_definitions.py"
+        ],
+        "wall_seconds": 0.988977,
+        "result": {
+          "status": "PASS",
+          "explicit_boundary_cases": 16,
+          "subset_differential_cases": 49756,
+          "guarded_implication_cases": 48972,
+          "height_order_problems": 18,
+          "dataset_records_retained": 27
+        }
+      },
+      {
+        "command": [
+          "verification/check_repository.py"
+        ],
+        "wall_seconds": 0.048342,
+        "result": {
+          "status": "PASS",
+          "references": 53,
+          "claims": 102,
+          "solutions": 27,
+          "markdown_files": 101,
+          "local_links": 237,
+          "scope": "ledger and local links; schema JSON parse, not full JSON Schema validation"
+        }
+      },
+      {
+        "command": [
+          "verification/resource_estimates.py"
+        ],
+        "wall_seconds": 0.018839,
+        "result": {
+          "region": "us-central1",
+          "currency": "USD",
+          "rate_status": "official indexed reference; reprice before execution",
+          "hours_per_month_assumed": 730,
+          "vm_24h": {
+            "e2-standard-4": "3.21654816",
+            "e2-highmem-4": "4.33918368",
+            "n2-standard-4": "4.661664",
+            "c3-standard-4": "4.838592"
+          },
+          "stages": {
+            "C0": "0.52986684",
+            "C1": "0.53609136",
+            "C2": "12.86619264",
+            "example_disks": "0.9336986301369863013698630137",
+            "subtotal_excluding_network_tax_other_services": "14.86584947013698630136986302"
+          },
+          "unordered_triple_memory_assuming_32_bytes": [
+            {
+              "B": "1000",
+              "records": "167167000",
+              "bytes": "5349344000"
+            },
+            {
+              "B": "10000",
+              "records": "166716670000",
+              "bytes": "5334933440000"
+            }
+          ],
+          "sixth_power_bits": [
+            {
+              "B": "1000",
+              "term_bits": 60,
+              "six_terms_bits": 63
+            },
+            {
+              "B": "250000",
+              "term_bits": 108,
+              "six_terms_bits": 111
+            },
+            {
+              "B": "1000000",
+              "term_bits": 120,
+              "six_terms_bits": 123
+            },
+            {
+              "B": "32673727",
+              "term_bits": 150,
+              "six_terms_bits": 153
+            }
+          ]
+        }
+      },
+      {
+        "command": [
+          "-m",
+          "unittest",
+          "verification.test_phase1",
+          "-v"
+        ],
+        "wall_seconds": 0.30364,
+        "result": {
+          "status": "PASS",
+          "unittest_output": "test_all_legacy_records (verification.test_phase1.Phase1Tests.test_all_legacy_records) ... ok\ntest_certificate_against_direct_residues (verification.test_phase1.Phase1Tests.test_certificate_against_direct_residues) ... ok\ntest_closed_boundary_counts (verification.test_phase1.Phase1Tests.test_closed_boundary_counts) ... ok\ntest_congruence_composition_and_crt (verification.test_phase1.Phase1Tests.test_congruence_composition_and_crt) ... ok\ntest_corrupt_certificates_rejected (verification.test_phase1.Phase1Tests.test_corrupt_certificates_rejected) ... ok\ntest_counts_against_recursive_oracle (verification.test_phase1.Phase1Tests.test_counts_against_recursive_oracle) ... ok\ntest_gcd_count_decomposition (verification.test_phase1.Phase1Tests.test_gcd_count_decomposition) ... ok\ntest_nonuniform_and_huge_bounds (verification.test_phase1.Phase1Tests.test_nonuniform_and_huge_bounds) ... ok\ntest_parameter_validation (verification.test_phase1.Phase1Tests.test_parameter_validation) ... ok\ntest_sixth_lower_bound_and_generalization (verification.test_phase1.Phase1Tests.test_sixth_lower_bound_and_generalization) ... ok\ntest_strict_json_parser (verification.test_phase1.Phase1Tests.test_strict_json_parser) ... ok\ntest_supplementary_domains (verification.test_phase1.Phase1Tests.test_supplementary_domains) ... ok\ntest_transformations_and_orbit_conventions (verification.test_phase1.Phase1Tests.test_transformations_and_orbit_conventions) ... ok\ntest_valuation_minimum (verification.test_phase1.Phase1Tests.test_valuation_minimum) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.231s\n\nOK"
+        }
+      },
+      {
+        "command": [
+          "verification/check_phase1_artifacts.py",
+          "--cff-schema",
+          "PINNED_OFFICIAL_CFF_1.2.0_SCHEMA"
+        ],
+        "wall_seconds": 0.555386,
+        "result": {
+          "status": "PASS",
+          "certificates": 6,
+          "complete_box_oracles": 48,
+          "ordered_candidates": 289448,
+          "cff": "official CFF 1.2.0 schema PASS",
+          "experiment_source_hashes": 7
+        }
+      },
+      {
+        "command": [
+          "verification/check_formal.py"
+        ],
+        "wall_seconds": 0.612133,
+        "result": {
+          "status": "PASS",
+          "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+          "theorems": 9,
+          "axiom_reports": [
+            "'PowerSum.sum_mod' depends on axioms: [propext]",
+            "'PowerSum.pow_mod' depends on axioms: [propext]",
+            "'PowerSum.excluded_target' does not depend on any axioms",
+            "'PowerSum.unit_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'PowerSum.divisible_power' depends on axioms: [propext]",
+            "'PowerSum.sixth_mod7' does not depend on any axioms",
+            "'PowerSum.sixth_mod8' does not depend on any axioms",
+            "'PowerSum.sixth_mod9' does not depend on any axioms",
+            "'PowerSum.three_cubes_mod9' does not depend on any axioms"
+          ],
+          "scope": "component lemmas only; no formal proof of Python implementation"
+        }
+      },
+      {
+        "command": [
+          "verification/check_smt.py"
+        ],
+        "wall_seconds": 0.128111,
+        "result": {
+          "status": "PASS",
+          "z3_version": "4.15.4",
+          "results": [
+            {
+              "modulus": 7,
+              "negation": "unsat"
+            },
+            {
+              "modulus": 8,
+              "negation": "unsat"
+            },
+            {
+              "modulus": 9,
+              "negation": "unsat"
+            }
+          ],
+          "scope": "integer unit-count model; solver result, no independent proof replay"
+        }
+      }
+    ],
+    "input_sha256": {
+      ".github/workflows/verify.yml": "0392ae43788d548b0e738afd7db59eab06f1025d94740d213859bc6349c9dfa4",
+      "CITATION.cff": "cf7bc91134db02da5d3bd8301d972448c85715fd4a8589699a4391ff49b79099",
+      "LICENSE.md": "3f71a9efe3722836d50fdcf213140762d7548cb5ce08f953f4a7bdef80fb220f",
+      "LICENSES/CC-BY-4.0.md": "6c54f3fe14cec221735be2e7d7281c36af5fb1205ff5946270290b39a88a1529",
+      "LICENSES/MIT.txt": "87f7191a2a1de601e26859dbb65a58dfea222864701a767cbb193151da5626ae",
+      "README.md": "30a3357b3b7e1ad41b479ca6bc92a8b432c2784486281dd2d750bb26693d537d",
+      "analysis/README.md": "54dd15688ee31bdcdaa2e1967e0514e0cb27fc3451f56fcbdbe4fb4360da84e1",
+      "analysis/serve.py": "14a9205de6ef29bfe8b9f35a34886e61cf2a0c988ddde8f06f4d421336f6d632",
+      "datasets/README.md": "a6eb8ab8f0b93551c2fbef2b78729fc986bf66404125185d39e15b7cd5dc1c3e",
+      "datasets/known-solutions.csv": "3c78ee01bb0e2c8d46b7aca7e46b0c9864037e8e8e2b730f7c238473b5ba8f50",
+      "datasets/phase-1/README.md": "c13e695e15095bc50825acfeac7978bc36d680b39ff86af42d710b3369ba62fa",
+      "datasets/phase-1/certificates/sixth-mod504.json": "921c282b77bd0979c85fbd76cdebb3dc8a992ecbf8166019c93eb47524dda874",
+      "datasets/phase-1/certificates/sixth-mod7.json": "34d0debf1cc99578b915aafe3ec382de868e1a05c9896b17400fd838c10441bf",
+      "datasets/phase-1/certificates/sixth-mod8.json": "58e5ce409f54f9a4eec8a6b845bd3a0c0c332c70d2bcb64e7a730e54b12a15f1",
+      "datasets/phase-1/certificates/sixth-mod9.json": "12ab5ad91c001369aa153af7fa31213d4522d727a5e2dff0b3c6cd8a2af92597",
+      "datasets/phase-1/certificates/sixth-structure.json": "08f851619786d3d0b32a52f63e8a9886ceaeb4d78c6cdc33cae3456c82c4a198",
+      "datasets/phase-1/certificates/three-cubes-mod9.json": "a8f57b3f9294e25b1fd06fcd49dd9f5dab5ade311b0d887760ba963337b5a797",
+      "datasets/phase-1/comparison.csv": "6fab9b6b494cb7878d303518b2e51522ea1459ea7e9366150e26eb681fa57767",
+      "datasets/phase-1/comparison.json": "a006e2df84442f40b33d753badc946f514de0ae86135ffa116c845330e4f6841",
+      "datasets/phase-2/README.md": "84bb3e0587b2c4beeeacc46280ca5c8c2a79686c0b445237743af782e8e23932",
+      "datasets/phase-2/certificates/cancellation.json": "859c6fed8f54027a70363314be18a6fc4252beded0a474922b77770aa628d79b",
+      "datasets/phase-2/certificates/common-addition.json": "8a782db2b860502328022bc5da6b82be71c0c40411970af972a5d37993e63ae4",
+      "datasets/phase-2/certificates/common-infinity.json": "7c2578e2d88bb591850418838ac6135f3202b26af6662fbf49100925eb2776fb",
+      "datasets/phase-2/certificates/composition.json": "6172775b60863b2030d5e106130154b5dcdfc9735512c3fda25f52cb2ed64c64",
+      "datasets/phase-2/certificates/degree-lowering.json": "1e8730311b9d27d3b8076b3a440b60c62a4d566863be235360a2cdc605b93472",
+      "datasets/phase-2/certificates/degree-zero-single.json": "4866667141281cf200cd7161c2b42da87ec8c88b75e5040724e18b56d9050941",
+      "datasets/phase-2/certificates/empty-degree-contrapositive.json": "3513275050bbd23f08ec1fa6ac5eb3129b82b49ecdce9d6c9462c13ea00027e8",
+      "datasets/phase-2/certificates/empty-exchange.json": "096ab7fc7dd061987efdf93b5d7ab0efc1cb4b341a9d22e32b8d9e8615a8bbb3",
+      "datasets/phase-2/certificates/empty-padding-contrapositive.json": "6ac179e62eba4211f94445e0739618e54011b868acb1fb963a7cd45198a0eea2",
+      "datasets/phase-2/certificates/exchange.json": "2c7ac358f58d2c49bc53a9bec3b155e4c6bf589520507975e3dc2ea0b7e20d98",
+      "datasets/phase-2/certificates/finite-local-obstruction.json": "b24bc8b17c314337bad3248557d82b32d4a269b44afe1db016bb4b491693769f",
+      "datasets/phase-2/certificates/local-obstruction.json": "28e15d6e10951b0385af970098e0274427576ad90d96b82abd1d6cad26ecdd2c",
+      "datasets/phase-2/certificates/multi-rule-chain.json": "239c3061c624321f50de1babc2dded35d8e7ad183cdec9d30262aca2f52ef76b",
+      "datasets/phase-2/certificates/scaling-infinity.json": "4760e687b572a0613fe9d653c3f6469ee9d8199261d82e26a95481e12c5d76d3",
+      "datasets/phase-2/certificates/scaling.json": "391ac5a8354e497fc41fff8138e5c82ba8a5fa29fad543a50f9a9bc57832669a",
+      "datasets/phase-2/certificates/single-addition.json": "174f223d2746ef2371bf969dd1618ada47a7709fa54a24a1b6a0b1ef4645b2f1",
+      "datasets/phase-2/certificates/witness.json": "e7c0ddf3ad2afe42ca53558d9c6fd0769a7f6d7544d3f14e9bae5e87b49e91bc",
+      "datasets/phase-2/certificates/zero-padding.json": "a70da88664241e48a6a3ea15762b2b7bb36ac4eeb0dfe0ec6e2f09685ad608b6",
+      "datasets/phase-2/certificates/zero-removal.json": "ed18532754b7029c0cdbe0932f0a83095cd69e4c0525fbc9121aa86bcd5faec7",
+      "datasets/phase-2/dependency-impact.json": "c5b5da0c958aa5d23da060807e977140c10aacf8c58b4e373249d9c0dda30666",
+      "datasets/phase-2/dependency-remediation-before.json": "54b54431c8ea731a1eca8ecf1bf5392889d1986f64d2127eaae3766979c00297",
+      "datasets/phase-2/local/degree-zero-nonzero.json": "ced43a42fd4a67fb2c84831a0a58edf7e71b9557345b3b5cc0776450d4005a1d",
+      "datasets/phase-2/local/empty-primitive.json": "bf87f2b97dce38942d1e692c55bd683bb73360e93da53d35254484dfd3c099e2",
+      "datasets/phase-2/local/sixth-primitive-bounded.json": "a2d34813dbae346df747d65446716d40823e8ceb9cfaa4c5a5b075ea3522b5fb",
+      "datasets/phase-2/local/three-cubes-obstruction.json": "b293cbaffd548034c996f297a288a37da3627cebe2279ab36c618a6259cf0a2b",
+      "datasets/phase-2/map.json": "ddfb5e87b1df1eabff9a94a40a8dff2c5ec91a28f7f1d0aea91143b41486cd99",
+      "datasets/phase-2/metadata.json": "aa6fb5fc6f4bb8c9035184d6d2209bf746a37763516364bbc113bbbc81ca2aaa",
+      "datasets/phase-2/remediation-before.json": "76a32b4c5732f897090de9b2e21e6d6532444714c08ea65612b1944dc57eea8f",
+      "datasets/phase-2/remediation-changes.json": "9a585d88fbb3c55f61c3994338aa79c9c7403f4e77abd184760d0a67701eccb9",
+      "datasets/phase-2/views/all-sign-splits.json": "ef5547961383d98763f5108b403aa32e68dea62b657ceaa06c30236dcfa8b72f",
+      "datasets/phase-2/views/all-sign-splits.md": "a9e063be6694cd3d6de62f42cd27e24038ea360740fb585e934c275bb8612cf0",
+      "datasets/phase-2/views/degree-constant.json": "376c9b6995919cdb49cce2198700a0c45d3bdd876e606df4fb172e17100c0ce3",
+      "datasets/phase-2/views/degree-constant.md": "d7dede4c54ff8feb60c07b81b25c8fd1fdb0187a25c83298fb86d4c878eba98c",
+      "datasets/phase-2/views/degree-positive.json": "f71f887595acf816bb9bccf537f2fe39167d06ee3364734dd5ccd4f249cb07dd",
+      "datasets/phase-2/views/degree-positive.md": "46fd7bafa07d0afae06a6290715667f35076025af7a3cc2ba96b129cd13141c2",
+      "datasets/phase-2/views/degree-variables.json": "1eb96862ffebb425f7733928ce4f8b62bdcf1ae7367b31d6a6972912b7b7453a",
+      "datasets/phase-2/views/degree-variables.md": "b1362def27deca178176ef3cc571fae28b9af0f6e20bce68fb633f9c4fca46ab",
+      "datasets/phase-2/views/exists-sign-split.json": "e90628037885840af5c3c57f4c208c5cd553095bc31d7b6df5a53a66c60d5359",
+      "datasets/phase-2/views/exists-sign-split.md": "5fafddd28706459b3f249ebcc85549f4928b5f44a887a22590835d3089647575",
+      "datasets/phase-2/views/positive-negative.json": "893c0ec0a480379bb82160371d18782542acc1f7826b19b5dbca910228e4a213",
+      "datasets/phase-2/views/positive-negative.md": "e9d3cc49bf87583f20906dd17e826421f87576db26bfe8336270f425d9e91311",
+      "datasets/phase-2/views/variables-constant.json": "d78c3b3d0f86fcf53ff92dda6eef533b4b6313e5660ed0cccad32b89888600c4",
+      "datasets/phase-2/views/variables-constant.md": "3acab759b0f03d6bfcec99a9b39d1125d1569ffdd1036b2e66f1fb94312995cc",
+      "datasets/phase-3/README.md": "39557e5da7a9785a5776a651375dfd9fe73494d310e1cc9155875915e1b66498",
+      "datasets/phase-3/manifest.json": "b581f9efb269d1f8e004b3dfa34f9b9e8f5954b3ffa5b17a17c7ffc8ca94e535",
+      "docs/licensing.md": "2469c89308c0ae19323a7f942e281e4e82566994b74a42422c56be69d9cb4915",
+      "docs/notation.md": "b0d288fd11a94e83c37a7ca8e0eac4ed7318391c07dd97f59ffd2eeeb6756e7a",
+      "docs/repository-guide.md": "36962ae51402c3464ba3dda07bfdac093d574a52f014580865b9294b6dcd6faa",
+      "docs/reproducibility-policy.md": "6031ee0cc7f2e95fda64063dffb6e3e4cbd8a3d1454715b2d9b0d98c2e9e1b44",
+      "docs/research-policy.md": "deebf068c7a39c9dd5d9dac50677d809d242c2cb6dea719868063a05d02c4616",
+      "experiments/README.md": "6823b8e1a54a3de7042692dd89964602d4bcf1d80d8a530151f1970ba820bc38",
+      "experiments/manifest.schema.json": "3cd86346cc78a5117aa7e8eda2c57df782b6ab3fe86e19e2c6eb4e14fd5b743d",
+      "experiments/phase2_examples.py": "7ff78f7457aee46ac84bd76b2dad5860d1f1b5c73cc3acfd4036fb454de6b570",
+      "experiments/phase3_data.py": "1eab9c8006ee44765aa92d7cc88841ff41a5ecb18716e14c317e33f2b46559bc",
+      "experiments/phase3_restart_demo.py": "ad1a0edc85dd149d3ad025acd445be7651a2d36de45daf170cc0f1fa9c5166d8",
+      "experiments/run_phase1.py": "2e2ec7acc9b47b27fec37f4819a5d508ef27be65d78cb39f7efcd5c9b2b1cc81",
+      "experiments/run_phase2.py": "403fd3d56d5d2e31779576b1726e6231cfa6416644ad3e182394ed7b46de9501",
+      "formal/Phase2.lean": "e1b85523213e072345ec353000f9b8ec6a94e29ac03ea326dc95590830975f55",
+      "formal/Phase3.lean": "d2d5c6205456feb52eb70596c56311a765de900ba9889d45972e8b147fafdffa",
+      "formal/PowerSum.lean": "4c297434ec2a2e1942b494d311c2fe6e38be131fac0510223119abda636c0746",
+      "formal/README.md": "eef85b3a31134aa477974591f54c7a39161326a53c996f074df1fc1f61a84a1b",
+      "powersum/__init__.py": "c0899eb63527bc7dc46c169956e1364520cfdc34ab029bf8cc98f2a2bf8ccc15",
+      "powersum/__main__.py": "60bd62868b6b73236ab5920b3f1888d8ae0dfa338fb8dc86e48cddfcc284c39c",
+      "powersum/counting.py": "be243a74b41dbf6f7b53d718af382883c3f4388a5e761cf0e046db2eb71fe99f",
+      "powersum/easy_inverse.py": "5d31c532c4a65c7d8962194c35f984487af0d340b12e180d54be8e0122f5fa99",
+      "powersum/inference.py": "2ebeb22b2514e66ab920b18d2b55cd1f519d98b513759fa3ed32a3e39ff50a34",
+      "powersum/local_v2.py": "38eb0ba5a1befb6e3db17111ac645ff71c5a1545f812070367162f5e2a16fab1",
+      "powersum/map_cli.py": "a6425c090f7416a3db4db459046868b49dc0fd3c71f9201d75672f8a100b6da8",
+      "powersum/map_views.py": "1b454700b04fe3fb190d7a2e761158511165feef7f2affb07a5620e04de693d2",
+      "powersum/maps.py": "01742307ee328ed23f24fdb81f79c3acf3f0898ad314baf440d9687fc9604b66",
+      "powersum/model.py": "ce480b5a792eaedc2d6696451ca5934bf722ba53b6508f7a805ee7aa804fe2e6",
+      "powersum/modular.py": "c3294ffd05f2b1f7deb9a773c2d5e4da58e78a1a9136c4f4af9b7b31941c7b10",
+      "powersum/search.py": "6e50ab15dddb3bb8af79530e17571854b84f480a457e33e8904dcc55df779a8c",
+      "powersum/search_cli.py": "f9696f1e29c9ddb84dd116c28d8de9e3e087473049051a812616d94cde246997",
+      "powersum/search_runs.py": "7a582e6ba54ea97be355fdf33d6662b7387cc6cc1e8f62a25ef875aea48e553c",
+      "powersum/v2.py": "32a9cdd745dc5cd782f282262856cb7a0393a7d635fdbc46cf785938d0fe6206",
+      "requirements-validation.txt": "63325cde7228cc58baf28e05ed4f7d02a4aac19a4ebee388f9fbde367423f614",
+      "research/README.md": "71531d6ae678df7a710196cc0ee083939ad6930f439d81d9c5c7c440c5d64da6",
+      "research/conjectures/phase3-hypotheses.json": "e7f18eeb28329960172bf87c61cb8b96788a45285056e2900f2980f95a82f587",
+      "research/log/phase-0-source-search.md": "39b60e15d6fd6813c9eec2f72071f520fdc2a6f0a0a51f1f83ee493e2ee86e5d",
+      "research/phase-0/README.md": "2e36bf6abe2041fd6bc09ccdfdc719b77e75bbf52b293a9a7af5f198370c3b7a",
+      "research/phase-0/acceptance.md": "61bcedfa783f5f0fde41a356a4c2cdd23c8c902e71745867dbc8a362e73f7140",
+      "research/phase-0/audit-response.md": "3aec3fa4236e5fe9a184eba1aa30e0da47a3272bbed190c01129c48cfecc79ef",
+      "research/phase-0/computational-resource-plan.md": "8c8798099dfb7a2737d2a25da014840481fd590aff310c272b3b8f7024843449",
+      "research/phase-0/executive-summary.md": "67a398e1c3527955887ebede6c81e2068c02aae991391f753f3fc465c754920a",
+      "research/phase-0/existing-projects.md": "4e4f8a8785d312db6f360284ca57a955f65b531fde2855071ea3b725ba5df8b7",
+      "research/phase-0/formal-definitions.md": "2c1b78ef60814fd065763e477e9809d79663b8ea5727b9778709a02972858dd4",
+      "research/phase-0/known-results.md": "06e99811504faffbe3e50db0c5c66f3fd1aba7fb9f04df9829168109eadad7e0",
+      "research/phase-0/limitations.md": "a5750c2fd06fc7a7c8ef76a9118db39ac05ae2691ae924decc178e94420295ee",
+      "research/phase-0/mathematical-background.md": "4a5f1df969b62e9fab5c9822abf7984abdee67a69c36aee5f0cd55596aef5ce6",
+      "research/phase-0/modular-conditions.md": "20429a5d79a6c6acf2019141f479edd1f1d935feedb03879936cc8d35aec3f2a",
+      "research/phase-0/open-problems.md": "b158e5b9d021fd4c169798a09d20bba143a082afccee2c142690ce67fdb95519",
+      "research/phase-0/requirements-matrix.md": "ec7b3ca059b0a8c46dcd047fd5ac8147d2a3ed581ab310d451f2d00658496890",
+      "research/phase-0/research-gap-analysis.md": "9b768815cfeeec6d4cff9969b1de078992680fc5f00a392b1a540f36369a7d0b",
+      "research/phase-0/research-questions.md": "36160ac5d920abcb4cdf9281acf16eebb3173f25d2a4accc34053fad7d063840",
+      "research/phase-0/roadmap.md": "9cc17bf05276083eeb2ba17c7baa9aa4dd123fe1b74a7aa423bd51028be2efc6",
+      "research/phase-0/search-algorithms.md": "8ebc3261aaa075e9b29eb3c130362ac49786e935ec41349688274ae7232dbdce",
+      "research/phase-0/sixth-power-status.md": "4fb769c7d763df9bc4e336126f8672d34e32df89834dbc568aaacf9b0eeffa49",
+      "research/phase-0/verification-report.md": "2fb371766e9a21633ce6846b1167078fc97125c286eec84458685e2ebe4c8ff4",
+      "research/phase-1/README.md": "3b1ef4b147512358f2f6c4d1d502a1071270189ca6f85690a0e3c3ff176cdab9",
+      "research/phase-1/acceptance.md": "4a24784dfa177e928ee1081cfcd563c74eb5021a1c662cbf217150a37c0c89e0",
+      "research/phase-1/boundary-cases.md": "f721073acf0c6ef0b9c023ad57997920bf85037c7d13b1af5e9c1c85acf6a7d0",
+      "research/phase-1/certificate-design.md": "26af94d1215d7be551349310d90d5e6690af44366e7a9dd6bf4f5f8e5eaaa5bf",
+      "research/phase-1/comparative-experiments.md": "2d08fd4f65f5ca89c3ebea6a586d4f601e423d6b10f89bfe94170049bd54205e",
+      "research/phase-1/counting-functions.md": "d50490c22f31cb7b2ae71230debdf6a4989d31289893f9c82497cc917b9735b4",
+      "research/phase-1/degree-variable-relationship.md": "55b17722d1f47e49849ea0756e224500f7ceb93e0198f2643914a51633630143",
+      "research/phase-1/distribution-heuristics.md": "4884d309ad5601724e6e3fd63473207ff82ecb13256e181e280f1d472f1fb34e",
+      "research/phase-1/equation-classification.md": "947a0206bff568f70d00335b451a3c11dc5c0c8b38a6091a6c35d91731fb5f01",
+      "research/phase-1/executive-summary.md": "98ec5b308c9bfef68231fb2eebf018c6163d5346bd7218f5e6ca897ca757fe1c",
+      "research/phase-1/formal-verification-study.md": "dbfde7421d3eb99694a386c5a18100564b2155cba2c054bbb3f8cce25f10f027",
+      "research/phase-1/limitations.md": "c2711e4c1afca4a72295cb98ca1ea403acc3977769b1c7378dd3f7aa27bc9360",
+      "research/phase-1/modular-condition-composition.md": "d023e2518c91aa0533f9003b6b7a3176edf7085eb58478b7ff65eceefc81c331",
+      "research/phase-1/modular-condition-generation.md": "0b4f3a7b21171a78bf16ee8cb2f8b7fcd00543a56ed7c9eb23447f813046f532",
+      "research/phase-1/modular-theory.md": "27049b8b015811b71d9a1969505225c1127362b7aa281c6892a511b2940d72c6",
+      "research/phase-1/phase-2-plan.md": "dfb63809144583ab6f984193f48efcb3f252ee4365d1b2a9795e4a31ceb4680b",
+      "research/phase-1/research-gap-update.md": "6a016c4cc037fd12cd8ce553f83c54665141ad8627f954879a278cbaf8b2f942",
+      "research/phase-1/sixth-power-analysis.md": "889eede2c047c8c42c90b11908587b69b8e86ac98027918c4391ab3c18b2d7f2",
+      "research/phase-1/structural-properties.md": "0e3782917b5532d0830e16ad78416d8bb3d822f8eda7634e3a03dd974761a725",
+      "research/phase-1/transformations.md": "c1070c582dfe17f1eaa3bf377a220da7d12892dbd2e7f106957360e5a88aa797",
+      "research/phase-1/verification-report.md": "4745a6b05ff553c402d9268bfeb9c4e268b68a8d223ca1ad99f9026ef55b4afa",
+      "research/phase-2/README.md": "6395cd20884527bdef878434c1e9630af596f07c343ab353a1ab6b53d98d6af8",
+      "research/phase-2/audit-remediation.md": "a052b056ddc63ab6e85e24a6a6222260b1331416731b906f902e312decf7fd6d",
+      "research/phase-2/audit-response.md": "7f8c4bf84e7c80193599aab30db70eedf22f80d8a23c6aa821acb6097208b621",
+      "research/phase-2/constant-sets.md": "d9d2cfddb59ceb13cf0ddade5385aab28899ebcd38ff375f44400e73bca62fe1",
+      "research/phase-2/definition-migration.md": "d581c231783ab35ac12d9c4b374cd20281d389e6d9c521f00fad1006b26c1de6",
+      "research/phase-2/dependencies.md": "fb2172ac81f672a6ed04f0d4c9b7e2ec47ef0377065e8636e7f8a5d27007cb32",
+      "research/phase-2/dependency-remediation.md": "6ae65dacec14599e74959aa795ae5b30ae6b555aaf8857c73663b10c77da9607",
+      "research/phase-2/executive-summary.md": "4ae8ef6f57c72efffb745a2cfd78587be0e3dd0bc234f9daf8759cb763fe2e71",
+      "research/phase-2/experimental-mathematics-plan.md": "8a78c0bcfb70748066de7c6919abf5b40281b94dd327664d7bb0621b49283ac5",
+      "research/phase-2/formal-verification.md": "4ea7e6600b0a6ad6ad0ead6f67aafa90f567ebac63a2470c77be565a10a41fb0",
+      "research/phase-2/guarantees-and-maps.md": "dcb69ee0a41af1e189cd7cf909d8329ba36d93de6cc3b493b9926c538d727179",
+      "research/phase-2/inference-and-certificates.md": "d52d495c4ef4d4b527e696b86e054065da936884c054ca33885a96954170bbb4",
+      "research/phase-2/limitations.md": "d3bf86a789071e6022b558e5192da0a30e4a9d0ce81ff84093f50bf7ea54038b",
+      "research/phase-2/literature-integration.md": "000077614305cc5fa3e282b1f6dd9dd0bde65b39648a2dd9f294d7f03a754f92",
+      "research/phase-2/propagation-rules.md": "4178506a12ca5cddc44faa01a94ce311794d247ae072d0283a1faa0d5fb31d6d",
+      "research/phase-2/rederivation-study.md": "b5111d57b4257197032b29f1abe13bb3ef120d2565626136e332f345a4aee4a1",
+      "research/phase-2/research-direction.md": "a250db81ddba9bacff6cf69448c0a1ee3a13ba08636c19de4bec3e860b3d74c9",
+      "research/phase-2/roadmap.md": "ab671101613e586c7108a95ee0ce7ce8ed680bbd62b3152982b2eca98bebde96",
+      "research/phase-2/solution-sets.md": "750c5ad32444903da17fc5333ab49a11973549c4c19ab8b88070171ae64267e5",
+      "research/phase-2/verification-report.md": "bf7dc811d9a66c1b6fb59734f12dbf2e30d27cde64e7260720f78500d4d19569",
+      "research/phase-3/README.md": "abfad57abed28ed7a2fc4986a2c5ad2330507c852313352467af3b936a1b4735",
+      "research/phase-3/acceptance-phase2.md": "7bafc4be3c9bb0feaffbebb6708278a36b7be8935d570c033b878860a456bb24",
+      "research/phase-3/complexity-and-cryptography.md": "bf466dbb326603fd4cf24fe529d6b4ccfc2cc2751d4e884d4038261641146393",
+      "research/phase-3/coverage-and-restart.md": "400219227b201de2aa37c6a7dda480db03f61d30fd28e3d4cd48e8580bc4cbd8",
+      "research/phase-3/data-dictionary.md": "5ae191e1d73ed3d4501df46baf4cce027fd2521fc54eb6d8358d020ab18012a3",
+      "research/phase-3/evidence/browser-report.json": "97155401ecc2ef62a7ed967788a2f4a6c1b934dc1cec25131eefb3738e631bfb",
+      "research/phase-3/hypotheses-and-observations.md": "57c36e909340cd635802f9c59c7bfe008869c5c786dcf18e436f84dff95fbcd3",
+      "research/phase-3/limitations-and-roadmap.md": "defa9097e3f746f7be7dec3e2f3331a5e99edad40d13dc8cb570f0adac7efec5",
+      "research/phase-3/performance-summary.json": "6ac2d0676483beb71323344fa146704a0a3c238d5b3401822a9b38c3c9291e34",
+      "research/phase-3/results.md": "f28581f63b79b615544461c8411b90617f2be942f4fec82683517fdcadb79dba",
+      "research/phase-3/search-algorithms.md": "c735f929dd0ac45f1641989fd81e644dc992410704828a14897d9a9e247fa2c3",
+      "research/phase-3/verification-report.md": "785182e2bfd2d3c0ac0209e7f0261d13913640aa4a0e3ca92202da8fbd91f9fe",
+      "research/references/README.md": "122870833f54903b646f3fd30665080b75ce8fcab7bea6f2323dddd6f4dcba4b",
+      "research/references/claims.csv": "10cba5403f4befe360a29f682682fff40c77beb45f6536a44a8feceaae986da4",
+      "research/references/dependency-review.csv": "94b4d650efad1ac7cefce653261290c19129fd85e22be5c4d73693b99696f62c",
+      "research/references/field-integration.csv": "97471b1f54200425acce5953b4529d04145f09b775054aa095f75250281f8a99",
+      "research/references/inference-rules.json": "266132d949e3ec9586771155a26081bd408e7b623cb7051ea191e8dfd0304654",
+      "research/references/phase3-propositions.json": "01c7525b133724f385b8b647170c864d3e41c89d65c341760907498dc828fad6",
+      "research/references/propositions.json": "8e375d588e70a26bf8b2777196de623d828dfb536368d1eb48fe41a178e1b74e",
+      "research/references/references.csv": "4433ad14a680ddbdd8e66cec5a1868ca917a7fe2c5ced5943fa1d52ed6a68203",
+      "research/theory/elementary-propositions.md": "c75ac0994db36be3feebe256e213e25901444fcac1e6114bb5b89b6c32cdf442",
+      "research/theory/legacy-clarifications.md": "7c5fa28d935f9886637d2dc902a95ff4c6ff5c27437d0e80b7fb964531e74e10",
+      "research/theory/phase1-propositions.md": "8ab08dfd9a03a7b6aea13e35cdfbe52b21dc352f8145ff653257115d357aa61b",
+      "research/theory/phase2-propositions.md": "d661e7725b0056f184890574c1058e221a861852b66f63eb9ec27c8e3abe0c55",
+      "research/theory/phase3-propositions.md": "e80b48cca63f7e1505071eff6e5f37dc342086802b258e56a94a5fa8bb785b67",
+      "verification/README.md": "405878a817ba6cef56edea3903fd48a5fc246587f2d322aa0488809d65ad0626",
+      "verification/audit-response-checks.json": "c10ba143bd5dcd689cf3806fe82a2c316072b1ab727f293b95e9413a8f3dcf7b",
+      "verification/browser_phase3.py": "5ef88fffd1321c4e5eb1a6037d22856d0f80fef71cf7a2cfbc082fd40793c482",
+      "verification/certificate_checker.py": "7fb56b4a352d7cd8e764d535973b70fc6a25f6d72638da58603a7c63882a51a7",
+      "verification/check_definitions.py": "6cb87a8e53a43f17397db53e38b74e8643db8c1385dd96804608c19ffa8a9bda",
+      "verification/check_formal.py": "1187c612045b17bbba47a137600134cc058d4bb6c8a7b2a1318f934f955e5903",
+      "verification/check_formal2.py": "7ecf286db4dc925f3488a7e8d6172e1fb8dd95acad305e23db0d8544e554c3b2",
+      "verification/check_formal3.py": "0afe8f3b688a972d4bce2f383c1b30aabbb56ecfd73210b470f63c54e20bed51",
+      "verification/check_foundations.py": "0554b76c1d73dbfcf63f927e9f1f910aaf65063c54523ec8514e70c5e9a13ac3",
+      "verification/check_phase1_artifacts.py": "ec8b165f558c9186506300ea907accd05659bd95a44b53716f1fa4bcef8336d0",
+      "verification/check_phase2_artifacts.py": "05238b3da601094f1c889af4c9909d0e6482b7bd52d6ab10f9c8d12b43562743",
+      "verification/check_phase3_data.py": "c8ae54b3b9a88ca84a3373a85cd8cc29ca199626834358518d2473414afaffc6",
+      "verification/check_repository.py": "254e77457563b13360635e97f0d200f941178fe24903bad322e7670cc4b1794e",
+      "verification/check_smt.py": "d18e150f92d107c65044cda53d3578707458ebc812bf9c48f3615822348152f0",
+      "verification/condition-certificate.schema.json": "3836468bb9ae4851c666b2018de794eadc8fa182401f15353d01620c3d5058ea",
+      "verification/condition-v2.schema.json": "0a3370a8abc63e0800d406aaf586473a329df2774368bdc671346b1c78902fce",
+      "verification/dependencies.py": "a749672626bf124c393f1ef5ccd04f353fba4b09a08a32f4f1047f25b5f9d97a",
+      "verification/hypothesis_checks.py": "f62f74ed95da1a8f481f70865b823ab99798618d6ae40974b9d7461cb5380e1d",
+      "verification/independent_check.py": "1b11b24c2a908b4293d02c95f2c908fe07bc3739a9db2df1af2731357bc769be",
+      "verification/inference_checker.py": "79fbaeb9fb830578c198b4dae52112c65585894f94e07dafc09713849eaac47d",
+      "verification/latest-report.json": "5d67d969593749e4421e40d773b83de0bb778223d95ee8e3057a92c8c0c6bdd0",
+      "verification/local_v2_checker.py": "8e222e40c20f2ce02dc72f242b9a6409a281500e2c08f6a43f5cc76a02ab894f",
+      "verification/map-record-v2.schema.json": "72db17598c7d318e0c8c2bdc19bc06fc2ce581a624a63d2ceeda14abc3e2df9c",
+      "verification/map_checker.py": "b0a8a7e02571b671cc28e4bfc454f91624202d0b14d6f65bc79d47604a076838",
+      "verification/phase1-report.json": "e0f26b44eb295d76fd5a8191b08e780fac43e73aa1258e8bb913b21d6976302b",
+      "verification/phase2-report.json": "6d811c2b1a0ed4087ae59a32cf2cb682fbee9a7cdbb0be99a62c2ada1ed5df7f",
+      "verification/phase3-data.schema.json": "f9ba2a4ddfb8f58d4a57dc36387447784d1ae836286c522d6bbc8b7b2ee41a24",
+      "verification/phase3_dependencies.py": "2c8ff8a7854ffad1b51f6ab22768080f4b741db385dedb90c039c094bf7c8658",
+      "verification/reproduce_dependency_findings.py": "a57c7d6cbc77816b506e977f7589a1edc98f047cfed5743807d440e1c96364b3",
+      "verification/reproduce_phase2_findings.py": "43af2a5eca74bc5d4c0b8df305fe3a17a41c690f6725f7de77a33c77ff4fab44",
+      "verification/resource_estimates.py": "1302144305d103770ed66c7a0e12f9ddf5f27778dc49c969ca711effcd8b37ef",
+      "verification/run_all.py": "7269b673d7d02ad8c5e4536d0e1cae69ddc754ce449cea1a72592458eb1ad248",
+      "verification/run_phase1.py": "e99e5b11f94cfd13c678f9b343928f93e7a62b5b2304e76f534490eb4cdc0047",
+      "verification/run_phase2.py": "0db4ede9abd8e6b24c292c2a334c91cb8bea8ba3d58cfc7706c50aa8eab6fded",
+      "verification/run_phase3.py": "e457dfcb9fab0f8000b363b371a62235aabeff61cac9db34c7cd91dc7d3e3541",
+      "verification/search_checker.py": "f578107469f95e27ad2000fedef5d026b95bc7da34790fa3e2fcfd3e67cd0b43",
+      "verification/subject-v2.schema.json": "8e2747e966d93d172818c393ea1ee5ee0ee7ab478aeb776f7c97179de1fdbff1",
+      "verification/subject_contract.py": "21ba435237487efa190288571870ab9d7baed16a0e9e9614a8bb6772c637619a",
+      "verification/test_dependency_remediation.py": "8e88e0d068dead08e98038a9666409660c37a7d66ed0be1bd4959bf371781be3",
+      "verification/test_phase1.py": "76dac67776c3cbed54ffa05d057f1e3b6125716cc3f3ff7cfe551e3735224364",
+      "verification/test_phase2.py": "07dc76f87bd6c97b30c77881286fd57516e7c66f39526b60496958d6d68e4dc8",
+      "verification/test_phase2_remediation.py": "4bdbd7f76d9dee2fd5a111055b87c13a431170bdf0a8517deef57d80be379504",
+      "verification/test_phase3.py": "3efe0c79820c2618a1981c3b3e8b85db5eda12b8752c0cb757d8e1e00cf2a313",
+      "verification/verify.py": "3eceedce98168e0e0f39614385250a8d9a0f51d4d8a81beeedb449a06fe21520",
+      "verification/view_checker.py": "3bab75a4790436e95534d507319549a622137617f1173fb9c731b4772ce0d63e"
+    }
+  },
+  "restart_demo": {
+    "status": "PASS",
+    "subject": {
+      "schema_version": "2",
+      "zero_power": "one",
+      "equation": {
+        "n": 2,
+        "p": 2,
+        "q": 2,
+        "c": "0"
+      },
+      "domain": "nonnegative",
+      "height": "4",
+      "quotient": "storage",
+      "filters": {
+        "nonzero": false,
+        "primitive": false,
+        "nontrivial": false,
+        "cancellation_reduced": false,
+        "indecomposable": false
+      }
+    },
+    "implementation_sha": "dc17a5ade0448a014c76e31cad1a6ab6db479c7d",
+    "source_hashes": {
+      "powersum/search.py": "6e50ab15dddb3bb8af79530e17571854b84f480a457e33e8904dcc55df779a8c",
+      "powersum/search_runs.py": "7a582e6ba54ea97be355fdf33d6662b7387cc6cc1e8f62a25ef875aea48e553c",
+      "verification/search_checker.py": "f578107469f95e27ad2000fedef5d026b95bc7da34790fa3e2fcfd3e67cd0b43"
+    },
+    "observations": [
+      {
+        "new_shard_cap": 0,
+        "completed_shards": 0,
+        "complete": false,
+        "stop_reason": "user_interrupt",
+        "elapsed_seconds": 0.0009253620000890805,
+        "checkpoint_seconds": 0.0002768859999378037
+      },
+      {
+        "new_shard_cap": 1,
+        "completed_shards": 1,
+        "complete": false,
+        "stop_reason": "user_interrupt",
+        "elapsed_seconds": 0.0015266350001184037,
+        "checkpoint_seconds": 0.0005470130004141538
+      },
+      {
+        "new_shard_cap": 1,
+        "completed_shards": 2,
+        "complete": false,
+        "stop_reason": "user_interrupt",
+        "elapsed_seconds": 0.0019310229999973672,
+        "checkpoint_seconds": 0.0006653999998889049
+      },
+      {
+        "new_shard_cap": 1,
+        "completed_shards": 3,
+        "complete": false,
+        "stop_reason": "user_interrupt",
+        "elapsed_seconds": 0.0027793190001830226,
+        "checkpoint_seconds": 0.0010388910000074247
+      },
+      {
+        "new_shard_cap": 1,
+        "completed_shards": 4,
+        "complete": false,
+        "stop_reason": "user_interrupt",
+        "elapsed_seconds": 0.003021873999841773,
+        "checkpoint_seconds": 0.0012219380000715319
+      },
+      {
+        "new_shard_cap": 1,
+        "completed_shards": 5,
+        "complete": true,
+        "stop_reason": "complete",
+        "elapsed_seconds": 0.004303129999698285,
+        "checkpoint_seconds": 0.0018777839995891554
+      }
+    ],
+    "final_solution_count": "15",
+    "coverage": {
+      "valid": true,
+      "candidate_total": "625",
+      "partition": "first-coordinate closed intervals",
+      "actual_set_replay": true
+    }
+  },
+  "input_sha256": {
+    ".github/workflows/verify.yml": "0392ae43788d548b0e738afd7db59eab06f1025d94740d213859bc6349c9dfa4",
+    "CITATION.cff": "cf7bc91134db02da5d3bd8301d972448c85715fd4a8589699a4391ff49b79099",
+    "LICENSE.md": "3f71a9efe3722836d50fdcf213140762d7548cb5ce08f953f4a7bdef80fb220f",
+    "LICENSES/CC-BY-4.0.md": "6c54f3fe14cec221735be2e7d7281c36af5fb1205ff5946270290b39a88a1529",
+    "LICENSES/MIT.txt": "87f7191a2a1de601e26859dbb65a58dfea222864701a767cbb193151da5626ae",
+    "README.md": "30a3357b3b7e1ad41b479ca6bc92a8b432c2784486281dd2d750bb26693d537d",
+    "analysis/README.md": "54dd15688ee31bdcdaa2e1967e0514e0cb27fc3451f56fcbdbe4fb4360da84e1",
+    "analysis/app.js": "d7a71f2c2cba3a5f791cc97c0b48287ad5246d7a846df5a849f03ab9dff94ddd",
+    "analysis/index.html": "40314a79a93d1b3e18e0c4925324ec44487f6315b75672de8e2a02af33314c33",
+    "analysis/serve.py": "14a9205de6ef29bfe8b9f35a34886e61cf2a0c988ddde8f06f4d421336f6d632",
+    "analysis/style.css": "b2918e9211cdbf64c118b3d66fd5885eea1c91853871fd7cdd2d96e7e4f719f6",
+    "datasets/README.md": "a6eb8ab8f0b93551c2fbef2b78729fc986bf66404125185d39e15b7cd5dc1c3e",
+    "datasets/known-solutions.csv": "3c78ee01bb0e2c8d46b7aca7e46b0c9864037e8e8e2b730f7c238473b5ba8f50",
+    "datasets/phase-1/README.md": "c13e695e15095bc50825acfeac7978bc36d680b39ff86af42d710b3369ba62fa",
+    "datasets/phase-1/certificates/sixth-mod504.json": "921c282b77bd0979c85fbd76cdebb3dc8a992ecbf8166019c93eb47524dda874",
+    "datasets/phase-1/certificates/sixth-mod7.json": "34d0debf1cc99578b915aafe3ec382de868e1a05c9896b17400fd838c10441bf",
+    "datasets/phase-1/certificates/sixth-mod8.json": "58e5ce409f54f9a4eec8a6b845bd3a0c0c332c70d2bcb64e7a730e54b12a15f1",
+    "datasets/phase-1/certificates/sixth-mod9.json": "12ab5ad91c001369aa153af7fa31213d4522d727a5e2dff0b3c6cd8a2af92597",
+    "datasets/phase-1/certificates/sixth-structure.json": "08f851619786d3d0b32a52f63e8a9886ceaeb4d78c6cdc33cae3456c82c4a198",
+    "datasets/phase-1/certificates/three-cubes-mod9.json": "a8f57b3f9294e25b1fd06fcd49dd9f5dab5ade311b0d887760ba963337b5a797",
+    "datasets/phase-1/comparison.csv": "6fab9b6b494cb7878d303518b2e51522ea1459ea7e9366150e26eb681fa57767",
+    "datasets/phase-1/comparison.json": "a006e2df84442f40b33d753badc946f514de0ae86135ffa116c845330e4f6841",
+    "datasets/phase-2/README.md": "84bb3e0587b2c4beeeacc46280ca5c8c2a79686c0b445237743af782e8e23932",
+    "datasets/phase-2/certificates/cancellation.json": "859c6fed8f54027a70363314be18a6fc4252beded0a474922b77770aa628d79b",
+    "datasets/phase-2/certificates/common-addition.json": "8a782db2b860502328022bc5da6b82be71c0c40411970af972a5d37993e63ae4",
+    "datasets/phase-2/certificates/common-infinity.json": "7c2578e2d88bb591850418838ac6135f3202b26af6662fbf49100925eb2776fb",
+    "datasets/phase-2/certificates/composition.json": "6172775b60863b2030d5e106130154b5dcdfc9735512c3fda25f52cb2ed64c64",
+    "datasets/phase-2/certificates/degree-lowering.json": "1e8730311b9d27d3b8076b3a440b60c62a4d566863be235360a2cdc605b93472",
+    "datasets/phase-2/certificates/degree-zero-single.json": "4866667141281cf200cd7161c2b42da87ec8c88b75e5040724e18b56d9050941",
+    "datasets/phase-2/certificates/empty-degree-contrapositive.json": "3513275050bbd23f08ec1fa6ac5eb3129b82b49ecdce9d6c9462c13ea00027e8",
+    "datasets/phase-2/certificates/empty-exchange.json": "096ab7fc7dd061987efdf93b5d7ab0efc1cb4b341a9d22e32b8d9e8615a8bbb3",
+    "datasets/phase-2/certificates/empty-padding-contrapositive.json": "6ac179e62eba4211f94445e0739618e54011b868acb1fb963a7cd45198a0eea2",
+    "datasets/phase-2/certificates/exchange.json": "2c7ac358f58d2c49bc53a9bec3b155e4c6bf589520507975e3dc2ea0b7e20d98",
+    "datasets/phase-2/certificates/finite-local-obstruction.json": "b24bc8b17c314337bad3248557d82b32d4a269b44afe1db016bb4b491693769f",
+    "datasets/phase-2/certificates/local-obstruction.json": "28e15d6e10951b0385af970098e0274427576ad90d96b82abd1d6cad26ecdd2c",
+    "datasets/phase-2/certificates/multi-rule-chain.json": "239c3061c624321f50de1babc2dded35d8e7ad183cdec9d30262aca2f52ef76b",
+    "datasets/phase-2/certificates/scaling-infinity.json": "4760e687b572a0613fe9d653c3f6469ee9d8199261d82e26a95481e12c5d76d3",
+    "datasets/phase-2/certificates/scaling.json": "391ac5a8354e497fc41fff8138e5c82ba8a5fa29fad543a50f9a9bc57832669a",
+    "datasets/phase-2/certificates/single-addition.json": "174f223d2746ef2371bf969dd1618ada47a7709fa54a24a1b6a0b1ef4645b2f1",
+    "datasets/phase-2/certificates/witness.json": "e7c0ddf3ad2afe42ca53558d9c6fd0769a7f6d7544d3f14e9bae5e87b49e91bc",
+    "datasets/phase-2/certificates/zero-padding.json": "a70da88664241e48a6a3ea15762b2b7bb36ac4eeb0dfe0ec6e2f09685ad608b6",
+    "datasets/phase-2/certificates/zero-removal.json": "ed18532754b7029c0cdbe0932f0a83095cd69e4c0525fbc9121aa86bcd5faec7",
+    "datasets/phase-2/dependency-impact.json": "c5b5da0c958aa5d23da060807e977140c10aacf8c58b4e373249d9c0dda30666",
+    "datasets/phase-2/dependency-remediation-before.json": "54b54431c8ea731a1eca8ecf1bf5392889d1986f64d2127eaae3766979c00297",
+    "datasets/phase-2/local/degree-zero-nonzero.json": "ced43a42fd4a67fb2c84831a0a58edf7e71b9557345b3b5cc0776450d4005a1d",
+    "datasets/phase-2/local/empty-primitive.json": "bf87f2b97dce38942d1e692c55bd683bb73360e93da53d35254484dfd3c099e2",
+    "datasets/phase-2/local/sixth-primitive-bounded.json": "a2d34813dbae346df747d65446716d40823e8ceb9cfaa4c5a5b075ea3522b5fb",
+    "datasets/phase-2/local/three-cubes-obstruction.json": "b293cbaffd548034c996f297a288a37da3627cebe2279ab36c618a6259cf0a2b",
+    "datasets/phase-2/map.json": "ddfb5e87b1df1eabff9a94a40a8dff2c5ec91a28f7f1d0aea91143b41486cd99",
+    "datasets/phase-2/metadata.json": "aa6fb5fc6f4bb8c9035184d6d2209bf746a37763516364bbc113bbbc81ca2aaa",
+    "datasets/phase-2/remediation-before.json": "76a32b4c5732f897090de9b2e21e6d6532444714c08ea65612b1944dc57eea8f",
+    "datasets/phase-2/remediation-changes.json": "9a585d88fbb3c55f61c3994338aa79c9c7403f4e77abd184760d0a67701eccb9",
+    "datasets/phase-2/views/all-sign-splits.json": "ef5547961383d98763f5108b403aa32e68dea62b657ceaa06c30236dcfa8b72f",
+    "datasets/phase-2/views/all-sign-splits.md": "a9e063be6694cd3d6de62f42cd27e24038ea360740fb585e934c275bb8612cf0",
+    "datasets/phase-2/views/degree-constant.json": "376c9b6995919cdb49cce2198700a0c45d3bdd876e606df4fb172e17100c0ce3",
+    "datasets/phase-2/views/degree-constant.md": "d7dede4c54ff8feb60c07b81b25c8fd1fdb0187a25c83298fb86d4c878eba98c",
+    "datasets/phase-2/views/degree-positive.json": "f71f887595acf816bb9bccf537f2fe39167d06ee3364734dd5ccd4f249cb07dd",
+    "datasets/phase-2/views/degree-positive.md": "46fd7bafa07d0afae06a6290715667f35076025af7a3cc2ba96b129cd13141c2",
+    "datasets/phase-2/views/degree-variables.json": "1eb96862ffebb425f7733928ce4f8b62bdcf1ae7367b31d6a6972912b7b7453a",
+    "datasets/phase-2/views/degree-variables.md": "b1362def27deca178176ef3cc571fae28b9af0f6e20bce68fb633f9c4fca46ab",
+    "datasets/phase-2/views/exists-sign-split.json": "e90628037885840af5c3c57f4c208c5cd553095bc31d7b6df5a53a66c60d5359",
+    "datasets/phase-2/views/exists-sign-split.md": "5fafddd28706459b3f249ebcc85549f4928b5f44a887a22590835d3089647575",
+    "datasets/phase-2/views/positive-negative.json": "893c0ec0a480379bb82160371d18782542acc1f7826b19b5dbca910228e4a213",
+    "datasets/phase-2/views/positive-negative.md": "e9d3cc49bf87583f20906dd17e826421f87576db26bfe8336270f425d9e91311",
+    "datasets/phase-2/views/variables-constant.json": "d78c3b3d0f86fcf53ff92dda6eef533b4b6313e5660ed0cccad32b89888600c4",
+    "datasets/phase-2/views/variables-constant.md": "3acab759b0f03d6bfcec99a9b39d1125d1569ffdd1036b2e66f1fb94312995cc",
+    "datasets/phase-3/README.md": "39557e5da7a9785a5776a651375dfd9fe73494d310e1cc9155875915e1b66498",
+    "datasets/phase-3/accepted-map.csv.gz": "9cbad681e4740f7f383d1cae5e4e2018ca32469fa403f7744eb439c63e0eaaab",
+    "datasets/phase-3/accepted-map.jsonl.gz": "628da2fd45b1acd7688ecbbea76cc4d6dd6d7a52889dbe81e35efd0a61b7a4a0",
+    "datasets/phase-3/algorithm-performance.csv.gz": "2baea8774f73abc6fd6dbae1ef55f4e68440d14fce90b343dd717446f88295b4",
+    "datasets/phase-3/algorithm-performance.jsonl.gz": "ab1c8b16a3a9bf6bbc77f952f7278a3bad6941d2843d0d32e3c51e4e1b9ec9cd",
+    "datasets/phase-3/constant-classes.csv.gz": "75e82c90ea244626cba8a98c0d9f1501ecbc305ac6c4e9843a164604ffecd563",
+    "datasets/phase-3/constant-classes.jsonl.gz": "ffb09da315e5043c19f613e9c1acf83b8d8912ed810e696a9d63c2bc09d8d472",
+    "datasets/phase-3/constant-fibers.csv.gz": "73ae70e3a7e81fa9918ea1d79aac593dbc2f2889449c7f15f6c1168ee4d40676",
+    "datasets/phase-3/constant-fibers.jsonl.gz": "763f3cc2d2f401cc89497c69a7e4f0eb333a1b4f678049b0457939d0e1c01f0e",
+    "datasets/phase-3/fiber-frequency.csv.gz": "85760f4b3e62a03b9fda627684aeabd695c62e21f5e265382680720e0c200709",
+    "datasets/phase-3/fiber-frequency.jsonl.gz": "321cace21a916fb1d48b9967b052de69ec85dd6c36d009840168c5c079cdf624",
+    "datasets/phase-3/finite-solvability.csv.gz": "25c6423e92edee9fd96f029d80a3a7e5ef828156c95370c62dd038effda2051d",
+    "datasets/phase-3/finite-solvability.jsonl.gz": "e3e123709296be510852f9ddf1f1afc8a12fc81f5a134038fe5b590977cd576b",
+    "datasets/phase-3/forward-cost.csv.gz": "4b18a5c12edb04de1dec12868a14289558bcb753ef0ab1cd1fa86018bd5e3da7",
+    "datasets/phase-3/forward-cost.jsonl.gz": "286272b2cce927f745ca95ffab4ac28d4f462efdf22cfe0c5eba13add2c0fb49",
+    "datasets/phase-3/forward-inverse.csv.gz": "cb06a8d8b8168e888ba53dbb93267ff557efe5fc1ea68a224c52de6dba870680",
+    "datasets/phase-3/forward-inverse.jsonl.gz": "20fd6bbdce0b1c02a03ea16f17afff16d6bce8798e06844e2b19699bee434c75",
+    "datasets/phase-3/image-growth.csv.gz": "8ceef930d11f9238eb2750a51e897e051788694b80f02ad587033502b9868df9",
+    "datasets/phase-3/image-growth.jsonl.gz": "76ed15081788a78d220fa9e97dc20b52cd50a2299eeb83b0c7ddfb7a2eb91de3",
+    "datasets/phase-3/manifest.json": "b581f9efb269d1f8e004b3dfa34f9b9e8f5954b3ffa5b17a17c7ffc8ca94e535",
+    "datasets/phase-3/power-residues.csv.gz": "40a6e0ca36d2155e06e3812f36a3508ddacf78e7b40832e762de6d40909e5fb5",
+    "datasets/phase-3/power-residues.jsonl.gz": "2467da678cda8583ef0fd67ddce39852c0e618f1d379c7baf015ac4417682b65",
+    "datasets/phase-3/reachable-residues.csv.gz": "289e27fc447a4309f9f3cd86407039424d586662d5ea06ae01c6666a8f0aa42e",
+    "datasets/phase-3/reachable-residues.jsonl.gz": "08a662bf3be0ac7dcf312003e1e661d676301088943537d22adba91cb1e09fe4",
+    "datasets/phase-3/search-pruning.csv.gz": "cedfed56b718c0d9b875298e98e7879cd2c1bbf34ce4ed1b239ba8cfa2259002",
+    "datasets/phase-3/search-pruning.jsonl.gz": "8b882c7d323a19afce237431800eebd4e7e08241bd09d4a073af6456bbcf95b5",
+    "datasets/phase-3/search-results.csv.gz": "57bec6ea33654756a9296d47945bcb42de1d605afa56d7ebfb85b54a6cff47b6",
+    "datasets/phase-3/search-results.jsonl.gz": "4bbfe70da524ac1fdc5715572fdd331a83929a1783b5217a26462afc57809da2",
+    "docs/licensing.md": "2469c89308c0ae19323a7f942e281e4e82566994b74a42422c56be69d9cb4915",
+    "docs/notation.md": "b0d288fd11a94e83c37a7ca8e0eac4ed7318391c07dd97f59ffd2eeeb6756e7a",
+    "docs/repository-guide.md": "36962ae51402c3464ba3dda07bfdac093d574a52f014580865b9294b6dcd6faa",
+    "docs/reproducibility-policy.md": "6031ee0cc7f2e95fda64063dffb6e3e4cbd8a3d1454715b2d9b0d98c2e9e1b44",
+    "docs/research-policy.md": "deebf068c7a39c9dd5d9dac50677d809d242c2cb6dea719868063a05d02c4616",
+    "experiments/README.md": "6823b8e1a54a3de7042692dd89964602d4bcf1d80d8a530151f1970ba820bc38",
+    "experiments/manifest.schema.json": "3cd86346cc78a5117aa7e8eda2c57df782b6ab3fe86e19e2c6eb4e14fd5b743d",
+    "experiments/phase2_examples.py": "7ff78f7457aee46ac84bd76b2dad5860d1f1b5c73cc3acfd4036fb454de6b570",
+    "experiments/phase3_data.py": "1eab9c8006ee44765aa92d7cc88841ff41a5ecb18716e14c317e33f2b46559bc",
+    "experiments/phase3_restart_demo.py": "ad1a0edc85dd149d3ad025acd445be7651a2d36de45daf170cc0f1fa9c5166d8",
+    "experiments/run_phase1.py": "2e2ec7acc9b47b27fec37f4819a5d508ef27be65d78cb39f7efcd5c9b2b1cc81",
+    "experiments/run_phase2.py": "403fd3d56d5d2e31779576b1726e6231cfa6416644ad3e182394ed7b46de9501",
+    "formal/Phase2.lean": "e1b85523213e072345ec353000f9b8ec6a94e29ac03ea326dc95590830975f55",
+    "formal/Phase3.lean": "d2d5c6205456feb52eb70596c56311a765de900ba9889d45972e8b147fafdffa",
+    "formal/PowerSum.lean": "4c297434ec2a2e1942b494d311c2fe6e38be131fac0510223119abda636c0746",
+    "formal/README.md": "eef85b3a31134aa477974591f54c7a39161326a53c996f074df1fc1f61a84a1b",
+    "powersum/__init__.py": "c0899eb63527bc7dc46c169956e1364520cfdc34ab029bf8cc98f2a2bf8ccc15",
+    "powersum/__main__.py": "60bd62868b6b73236ab5920b3f1888d8ae0dfa338fb8dc86e48cddfcc284c39c",
+    "powersum/counting.py": "be243a74b41dbf6f7b53d718af382883c3f4388a5e761cf0e046db2eb71fe99f",
+    "powersum/easy_inverse.py": "5d31c532c4a65c7d8962194c35f984487af0d340b12e180d54be8e0122f5fa99",
+    "powersum/inference.py": "2ebeb22b2514e66ab920b18d2b55cd1f519d98b513759fa3ed32a3e39ff50a34",
+    "powersum/local_v2.py": "38eb0ba5a1befb6e3db17111ac645ff71c5a1545f812070367162f5e2a16fab1",
+    "powersum/map_cli.py": "a6425c090f7416a3db4db459046868b49dc0fd3c71f9201d75672f8a100b6da8",
+    "powersum/map_views.py": "1b454700b04fe3fb190d7a2e761158511165feef7f2affb07a5620e04de693d2",
+    "powersum/maps.py": "01742307ee328ed23f24fdb81f79c3acf3f0898ad314baf440d9687fc9604b66",
+    "powersum/model.py": "ce480b5a792eaedc2d6696451ca5934bf722ba53b6508f7a805ee7aa804fe2e6",
+    "powersum/modular.py": "c3294ffd05f2b1f7deb9a773c2d5e4da58e78a1a9136c4f4af9b7b31941c7b10",
+    "powersum/search.py": "6e50ab15dddb3bb8af79530e17571854b84f480a457e33e8904dcc55df779a8c",
+    "powersum/search_cli.py": "f9696f1e29c9ddb84dd116c28d8de9e3e087473049051a812616d94cde246997",
+    "powersum/search_runs.py": "7a582e6ba54ea97be355fdf33d6662b7387cc6cc1e8f62a25ef875aea48e553c",
+    "powersum/v2.py": "32a9cdd745dc5cd782f282262856cb7a0393a7d635fdbc46cf785938d0fe6206",
+    "requirements-validation.txt": "63325cde7228cc58baf28e05ed4f7d02a4aac19a4ebee388f9fbde367423f614",
+    "research/README.md": "71531d6ae678df7a710196cc0ee083939ad6930f439d81d9c5c7c440c5d64da6",
+    "research/conjectures/phase3-hypotheses.json": "e7f18eeb28329960172bf87c61cb8b96788a45285056e2900f2980f95a82f587",
+    "research/log/phase-0-source-search.md": "39b60e15d6fd6813c9eec2f72071f520fdc2a6f0a0a51f1f83ee493e2ee86e5d",
+    "research/phase-0/README.md": "2e36bf6abe2041fd6bc09ccdfdc719b77e75bbf52b293a9a7af5f198370c3b7a",
+    "research/phase-0/acceptance.md": "61bcedfa783f5f0fde41a356a4c2cdd23c8c902e71745867dbc8a362e73f7140",
+    "research/phase-0/audit-response.md": "3aec3fa4236e5fe9a184eba1aa30e0da47a3272bbed190c01129c48cfecc79ef",
+    "research/phase-0/computational-resource-plan.md": "8c8798099dfb7a2737d2a25da014840481fd590aff310c272b3b8f7024843449",
+    "research/phase-0/executive-summary.md": "67a398e1c3527955887ebede6c81e2068c02aae991391f753f3fc465c754920a",
+    "research/phase-0/existing-projects.md": "4e4f8a8785d312db6f360284ca57a955f65b531fde2855071ea3b725ba5df8b7",
+    "research/phase-0/formal-definitions.md": "2c1b78ef60814fd065763e477e9809d79663b8ea5727b9778709a02972858dd4",
+    "research/phase-0/known-results.md": "06e99811504faffbe3e50db0c5c66f3fd1aba7fb9f04df9829168109eadad7e0",
+    "research/phase-0/limitations.md": "a5750c2fd06fc7a7c8ef76a9118db39ac05ae2691ae924decc178e94420295ee",
+    "research/phase-0/mathematical-background.md": "4a5f1df969b62e9fab5c9822abf7984abdee67a69c36aee5f0cd55596aef5ce6",
+    "research/phase-0/modular-conditions.md": "20429a5d79a6c6acf2019141f479edd1f1d935feedb03879936cc8d35aec3f2a",
+    "research/phase-0/open-problems.md": "b158e5b9d021fd4c169798a09d20bba143a082afccee2c142690ce67fdb95519",
+    "research/phase-0/requirements-matrix.md": "ec7b3ca059b0a8c46dcd047fd5ac8147d2a3ed581ab310d451f2d00658496890",
+    "research/phase-0/research-gap-analysis.md": "9b768815cfeeec6d4cff9969b1de078992680fc5f00a392b1a540f36369a7d0b",
+    "research/phase-0/research-questions.md": "36160ac5d920abcb4cdf9281acf16eebb3173f25d2a4accc34053fad7d063840",
+    "research/phase-0/roadmap.md": "9cc17bf05276083eeb2ba17c7baa9aa4dd123fe1b74a7aa423bd51028be2efc6",
+    "research/phase-0/search-algorithms.md": "8ebc3261aaa075e9b29eb3c130362ac49786e935ec41349688274ae7232dbdce",
+    "research/phase-0/sixth-power-status.md": "4fb769c7d763df9bc4e336126f8672d34e32df89834dbc568aaacf9b0eeffa49",
+    "research/phase-0/verification-report.md": "2fb371766e9a21633ce6846b1167078fc97125c286eec84458685e2ebe4c8ff4",
+    "research/phase-1/README.md": "3b1ef4b147512358f2f6c4d1d502a1071270189ca6f85690a0e3c3ff176cdab9",
+    "research/phase-1/acceptance.md": "4a24784dfa177e928ee1081cfcd563c74eb5021a1c662cbf217150a37c0c89e0",
+    "research/phase-1/boundary-cases.md": "f721073acf0c6ef0b9c023ad57997920bf85037c7d13b1af5e9c1c85acf6a7d0",
+    "research/phase-1/certificate-design.md": "26af94d1215d7be551349310d90d5e6690af44366e7a9dd6bf4f5f8e5eaaa5bf",
+    "research/phase-1/comparative-experiments.md": "2d08fd4f65f5ca89c3ebea6a586d4f601e423d6b10f89bfe94170049bd54205e",
+    "research/phase-1/counting-functions.md": "d50490c22f31cb7b2ae71230debdf6a4989d31289893f9c82497cc917b9735b4",
+    "research/phase-1/degree-variable-relationship.md": "55b17722d1f47e49849ea0756e224500f7ceb93e0198f2643914a51633630143",
+    "research/phase-1/distribution-heuristics.md": "4884d309ad5601724e6e3fd63473207ff82ecb13256e181e280f1d472f1fb34e",
+    "research/phase-1/equation-classification.md": "947a0206bff568f70d00335b451a3c11dc5c0c8b38a6091a6c35d91731fb5f01",
+    "research/phase-1/executive-summary.md": "98ec5b308c9bfef68231fb2eebf018c6163d5346bd7218f5e6ca897ca757fe1c",
+    "research/phase-1/formal-verification-study.md": "dbfde7421d3eb99694a386c5a18100564b2155cba2c054bbb3f8cce25f10f027",
+    "research/phase-1/limitations.md": "c2711e4c1afca4a72295cb98ca1ea403acc3977769b1c7378dd3f7aa27bc9360",
+    "research/phase-1/modular-condition-composition.md": "d023e2518c91aa0533f9003b6b7a3176edf7085eb58478b7ff65eceefc81c331",
+    "research/phase-1/modular-condition-generation.md": "0b4f3a7b21171a78bf16ee8cb2f8b7fcd00543a56ed7c9eb23447f813046f532",
+    "research/phase-1/modular-theory.md": "27049b8b015811b71d9a1969505225c1127362b7aa281c6892a511b2940d72c6",
+    "research/phase-1/phase-2-plan.md": "dfb63809144583ab6f984193f48efcb3f252ee4365d1b2a9795e4a31ceb4680b",
+    "research/phase-1/research-gap-update.md": "6a016c4cc037fd12cd8ce553f83c54665141ad8627f954879a278cbaf8b2f942",
+    "research/phase-1/sixth-power-analysis.md": "889eede2c047c8c42c90b11908587b69b8e86ac98027918c4391ab3c18b2d7f2",
+    "research/phase-1/structural-properties.md": "0e3782917b5532d0830e16ad78416d8bb3d822f8eda7634e3a03dd974761a725",
+    "research/phase-1/transformations.md": "c1070c582dfe17f1eaa3bf377a220da7d12892dbd2e7f106957360e5a88aa797",
+    "research/phase-1/verification-report.md": "4745a6b05ff553c402d9268bfeb9c4e268b68a8d223ca1ad99f9026ef55b4afa",
+    "research/phase-2/README.md": "6395cd20884527bdef878434c1e9630af596f07c343ab353a1ab6b53d98d6af8",
+    "research/phase-2/audit-remediation.md": "a052b056ddc63ab6e85e24a6a6222260b1331416731b906f902e312decf7fd6d",
+    "research/phase-2/audit-response.md": "7f8c4bf84e7c80193599aab30db70eedf22f80d8a23c6aa821acb6097208b621",
+    "research/phase-2/constant-sets.md": "d9d2cfddb59ceb13cf0ddade5385aab28899ebcd38ff375f44400e73bca62fe1",
+    "research/phase-2/definition-migration.md": "d581c231783ab35ac12d9c4b374cd20281d389e6d9c521f00fad1006b26c1de6",
+    "research/phase-2/dependencies.md": "fb2172ac81f672a6ed04f0d4c9b7e2ec47ef0377065e8636e7f8a5d27007cb32",
+    "research/phase-2/dependency-remediation.md": "6ae65dacec14599e74959aa795ae5b30ae6b555aaf8857c73663b10c77da9607",
+    "research/phase-2/executive-summary.md": "4ae8ef6f57c72efffb745a2cfd78587be0e3dd0bc234f9daf8759cb763fe2e71",
+    "research/phase-2/experimental-mathematics-plan.md": "8a78c0bcfb70748066de7c6919abf5b40281b94dd327664d7bb0621b49283ac5",
+    "research/phase-2/formal-verification.md": "4ea7e6600b0a6ad6ad0ead6f67aafa90f567ebac63a2470c77be565a10a41fb0",
+    "research/phase-2/guarantees-and-maps.md": "dcb69ee0a41af1e189cd7cf909d8329ba36d93de6cc3b493b9926c538d727179",
+    "research/phase-2/inference-and-certificates.md": "d52d495c4ef4d4b527e696b86e054065da936884c054ca33885a96954170bbb4",
+    "research/phase-2/limitations.md": "d3bf86a789071e6022b558e5192da0a30e4a9d0ce81ff84093f50bf7ea54038b",
+    "research/phase-2/literature-integration.md": "000077614305cc5fa3e282b1f6dd9dd0bde65b39648a2dd9f294d7f03a754f92",
+    "research/phase-2/propagation-rules.md": "4178506a12ca5cddc44faa01a94ce311794d247ae072d0283a1faa0d5fb31d6d",
+    "research/phase-2/rederivation-study.md": "b5111d57b4257197032b29f1abe13bb3ef120d2565626136e332f345a4aee4a1",
+    "research/phase-2/research-direction.md": "a250db81ddba9bacff6cf69448c0a1ee3a13ba08636c19de4bec3e860b3d74c9",
+    "research/phase-2/roadmap.md": "ab671101613e586c7108a95ee0ce7ce8ed680bbd62b3152982b2eca98bebde96",
+    "research/phase-2/solution-sets.md": "750c5ad32444903da17fc5333ab49a11973549c4c19ab8b88070171ae64267e5",
+    "research/phase-2/verification-report.md": "bf7dc811d9a66c1b6fb59734f12dbf2e30d27cde64e7260720f78500d4d19569",
+    "research/phase-3/README.md": "abfad57abed28ed7a2fc4986a2c5ad2330507c852313352467af3b936a1b4735",
+    "research/phase-3/acceptance-phase2.md": "7bafc4be3c9bb0feaffbebb6708278a36b7be8935d570c033b878860a456bb24",
+    "research/phase-3/complexity-and-cryptography.md": "bf466dbb326603fd4cf24fe529d6b4ccfc2cc2751d4e884d4038261641146393",
+    "research/phase-3/coverage-and-restart.md": "400219227b201de2aa37c6a7dda480db03f61d30fd28e3d4cd48e8580bc4cbd8",
+    "research/phase-3/data-dictionary.md": "5ae191e1d73ed3d4501df46baf4cce027fd2521fc54eb6d8358d020ab18012a3",
+    "research/phase-3/evidence/browser-report.json": "97155401ecc2ef62a7ed967788a2f4a6c1b934dc1cec25131eefb3738e631bfb",
+    "research/phase-3/evidence/observatory.png": "990ec270608978d3b8ac5f229ccd175fbe32a0588f15ac2756f92fb8393058a1",
+    "research/phase-3/hypotheses-and-observations.md": "57c36e909340cd635802f9c59c7bfe008869c5c786dcf18e436f84dff95fbcd3",
+    "research/phase-3/limitations-and-roadmap.md": "defa9097e3f746f7be7dec3e2f3331a5e99edad40d13dc8cb570f0adac7efec5",
+    "research/phase-3/performance-summary.json": "6ac2d0676483beb71323344fa146704a0a3c238d5b3401822a9b38c3c9291e34",
+    "research/phase-3/results.md": "f28581f63b79b615544461c8411b90617f2be942f4fec82683517fdcadb79dba",
+    "research/phase-3/search-algorithms.md": "c735f929dd0ac45f1641989fd81e644dc992410704828a14897d9a9e247fa2c3",
+    "research/phase-3/verification-report.md": "785182e2bfd2d3c0ac0209e7f0261d13913640aa4a0e3ca92202da8fbd91f9fe",
+    "research/references/README.md": "122870833f54903b646f3fd30665080b75ce8fcab7bea6f2323dddd6f4dcba4b",
+    "research/references/claims.csv": "10cba5403f4befe360a29f682682fff40c77beb45f6536a44a8feceaae986da4",
+    "research/references/dependency-review.csv": "94b4d650efad1ac7cefce653261290c19129fd85e22be5c4d73693b99696f62c",
+    "research/references/field-integration.csv": "97471b1f54200425acce5953b4529d04145f09b775054aa095f75250281f8a99",
+    "research/references/inference-rules.json": "266132d949e3ec9586771155a26081bd408e7b623cb7051ea191e8dfd0304654",
+    "research/references/phase3-propositions.json": "01c7525b133724f385b8b647170c864d3e41c89d65c341760907498dc828fad6",
+    "research/references/propositions.json": "8e375d588e70a26bf8b2777196de623d828dfb536368d1eb48fe41a178e1b74e",
+    "research/references/references.csv": "4433ad14a680ddbdd8e66cec5a1868ca917a7fe2c5ced5943fa1d52ed6a68203",
+    "research/theory/elementary-propositions.md": "c75ac0994db36be3feebe256e213e25901444fcac1e6114bb5b89b6c32cdf442",
+    "research/theory/legacy-clarifications.md": "7c5fa28d935f9886637d2dc902a95ff4c6ff5c27437d0e80b7fb964531e74e10",
+    "research/theory/phase1-propositions.md": "8ab08dfd9a03a7b6aea13e35cdfbe52b21dc352f8145ff653257115d357aa61b",
+    "research/theory/phase2-propositions.md": "d661e7725b0056f184890574c1058e221a861852b66f63eb9ec27c8e3abe0c55",
+    "research/theory/phase3-propositions.md": "e80b48cca63f7e1505071eff6e5f37dc342086802b258e56a94a5fa8bb785b67",
+    "verification/README.md": "405878a817ba6cef56edea3903fd48a5fc246587f2d322aa0488809d65ad0626",
+    "verification/audit-response-checks.json": "c10ba143bd5dcd689cf3806fe82a2c316072b1ab727f293b95e9413a8f3dcf7b",
+    "verification/browser_phase3.py": "5ef88fffd1321c4e5eb1a6037d22856d0f80fef71cf7a2cfbc082fd40793c482",
+    "verification/certificate_checker.py": "7fb56b4a352d7cd8e764d535973b70fc6a25f6d72638da58603a7c63882a51a7",
+    "verification/check_definitions.py": "6cb87a8e53a43f17397db53e38b74e8643db8c1385dd96804608c19ffa8a9bda",
+    "verification/check_formal.py": "1187c612045b17bbba47a137600134cc058d4bb6c8a7b2a1318f934f955e5903",
+    "verification/check_formal2.py": "7ecf286db4dc925f3488a7e8d6172e1fb8dd95acad305e23db0d8544e554c3b2",
+    "verification/check_formal3.py": "0afe8f3b688a972d4bce2f383c1b30aabbb56ecfd73210b470f63c54e20bed51",
+    "verification/check_foundations.py": "0554b76c1d73dbfcf63f927e9f1f910aaf65063c54523ec8514e70c5e9a13ac3",
+    "verification/check_phase1_artifacts.py": "ec8b165f558c9186506300ea907accd05659bd95a44b53716f1fa4bcef8336d0",
+    "verification/check_phase2_artifacts.py": "05238b3da601094f1c889af4c9909d0e6482b7bd52d6ab10f9c8d12b43562743",
+    "verification/check_phase3_data.py": "c8ae54b3b9a88ca84a3373a85cd8cc29ca199626834358518d2473414afaffc6",
+    "verification/check_repository.py": "254e77457563b13360635e97f0d200f941178fe24903bad322e7670cc4b1794e",
+    "verification/check_smt.py": "d18e150f92d107c65044cda53d3578707458ebc812bf9c48f3615822348152f0",
+    "verification/condition-certificate.schema.json": "3836468bb9ae4851c666b2018de794eadc8fa182401f15353d01620c3d5058ea",
+    "verification/condition-v2.schema.json": "0a3370a8abc63e0800d406aaf586473a329df2774368bdc671346b1c78902fce",
+    "verification/dependencies.py": "a749672626bf124c393f1ef5ccd04f353fba4b09a08a32f4f1047f25b5f9d97a",
+    "verification/hypothesis_checks.py": "f62f74ed95da1a8f481f70865b823ab99798618d6ae40974b9d7461cb5380e1d",
+    "verification/independent_check.py": "1b11b24c2a908b4293d02c95f2c908fe07bc3739a9db2df1af2731357bc769be",
+    "verification/inference_checker.py": "79fbaeb9fb830578c198b4dae52112c65585894f94e07dafc09713849eaac47d",
+    "verification/latest-report.json": "5d67d969593749e4421e40d773b83de0bb778223d95ee8e3057a92c8c0c6bdd0",
+    "verification/local_v2_checker.py": "8e222e40c20f2ce02dc72f242b9a6409a281500e2c08f6a43f5cc76a02ab894f",
+    "verification/map-record-v2.schema.json": "72db17598c7d318e0c8c2bdc19bc06fc2ce581a624a63d2ceeda14abc3e2df9c",
+    "verification/map_checker.py": "b0a8a7e02571b671cc28e4bfc454f91624202d0b14d6f65bc79d47604a076838",
+    "verification/phase1-report.json": "e0f26b44eb295d76fd5a8191b08e780fac43e73aa1258e8bb913b21d6976302b",
+    "verification/phase2-report.json": "6d811c2b1a0ed4087ae59a32cf2cb682fbee9a7cdbb0be99a62c2ada1ed5df7f",
+    "verification/phase3-data.schema.json": "f9ba2a4ddfb8f58d4a57dc36387447784d1ae836286c522d6bbc8b7b2ee41a24",
+    "verification/phase3_dependencies.py": "2c8ff8a7854ffad1b51f6ab22768080f4b741db385dedb90c039c094bf7c8658",
+    "verification/reproduce_dependency_findings.py": "a57c7d6cbc77816b506e977f7589a1edc98f047cfed5743807d440e1c96364b3",
+    "verification/reproduce_phase2_findings.py": "43af2a5eca74bc5d4c0b8df305fe3a17a41c690f6725f7de77a33c77ff4fab44",
+    "verification/resource_estimates.py": "1302144305d103770ed66c7a0e12f9ddf5f27778dc49c969ca711effcd8b37ef",
+    "verification/run_all.py": "7269b673d7d02ad8c5e4536d0e1cae69ddc754ce449cea1a72592458eb1ad248",
+    "verification/run_phase1.py": "e99e5b11f94cfd13c678f9b343928f93e7a62b5b2304e76f534490eb4cdc0047",
+    "verification/run_phase2.py": "0db4ede9abd8e6b24c292c2a334c91cb8bea8ba3d58cfc7706c50aa8eab6fded",
+    "verification/run_phase3.py": "e457dfcb9fab0f8000b363b371a62235aabeff61cac9db34c7cd91dc7d3e3541",
+    "verification/search_checker.py": "f578107469f95e27ad2000fedef5d026b95bc7da34790fa3e2fcfd3e67cd0b43",
+    "verification/subject-v2.schema.json": "8e2747e966d93d172818c393ea1ee5ee0ee7ab478aeb776f7c97179de1fdbff1",
+    "verification/subject_contract.py": "21ba435237487efa190288571870ab9d7baed16a0e9e9614a8bb6772c637619a",
+    "verification/test_dependency_remediation.py": "8e88e0d068dead08e98038a9666409660c37a7d66ed0be1bd4959bf371781be3",
+    "verification/test_phase1.py": "76dac67776c3cbed54ffa05d057f1e3b6125716cc3f3ff7cfe551e3735224364",
+    "verification/test_phase2.py": "07dc76f87bd6c97b30c77881286fd57516e7c66f39526b60496958d6d68e4dc8",
+    "verification/test_phase2_remediation.py": "4bdbd7f76d9dee2fd5a111055b87c13a431170bdf0a8517deef57d80be379504",
+    "verification/test_phase3.py": "3efe0c79820c2618a1981c3b3e8b85db5eda12b8752c0cb757d8e1e00cf2a313",
+    "verification/verify.py": "3eceedce98168e0e0f39614385250a8d9a0f51d4d8a81beeedb449a06fe21520",
+    "verification/view_checker.py": "3bab75a4790436e95534d507319549a622137617f1173fb9c731b4772ce0d63e"
+  }
+}

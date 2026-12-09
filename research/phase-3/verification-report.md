@@ -39,3 +39,11 @@ POWERSUM_LEAN=/path/to/lean-4.19.0-linux/bin/lean \
 Phase 0/1保護55ファイルと旧APIを維持する。Phase 2データ・証明書・命題・数学エンジンは監査SHAとbyte一致。N-L02の実装、継続検査器、workflow、append-only文献/主張/分野台帳のみ歴史source hashと異なるため、旧hashは指定commitのblobへ検査し、新版はPhase 3の入力hashと差分で検査する。旧source hashを新版の証明として使わない。新理論は拡張DAGに置き、旧DAGを保持する。
 
 実ブラウザの結果、最終実行件数、性能要約は[結果](results.md)および保存実行報告を参照。CIの最終runはPRに記載する。
+
+## 最終自己検証の記録
+
+[保存実行報告](../../verification/phase3-report.json)は`dc17a5ade0448a014c76e31cad1a6ab6db479c7d`の実装・データに対する再実行。旧14＋新5の19工程がPASS。既存49（N-L02の追加1件込み）＋新18の67 unittest群、Lean旧16＋新3の19補助命題、Z3 3モデル、27既知レコード、48完全箱を再検証した。13データセット16,921行、120fiber family、40探索結果、152ノードDAGが一致。Phase 0/1保護55ファイル、Phase 2の59選択資産と数学エンジンを保持した。
+
+生成実装は`c5f9c27f2562afbcc754a48a5e47400abcb3d1c6`、入力hash/blobの照合はPASS。実装担当者の総合自己判定は**READY（独立監査への提出可）**。大規模探索の開始判定ではない。P0/P1は最小利用可能な成果を満たし、P2は契約65～99次・高度探索を保留する。
+
+保存報告の260入力hashは、その報告を新規fileとして加える前の実行を示す。後続CIは報告自身も入力に含めるため件数が増え得る。自己参照hashや将来のCI結果を保存報告へ書き込まない。最終HEADのCI実行URL・判定はPRへ記録する。
