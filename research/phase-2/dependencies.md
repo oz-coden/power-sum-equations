@@ -59,7 +59,7 @@ map-record-v2.schemaの外部ID fieldはproof_id、claim_id、reference_idsで�
 
 ## 日本語と明示IDの参照レビュー
 
-本文IDの抽出はUnicodeの単語境界を使わず、ASCII識別子の境界とASCII数字を明示する。対象はT/C/K/Rの3桁IDとPの2桁ID。`T999を用いる。`、`命題T201による。`、Markdownリンク・コード内のIDを抽出し、`AT201`、`T2010`、`T201_A`、異なる桁数・全角数字を部分一致として扱わない。未知IDは空白の有無にかかわらずレビュー検査で拒否する。
+本文IDの抽出はUnicodeの単語境界を使わず、ASCII識別子の境界とASCII数字を明示する。対象はT/C/K/Rの3桁IDとPの2桁ID。`T999を用いる。`、`命題T201による。`、Markdownリンク・コード内のIDを抽出し、`AT201`、`T2010`、`T201_A`、異なる桁数を部分一致として扱わない。Phase 3で数値境界を補強し、IDの直前・直後がUnicode数値文字（`str.isnumeric()`）である混合表記も抽出対象から除外する。例えば`T201１`、`P05１`、`T201٠`、`１T201`は参照を生成しない。構造化ID自体はASCIIのままで、日本語文字に接する正規IDは引き続き抽出する。未知IDは空白の有無にかかわらずレビュー検査で拒否する。
 
 37命題のレビュー表には、本文中の全明示IDと、premise / related_method / comparison / counterexample / explanation / declaration / sourceの分類、根拠説明を保存する。見出しの自命題IDは除外し、C番号の主張ラベルはdeclarationであって証明前提ではない。本文に番号を明記していない数学的前提もproof_dependenciesの手動レビュー対象とする。
 
