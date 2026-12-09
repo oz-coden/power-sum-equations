@@ -136,6 +136,22 @@ class Phase3Tests(unittest.TestCase):
             def crash():raise RuntimeError('before replace')
             with self.assertRaises(RuntimeError):atomic_write(p,{'new':True},before_replace=crash)
             self.assertEqual(p.read_bytes(),before);self.assertFalse(list(Path(tmp).glob('*.tmp')))
+        # Abort during actual prefix expansion, discard that unfinished shard,
+        # then resume with identical configuration and compare the full set.
+        for stop_tick in [2,7,19,43]:
+            with tempfile.TemporaryDirectory() as tmp:
+                path=Path(tmp)/'mid.json';calls=[0]
+                def interrupted():
+                    calls[0]+=1
+                    if calls[0]>=stop_tick:raise KeyboardInterrupt()
+                    return False
+                partial=run(s,path,implementation_sha=SHA,input_hashes=HASH,width=1,cancel=interrupted)
+                self.assertFalse(partial['complete'])
+                self.assertEqual(partial['stop_reason'],'user_interrupt')
+                final=run(s,path,implementation_sha=SHA,input_hashes=HASH,width=1)
+                self.assertTrue(final['complete'])
+                actual=sorted(w for r in final['completed'] for w in r['solutions'])
+                self.assertEqual(actual,solve(s)['solutions'])
 
     def test_tampered_results_rejected(self):
         s=Subject(Equation(1,2,1),2);r=solve(s)
