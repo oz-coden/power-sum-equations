@@ -20,9 +20,11 @@ The first objective is solvability itself. Three complementary approaches expand
 
 Counting, distribution, primitive solutions, minimality and decomposition are additional research dimensions. General propositions and their special cases are studied with explicit proof dependencies. Software supports mathematics, while resulting computational and verification methods may have independent research value. Solving a particular open problem is not required for project success. The general equation format itself is not claimed to be new.
 
-**Current stage:** [Phase 0](research/phase-0/acceptance.md) and [Phase 1](research/phase-1/acceptance.md) passed independent audits and were merged. The initial Phase 2 independent audit was **FAIL**. This PR contains [corrections to all seven findings](research/phase-2/audit-remediation.md) and author-side regression evidence for independent re-audit. Phase 2 remains unmerged; Phase 3 and large unknown-region searches have not started.
+**Current stage:** Phases 0–2 passed independent audits and are merged. Phase 2 was finalized at `22b752d377c88d158a4f67c0535f92e3f770f4de`, with the same tree as audited `af2ab36`. Phase 3 adds finite complete search comparisons, reproducible experimental data and a working local analysis environment. It remains subject to independent audit; large unknown-region searches require a separate execution gate.
 
 ## Start here
+
+- [Phase 3 overview](research/phase-3/README.md), [local interactive observatory](analysis/README.md), [data dictionary](research/phase-3/data-dictionary.md) and [results](research/phase-3/results.md)
 
 - [Phase 2 overview](research/phase-2/README.md), [summary](research/phase-2/executive-summary.md) and [research direction](research/phase-2/research-direction.md)
 - [Definition migration](research/phase-2/definition-migration.md), [solution sets](research/phase-2/solution-sets.md), [proofs T201–T221](research/theory/phase2-propositions.md)
@@ -56,17 +58,24 @@ The count example includes the base zero and returns one solution. The two map e
 
 The saved Phase 2 catalogue binds its implementation commit and expanded code/schema/theorem/data inputs in [metadata.json](datasets/phase-2/metadata.json). Regenerate from committed sources with `python experiments/run_phase2.py`; metadata may change. [Verification instructions](verification/README.md) include the pinned official CFF schema, Lean 4.19.0, seven-finding reproduction and complete public map/view checkers.
 
-Future work includes [experimental mathematics and interactive data analysis](research/phase-2/experimental-mathematics-plan.md), with explicit hypothesis/validation data, scope, provenance and bit-complexity definitions.
+Start the interactive analysis of the checked-in compressed datasets:
+
+```sh
+python analysis/serve.py
+# Open http://127.0.0.1:8765/analysis/
+```
+
+The viewer supports exact integer filters, sortable tables, axes/series, heatmaps, scatter/line/frequency plots, raw-record lookup and observation/data export. Plot coordinates are approximate; stored integers remain exact. [Hypotheses and counterexamples](research/phase-3/hypotheses-and-observations.md) are kept separate from proven propositions.
 
 ## Repository
 
 | Path | Contents |
 |---|---|
-| `research/phase-0/`, `phase-1/`, `phase-2/` | Accepted prior work and current theory, analysis and plans |
+| `research/phase-0/`, `phase-1/`, `phase-2/`, `phase-3/` | Accepted prior work and current theory, analysis and plans |
 | `research/theory/`, `research/references/` | Proofs, source/claim ledgers, integration and dependency graph |
 | `powersum/` | Versioned exact reference APIs, guarantees, map queries and bounded inference |
 | `verification/`, `formal/` | Separate checking paths, schemas, regressions and Lean component proofs |
-| `datasets/` | 27 original records, 48 Phase 1 boxes and the initial Phase 2 catalogue |
+| `datasets/` | 27 original records, 48 Phase 1 boxes, the accepted Phase 2 catalogue and bounded Phase 3 data |
 | `experiments/` | Reproducible bounded examples and future search-manifest contract |
 | `docs/`, `LICENSES/` | Research, reproducibility, notation, rights and citation policy |
 

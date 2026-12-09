@@ -49,3 +49,6 @@ R047,licensing,source code license,保有する権利の範囲に限る,既存MI
 R048,existence,Lagrange four-square theorem; nonnegative representation,定義域・高さ・同一視の条件を個別に確認,K201;T221;nn四平方から定数全域への存在伝播,official_declarations_and_source_summary_read,元の未確認事項を維持。必要な依存先から本文/版を再確認
 R049,theory_and_family_relations,Pythagorean classification; primitive parity; zero cases,定義域・高さ・同一視の条件を個別に確認,必要条件/既知結果の参照。自動規則へ未登録,official_declarations_and_proof_overview_read,元の未確認事項を維持。必要な依存先から本文/版を再確認
 R050,verification_and_rule_application,theorem rule application; proof search prior art,定義域・高さ・同一視の条件を個別に確認,型・独立検査・形式化・規則適用の先行研究,official_readme_rule_search_sections_read,元の未確認事項を維持。必要な依存先から本文/版を再確認
+R051,complexity and long-term theory,power-sum functions and representation,No reduction/security theorem; unread originals stay unread,definitions only,selected_original_definition_2.1_2.2_read,compare distributions/reductions
+R052,representation literature lead,power-sum functions and representation,No reduction/security theorem; unread originals stay unread,no mathematical guarantee used,publisher_metadata_only,obtain original before using theorem
+R053,representation literature lead,power-sum functions and representation,No reduction/security theorem; unread originals stay unread,no mathematical guarantee used,publisher_search_metadata_only,obtain original before using theorem

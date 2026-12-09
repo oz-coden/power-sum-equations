@@ -30,9 +30,9 @@ jobs:
       - name: Run exact, independent, certificate and formal checks
         env:
           POWERSUM_LEAN: ${{ runner.temp }}/lean-4.19.0-linux/bin/lean
-        run: python verification/run_phase2.py --cff-schema "$RUNNER_TEMP/cff-schema.json" --output "$RUNNER_TEMP/phase2-report.json"
+        run: python verification/run_phase3.py --cff-schema "$RUNNER_TEMP/cff-schema.json" --output "$RUNNER_TEMP/phase3-report.json"
       - name: Upload self-verification report
         uses: actions/upload-artifact@v4
         with:
-          name: phase2-self-verification
-          path: ${{ runner.temp }}/phase2-report.json
+          name: phase3-self-verification
+          path: ${{ runner.temp }}/phase3-report.json
