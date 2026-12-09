@@ -109,4 +109,71 @@ test('L01 original wording retained, corrected scope and undetermined monotonici
   assert.equal(h.monotonicity_question.status, 'undetermined');
   assert.match(h.formal, /degree alone/); assert.equal(h.related_proofs[0], 'T307');
 });
+test('N-M01 decimal, exponent and exact integer mixed order', () => {
+  const ordered = ['-1e400', '-9007199254740993', '-9007199254740992.5', -0.2, '-0.11', '-1e-400', '-0', 0, '1e-400', '5e-324', '0.11', 0.2, '9007199254740992', '9007199254740992.5', '9007199254740993', '1e400'];
+  for (let i = 0; i < ordered.length; i++) for (let j = 0; j < ordered.length; j++) {
+    const expected = i === j || [6, 7].includes(i) && [6, 7].includes(j) ? 0 : i < j ? -1 : 1;
+    assert.equal(C.compareNumeric(ordered[i], ordered[j]), expected);
+    assert.equal(C.compare(ordered[i], ordered[j]), expected);
+  }
+  for (const values of [[0.2, '0.20', '2e-1'], ['-0.1', '-1e-1', '-.100'], ['0', '-0', 0, -0], ['1e400', '10e399']]) {
+    for (const a of values) for (const b of values) assert.equal(C.compareNumeric(a, b), 0);
+  }
+  assert.throws(() => C.compareNumeric('category', 1));
+  assert.equal(C.compareNumeric('1e99999999999999999999', '9e99999999999999999998'), 1);
+});
+test('N-M01 comparator laws across fixed numeric/category/missing buckets', () => {
+  const values = ['9007199254740993', '9.0071992547409925e15', 0.2, '0.11', '-1e400', '1e-400', '-0', 0, '1.0', '01', 'item2', 'item10', 'NaN', false, {}, null, undefined, ''];
+  for (const a of values) for (const b of values) {
+    const ab = C.compare(a, b), ba = C.compare(b, a);
+    assert.equal(ab + ba, 0);
+    for (const c of values) {
+      if (ab <= 0 && C.compare(b, c) <= 0) assert(C.compare(a, c) <= 0);
+      if (ab === 0) assert.equal(Math.sign(C.compare(a, c)), Math.sign(C.compare(b, c)));
+    }
+  }
+});
+test('N-L01 underflow, overflow, genuine zero and minimum subnormal classification', () => {
+  for (const value of ['1e-400', '-1e-400']) {
+    assert.equal(C.numeric(value), null); assert.equal(C.coordinate(value).kind, 'underflow');
+  }
+  for (const value of ['1e400', '-1e400']) assert.equal(C.coordinate(value).kind, 'overflow');
+  for (const value of [0, -0, '0', '-0', '0e-400']) assert.equal(C.coordinate(value).kind, 'zero');
+  for (const value of ['5e-324', '1e-323', Number.MIN_VALUE]) assert(C.numeric(value) > 0);
+  assert.equal(C.coordinate(null).kind, 'missing'); assert.equal(C.coordinate('bad').kind, 'nonnumeric');
+  const rs = ['1e-400', '0', '-1', '5e-324', '1e400', 'bad', null].map((y, i) => ({x: i, y}));
+  const linear = C.plotData(rs, {chart: 'scatter', x: 'x', y: 'y'});
+  const log = C.plotData(rs, {chart: 'scatter', x: 'x', y: 'y', log: true});
+  assert.equal(linear.validPoints, 3); assert.equal(log.validPoints, 1);
+  assert.equal(log.reasons['Y: Number範囲外（underflow）'], 1);
+  assert.equal(log.reasons['Y: 対数ゼロ'], 1); assert.equal(log.reasons['Y: 対数負値'], 1);
+});
+test('N-M01 comparison equivalence does not change frequency keys', () => {
+  const xs = ['1', '1.0', '1e0', '9007199254740992', '9007199254740993', '1e-400'];
+  const got = C.plotData(xs.map(x => ({x})), {chart: 'histogram', x: 'x'});
+  assert.equal(got.groups.length, 6); assert.equal(got.groups.reduce((n, r) => n + r.frequency, 0), 6);
+  assert.equal(got.validPoints, 5); assert.equal(got.reasons['X: Number範囲外（underflow）'], 1);
+});
+const viewEntry = manifest.datasets.find(e => e.id === 'constant-fibers');
+const viewRows = records.get('constant-fibers');
+const provenance = C.validateRows(manifest, viewEntry, viewRows);
+const cap = {fields: viewEntry.fields, numericFields: ['c', 'count', 'minimum_height'], filterOptions: {n: ['1', '2']}, rows: viewRows, provenance,
+  defaults: {version: '3', dataset: 'constant-fibers', filters: {n: ''}, query: '', cmin: '', cmax: '', chart: 'scatter', x: 'c', y: 'count', z: 'count', series: '', scale: 'linear', sort: 'record_id', descending: false, selected_record_id: null}};
+test('N-L02 reject unsupported view contracts and malformed selections', () => {
+  const good = {...cap.defaults, provenance};
+  const bad = [v => v.version = 99, v => delete v.version, v => v.dataset = 'other', v => v.chart = 'other', v => v.scale = 'other',
+    v => v.x = 'unknown', v => v.y = '', v => v.z = null, v => v.series = 'other', v => v.sort = 'other',
+    v => v.descending = 'false', v => v.query = 7, v => v.filters = [], v => v.filters = {other: ''}, v => v.filters = {n: 2}, v => v.filters = {n: '99'},
+    v => v.cmin = '1e2', v => { v.cmin = '2'; v.cmax = '1'; }, v => v.selected_record_id = 'missing', v => v.extra = true,
+    v => v.provenance.schema_version = '99', v => v.provenance.dataset_sha256 = '0'.repeat(64)];
+  for (const mutate of bad) { const v = structuredClone(good); mutate(v); assert.throws(() => C.validateView(v, cap)); }
+});
+test('N-L02/N-L03 valid legacy view, provenance and selected record round trip', () => {
+  const first = viewRows[0];
+  const good = {...cap.defaults, provenance, query: first.record_id, descending: true, selected_record_id: first.record_id};
+  assert.deepEqual(C.validateView(good, cap), good);
+  assert.equal(C.validateView({version: '3', dataset: cap.defaults.dataset}, cap).provenance, provenance);
+  const excluded = {...good, query: 'not-present'}; assert.throws(() => C.validateView(excluded, cap));
+  assert.equal(C.validateView({...good, selected_record_id: null}, cap).selected_record_id, null);
+});
 console.log(JSON.stringify({status: 'PASS', groups: tests.length, tests}));

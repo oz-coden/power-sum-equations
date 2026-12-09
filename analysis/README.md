@@ -16,7 +16,9 @@ python analysis/serve.py
 
 表示は散布図・折れ線・数値色ヒートマップ・X値別頻度、線形/正値対数、複数系列、ソート、ページング、全文検索、cのBigInt範囲、CSV/JSONLの抽出、原fileとrecord_idへの逆引きに対応する。ヒートマップの同座標に複数行があれば重なるため、パラメータを固定する。色は選んだ数値列で、系列色とは別。折れ線は同一系列のX順で接続するだけで補間定理を意味しない。
 
-整数フィルタ/整数ソートはBigInt、表示とJSONL/CSVは元の十進文字列。座標と色だけNumber近似に変換する。欠損・非数値・Number範囲外・対数非正値は理由と件数を表示する。一定軸は中央へ配置する。頻度は未使用Y列に依存せず全抽出行の厳密X/系列から集計し、対数Yを集計後の頻度へ適用する。有効点の先頭2,500点を描画し、全抽出行は表とexportに保持。集計行数・群数・描画点数を区別する。数GB級データのstreaming解析ではない。集計によって欠損や下界を正確値へ補完しない。
+整数フィルタはBigInt、数値ソート/折れ線順は整数・小数・指数表記を同じ十進比較で扱う。表示とJSONL/CSVは元の値を保持し、座標と色だけNumber近似へ変換する。欠損・非数値・Number範囲外（overflow/underflow）・対数ゼロ/負値は理由と件数を表示する。一定軸は中央へ配置する。頻度は未使用Y列に依存せず全抽出行の厳密X/系列から集計し、対数Yを集計後の頻度へ適用する。有効点の先頭2,500点を描画し、全抽出行は表とexportに保持。集計行数・群数・描画点数を区別する。数GB級データのstreaming解析ではない。集計によって欠損や下界を正確値へ補完しない。
+
+表示条件URLはversion 3、軸・系列・ソートfield、フィルタ値、c範囲、選択行、来歴を検証して復元する。不正条件は表示・保存を停止する。通常操作で選択行がフィルタ外になれば解除する。降順・昇順ラベルは復元後も実際の順序と一致する。来歴を含まない旧version 3の条件には、今回検証したデータへ適用した旨を表示する。
 
 [データ辞書](../research/phase-3/data-dictionary.md)と[仮説台帳](../research/conjectures/phase3-hypotheses.json)を併読する。`verification/browser_phase3.py`はPlaywright 1.62とChromiumによる任意の実ブラウザ検査。通常CIの必須依存にはしない。`--browser-executable /path/to/chromium`で別の実体を指定できる。検証hostがloopback通信を分離する場合は`--route-local-files --url http://localhost/analysis/`により、同じ静的bytesをPlaywrightのrequest routingで供給できる。保存画面・操作検査はheadless Chromium 136を使い、この方式で実行した。
 

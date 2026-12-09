@@ -3,24 +3,63 @@
 const Observatory = (() => {
   const text = v => v == null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v);
   const integer = v => (typeof v === 'string' || Number.isSafeInteger(v)) && /^(0|-?[1-9][0-9]*)$/.test(text(v));
-  function compare(a, b) {
-    if (a == null) return b == null ? 0 : 1;
-    if (b == null) return -1;
+  const missing = v => v == null || typeof v === 'string' && v.trim() === '';
+  // Number inputs mean their shortest round-trip decimal spelling, not an
+  // unrecorded source integer or an arbitrary-precision binary rational.
+  function decimal(v) {
+    if (typeof v !== 'string' && typeof v !== 'number' || typeof v === 'number' && !Number.isFinite(v)) return null;
+    const match = text(v).trim().match(/^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:[eE]([+-]?\d+))?$/);
+    if (!match) return null;
+    const fraction = match[3] ?? match[4] ?? '';
+    let digits = ((match[2] || '') + fraction).replace(/^0+/, '');
+    if (!digits) return {sign: 0, digits: '0', exponent: 0n};
+    const zeros = digits.length - digits.replace(/0+$/, '').length;
+    digits = digits.slice(0, digits.length - zeros);
+    return {sign: match[1] === '-' ? -1 : 1, digits,
+      exponent: BigInt(match[5] || '0') - BigInt(fraction.length) + BigInt(zeros)};
+  }
+  function compareDecimal(a, b) {
+    if (a.sign !== b.sign) return a.sign < b.sign ? -1 : 1;
+    if (!a.sign) return 0;
+    const ah = BigInt(a.digits.length) + a.exponent, bh = BigInt(b.digits.length) + b.exponent;
+    if (ah !== bh) return (ah < bh ? -1 : 1) * a.sign;
+    // Equal decimal order: align coefficients only, never materialise 10^exponent.
+    const width = Math.max(a.digits.length, b.digits.length);
+    const x = a.digits.padEnd(width, '0'), y = b.digits.padEnd(width, '0');
+    return x === y ? 0 : (x < y ? -1 : 1) * a.sign;
+  }
+  function compareNumeric(a, b) {
     if (integer(a) && integer(b)) {
       const x = BigInt(a), y = BigInt(b);
       return x < y ? -1 : x > y ? 1 : 0;
     }
-    return text(a).localeCompare(text(b), undefined, {numeric: true});
+    const x = decimal(a), y = decimal(b);
+    if (!x || !y) throw Error('数値比較には有限の十進数が必要');
+    return compareDecimal(x, y);
   }
-  function numeric(v) {
-    if (!['string', 'number'].includes(typeof v) || text(v).trim() === '') return null;
-    const n = Number(v);
-    return Number.isFinite(n) ? n : null;
+  function compareCategory(a, b) {
+    const x = text(a), y = text(b);
+    return Math.sign(x.localeCompare(y, undefined, {numeric: true})) || (x < y ? -1 : x > y ? 1 : 0);
+  }
+  // Fixed type buckets keep mixed numeric/category/missing ordering transitive.
+  function compare(a, b) {
+    const x = decimal(a), y = decimal(b);
+    const ar = x ? 0 : missing(a) ? 2 : 1, br = y ? 0 : missing(b) ? 2 : 1;
+    return ar !== br ? ar < br ? -1 : 1 : ar === 0 ? compareDecimal(x, y) : ar === 1 ? compareCategory(a, b) : 0;
   }
   function coordinate(v) {
-    if (v == null || v === '') return {reason: '欠損'};
-    if (numeric(v) !== null) return {value: numeric(v)};
-    return {reason: integer(v) ? 'Number範囲外' : '非数値・非有限値'};
+    if (missing(v)) return {kind: 'missing', reason: '欠損'};
+    if (typeof v === 'number' && !Number.isFinite(v)) return {kind: 'nonfinite', reason: '非数値・非有限値'};
+    const exact = decimal(v);
+    if (!exact) return {kind: 'nonnumeric', reason: '非数値・非有限値'};
+    const value = Number(v);
+    if (!Number.isFinite(value)) return {kind: 'overflow', reason: 'Number範囲外（overflow）'};
+    if (value === 0 && exact.sign !== 0) return {kind: 'underflow', reason: 'Number範囲外（underflow）'};
+    return {kind: exact.sign === 0 ? 'zero' : exact.sign > 0 ? 'positive' : 'negative', value};
+  }
+  function numeric(v) {
+    const result = coordinate(v);
+    return result.reason ? null : result.value;
   }
   // Exact grouping precedes coordinate conversion and the display limit.
   function plotData(rows, {chart, x, y, z, series, log = false, limit = 2500}) {
@@ -38,7 +77,7 @@ const Observatory = (() => {
     const valid = [];
     for (const d of source) {
       const xx = coordinate(d.r[x]), yy = coordinate(chart === 'histogram' ? d.frequency : d.r[y]);
-      let reason = xx.reason ? 'X: ' + xx.reason : yy.reason ? 'Y: ' + yy.reason : log && yy.value <= 0 ? 'Y: 対数非正値' : null;
+      let reason = xx.reason ? 'X: ' + xx.reason : yy.reason ? 'Y: ' + yy.reason : log && yy.value <= 0 ? yy.kind === 'zero' ? 'Y: 対数ゼロ' : 'Y: 対数負値' : null;
       let zz;
       if (!reason && chart === 'heatmap') { zz = coordinate(d.r[z]); if (zz.reason) reason = '色: ' + zz.reason; }
       if (reason) { omit(reason); continue; }
@@ -129,6 +168,51 @@ const Observatory = (() => {
       schema_version: m.schema_version, specification_version: m.specification.version,
       provenance_contract: e.id === 'search-results' ? 'manifest inheritance; explicit row values must agree' : 'explicit row/manifest equality'});
   }
-  return {text, integer, compare, numeric, plotData, axis, validateManifest, validateRows, canonicalJSON};
+  const viewKeys = ['version', 'dataset', 'provenance', 'filters', 'query', 'cmin', 'cmax', 'chart', 'x', 'y', 'z', 'series', 'scale', 'sort', 'descending', 'selected_record_id'];
+  function validateViewHeader(v, datasetIDs) {
+    require(object(v) && v.version === '3', '対応外のview.version');
+    require(Object.keys(v).every(k => viewKeys.includes(k)), '未対応の表示条件field');
+    require(typeof v.dataset === 'string' && datasetIDs.includes(v.dataset), '表示条件のdatasetが不正');
+  }
+  function validateRange(v) {
+    for (const key of ['cmin', 'cmax']) require(typeof v[key] === 'string' && (v[key] === '' || integer(v[key])), 'c の範囲は厳密な十進整数で指定してください。');
+    require(!v.cmin || !v.cmax || BigInt(v.cmin) <= BigInt(v.cmax), 'c の下限は上限以下にしてください。');
+  }
+  function filterRows(rows, v) {
+    const filters = Object.entries(v.filters).filter(([, value]) => value !== ''), query = v.query.toLowerCase();
+    return rows.filter(r => filters.every(([key, value]) => text(r[key]) === value)
+      && (!query || JSON.stringify(r).toLowerCase().includes(query))
+      && (!v.cmin || integer(r.c) && BigInt(r.c) >= BigInt(v.cmin))
+      && (!v.cmax || integer(r.c) && BigInt(r.c) <= BigInt(v.cmax)));
+  }
+  function validateView(v, c) {
+    validateViewHeader(v, [c.defaults.dataset]);
+    const out = {...c.defaults, ...v, filters: {...c.defaults.filters}};
+    require(typeof out.query === 'string', '全文検索条件が不正');
+    validateRange(out);
+    require(['scatter', 'line', 'heatmap', 'histogram'].includes(out.chart), 'グラフ種別が不正');
+    require(['linear', 'log'].includes(out.scale), '尺度が不正');
+    for (const key of ['x', 'y', 'z']) require(typeof out[key] === 'string' && c.numericFields.includes(out[key]), '数値軸fieldが不正: ' + key);
+    require(typeof out.series === 'string' && (out.series === '' || c.fields.includes(out.series)), '系列fieldが不正');
+    require(typeof out.sort === 'string' && c.fields.includes(out.sort), 'ソートfieldが不正');
+    require(typeof out.descending === 'boolean', '昇降順はbooleanで指定してください。');
+    if (Object.hasOwn(v, 'filters')) {
+      require(object(v.filters), 'フィルタはobjectで指定してください。');
+      for (const [key, value] of Object.entries(v.filters)) {
+        require(Object.hasOwn(c.filterOptions, key) && typeof value === 'string' && (value === '' || c.filterOptions[key].includes(value)), 'フィルタfield/valueが不正: ' + key);
+        out.filters[key] = value;
+      }
+    }
+    if (Object.hasOwn(v, 'provenance')) {
+      require(object(v.provenance), '保存来歴が不正');
+      require(['dataset', 'dataset_sha256', 'implementation_sha', 'input_hash'].every(k => Object.hasOwn(v.provenance, k)), '保存来歴の必須fieldが欠落');
+      for (const [key, value] of Object.entries(v.provenance)) require(Object.hasOwn(c.provenance, key) && value === c.provenance[key], '保存表示条件と検証済みデータの来歴が不一致: ' + key);
+    }
+    out.provenance = c.provenance;
+    require(out.selected_record_id == null || typeof out.selected_record_id === 'string' && filterRows(c.rows, out).some(r => r.record_id === out.selected_record_id), '選択レコードが抽出集合に存在しない');
+    return out;
+  }
+  return {text, integer, missing, decimal, compareNumeric, compareCategory, compare, coordinate, numeric, plotData, axis,
+    validateManifest, validateRows, canonicalJSON, validateViewHeader, validateView, validateRange, filterRows};
 })();
 if (typeof module !== 'undefined') module.exports = Observatory;

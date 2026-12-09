@@ -1,29 +1,31 @@
 'use strict';
-// Exact records remain strings. BigInt governs integer filters and sorting;
-// plotting uses labelled approximate coordinates, never equality decisions.
+// Exact records retain their source representation. Decimal ordering and
+// integer filters are separate from approximate plotting coordinates.
 const $=id=>document.getElementById(id), fields=['n','p','q','k','H','domain','quotient','guarantee_kind','task','algorithm'];
 const palette=['#147768','#ba7347','#668734','#766c9c','#c25162','#397c9a','#9c8b48'];
 let manifest,entry,snapshot=null,viewValid=false,rows=[],filtered=[],page=0,descending=false,selected=null,restoring=false,loadVersion=0;
-const {text:str,integer:isInt,compare,numeric}=Observatory;
+const {text:str,compare,compareNumeric}=Observatory;
 function node(tag,attrs={},txt=''){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);e.textContent=txt;return e;}
 function option(select,value,label=value){const e=document.createElement('option');e.value=value;e.textContent=label;select.append(e);}
 function download(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
-function state(){return{version:'3',dataset:snapshot?.entry.id,provenance:snapshot?.provenance,filters:Object.fromEntries([...document.querySelectorAll('[data-filter]')].map(e=>[e.dataset.filter,e.value])),query:$('query').value,cmin:$('cmin').value,cmax:$('cmax').value,chart:$('chart').value,x:$('x').value,y:$('y').value,z:$('z').value,series:$('series').value,scale:$('scale').value,sort:$('sort').value,descending};}
+function state(){return{version:'3',dataset:snapshot?.entry.id,provenance:snapshot?.provenance,filters:Object.fromEntries([...document.querySelectorAll('[data-filter]')].map(e=>[e.dataset.filter,e.value])),query:$('query').value,cmin:$('cmin').value,cmax:$('cmax').value,chart:$('chart').value,x:$('x').value,y:$('y').value,z:$('z').value,series:$('series').value,scale:$('scale').value,sort:$('sort').value,descending,selected_record_id:selected?.record_id??null};}
 function persist(){if(!restoring&&snapshot&&viewValid)history.replaceState(null,'','#'+encodeURIComponent(JSON.stringify(state())));}
-function viewDetail(r){selected=r;$('detail').textContent=JSON.stringify(r,null,2);$('raw-link').href='../datasets/phase-3/'+entry.path;$('raw-link').textContent=entry.path+' / '+r.record_id;}
+function viewDetail(r){selected=r;$('detail').textContent=JSON.stringify(r,null,2);$('raw-link').href='../datasets/phase-3/'+entry.path;$('raw-link').textContent=entry.path+' / '+r.record_id;persist();}
+function syncDirection(){$('direction').textContent=descending?'降順 ↑':'昇順 ↓';}
 function exportsEnabled(enabled){for(const id of ['export','json-export','save-view'])$(id).disabled=!enabled;}
 function apply(){
- viewValid=false;exportsEnabled(false);if(!snapshot)return;
+ viewValid=false;exportsEnabled(false);syncDirection();if(!snapshot)return;
  try{
-  for(const id of ['cmin','cmax'])if($(id).value&&!isInt($(id).value))throw Error('c の範囲は厳密な十進整数で指定してください。');
-  const f=[...document.querySelectorAll('[data-filter]')].filter(e=>e.value!=='');const query=$('query').value.toLowerCase();
-  filtered=rows.filter(r=>f.every(e=>str(r[e.dataset.filter])===e.value)&&(!query||JSON.stringify(r).toLowerCase().includes(query))&&(!$('cmin').value||(isInt(r.c)&&BigInt(r.c)>=BigInt($('cmin').value)))&&(!$('cmax').value||(isInt(r.c)&&BigInt(r.c)<=BigInt($('cmax').value))));
+  // A changed filter clears a no-longer-visible selection rather than rejecting it.
+  const view=Observatory.validateView({...state(),selected_record_id:null},snapshot.capabilities);
+  const f=[...document.querySelectorAll('[data-filter]')].filter(e=>e.value!=='');
+  filtered=Observatory.filterRows(rows,view);
   const key=$('sort').value;filtered.sort((a,b)=>(descending?-1:1)*compare(a[key],b[key]));page=0;$('error').textContent='';
   $('row-count').textContent=filtered.length.toLocaleString()+' / '+rows.length.toLocaleString();
   const scopes=[...new Set(filtered.map(r=>(r.scope||'finite')+' / '+(r.guarantee_kind||'finite replay')))];$('scope').textContent=scopes.length>2?'複数の保証・範囲':scopes.join(' · ')||'対象なし';
   $('conditions').textContent='固定条件：'+(f.map(e=>e.dataset.filter+'='+e.value).join(', ')||'なし（複数パラメータを含む）')+'。各点のSubject・探索範囲を詳細で確認。';
   if(selected&&!filtered.includes(selected)){selected=null;$('detail').textContent='行または点を選択してください。';$('raw-link').removeAttribute('href');$('raw-link').textContent='';}renderTable();renderPlot();viewValid=true;exportsEnabled(true);persist();
- }catch(err){$('error').textContent=err.message;}
+ }catch(err){filtered=[];selected=null;for(const id of ['plot','tbody','legend'])$(id).replaceChildren();$('row-count').textContent='表示条件エラー';$('plot-notice').textContent='';$('detail').textContent='表示条件を修正してください。';$('raw-link').removeAttribute('href');$('raw-link').textContent='';$('prev').disabled=true;$('next').disabled=true;$('error').textContent=err.message;}
 }
 function renderTable(){const ks=entry.fields.filter(k=>!['subject','evidence','solutions','phases_seconds','limits','arithmetic','input_hash'].includes(k)).slice(0,24);$('thead').replaceChildren();$('tbody').replaceChildren();const head=document.createElement('tr');for(const k of ks){const td=document.createElement('th');td.textContent=k;head.append(td);}$('thead').append(head);
  const part=filtered.slice(page*30,(page+1)*30);for(const r of part){const tr=document.createElement('tr');for(const k of ks){const td=document.createElement('td');td.textContent=str(r[k])||'—';td.title=str(r[k]);tr.append(td);}tr.onclick=()=>viewDetail(r);$('tbody').append(tr);}
@@ -52,7 +54,7 @@ function renderPlot(){
  }
  svg.append(node('text',{x:510,y:380,'text-anchor':'middle','font-size':12},xkey+'（近似座標）'));
  svg.append(node('text',{x:75,y:22,'font-size':12},(chart==='histogram'?'行の頻度':ykey)+(log?' / log10':'')+' · 単位はデータ辞書を参照'));
- if(chart==='line')for(const g of group){const ds=data.filter(d=>d.s===g).sort((a,b)=>compare(a.r[xkey],b.r[xkey]));svg.append(node('polyline',{points:ds.map(d=>X(d.x)+','+Y(d.y)).join(' '),fill:'none',stroke:colors.get(g),'stroke-width':1.5}));}
+ if(chart==='line')for(const g of group){const ds=data.filter(d=>d.s===g).sort((a,b)=>compareNumeric(a.r[xkey],b.r[xkey]));svg.append(node('polyline',{points:ds.map(d=>X(d.x)+','+Y(d.y)).join(' '),fill:'none',stroke:colors.get(g),'stroke-width':1.5}));}
  const za=chart==='heatmap'?Observatory.axis(data.map(d=>d.z)):null;
  if(za)$('legend').textContent='色（近似）: '+zkey+' / '+za.tick(0)+' ～ '+za.tick(1);
  for(const d of data){
@@ -92,26 +94,38 @@ async function loadDataset(saved){
   const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
   const loadedRows=text.trim()?text.trim().split('\n').map(JSON.parse):[];
   const provenance=Observatory.validateRows(manifest,chosen,loadedRows);
-  if(saved?.provenance&&['dataset','dataset_sha256','implementation_sha','input_hash'].some(k=>saved.provenance[k]!==provenance[k]))throw Error('保存表示条件と検証済みデータの来歴が不一致');
+  const filterOptions={};
+  for(const field of fields){const vals=[...new Set(loadedRows.filter(r=>r[field]!=null).map(r=>str(r[field])))].sort(compare);if(vals.length&&vals.length<=150)filterOptions[field]=vals;}
+  const numericKeys=chosen.fields.filter(k=>loadedRows.some(r=>Observatory.decimal(r[k])!==null)&&!['implementation_sha','input_hash','complete','scope','success'].includes(k));
+  const ykey=['count','residue_count','distinct_constants','inverse_seconds','search_seconds'].find(k=>numericKeys.includes(k))||numericKeys[1]||numericKeys[0];
+  const defaults={version:'3',dataset:chosen.id,filters:Object.fromEntries(Object.keys(filterOptions).map(k=>[k,''])),query:$('query').value,cmin:$('cmin').value,cmax:$('cmax').value,
+    chart:$('chart').value,scale:$('scale').value,x:numericKeys.includes('c')?'c':numericKeys.includes('n')?'n':numericKeys[0],y:ykey,z:ykey,series:chosen.fields.includes('n')?'n':'',sort:'record_id',descending,selected_record_id:null};
+  const capabilities={defaults,fields:chosen.fields,numericFields:numericKeys,filterOptions,rows:loadedRows,provenance};
+  const restored=saved?Observatory.validateView(saved,capabilities):defaults;
   if(ticket!==loadVersion)return;
   // No await below: the validated body, identity, provenance and revision commit together.
-  snapshot=Object.freeze({entry:chosen,rows:loadedRows,provenance,revision:ticket});
+  snapshot=Object.freeze({entry:chosen,rows:loadedRows,provenance,revision:ticket,capabilities});
   entry=snapshot.entry;rows=snapshot.rows;
-  $('description').textContent=entry.id+' · '+entry.rows.toLocaleString()+'行。正確な対象範囲はレコード・manifestで確認。';
+  $('description').textContent=entry.id+' · '+entry.rows.toLocaleString()+'行。正確な対象範囲はレコード・manifestで確認。'+(saved&&!saved.provenance?' 保存条件に来歴なし。今回検証したデータへ適用。':'');
   $('revision').textContent=provenance.implementation_sha.slice(0,10);
   for(const id of ['x','y','z','sort','series'])$(id).disabled=false;
-  $('filters').replaceChildren();for(const field of fields){const vals=[...new Set(rows.filter(r=>r[field]!=null).map(r=>str(r[field])))].sort(compare);if(!vals.length||vals.length>150)continue;const lab=document.createElement('label');lab.textContent=field;const sel=document.createElement('select');sel.dataset.filter=field;option(sel,'','すべて');for(const v of vals)option(sel,v);sel.onchange=apply;lab.append(sel);$('filters').append(lab);}
-  const numericKeys=entry.fields.filter(k=>rows.some(r=>numeric(r[k])!==null)&&!['implementation_sha','input_hash','complete','scope','success'].includes(k));
+  $('filters').replaceChildren();for(const[field,vals]of Object.entries(filterOptions)){const lab=document.createElement('label');lab.textContent=field;const sel=document.createElement('select');sel.dataset.filter=field;option(sel,'','すべて');for(const v of vals)option(sel,v);sel.onchange=apply;lab.append(sel);$('filters').append(lab);}
   for(const id of ['x','y','z','sort','series']){$(id).replaceChildren();if(id==='series')option($(id),'','全系列');for(const k of (id==='x'||id==='y'||id==='z'?numericKeys:entry.fields))option($(id),k);}
-  $('x').value=numericKeys.includes('c')?'c':numericKeys.includes('n')?'n':numericKeys[0];$('y').value=['count','residue_count','distinct_constants','inverse_seconds','search_seconds'].find(k=>numericKeys.includes(k))||numericKeys[1]||numericKeys[0];$('z').value=$('y').value;$('series').value=entry.fields.includes('n')?'n':'';$('sort').value='record_id';
-  if(saved){restoring=true;for(const[id,value]of Object.entries(saved))if($(id)&&!['dataset','filters'].includes(id))$(id).value=value;for(const sel of document.querySelectorAll('[data-filter]'))sel.value=saved.filters?.[sel.dataset.filter]||'';descending=!!saved.descending;restoring=false;}
-  apply();if(filtered.length)viewDetail(filtered[0]);
+  restoring=true;
+  for(const id of ['query','cmin','cmax','chart','scale','x','y','z','series','sort'])$(id).value=restored[id];
+  for(const sel of document.querySelectorAll('[data-filter]'))sel.value=restored.filters[sel.dataset.filter];
+  descending=restored.descending;syncDirection();
+  $('detail').textContent='行または点を選択してください。';
+  selected=restored.selected_record_id?rows.find(r=>r.record_id===restored.selected_record_id):null;
+  apply();
+  if(viewValid){if(selected)viewDetail(selected);else if(filtered.length&&!Object.hasOwn(saved||{},'selected_record_id'))viewDetail(filtered[0]);}
+  restoring=false;persist();
  }catch(err){if(ticket===loadVersion){clearDataset('読込み失敗');$('error').textContent=err.message;$('detail').textContent='データを検証できなかったため、表示・保存を停止した。';}}
 }
 $('dataset').onchange=()=>loadDataset();for(const id of ['chart','x','y','z','series','scale','sort'])$(id).onchange=apply;for(const id of ['query','cmin','cmax'])$(id).oninput=apply;
-$('direction').onclick=()=>{descending=!descending;$('direction').textContent=descending?'降順 ↑':'昇順 ↓';apply();};$('prev').onclick=()=>{if(snapshot){page--;renderTable();}};$('next').onclick=()=>{if(snapshot){page++;renderTable();}};
+$('direction').onclick=()=>{descending=!descending;apply();};$('prev').onclick=()=>{if(snapshot){page--;renderTable();}};$('next').onclick=()=>{if(snapshot){page++;renderTable();}};
 $('reset').onclick=()=>{for(const e of document.querySelectorAll('[data-filter]'))e.value='';for(const id of ['query','cmin','cmax'])$(id).value='';apply();};
 $('export').onclick=()=>{if(!snapshot||!viewValid)return;const keys=entry.fields;const quote=v=>'"'+str(v).replaceAll('"','""')+'"';download(entry.id+'-filtered.csv',[keys.map(quote).join(','),...filtered.map(r=>keys.map(k=>quote(r[k])).join(','))].join('\n'),'text/csv;charset=utf-8');};
 $('json-export').onclick=()=>{if(!snapshot||!viewValid)return;download(entry.id+'-filtered.jsonl',filtered.map(r=>JSON.stringify(r)).join('\n')+'\n','application/x-ndjson');};
 $('save-view').onclick=()=>{if(!snapshot||!viewValid)return;download('observation.json',JSON.stringify({status:'proposed',view:state(),note:$('hypothesis').value,record_ids:filtered.map(r=>r.record_id),selected_record_id:selected?.record_id,provenance:snapshot.provenance,dataset_revision:snapshot.revision,manifest_input_hash:snapshot.provenance.input_hash,implementation_sha:snapshot.provenance.implementation_sha,created_at:new Date().toISOString(),verification:'human observation; no truth or independence claim'},null,2),'application/json');};
-(async()=>{try{clearDataset('読み込み中');const response=await fetch('../datasets/phase-3/manifest.json');if(!response.ok)throw Error('manifest取得失敗');manifest=Observatory.validateManifest(await response.json());if(await sha256(new TextEncoder().encode(Observatory.canonicalJSON({specification:manifest.specification,sources:manifest.source_hashes})))!==manifest.input_hash)throw Error('specification/source hashとinput_hashが不一致');for(const d of manifest.datasets)option($('dataset'),d.id,d.id+' ('+d.rows+')');let saved;try{saved=JSON.parse(decodeURIComponent(location.hash.slice(1)));}catch{}$('dataset').value=saved?.dataset||'constant-fibers';await loadDataset(saved);window.observatoryReady=true;}catch(err){clearDataset('読込み失敗');$('error').textContent=err.message;}})();
+(async()=>{try{clearDataset('読み込み中');const response=await fetch('../datasets/phase-3/manifest.json');if(!response.ok)throw Error('manifest取得失敗');manifest=Observatory.validateManifest(await response.json());if(await sha256(new TextEncoder().encode(Observatory.canonicalJSON({specification:manifest.specification,sources:manifest.source_hashes})))!==manifest.input_hash)throw Error('specification/source hashとinput_hashが不一致');for(const d of manifest.datasets)option($('dataset'),d.id,d.id+' ('+d.rows+')');let saved;if(location.hash.length>1){try{saved=JSON.parse(decodeURIComponent(location.hash.slice(1)));}catch{throw Error('表示条件URLのJSONが不正');}Observatory.validateViewHeader(saved,manifest.datasets.map(d=>d.id));}$('dataset').value=saved?.dataset||'constant-fibers';await loadDataset(saved);window.observatoryReady=true;}catch(err){clearDataset('読込み失敗');$('error').textContent=err.message;}})();
