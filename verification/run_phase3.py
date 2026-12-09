@@ -10,7 +10,7 @@ if __name__=='__main__':
     with tempfile.TemporaryDirectory() as tmp:
         tmp=Path(tmp)
         commands=[[sys.executable,'verification/run_phase2.py','--cff-schema',str(a.cff_schema),'--output',str(tmp/'old.json')],
-                  [sys.executable,'-m','unittest','verification.test_phase3','-v'],
+                  [sys.executable,'-m','unittest','verification.test_phase3','verification.test_phase3_analysis','-v'],
                   [sys.executable,'verification/check_phase3_data.py'],
                   [sys.executable,'verification/check_formal3.py'],
                   [sys.executable,'-m','verification.hypothesis_checks'],

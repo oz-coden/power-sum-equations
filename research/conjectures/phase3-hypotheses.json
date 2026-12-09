@@ -117,8 +117,8 @@
     },
     {
       "id": "H304",
-      "description": "次数増大は有限箱の逆算を常に難しくする",
-      "formal": "increasing m monotonically increases inverse difficulty for bounded bases",
+      "description": "次数が高いことだけで、すべての有界逆算問題に困難性が保証される",
+      "formal": "High degree alone is sufficient to exclude efficiently invertible bounded power-sum families",
       "status": "falsified_as_universal_rule",
       "discovery_data": [
         "forward-inverse"
@@ -138,20 +138,34 @@
           "construction": "dominance-certified greedy"
         }
       ],
-      "limitations": "実測時間の単調性を全機種で反証したという意味ではない。数学的な一律困難性推測を棄却",
+      "limitations": "T307は効率的な復元アルゴリズムを持つ対照族であり、次数だけを根拠とする一律困難性を否定する。同一族・同一費用モデルにおける次数と逆算費用の単調性、問題固有の下界、平均ケース・暗号学的困難性は未判定。実測時間の大小とアルゴリズム上界を区別する。",
       "proposer": "AI-assisted research prototype; implementation-owner review",
       "proposed_date_jst": "2026-12-09",
       "generation_method": "observations plus explicit counterexample construction",
-      "quantifiers": "increasing m monotonically increases inverse difficulty for bounded bases",
+      "quantifiers": "For every bounded power-sum family, high degree alone excludes an efficient exact inversion algorithm",
       "related_references": [],
       "novelty": "not established; known principles separated",
       "history": [
         {
           "date": "2026-12-09",
           "state": "falsified_as_universal_rule",
-          "reason": "initial bounded data and ordinary mathematical explanation"
+          "reason": "initial bounded data and ordinary mathematical explanation",
+          "original_description": "次数増大は有限箱の逆算を常に難しくする",
+          "original_formal": "increasing m monotonically increases inverse difficulty for bounded bases",
+          "original_quantifiers": "increasing m monotonically increases inverse difficulty for bounded bases"
+        },
+        {
+          "date": "2026-12-09",
+          "state": "falsified_as_universal_rule",
+          "reason": "L01: 棄却対象を高次数だけによる一律困難性の保証へ限定。旧formalの費用単調性はT307だけでは反証できないため別の未判定課題として保持。"
         }
-      ]
+      ],
+      "monotonicity_question": {
+        "status": "undetermined",
+        "statement": "For one fixed problem family and one fixed algorithm/cost model, is inverse cost nondecreasing in degree?",
+        "required_contract": "Fix p,q,B,domain,output task, target construction/distribution, algorithm, input/output bit encoding and bit-operation cost measure before comparison. No such matched monotonicity theorem/counterexample is established here.",
+        "evidence_limit": "T307 supplies an inversion upper bound for a dominance-certified family, not a cost decrease with increasing degree; host elapsed times prove no general lower bound."
+      }
     },
     {
       "id": "H305",
