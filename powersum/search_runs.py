@@ -68,7 +68,9 @@ def atomic_write(path, value, before_replace=None):
 
 def run(subject, path, *, implementation_sha, input_hashes, algorithm='modular_dfs', width=2,
         moduli=(7,8,9), limits=None, stop_after=None, cancel=None):
-    limits=limits or Limits();limits.validate()
+    limits=Limits() if limits is None else limits
+    if type(limits) is not Limits:raise ValueError('Limits type')
+    limits.validate()
     if not re.fullmatch('[0-9a-f]{40}',implementation_sha):raise ValueError('Implementation SHA required')
     if type(input_hashes) is not dict or not input_hashes or any(not re.fullmatch('[0-9a-f]{64}',v) for v in input_hashes.values()):raise ValueError('Input hashes required')
     if stop_after is not None:integer(stop_after,'stop after complete shards',0)

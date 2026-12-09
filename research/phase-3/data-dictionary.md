@@ -46,6 +46,7 @@ python -m gzip -dc datasets/phase-3/constant-fibers.csv.gz > /tmp/constant-fiber
 | search-pruning / search-results | 8 Subject×5方式。生の全解結果と対応する候補評価数 |
 | algorithm-performance | 8 Subject×5方式×3測定。ウォームアップ1回後。通常CIは再測定しない |
 | forward-inverse | m=11～64と低次対照1/2/3/6。固定(2,3;1)、any/all/decision、単項整数根、支配条件付き正和対照 |
+| forward-cost | 13次数×k=1/2/4×入力bit長2/4/8/16/32×3測定。100回の順方向評価を平均。逆算実験とは別 |
 | accepted-map | 受入済み46セルの型付き保証をそのまま保持。unknownやinfiniteを0や有限数へ変えない |
 
 tuple一様分布はcごとの原像数に比例し、cを区間内で一様に選ぶ方法と異なる。orderedの分布とside商の分布も重みが異なる。このデータは有限の完全像であって、無限集合C_{m,p,q}の完全特徴付けではない。

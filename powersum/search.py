@@ -37,7 +37,9 @@ def orbit_size(x, y):
 
 
 def arithmetic_bound(subject):
+    if type(subject) is not Subject: raise ValueError('Exact Subject required')
     e = subject.equation; H = subject.height
+    if e.n>64 or e.k>8 or H is not None and max(1,H).bit_length()*max(1,e.n)>MAX_POWER_BITS: raise ValueError('Arithmetic reference cap')
     if H is None: raise ValueError('Finite height required')
     # Every signed partial sum has absolute value <= k * max(1,H**m).
     a = max(1, H**e.n)
@@ -76,7 +78,9 @@ def solve(subject, algorithm='direct', *, bounds=None, mode='all', moduli=(7, 8,
     cardinality or complete coverage in that case.
     """
     started = time.perf_counter(); cpu = time.process_time()
-    bounds, total = validate(subject, bounds); limits = limits or Limits(); limits.validate()
+    bounds, total = validate(subject, bounds); limits = Limits() if limits is None else limits
+    if type(limits) is not Limits: raise ValueError('Limits type')
+    limits.validate()
     if algorithm not in ALGORITHMS or mode not in ('all', 'count', 'minimum', 'exists', 'one'): raise ValueError('Algorithm/output mode')
     if type(moduli) not in (tuple, list) or len(moduli) > 8 or any(type(m) is not int or not 2 <= m <= 512 for m in moduli): raise ValueError('Modulus contract')
     if len(set(moduli)) != len(moduli): raise ValueError('Duplicate modulus')

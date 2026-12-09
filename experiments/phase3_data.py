@@ -15,6 +15,7 @@ from verification.search_checker import check as check_search
 SPEC={'version':'3','degrees':list(range(65)),'moduli':list(range(2,33)),
       'reach_degrees':list(range(17))+[31,32,61,64],'reach_moduli':[4,7,8,9,16,25],
       'fiber_degrees':[0,1,2,3,4,6],'fiber_splits':[[1,0],[1,1],[2,0],[2,1],[2,2]],'heights':[1,2,4,6],
+      'forward_degrees':[1,2,6,11,12,13,15,17,18,31,32,61,64],'forward_terms':[1,2,4],'forward_bits':[2,4,8,16,32],
       'constant_interval':[-20,20],'benchmark_repeats':3,'warmups':1,'seed':20261209}
 
 
@@ -93,6 +94,7 @@ def collect(out, timings=False):
         in_window=sum(c in counts for c in range(-20,21));den=41
         growth.append(base('image-growth',len(growth),**family,distinct_constants=str(len(keys)),
             image_min=str(min(keys)),image_max=str(max(keys)),largest_internal_gap=str(max(gaps,default=0)),
+            internal_gaps=[[str(a+1),str(b-1),str(b-a-1)] for a,b in zip(keys,keys[1:]) if b>a+1],
             interval_low='-20',interval_high='20',density_numerator=str(in_window),density_denominator=str(den),
             density_approx=in_window/den,mean_fiber_approx=sum(counts.values())/len(counts),
             evidence='finite tuple image; density in the fixed integer interval [-20,20]'))
@@ -180,6 +182,15 @@ def collect(out, timings=False):
             inverse_seconds=elapsed,success=True,count_lower='1',count_upper='1',stop_reason='complete',
             input_distribution='fixed base 7; easy control',evidence='exact root verified',subject=Subject(Equation(n,1,0,target),7).to_dict()))
     catalog.append(write_dataset(out,'forward-inverse',complexity))
+    forward=[]
+    for n,k,b in itertools.product(SPEC['forward_degrees'],SPEC['forward_terms'],SPEC['forward_bits']):
+        values=tuple(2**b-1-i for i in range(k));p=(k+1)//2;q=k-p
+        for repeat in range(3):
+            t=time.perf_counter_ns();cpu=time.process_time_ns()
+            for _ in range(100):c=sum(v**n*(1 if i<p else -1) for i,v in enumerate(values))
+            cpu_seconds=(time.process_time_ns()-cpu)/100/1e9;elapsed=(time.perf_counter_ns()-t)/100/1e9
+            forward.append(base('forward-cost',len(forward),n=n,p=p,q=q,k=k,input_bits=b,output_bits=abs(c).bit_length(),c=str(c),repeat=repeat,forward_seconds=elapsed,cpu_seconds=cpu_seconds,input_tuple=list(map(str,values)),input_distribution='deterministic maximal b-bit bases descending; 100 evaluations per measurement',generation='direct exact forward evaluation; no inverse search',domain='nonnegative',quotient='ordered',evidence='repeated multiplication independently replayed'))
+    catalog.append(write_dataset(out,'forward-cost',forward))
     # Import the accepted map without converting unknown/bounds into exact counts.
     maps=[]
     for cell in json.loads((ROOT/'datasets/phase-2/map.json').read_text())['cells']:

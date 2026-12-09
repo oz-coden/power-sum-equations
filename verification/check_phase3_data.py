@@ -89,6 +89,9 @@ def verify(out,check_revision=True):
     raw={r['record_id']:r for r in rows['search-results']}
     for r in rows['search-pruning']:
         z=raw[r['raw_result_id']];require(r['count']==z['guarantee']['lower'] and r['examined']==z['examined'],'Search summary raw lookup')
+    for r in rows['forward-cost']:
+        values=list(map(int,r['input_tuple']));expected=sum(power(v,r['n'])*(1 if i<r['p'] else -1) for i,v in enumerate(values))
+        require(str(expected)==r['c'] and abs(expected).bit_length()==r['output_bits'] and max(map(int.bit_length,values))==r['input_bits'],'Forward cost exact arithmetic')
     old=json.loads((ROOT/'datasets/phase-2/map.json').read_text())['cells']
     require([r['evidence'] for r in rows['accepted-map']]==[r['record'] for r in old],'Accepted guarantees retained exactly')
     # Seven new proof nodes and eight new claims coexist with an immutable

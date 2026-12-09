@@ -3,16 +3,25 @@
 
 Run the local analysis/serve.py first; this test does not start paid services.
 """
-import argparse,json
+import argparse,json,mimetypes,gzip
+from urllib.parse import urlparse
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--url',default='http://127.0.0.1:8765/analysis/');ap.add_argument('--output',type=Path,required=True);ap.add_argument('--browser-executable');a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--url',default='http://127.0.0.1:8765/analysis/');ap.add_argument('--output',type=Path,required=True);ap.add_argument('--browser-executable');ap.add_argument('--route-local-files',action='store_true');a=ap.parse_args()
     a.output.mkdir(parents=True,exist_ok=True);errors=[]
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=a.browser_executable,headless=True,args=['--no-sandbox','--single-process','--no-zygote','--disable-dev-shm-usage','--allow-file-access-from-files'])
         page=browser.new_page(viewport={'width':1440,'height':1120},device_scale_factor=1)
+        if a.route_local_files:
+            root=Path(__file__).resolve().parents[1]
+            def serve(route):
+                path=(root/urlparse(route.request.url).path.lstrip('/')).resolve()
+                if path.is_dir():path=path/'index.html'
+                if not path.is_relative_to(root) or not path.exists():route.fulfill(status=404,body='missing');return
+                route.fulfill(body=path.read_bytes(),content_type=mimetypes.guess_type(path)[0] or 'application/octet-stream')
+            page.route(urlparse(a.url).scheme+'://'+urlparse(a.url).netloc+'/**',serve)
         page.on('pageerror',lambda e:errors.append(str(e)));page.goto(a.url);page.wait_for_function('window.observatoryReady === true')
         assert page.locator('#error').inner_text()==''
         page.locator('[data-filter=n]').select_option('2');page.locator('[data-filter=p]').select_option('1');page.locator('[data-filter=q]').select_option('1');page.locator('[data-filter=H]').select_option('6')
@@ -34,9 +43,14 @@ def main():
         page.locator('[data-filter=n]').select_option('64');page.locator('#cmin').fill(str(2**53+1));page.wait_for_timeout(100)
         page.locator('#tbody tr').first.click();big=json.loads(page.locator('#detail').inner_text());assert isinstance(big['c'],str) and int(big['c'])>2**53
         page.locator('#cmin').fill('NaN');assert page.locator('#error').inner_text()
+        if a.route_local_files:
+            page.route('**/power-residues.jsonl.gz',lambda route:route.fulfill(body=gzip.compress(b'{}\n'),content_type='application/gzip'))
+            page.locator('#dataset').select_option('power-residues')
+            page.wait_for_function("document.getElementById('row-count').textContent === '読込み失敗'")
+            assert page.locator('#tbody tr').count()==0
         assert not errors,errors
         browser.close()
-    (a.output/'browser-report.json').write_text(json.dumps({'status':'PASS','browser':'Playwright bundled Chromium','checks':['dataset selection','filters','axes','line/log','histogram','heatmap','raw lookup','exact >2^53','data export','observation export','invalid input display'],'page_errors':errors},indent=2)+'\n')
+    (a.output/'browser-report.json').write_text(json.dumps({'status':'PASS','browser':'Playwright bundled Chromium','checks':['dataset selection','filters','axes','line/log','histogram','heatmap','raw lookup','exact >2^53','data export','observation export','invalid input display','hash mismatch rejection'],'page_errors':errors},indent=2)+'\n')
     print(json.dumps({'status':'PASS','output':str(a.output)}))
 
 if __name__=='__main__':main()

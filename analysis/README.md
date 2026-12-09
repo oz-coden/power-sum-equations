@@ -18,4 +18,6 @@ python analysis/serve.py
 
 整数フィルタ/整数ソートはBigInt、表示とJSONL/CSVは元の十進文字列。座標と色だけNumber近似に変換する。欠損は非表示、対数の零・負値は非表示件数を表示する。先頭2,500点を描画し、全抽出行は表とexportに保持。数GB級データのstreaming解析ではない。集計によって欠損や下界を正確値へ補完しない。
 
-[データ辞書](../research/phase-3/data-dictionary.md)と[仮説台帳](../research/conjectures/phase3-hypotheses.json)を併読する。`verification/browser_phase3.py`はPlaywright 1.62とsystem Chromiumによる任意の実ブラウザ検査。通常CIの必須依存にはしない。
+[データ辞書](../research/phase-3/data-dictionary.md)と[仮説台帳](../research/conjectures/phase3-hypotheses.json)を併読する。`verification/browser_phase3.py`はPlaywright 1.62とChromiumによる任意の実ブラウザ検査。通常CIの必須依存にはしない。`--browser-executable /path/to/chromium`で別の実体を指定できる。検証hostがloopback通信を分離する場合は`--route-local-files --url http://localhost/analysis/`により、同じ静的bytesをPlaywrightのrequest routingで供給できる。保存画面・操作検査はheadless Chromium 136を使い、この方式で実行した。
+
+読込み時に展開後JSONLのSHA-256と行数をmanifestへ照合し、不一致なら表示を停止する。再生成途中の版混在や高速なデータセット切替で別版を誤表示しない。CSVをExcel等へ入れる場合は大整数列を文字列としてimportする。IEEE浮動小数として読む処理系にはJSONLを推奨する。

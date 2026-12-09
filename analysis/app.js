@@ -3,7 +3,7 @@
 // plotting uses labelled approximate coordinates, never equality decisions.
 const $=id=>document.getElementById(id), fields=['n','p','q','k','H','domain','quotient','guarantee_kind','task','algorithm'];
 const palette=['#147768','#ba7347','#668734','#766c9c','#c25162','#397c9a','#9c8b48'];
-let manifest,entry,rows=[],filtered=[],page=0,descending=false,selected=null,restoring=false;
+let manifest,entry,rows=[],filtered=[],page=0,descending=false,selected=null,restoring=false,loadVersion=0;
 const str=v=>v===null||v===undefined?'':typeof v==='object'?JSON.stringify(v):String(v);
 const isInt=v=>/^-?(0|[1-9][0-9]*)$/.test(str(v));
 function compare(a,b){if(a==null)return b==null?0:1;if(b==null)return -1;if(isInt(a)&&isInt(b)){a=BigInt(a);b=BigInt(b);return a<b?-1:a>b?1:0;}return str(a).localeCompare(str(b),undefined,{numeric:true});}
@@ -32,9 +32,10 @@ function renderTable(){const ks=entry.fields.filter(k=>!['subject','evidence','s
 function numeric(v){if(v===null||v===undefined||v==='')return null;if(typeof v==='object'||typeof v==='boolean')return null;const n=Number(v);return Number.isFinite(n)?n:null;}
 function renderPlot(){const svg=$('plot');svg.replaceChildren();const xkey=$('x').value,ykey=$('y').value,zkey=$('z').value,series=$('series').value,chart=$('chart').value,log=$('scale').value==='log';let omitted=0;
  let data=filtered.map(r=>({r,x:numeric(r[xkey]),y:numeric(r[ykey]),s:series?str(r[series]):'全系列'})).filter(d=>{if(d.x===null||d.y===null||(log&&d.y<=0)){omitted++;return false;}return true;});
- const allValid=data.length; if(chart==='histogram'){const counts=new Map();for(const d of data){const key=str(d.r[xkey]);const old=counts.get(key)||{...d,y:0};old.y++;counts.set(key,old);}data=[...counts.values()];}
+ const allValid=data.length; if(chart==='histogram'){const counts=new Map();for(const d of data){const key=JSON.stringify([str(d.r[xkey]),d.s]);const old=counts.get(key)||{...d,y:0};old.y++;counts.set(key,old);}data=[...counts.values()];}
  const maxPoints=2500;let truncated=0;if(data.length>maxPoints){truncated=data.length-maxPoints;data=data.slice(0,maxPoints);}
  const group=[...new Set(data.map(d=>d.s))].sort();const colors=new Map(group.map((g,i)=>[g,palette[i%palette.length]]));$('legend').replaceChildren();for(const g of group.slice(0,24)){const span=document.createElement('span');span.textContent=g;span.style.setProperty('--color',colors.get(g));$('legend').append(span);}
+ if(chart==='heatmap'){const vals=data.map(d=>numeric(d.r[zkey])).filter(v=>v!==null);$('legend').textContent='色（近似）: '+zkey+' / '+(vals.length?Math.min(...vals)+' ～ '+Math.max(...vals):'欠損');}
  if(!data.length){svg.append(node('text',{x:70,y:130,fill:'#62736d'},'表示できる数値がない。軸・条件を変更してください。'));$('plot-notice').textContent='欠損・非数値・対数非正値は0へ変換しない。';return;}
  const xs=data.map(d=>d.x),ys=data.map(d=>log?Math.log10(d.y):d.y);let xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys);if(xmin===xmax)xmax=xmin+1;if(ymin===ymax)ymax=ymin+1;
  const X=x=>70+870*(x-xmin)/(xmax-xmin),Y=y=>330-280*((log?Math.log10(y):y)-ymin)/(ymax-ymin);
@@ -46,7 +47,8 @@ function renderPlot(){const svg=$('plot');svg.replaceChildren();const xkey=$('x'
  $('plot-notice').textContent='有効行 '+allValid+'、欠損・対数非正値など '+omitted+' 行を非表示。'+(truncated?'描画は先頭2,500点（'+truncated+'点を省略）。全行は表・エクスポートに保持。':'')+'座標は浮動小数近似。ヒートマップはX/Yごとの色＝選択した数値列（濃いほど大）。同座標の別行は集約せず重なるため、固定条件で絞り込む。'+(chart==='histogram'?'頻度はXの厳密値で集約し、棒の選択は代表行を表示。':'');
 }
 async function loadDataset(saved){
- try{entry=manifest.datasets.find(d=>d.id===$('dataset').value);const response=await fetch('../datasets/phase-3/'+entry.path);if(!response.ok)throw Error('データを取得できない: '+response.status);const text=entry.path.endsWith('.gz')?await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).text():await response.text();rows=text.trim()?text.trim().split('\n').map(JSON.parse):[];
+ const ticket=++loadVersion;rows=[];filtered=[];selected=null;$('row-count').textContent='読み込み中';$('plot').replaceChildren();$('tbody').replaceChildren();$('detail').textContent='データセットを読み込み中…';
+ try{const chosen=manifest.datasets.find(d=>d.id===$('dataset').value);const response=await fetch('../datasets/phase-3/'+chosen.path);if(!response.ok)throw Error('データを取得できない: '+response.status);const text=chosen.path.endsWith('.gz')?await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).text():await response.text();const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))].map(b=>b.toString(16).padStart(2,'0')).join('');if(hash!==chosen.sha256)throw Error('manifest とデータのhashが一致しない。生成完了後に再読込してください。');if(ticket!==loadVersion)return;entry=chosen;rows=text.trim()?text.trim().split('\n').map(JSON.parse):[];if(rows.length!==entry.rows)throw Error('行数がmanifestと一致しない');
   $('description').textContent=entry.id+' · '+entry.rows.toLocaleString()+'行。正確な対象範囲はレコード・manifestで確認。';$('revision').textContent=manifest.implementation_sha.slice(0,10);
   $('filters').replaceChildren();for(const field of fields){const vals=[...new Set(rows.filter(r=>r[field]!=null).map(r=>str(r[field])))].sort(compare);if(!vals.length||vals.length>150)continue;const lab=document.createElement('label');lab.textContent=field;const sel=document.createElement('select');sel.dataset.filter=field;option(sel,'','すべて');for(const v of vals)option(sel,v);sel.onchange=apply;lab.append(sel);$('filters').append(lab);}
   const numericKeys=entry.fields.filter(k=>rows.some(r=>numeric(r[k])!==null)&&!['implementation_sha','input_hash','complete','scope','success'].includes(k));
@@ -54,7 +56,7 @@ async function loadDataset(saved){
   $('x').value=numericKeys.includes('c')?'c':numericKeys.includes('n')?'n':numericKeys[0];$('y').value=['count','residue_count','distinct_constants','inverse_seconds','search_seconds'].find(k=>numericKeys.includes(k))||numericKeys[1]||numericKeys[0];$('z').value=$('y').value;$('series').value=entry.fields.includes('n')?'n':'';$('sort').value='record_id';
   if(saved){restoring=true;for(const[id,value]of Object.entries(saved))if($(id)&&!['dataset','filters'].includes(id))$(id).value=value;for(const sel of document.querySelectorAll('[data-filter]'))sel.value=saved.filters?.[sel.dataset.filter]||'';descending=!!saved.descending;restoring=false;}
   apply();if(rows.length)viewDetail(filtered[0]||rows[0]);
- }catch(err){$('error').textContent=err.stack;}
+ }catch(err){if(ticket===loadVersion){$('error').textContent=err.stack;rows=[];filtered=[];$('row-count').textContent='読込み失敗';$('plot').replaceChildren();$('tbody').replaceChildren();$('detail').textContent='データを検証できなかったため、表示を停止した。';$('raw-link').removeAttribute('href');}}
 }
 $('dataset').onchange=()=>loadDataset();for(const id of ['chart','x','y','z','series','scale','sort'])$(id).onchange=apply;for(const id of ['query','cmin','cmax'])$(id).oninput=apply;
 $('direction').onclick=()=>{descending=!descending;$('direction').textContent=descending?'降順 ↑':'昇順 ↓';apply();};$('prev').onclick=()=>{page--;renderTable();};$('next').onclick=()=>{page++;renderTable();};

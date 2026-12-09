@@ -79,7 +79,7 @@ class Phase3Tests(unittest.TestCase):
 
     def test_reject_malformed_and_unsupported(self):
         s=Subject(Equation(2,1,1,0),4)
-        for kw in [{'algorithm':'unknown'},{'moduli':[True]},{'moduli':[4,4]},{'bounds':[[True,2],[0,4]]},{'bounds':[[0,5],[0,4]]},{'mode':'exact-ish'},{'limits':Limits(work=True)},{'limits':Limits(seconds=float('nan'))}]:
+        for kw in [{'algorithm':'unknown'},{'moduli':[True]},{'moduli':[4,4]},{'bounds':[[True,2],[0,4]]},{'bounds':[[0,5],[0,4]]},{'mode':'exact-ish'},{'limits':False},{'limits':0},{'limits':Limits(work=True)},{'limits':Limits(seconds=float('nan'))}]:
             with self.assertRaises(ValueError):solve(s,**kw)
         for x in [Subject(Equation(65,1,0)),Subject(Equation(2,1,0),10**10000),Subject(Equation(1,9,0),0),Subject(Equation(2,2,2),100)]:
             with self.assertRaises(ValueError):solve(x)
