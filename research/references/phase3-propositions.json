@@ -250,8 +250,8 @@
       "dependencies": [],
       "assumptions": "definition 2.1/2.2",
       "conclusion": "arbitrary preimage, not necessarily original input",
-      "families": "finite Subjects, see statement",
-      "target_solution_set": "explicit domain/predicates/quotient; no implicit global absence",
+      "families": "asymptotic cryptographic function families; no power-sum reduction",
+      "target_solution_set": "not a Diophantine solution-set theorem",
       "proof_method": "literature definition",
       "source": [
         "R051"
@@ -260,7 +260,7 @@
       "formal_verification": "not formalized",
       "computer_verification": "not a computational result",
       "novelty": "known definition",
-      "counterexamples": "violating assumptions not covered"
+      "counterexamples": "no proposed power-sum function is established one-way by this definition"
     }
   ]
 }

@@ -40,3 +40,7 @@ tracemallocは探索内のPython割当peakのみ。総費用は記録された�
 P0/P1の最小成果は実装・生成・照合の対象。P2の65～99次、外部記憶・並列、高コストの広域比較は保留。順逆計算量の予備値・容易な対照・暗号の定義調査は実施した。通常証明7件は標準原理の特殊化/初等説明であり、数学的新規性は未確定。
 
 Phase 3は担当者自己検証に基づき独立監査へ提出する。大規模探索のゲートは未充足。詳細は[制約とロードマップ](limitations-and-roadmap.md)を参照する。
+
+## 操作検証
+
+[保存画面](evidence/observatory.png)と[実ブラウザ検査](evidence/browser-report.json)を収録した。Playwright 1.62＋Chromium 136で、選択・抽出・グラフ・巨大整数・hash不一致拒否を確認。実行hostのネットワーク分離のため、同じ静的bytesをrequest routingで供給した。通常の起動はloopback HTTP serverを使用する。
