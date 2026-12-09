@@ -75,9 +75,10 @@ class DependencyRemediationTests(unittest.TestCase):
 
     def test_unicode_numeric_extensions_are_not_partial_ids(self):
         for token in ['T201１', 'P05１', 'T201٠', 'T201１2', '１T201',
-                      'T２０１', 'T20１', 'T201²', 'T201Ⅳ', 'T999１']:
+                      'T２０１', 'T20１', 'T201²', 'T999１']:
             with self.subTest(token=token): self.assertEqual(extract_ids(token), set())
         self.assertEqual(extract_ids('命題T201による。P05を使う。'), {'T201', 'P05'})
+        self.assertEqual(extract_ids('T201一部・T103三番・T201Ⅳ'), {'T201','T103'})
         self.assertEqual(validate_review(), {'proposition_reviews': 37, 'inference_rule_reviews': 16})
 
     def test_unknown_ID_rejected_without_Japanese_space(self):

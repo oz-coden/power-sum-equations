@@ -12,7 +12,7 @@ from .subject_contract import require
 
 ROOT = Path(__file__).resolve().parents[1]
 # Repository IDs use ASCII digits. Japanese text may directly precede/follow an
-# ID; ASCII identifier characters and Unicode numeric characters cannot border
+# ID; ASCII identifier characters and Unicode digit characters cannot border
 # an ID. Japanese letters remain valid prose boundaries.
 ID_PATTERN = re.compile(r'(?<![A-Za-z0-9_])(?:[CTKR][0-9]{3}|P[0-9]{2})(?![A-Za-z0-9_])')
 REFERENCE_ROLES = ('premise', 'related_method', 'comparison', 'counterexample',
@@ -23,8 +23,8 @@ IMPACT_ROOTS = ('T201', 'T206', 'T217', 'T112', 'T108', 'C007', 'R006')
 def extract_ids(text):
     """Extract explicit repository IDs, including Markdown and Japanese prose."""
     return {match.group() for match in ID_PATTERN.finditer(text)
-            if (match.start() == 0 or not text[match.start()-1].isnumeric())
-            and (match.end() == len(text) or not text[match.end()].isnumeric())}
+            if (match.start() == 0 or not text[match.start()-1].isdigit())
+            and (match.end() == len(text) or not text[match.end()].isdigit())}
 
 
 def proof_sections(text):
