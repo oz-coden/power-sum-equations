@@ -1,0 +1,124 @@
+{
+  "schema_version": "2",
+  "scope": "narrow implemented inference rules, ordinary mathematical dependencies",
+  "rules": [
+    {
+      "id": "witness",
+      "dependencies": [
+        "T218"
+      ],
+      "review_rationale": "T218: an externally bound, exactly checked witness proves existence."
+    },
+    {
+      "id": "local_obstruction",
+      "dependencies": [
+        "T217",
+        "T218"
+      ],
+      "review_rationale": "T217: residue/gcd/nonzero overapproximation; T218: exclusion transfers to the bound Subject."
+    },
+    {
+      "id": "exchange",
+      "dependencies": [
+        "T204"
+      ],
+      "review_rationale": "T204: exchange is a bijection; the transformed witness is checked again."
+    },
+    {
+      "id": "pad_zero",
+      "dependencies": [
+        "T205"
+      ],
+      "review_rationale": "T205: positive-degree zero extension, with target predicates rechecked."
+    },
+    {
+      "id": "common",
+      "dependencies": [
+        "T204"
+      ],
+      "review_rationale": "T204: append the specified common coordinates and recheck the target."
+    },
+    {
+      "id": "scale",
+      "dependencies": [
+        "T206"
+      ],
+      "review_rationale": "T206: positive integer coordinate scaling; target constant and predicates are checked."
+    },
+    {
+      "id": "single",
+      "dependencies": [
+        "T208"
+      ],
+      "review_rationale": "T208: a specified signed term changes the constant by its power."
+    },
+    {
+      "id": "lower_degree",
+      "dependencies": [
+        "T208"
+      ],
+      "review_rationale": "T208: the power-of-power coordinate map in nonnegative/positive domains."
+    },
+    {
+      "id": "remove_zero",
+      "dependencies": [
+        "T205"
+      ],
+      "review_rationale": "T205: positive-degree zero removal with changed term counts and target recheck."
+    },
+    {
+      "id": "cancel",
+      "dependencies": [
+        "T205"
+      ],
+      "review_rationale": "T205: remove the common multiset, with target attributes rechecked; no primitive preservation is assumed."
+    },
+    {
+      "id": "compose",
+      "dependencies": [
+        "T205"
+      ],
+      "review_rationale": "T205: concatenate compatible witnesses; no quotient product bound is inferred."
+    },
+    {
+      "id": "scale_infinite",
+      "dependencies": [
+        "T206",
+        "T218"
+      ],
+      "review_rationale": "T206 and T218: a nonzero seed yields distinct scaled solutions under the checked target restrictions."
+    },
+    {
+      "id": "common_infinite",
+      "dependencies": [
+        "T204",
+        "T218"
+      ],
+      "review_rationale": "T204 and T218: an unbounded common coordinate gives distinct heights; primitive and other predicate restrictions are explicit."
+    },
+    {
+      "id": "empty_by_padding",
+      "dependencies": [
+        "T205",
+        "T218"
+      ],
+      "review_rationale": "T205 and T218: contrapositive of a predicate-preserving zero-padding injection with finite-height containment."
+    },
+    {
+      "id": "empty_by_degree",
+      "dependencies": [
+        "T208",
+        "T218"
+      ],
+      "review_rationale": "T208 and T218: contrapositive of the degree injection with finite-height containment."
+    },
+    {
+      "id": "empty_exchange",
+      "dependencies": [
+        "T204",
+        "T218"
+      ],
+      "review_rationale": "T204 and T218: emptiness transfers across the checked exchange bijection."
+    }
+  ]
+}

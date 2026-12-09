@@ -1,0 +1,157 @@
+{
+  "expected_subject": {
+    "schema_version": "2",
+    "zero_power": "one",
+    "equation": {
+      "n": 2,
+      "p": 1,
+      "q": 0,
+      "c": "4"
+    },
+    "domain": "nonnegative",
+    "height": "1",
+    "quotient": "ordered",
+    "filters": {
+      "nonzero": false,
+      "primitive": false,
+      "nontrivial": false,
+      "cancellation_reduced": false,
+      "indecomposable": false
+    }
+  },
+  "certificate": {
+    "schema_version": "2",
+    "kind": "guarantee-derivation",
+    "nodes": [
+      {
+        "id": "finite",
+        "rule": "local_obstruction",
+        "parents": [],
+        "subject": {
+          "schema_version": "2",
+          "zero_power": "one",
+          "equation": {
+            "n": 2,
+            "p": 1,
+            "q": 0,
+            "c": "4"
+          },
+          "domain": "nonnegative",
+          "height": "1",
+          "quotient": "ordered",
+          "filters": {
+            "nonzero": false,
+            "primitive": false,
+            "nontrivial": false,
+            "cancellation_reduced": false,
+            "indecomposable": false
+          }
+        },
+        "parameters": {
+          "certificate": {
+            "schema_version": "2",
+            "kind": "residue-gcd-nonzero",
+            "request": {
+              "schema_version": "2",
+              "subject": {
+                "schema_version": "2",
+                "zero_power": "one",
+                "equation": {
+                  "n": 2,
+                  "p": 1,
+                  "q": 0,
+                  "c": "4"
+                },
+                "domain": "nonnegative",
+                "height": "1",
+                "quotient": "ordered",
+                "filters": {
+                  "nonzero": false,
+                  "primitive": false,
+                  "nontrivial": false,
+                  "cancellation_reduced": false,
+                  "indecomposable": false
+                }
+              },
+              "modulus": 5
+            },
+            "evidence": {
+              "coordinate_options": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "images": [
+                [
+                  [
+                    0,
+                    5,
+                    0
+                  ],
+                  [
+                    1,
+                    1,
+                    1
+                  ]
+                ]
+              ],
+              "layers": [
+                [
+                  [
+                    0,
+                    5,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    5,
+                    0
+                  ],
+                  [
+                    1,
+                    1,
+                    1
+                  ]
+                ]
+              ]
+            },
+            "condition": {
+              "admissible_targets": [
+                0,
+                1
+              ],
+              "target_feasible": false
+            },
+            "generation": {
+              "method": "set convolution",
+              "implementation": "powersum/local_v2.py"
+            }
+          }
+        },
+        "claim": {
+          "kind": "empty"
+        }
+      }
+    ],
+    "root": "finite",
+    "generation": {
+      "method": "bounded explicit rule plan",
+      "implementation": "powersum/inference.py"
+    }
+  },
+  "verification": {
+    "valid": true,
+    "guarantee": "empty",
+    "nodes_checked": 1,
+    "provenance_authenticated": false,
+    "formal_verification": false,
+    "finite_search_coverage_established": false
+  }
+}

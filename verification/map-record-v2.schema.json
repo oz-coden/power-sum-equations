@@ -1,0 +1,345 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "subject",
+    "status",
+    "existence",
+    "guarantee",
+    "display",
+    "unknown_reason",
+    "claims",
+    "necessary_conditions",
+    "witnesses",
+    "inapplicable_or_limited_methods",
+    "novelty",
+    "verification",
+    "open_problem"
+  ],
+  "properties": {
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "zero_power",
+        "equation",
+        "domain",
+        "height",
+        "quotient",
+        "filters"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "2"
+        },
+        "zero_power": {
+          "const": "one"
+        },
+        "equation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "n",
+            "p",
+            "q",
+            "c"
+          ],
+          "properties": {
+            "n": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "p": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "q": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "c": {
+              "type": "string",
+              "pattern": "^(0|-?[1-9][0-9]*)$"
+            }
+          }
+        },
+        "domain": {
+          "enum": [
+            "nonnegative",
+            "positive",
+            "integer"
+          ]
+        },
+        "height": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quotient": {
+          "enum": [
+            "ordered",
+            "side",
+            "storage"
+          ]
+        },
+        "filters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "nonzero",
+            "primitive",
+            "nontrivial",
+            "cancellation_reduced",
+            "indecomposable"
+          ],
+          "properties": {
+            "nonzero": {
+              "type": "boolean"
+            },
+            "primitive": {
+              "type": "boolean"
+            },
+            "nontrivial": {
+              "type": "boolean"
+            },
+            "cancellation_reduced": {
+              "type": "boolean"
+            },
+            "indecomposable": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "investigated",
+        "not_investigated",
+        "out_of_scope"
+      ]
+    },
+    "existence": {
+      "enum": [
+        "yes",
+        "no",
+        "unknown"
+      ]
+    },
+    "guarantee": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lower",
+        "upper",
+        "infinite",
+        "structure"
+      ],
+      "properties": {
+        "lower": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "upper": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "infinite": {
+          "type": "boolean"
+        },
+        "structure": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "only_all_zero": {
+              "type": "boolean"
+            },
+            "only_permutation_trivial": {
+              "type": "boolean"
+            },
+            "only_zero_padded_cancellation": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "display": {
+      "type": "string"
+    },
+    "unknown_reason": {
+      "enum": [
+        null,
+        "not_investigated",
+        "out_of_scope",
+        "method_inconclusive",
+        "resource_limit",
+        "open_in_cited_literature"
+      ]
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "proof_id",
+          "reference_ids",
+          "guarantee",
+          "construction"
+        ],
+        "properties": {
+          "proof_id": {
+            "type": "string"
+          },
+          "reference_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "guarantee": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "lower",
+              "upper",
+              "infinite",
+              "structure"
+            ],
+            "properties": {
+              "lower": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)$"
+              },
+              "upper": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]*)$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "infinite": {
+                "type": "boolean"
+              },
+              "structure": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "only_all_zero": {
+                    "type": "boolean"
+                  },
+                  "only_permutation_trivial": {
+                    "type": "boolean"
+                  },
+                  "only_zero_padded_cancellation": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          },
+          "construction": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "necessary_conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "condition",
+          "proof_id"
+        ],
+        "properties": {
+          "condition": {
+            "type": "string"
+          },
+          "proof_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "witnesses": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(0|-?[1-9][0-9]*)$"
+          }
+        }
+      }
+    },
+    "inapplicable_or_limited_methods": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "novelty": {
+      "type": "string"
+    },
+    "verification": {
+      "type": "string"
+    },
+    "open_problem": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "claim_id",
+            "reference_ids"
+          ],
+          "properties": {
+            "claim_id": {
+              "type": "string"
+            },
+            "reference_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

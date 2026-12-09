@@ -1,0 +1,1770 @@
+{
+  "schema_version": "2",
+  "x_axis": "n",
+  "y_axis": "c",
+  "x_values": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "y_values": [
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "fixed": {
+    "p": 1,
+    "q": 1
+  },
+  "domain": "nonnegative",
+  "filters": {},
+  "height": null,
+  "quotient": "ordered",
+  "split_quantifier": null,
+  "cells": [
+    [
+      {
+        "display": "×",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 0,
+                "p": 1,
+                "q": 1,
+                "c": "-2"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "no",
+            "guarantee": {
+              "lower": "0",
+              "upper": "0",
+              "infinite": false,
+              "structure": {}
+            },
+            "display": "×",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T201",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "0",
+                  "upper": "0",
+                  "infinite": false,
+                  "structure": {}
+                },
+                "construction": null
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      },
+      {
+        "display": "○",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 1,
+                "p": 1,
+                "q": 1,
+                "c": "-2"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "yes",
+            "guarantee": {
+              "lower": "1",
+              "upper": null,
+              "infinite": true,
+              "structure": {}
+            },
+            "display": "○",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T202",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": true,
+                  "structure": {}
+                },
+                "construction": "Solve x1-y1 after fixing the remaining bases"
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      },
+      {
+        "display": "×",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 2,
+                "p": 1,
+                "q": 1,
+                "c": "-2"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "no",
+            "guarantee": {
+              "lower": "0",
+              "upper": "0",
+              "infinite": false,
+              "structure": {}
+            },
+            "display": "×",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T211",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "0",
+                  "upper": "0",
+                  "infinite": false,
+                  "structure": {}
+                },
+                "construction": null
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      },
+      {
+        "display": "？",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 3,
+                "p": 1,
+                "q": 1,
+                "c": "-2"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "unknown",
+            "guarantee": {
+              "lower": "0",
+              "upper": null,
+              "infinite": false,
+              "structure": {}
+            },
+            "display": "？",
+            "unknown_reason": "method_inconclusive",
+            "open_problem": null,
+            "claims": [],
+            "necessary_conditions": [],
+            "witnesses": [],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "display": "×",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 0,
+                "p": 1,
+                "q": 1,
+                "c": "-1"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "no",
+            "guarantee": {
+              "lower": "0",
+              "upper": "0",
+              "infinite": false,
+              "structure": {}
+            },
+            "display": "×",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T201",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "0",
+                  "upper": "0",
+                  "infinite": false,
+                  "structure": {}
+                },
+                "construction": null
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      },
+      {
+        "display": "○",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 1,
+                "p": 1,
+                "q": 1,
+                "c": "-1"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "yes",
+            "guarantee": {
+              "lower": "1",
+              "upper": null,
+              "infinite": true,
+              "structure": {}
+            },
+            "display": "○",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T202",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": true,
+                  "structure": {}
+                },
+                "construction": "Solve x1-y1 after fixing the remaining bases"
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      },
+      {
+        "display": "1",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 2,
+                "p": 1,
+                "q": 1,
+                "c": "-1"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "yes",
+            "guarantee": {
+              "lower": "1",
+              "upper": "1",
+              "infinite": false,
+              "structure": {}
+            },
+            "display": "1",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T211",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": "1",
+                  "infinite": false,
+                  "structure": {}
+                },
+                "construction": null
+              },
+              {
+                "proof_id": "T218",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": false,
+                  "structure": {}
+                },
+                "construction": "Distinct exact witnesses under the requested quotient; curated provenance in datasets/known-solutions.csv"
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [
+              [
+                [
+                  "0"
+                ],
+                [
+                  "1"
+                ]
+              ]
+            ],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      },
+      {
+        "display": "？",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 3,
+                "p": 1,
+                "q": 1,
+                "c": "-1"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "unknown",
+            "guarantee": {
+              "lower": "0",
+              "upper": null,
+              "infinite": false,
+              "structure": {}
+            },
+            "display": "？",
+            "unknown_reason": "method_inconclusive",
+            "open_problem": null,
+            "claims": [],
+            "necessary_conditions": [],
+            "witnesses": [],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "display": "○",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 0,
+                "p": 1,
+                "q": 1,
+                "c": "0"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "yes",
+            "guarantee": {
+              "lower": "1",
+              "upper": null,
+              "infinite": true,
+              "structure": {}
+            },
+            "display": "○",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T201",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": true,
+                  "structure": {}
+                },
+                "construction": "Vary one base; all zeroth powers are one"
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      },
+      {
+        "display": "○＝",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 1,
+                "p": 1,
+                "q": 1,
+                "c": "0"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "yes",
+            "guarantee": {
+              "lower": "1",
+              "upper": null,
+              "infinite": true,
+              "structure": {
+                "only_permutation_trivial": true
+              }
+            },
+            "display": "○＝",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T220",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": true,
+                  "structure": {
+                    "only_permutation_trivial": true
+                  }
+                },
+                "construction": "(t,t), t>=1"
+              },
+              {
+                "proof_id": "T207",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": true,
+                  "structure": {}
+                },
+                "construction": "(t,0,...;t,0,...), t>=1"
+              },
+              {
+                "proof_id": "T202",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": true,
+                  "structure": {}
+                },
+                "construction": "Solve x1-y1 after fixing the remaining bases"
+              },
+              {
+                "proof_id": "T218",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": false,
+                  "structure": {}
+                },
+                "construction": "Distinct exact witnesses under the requested quotient; curated provenance in datasets/known-solutions.csv"
+              },
+              {
+                "proof_id": "T206",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": true,
+                  "structure": {}
+                },
+                "construction": "Positive integer multiples of a nonzero witness"
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [
+              [
+                [
+                  "1"
+                ],
+                [
+                  "1"
+                ]
+              ]
+            ],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      },
+      {
+        "display": "○＝",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 2,
+                "p": 1,
+                "q": 1,
+                "c": "0"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "yes",
+            "guarantee": {
+              "lower": "1",
+              "upper": null,
+              "infinite": true,
+              "structure": {
+                "only_permutation_trivial": true
+              }
+            },
+            "display": "○＝",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T220",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": true,
+                  "structure": {
+                    "only_permutation_trivial": true
+                  }
+                },
+                "construction": "(t,t), t>=1"
+              },
+              {
+                "proof_id": "T207",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": true,
+                  "structure": {}
+                },
+                "construction": "(t,0,...;t,0,...), t>=1"
+              },
+              {
+                "proof_id": "T218",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": false,
+                  "structure": {}
+                },
+                "construction": "Distinct exact witnesses under the requested quotient; curated provenance in datasets/known-solutions.csv"
+              },
+              {
+                "proof_id": "T206",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": true,
+                  "structure": {}
+                },
+                "construction": "Positive integer multiples of a nonzero witness"
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [
+              [
+                [
+                  "1"
+                ],
+                [
+                  "1"
+                ]
+              ]
+            ],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      },
+      {
+        "display": "○＝",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 3,
+                "p": 1,
+                "q": 1,
+                "c": "0"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "yes",
+            "guarantee": {
+              "lower": "1",
+              "upper": null,
+              "infinite": true,
+              "structure": {
+                "only_permutation_trivial": true
+              }
+            },
+            "display": "○＝",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T220",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": true,
+                  "structure": {
+                    "only_permutation_trivial": true
+                  }
+                },
+                "construction": "(t,t), t>=1"
+              },
+              {
+                "proof_id": "T207",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": true,
+                  "structure": {}
+                },
+                "construction": "(t,0,...;t,0,...), t>=1"
+              },
+              {
+                "proof_id": "T218",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": false,
+                  "structure": {}
+                },
+                "construction": "Distinct exact witnesses under the requested quotient; curated provenance in datasets/known-solutions.csv"
+              },
+              {
+                "proof_id": "T206",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": true,
+                  "structure": {}
+                },
+                "construction": "Positive integer multiples of a nonzero witness"
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [
+              [
+                [
+                  "1"
+                ],
+                [
+                  "1"
+                ]
+              ]
+            ],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "display": "×",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 0,
+                "p": 1,
+                "q": 1,
+                "c": "1"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "no",
+            "guarantee": {
+              "lower": "0",
+              "upper": "0",
+              "infinite": false,
+              "structure": {}
+            },
+            "display": "×",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T201",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "0",
+                  "upper": "0",
+                  "infinite": false,
+                  "structure": {}
+                },
+                "construction": null
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      },
+      {
+        "display": "○",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 1,
+                "p": 1,
+                "q": 1,
+                "c": "1"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "yes",
+            "guarantee": {
+              "lower": "1",
+              "upper": null,
+              "infinite": true,
+              "structure": {}
+            },
+            "display": "○",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T202",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": true,
+                  "structure": {}
+                },
+                "construction": "Solve x1-y1 after fixing the remaining bases"
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      },
+      {
+        "display": "1",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 2,
+                "p": 1,
+                "q": 1,
+                "c": "1"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "yes",
+            "guarantee": {
+              "lower": "1",
+              "upper": "1",
+              "infinite": false,
+              "structure": {}
+            },
+            "display": "1",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T211",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": "1",
+                  "infinite": false,
+                  "structure": {}
+                },
+                "construction": null
+              },
+              {
+                "proof_id": "T218",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": false,
+                  "structure": {}
+                },
+                "construction": "Distinct exact witnesses under the requested quotient; curated provenance in datasets/known-solutions.csv"
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [
+              [
+                [
+                  "1"
+                ],
+                [
+                  "0"
+                ]
+              ]
+            ],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      },
+      {
+        "display": "？",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 3,
+                "p": 1,
+                "q": 1,
+                "c": "1"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "unknown",
+            "guarantee": {
+              "lower": "0",
+              "upper": null,
+              "infinite": false,
+              "structure": {}
+            },
+            "display": "？",
+            "unknown_reason": "method_inconclusive",
+            "open_problem": null,
+            "claims": [],
+            "necessary_conditions": [],
+            "witnesses": [],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "display": "×",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 0,
+                "p": 1,
+                "q": 1,
+                "c": "2"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "no",
+            "guarantee": {
+              "lower": "0",
+              "upper": "0",
+              "infinite": false,
+              "structure": {}
+            },
+            "display": "×",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T201",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "0",
+                  "upper": "0",
+                  "infinite": false,
+                  "structure": {}
+                },
+                "construction": null
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      },
+      {
+        "display": "○",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 1,
+                "p": 1,
+                "q": 1,
+                "c": "2"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "yes",
+            "guarantee": {
+              "lower": "1",
+              "upper": null,
+              "infinite": true,
+              "structure": {}
+            },
+            "display": "○",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T202",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": true,
+                  "structure": {}
+                },
+                "construction": "Solve x1-y1 after fixing the remaining bases"
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      },
+      {
+        "display": "×",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 2,
+                "p": 1,
+                "q": 1,
+                "c": "2"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "no",
+            "guarantee": {
+              "lower": "0",
+              "upper": "0",
+              "infinite": false,
+              "structure": {}
+            },
+            "display": "×",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T211",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "0",
+                  "upper": "0",
+                  "infinite": false,
+                  "structure": {}
+                },
+                "construction": null
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      },
+      {
+        "display": "？",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 3,
+                "p": 1,
+                "q": 1,
+                "c": "2"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "unknown",
+            "guarantee": {
+              "lower": "0",
+              "upper": null,
+              "infinite": false,
+              "structure": {}
+            },
+            "display": "？",
+            "unknown_reason": "method_inconclusive",
+            "open_problem": null,
+            "claims": [],
+            "necessary_conditions": [],
+            "witnesses": [],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "display": "×",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 0,
+                "p": 1,
+                "q": 1,
+                "c": "3"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "no",
+            "guarantee": {
+              "lower": "0",
+              "upper": "0",
+              "infinite": false,
+              "structure": {}
+            },
+            "display": "×",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T201",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "0",
+                  "upper": "0",
+                  "infinite": false,
+                  "structure": {}
+                },
+                "construction": null
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      },
+      {
+        "display": "○",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 1,
+                "p": 1,
+                "q": 1,
+                "c": "3"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "yes",
+            "guarantee": {
+              "lower": "1",
+              "upper": null,
+              "infinite": true,
+              "structure": {}
+            },
+            "display": "○",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T202",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": true,
+                  "structure": {}
+                },
+                "construction": "Solve x1-y1 after fixing the remaining bases"
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      },
+      {
+        "display": "1",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 2,
+                "p": 1,
+                "q": 1,
+                "c": "3"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "yes",
+            "guarantee": {
+              "lower": "1",
+              "upper": "1",
+              "infinite": false,
+              "structure": {}
+            },
+            "display": "1",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T211",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": "1",
+                  "infinite": false,
+                  "structure": {}
+                },
+                "construction": null
+              },
+              {
+                "proof_id": "T218",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": false,
+                  "structure": {}
+                },
+                "construction": "Distinct exact witnesses under the requested quotient; curated provenance in datasets/known-solutions.csv"
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [
+              [
+                [
+                  "2"
+                ],
+                [
+                  "1"
+                ]
+              ]
+            ],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      },
+      {
+        "display": "？",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 3,
+                "p": 1,
+                "q": 1,
+                "c": "3"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "unknown",
+            "guarantee": {
+              "lower": "0",
+              "upper": null,
+              "infinite": false,
+              "structure": {}
+            },
+            "display": "？",
+            "unknown_reason": "method_inconclusive",
+            "open_problem": null,
+            "claims": [],
+            "necessary_conditions": [],
+            "witnesses": [],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "display": "×",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 0,
+                "p": 1,
+                "q": 1,
+                "c": "4"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "no",
+            "guarantee": {
+              "lower": "0",
+              "upper": "0",
+              "infinite": false,
+              "structure": {}
+            },
+            "display": "×",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T201",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "0",
+                  "upper": "0",
+                  "infinite": false,
+                  "structure": {}
+                },
+                "construction": null
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      },
+      {
+        "display": "○",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 1,
+                "p": 1,
+                "q": 1,
+                "c": "4"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "yes",
+            "guarantee": {
+              "lower": "1",
+              "upper": null,
+              "infinite": true,
+              "structure": {}
+            },
+            "display": "○",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T202",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": true,
+                  "structure": {}
+                },
+                "construction": "Solve x1-y1 after fixing the remaining bases"
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      },
+      {
+        "display": "1",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 2,
+                "p": 1,
+                "q": 1,
+                "c": "4"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "yes",
+            "guarantee": {
+              "lower": "1",
+              "upper": "1",
+              "infinite": false,
+              "structure": {}
+            },
+            "display": "1",
+            "unknown_reason": null,
+            "open_problem": null,
+            "claims": [
+              {
+                "proof_id": "T211",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": "1",
+                  "infinite": false,
+                  "structure": {}
+                },
+                "construction": null
+              },
+              {
+                "proof_id": "T218",
+                "reference_ids": [],
+                "guarantee": {
+                  "lower": "1",
+                  "upper": null,
+                  "infinite": false,
+                  "structure": {}
+                },
+                "construction": "Distinct exact witnesses under the requested quotient; curated provenance in datasets/known-solutions.csv"
+              }
+            ],
+            "necessary_conditions": [],
+            "witnesses": [
+              [
+                [
+                  "2"
+                ],
+                [
+                  "0"
+                ]
+              ]
+            ],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      },
+      {
+        "display": "？",
+        "members": [
+          {
+            "subject": {
+              "schema_version": "2",
+              "zero_power": "one",
+              "equation": {
+                "n": 3,
+                "p": 1,
+                "q": 1,
+                "c": "4"
+              },
+              "domain": "nonnegative",
+              "height": null,
+              "quotient": "ordered",
+              "filters": {
+                "nonzero": false,
+                "primitive": false,
+                "nontrivial": false,
+                "cancellation_reduced": false,
+                "indecomposable": false
+              }
+            },
+            "status": "investigated",
+            "existence": "unknown",
+            "guarantee": {
+              "lower": "0",
+              "upper": null,
+              "infinite": false,
+              "structure": {}
+            },
+            "display": "？",
+            "unknown_reason": "method_inconclusive",
+            "open_problem": null,
+            "claims": [],
+            "necessary_conditions": [],
+            "witnesses": [],
+            "inapplicable_or_limited_methods": [],
+            "novelty": "standard_rederivation_or_known_specialization",
+            "verification": "written proofs plus finite implementation checks; not an independent audit"
+          }
+        ]
+      }
+    ]
+  ]
+}

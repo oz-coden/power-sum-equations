@@ -1,0 +1,3993 @@
+{
+  "T201": {
+    "index_version": "2",
+    "disabled": [
+      "T201"
+    ],
+    "affected_nodes": [
+      "C072",
+      "C073",
+      "C074",
+      "C078",
+      "C080",
+      "C081",
+      "C085",
+      "T201",
+      "T202",
+      "T203",
+      "T207",
+      "T209",
+      "T210",
+      "T214"
+    ],
+    "changed_source_ids": [],
+    "node_source_citations": [],
+    "affected_inference_rules": [],
+    "map_cells": {
+      "MAP001": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T201",
+          "path": "/claims/0/proof_id"
+        }
+      ],
+      "MAP002": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T201",
+          "path": "/claims/0/proof_id"
+        }
+      ],
+      "MAP003": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T201",
+          "path": "/claims/0/proof_id"
+        }
+      ],
+      "MAP004": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T201",
+          "path": "/claims/0/proof_id"
+        }
+      ],
+      "MAP005": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T201",
+          "path": "/claims/0/proof_id"
+        }
+      ],
+      "MAP006": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T201",
+          "path": "/claims/1/proof_id"
+        }
+      ],
+      "MAP007": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T202",
+          "path": "/claims/0/proof_id"
+        }
+      ],
+      "MAP008": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T202",
+          "path": "/claims/0/proof_id"
+        }
+      ],
+      "MAP009": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T202",
+          "path": "/claims/0/proof_id"
+        }
+      ],
+      "MAP010": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T207",
+          "path": "/claims/0/proof_id"
+        },
+        {
+          "kind": "guarantee",
+          "reference_id": "T202",
+          "path": "/claims/1/proof_id"
+        }
+      ],
+      "MAP011": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T207",
+          "path": "/claims/0/proof_id"
+        },
+        {
+          "kind": "guarantee",
+          "reference_id": "T202",
+          "path": "/claims/1/proof_id"
+        }
+      ],
+      "MAP012": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T202",
+          "path": "/claims/0/proof_id"
+        }
+      ],
+      "MAP013": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T207",
+          "path": "/claims/1/proof_id"
+        }
+      ],
+      "MAP016": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T207",
+          "path": "/claims/1/proof_id"
+        }
+      ],
+      "MAP026": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T207",
+          "path": "/claims/0/proof_id"
+        }
+      ],
+      "MAP031": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T214",
+          "path": "/claims/0/proof_id"
+        }
+      ],
+      "MAP032": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T207",
+          "path": "/claims/0/proof_id"
+        },
+        {
+          "kind": "guarantee",
+          "reference_id": "T214",
+          "path": "/claims/1/proof_id"
+        }
+      ],
+      "MAP033": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T207",
+          "path": "/claims/0/proof_id"
+        },
+        {
+          "kind": "guarantee",
+          "reference_id": "T214",
+          "path": "/claims/1/proof_id"
+        }
+      ],
+      "MAP034": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T214",
+          "path": "/claims/0/proof_id"
+        }
+      ],
+      "MAP035": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T214",
+          "path": "/claims/0/proof_id"
+        }
+      ],
+      "MAP036": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T214",
+          "path": "/claims/0/proof_id"
+        }
+      ],
+      "MAP041": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T207",
+          "path": "/claims/0/proof_id"
+        }
+      ]
+    },
+    "view_members": {
+      "all-sign-splits.json": [
+        {
+          "row": 0,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/2/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 3,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 3,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 3,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T214",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 3,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        }
+      ],
+      "degree-constant.json": [
+        {
+          "row": 0,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/2/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 6,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        }
+      ],
+      "degree-positive.json": [
+        {
+          "row": 0,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        }
+      ],
+      "degree-variables.json": [
+        {
+          "row": 1,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/2/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T214",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T214",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T214",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "column": 4,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "column": 5,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        }
+      ],
+      "exists-sign-split.json": [
+        {
+          "row": 0,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/2/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 3,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 3,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T202",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 3,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T214",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 3,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        }
+      ],
+      "positive-negative.json": [
+        {
+          "row": 0,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T214",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        }
+      ],
+      "variables-constant.json": [
+        {
+          "row": 0,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T201",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        }
+      ]
+    },
+    "inference_certificates": {},
+    "local_certificates": [],
+    "scope": "typed guarantee/necessary-condition/open-problem/source references; source changes do not invalidate mathematical nodes",
+    "automatic_disabling_performed": false
+  },
+  "T206": {
+    "index_version": "2",
+    "disabled": [
+      "T206"
+    ],
+    "affected_nodes": [
+      "C077",
+      "C078",
+      "C081",
+      "C087",
+      "C092",
+      "T206",
+      "T207",
+      "T210",
+      "T216",
+      "T221"
+    ],
+    "changed_source_ids": [],
+    "node_source_citations": [],
+    "affected_inference_rules": [
+      "scale",
+      "scale_infinite"
+    ],
+    "map_cells": {
+      "MAP010": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T207",
+          "path": "/claims/0/proof_id"
+        }
+      ],
+      "MAP011": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T207",
+          "path": "/claims/0/proof_id"
+        }
+      ],
+      "MAP013": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T207",
+          "path": "/claims/1/proof_id"
+        },
+        {
+          "kind": "guarantee",
+          "reference_id": "T206",
+          "path": "/claims/3/proof_id"
+        }
+      ],
+      "MAP016": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T207",
+          "path": "/claims/1/proof_id"
+        },
+        {
+          "kind": "guarantee",
+          "reference_id": "T206",
+          "path": "/claims/3/proof_id"
+        }
+      ],
+      "MAP026": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T207",
+          "path": "/claims/0/proof_id"
+        },
+        {
+          "kind": "guarantee",
+          "reference_id": "T206",
+          "path": "/claims/3/proof_id"
+        }
+      ],
+      "MAP030": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T221",
+          "path": "/claims/0/proof_id"
+        }
+      ],
+      "MAP032": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T207",
+          "path": "/claims/0/proof_id"
+        },
+        {
+          "kind": "guarantee",
+          "reference_id": "T206",
+          "path": "/claims/3/proof_id"
+        }
+      ],
+      "MAP033": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T207",
+          "path": "/claims/0/proof_id"
+        },
+        {
+          "kind": "guarantee",
+          "reference_id": "T206",
+          "path": "/claims/3/proof_id"
+        }
+      ],
+      "MAP039": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T206",
+          "path": "/claims/1/proof_id"
+        }
+      ],
+      "MAP041": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T207",
+          "path": "/claims/0/proof_id"
+        },
+        {
+          "kind": "guarantee",
+          "reference_id": "T206",
+          "path": "/claims/2/proof_id"
+        }
+      ]
+    },
+    "view_members": {
+      "all-sign-splits.json": [
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/4/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 3,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/2/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 3,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/2/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 3,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        }
+      ],
+      "degree-constant.json": [
+        {
+          "row": 2,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/4/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        }
+      ],
+      "degree-variables.json": [
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/4/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/2/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/2/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "column": 4,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "column": 5,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/2/proof_id"
+            }
+          ]
+        }
+      ],
+      "exists-sign-split.json": [
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/4/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 3,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/2/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 3,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 1,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/2/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 2,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 3,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        }
+      ],
+      "positive-negative.json": [
+        {
+          "row": 0,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/1/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/3/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/2/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/2/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/2/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/2/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/2/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/2/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            },
+            {
+              "kind": "guarantee",
+              "reference_id": "T206",
+              "path": "/claims/2/proof_id"
+            }
+          ]
+        }
+      ],
+      "variables-constant.json": [
+        {
+          "row": 1,
+          "column": 1,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T207",
+              "path": "/claims/0/proof_id"
+            }
+          ]
+        }
+      ]
+    },
+    "inference_certificates": {
+      "scaling-infinity.json": [
+        "scale_infinite"
+      ],
+      "scaling.json": [
+        "scale"
+      ]
+    },
+    "local_certificates": [],
+    "scope": "typed guarantee/necessary-condition/open-problem/source references; source changes do not invalidate mathematical nodes",
+    "automatic_disabling_performed": false
+  },
+  "T217": {
+    "index_version": "2",
+    "disabled": [
+      "T217"
+    ],
+    "affected_nodes": [
+      "C083",
+      "C088",
+      "T212",
+      "T217"
+    ],
+    "changed_source_ids": [],
+    "node_source_citations": [],
+    "affected_inference_rules": [
+      "local_obstruction"
+    ],
+    "map_cells": {
+      "MAP037": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T212",
+          "path": "/claims/1/proof_id"
+        },
+        {
+          "kind": "necessary_condition",
+          "reference_id": "T212",
+          "path": "/necessary_conditions/1/proof_id"
+        }
+      ],
+      "MAP042": [
+        {
+          "kind": "necessary_condition",
+          "reference_id": "T217",
+          "path": "/necessary_conditions/0/proof_id"
+        }
+      ],
+      "MAP046": [
+        {
+          "kind": "necessary_condition",
+          "reference_id": "T217",
+          "path": "/necessary_conditions/0/proof_id"
+        }
+      ]
+    },
+    "view_members": {
+      "variables-constant.json": [
+        {
+          "row": 0,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T212",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T212",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "member": 0,
+          "references": [
+            {
+              "kind": "guarantee",
+              "reference_id": "T212",
+              "path": "/claims/1/proof_id"
+            }
+          ]
+        }
+      ]
+    },
+    "inference_certificates": {
+      "empty-degree-contrapositive.json": [
+        "local_obstruction"
+      ],
+      "empty-exchange.json": [
+        "local_obstruction"
+      ],
+      "empty-padding-contrapositive.json": [
+        "local_obstruction"
+      ],
+      "finite-local-obstruction.json": [
+        "local_obstruction"
+      ],
+      "local-obstruction.json": [
+        "local_obstruction"
+      ]
+    },
+    "local_certificates": [
+      "degree-zero-nonzero.json",
+      "empty-primitive.json",
+      "sixth-primitive-bounded.json",
+      "three-cubes-obstruction.json"
+    ],
+    "scope": "typed guarantee/necessary-condition/open-problem/source references; source changes do not invalidate mathematical nodes",
+    "automatic_disabling_performed": false
+  },
+  "T112": {
+    "index_version": "2",
+    "disabled": [
+      "T112"
+    ],
+    "affected_nodes": [
+      "C062",
+      "C063",
+      "T112"
+    ],
+    "changed_source_ids": [],
+    "node_source_citations": [],
+    "affected_inference_rules": [],
+    "map_cells": {
+      "MAP043": [
+        {
+          "kind": "necessary_condition",
+          "reference_id": "T112",
+          "path": "/necessary_conditions/0/proof_id"
+        }
+      ],
+      "MAP044": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T112",
+          "path": "/claims/0/proof_id"
+        },
+        {
+          "kind": "necessary_condition",
+          "reference_id": "T112",
+          "path": "/necessary_conditions/0/proof_id"
+        }
+      ]
+    },
+    "view_members": {},
+    "inference_certificates": {},
+    "local_certificates": [],
+    "scope": "typed guarantee/necessary-condition/open-problem/source references; source changes do not invalidate mathematical nodes",
+    "automatic_disabling_performed": false
+  },
+  "T108": {
+    "index_version": "2",
+    "disabled": [
+      "T108"
+    ],
+    "affected_nodes": [
+      "C055",
+      "C058",
+      "C062",
+      "C063",
+      "C066",
+      "T105",
+      "T108",
+      "T112",
+      "T115"
+    ],
+    "changed_source_ids": [],
+    "node_source_citations": [],
+    "affected_inference_rules": [],
+    "map_cells": {
+      "MAP043": [
+        {
+          "kind": "necessary_condition",
+          "reference_id": "T112",
+          "path": "/necessary_conditions/0/proof_id"
+        }
+      ],
+      "MAP044": [
+        {
+          "kind": "guarantee",
+          "reference_id": "T112",
+          "path": "/claims/0/proof_id"
+        },
+        {
+          "kind": "necessary_condition",
+          "reference_id": "T112",
+          "path": "/necessary_conditions/0/proof_id"
+        }
+      ]
+    },
+    "view_members": {},
+    "inference_certificates": {},
+    "local_certificates": [],
+    "scope": "typed guarantee/necessary-condition/open-problem/source references; source changes do not invalidate mathematical nodes",
+    "automatic_disabling_performed": false
+  },
+  "C007": {
+    "index_version": "2",
+    "disabled": [
+      "C007"
+    ],
+    "affected_nodes": [
+      "C007"
+    ],
+    "changed_source_ids": [],
+    "node_source_citations": [],
+    "affected_inference_rules": [],
+    "map_cells": {
+      "MAP043": [
+        {
+          "kind": "open_problem",
+          "reference_id": "C007",
+          "path": "/open_problem/claim_id"
+        }
+      ]
+    },
+    "view_members": {},
+    "inference_certificates": {},
+    "local_certificates": [],
+    "scope": "typed guarantee/necessary-condition/open-problem/source references; source changes do not invalidate mathematical nodes",
+    "automatic_disabling_performed": false
+  },
+  "R006": {
+    "index_version": "2",
+    "disabled": [
+      "R006"
+    ],
+    "affected_nodes": [],
+    "changed_source_ids": [
+      "R006"
+    ],
+    "node_source_citations": [
+      {
+        "node_id": "C007",
+        "reference_id": "R006",
+        "path": "/source/0"
+      },
+      {
+        "node_id": "C021",
+        "reference_id": "R006",
+        "path": "/source/1"
+      },
+      {
+        "node_id": "C022",
+        "reference_id": "R006",
+        "path": "/source/0"
+      },
+      {
+        "node_id": "C024",
+        "reference_id": "R006",
+        "path": "/source/0"
+      },
+      {
+        "node_id": "C032",
+        "reference_id": "R006",
+        "path": "/source/0"
+      },
+      {
+        "node_id": "C033",
+        "reference_id": "R006",
+        "path": "/source/0"
+      },
+      {
+        "node_id": "C048",
+        "reference_id": "R006",
+        "path": "/source/0"
+      }
+    ],
+    "affected_inference_rules": [],
+    "map_cells": {
+      "MAP038": [
+        {
+          "kind": "source_citation",
+          "owner_kind": "guarantee",
+          "reference_id": "R006",
+          "path": "/claims/1/reference_ids/0"
+        }
+      ],
+      "MAP043": [
+        {
+          "kind": "source_citation",
+          "owner_kind": "open_problem",
+          "reference_id": "R006",
+          "path": "/open_problem/reference_ids/0"
+        }
+      ]
+    },
+    "view_members": {
+      "degree-variables.json": [
+        {
+          "row": 4,
+          "column": 4,
+          "member": 0,
+          "references": [
+            {
+              "kind": "source_citation",
+              "owner_kind": "guarantee",
+              "reference_id": "R006",
+              "path": "/claims/2/reference_ids/0"
+            }
+          ]
+        }
+      ]
+    },
+    "inference_certificates": {},
+    "local_certificates": [],
+    "scope": "typed guarantee/necessary-condition/open-problem/source references; source changes do not invalidate mathematical nodes",
+    "automatic_disabling_performed": false
+  }
+}

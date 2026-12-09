@@ -1,20 +1,18 @@
 # リポジトリの読み方
 
-初めて読む場合は[README](../README.md)、[Phase 1要約](../research/phase-1/executive-summary.md)、[計数定義](../research/phase-1/counting-functions.md)の順を推奨する。
+[README](../README.md)から[Phase 2要約](../research/phase-2/executive-summary.md)、[仕様移行](../research/phase-2/definition-migration.md)、[保証とマップ](../research/phase-2/guarantees-and-maps.md)へ進むと現在の意味を確認できる。
 
-| 情報 | 格納先・追跡方法 |
+| 情報 | 場所 |
 |---|---|
-| 調査済み文献 | research/references/references.csv。確認範囲も読む |
-| 数学的主張 | claims.csvのC番号から証明T/文献Rへ |
-| 採用定義 | Phase 0確定記録→formal-definitions、Phase 1の追加説明 |
-| 通常の証明 | research/theory/、特にT101–T115 |
-| 参照計算 | powersum/、verification/test_phase1.py |
-| 別経路検査 | verification/certificate_checker.py、check_phase1_artifacts.py |
-| 形式化の実物 | formal/PowerSum.lean。範囲は形式証明評価を参照 |
-| 実験 | EXP-P1のID→datasets/phase-1/comparison.jsonの行と保存解集合 |
-| 次の作業 | research/phase-1/phase-2-plan.md |
-| 権利と引用 | LICENSE.md、docs/licensing.md、CITATION.cff |
+| 研究目的・計画 | research/phase-2/research-direction.md、roadmap.md |
+| 通常の証明 | research/theory/phase2-propositions.md（T201～T221） |
+| 旧証明 | P01～P05、T101～T116。元の正域仮定を保持 |
+| 出典・主張 | research/referencesのCSV、propositions.json、field-integration.csv |
+| 現API | powersum/v2.py、maps.py、map_cli.py、inference.py、local_v2.py |
+| v1互換 | powersum/model.py、counting.py、modular.py |
+| 別検査器 | verificationのsubject_contract、map_checker、inference_checker、local_v2_checker |
+| 初期セル・断面・証拠 | datasets/phase-2/ |
+| 検証操作 | verification/README.md、formal/README.md |
+| 権利・引用 | LICENSE.md、docs/licensing.md、CITATION.cff |
 
-Phase 0の監査対象報告は履歴として維持する。現在の確定状態は[acceptance.md](../research/phase-0/acceptance.md)。Phase 1は監査前の自己検証資料であり、mainへのマージは独立監査後とする。
-
-空の将来ディレクトリは用意しない。独立した予想が生じた時点でconjectureレコードを追加する。現段階では新しい予想の存在を装うファイルを作らない。CIと検査の操作は[verification/README.md](../verification/README.md)。
+Phase 0/1の確定記録を当時の報告と区別する。現在のPhase 2は初回独立監査FAILへの修正と再監査の段階で、過去のPASSを流用しない。空の将来ディレクトリや仮の予想ファイルを増やさず、実際の命題/実験が生じた時点で追加する。

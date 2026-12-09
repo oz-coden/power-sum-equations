@@ -9,3 +9,7 @@ Store the immutable manifest and result hashes for every completed or interrupte
 ## Phase 1 bounded comparisons
 
 Run `python experiments/run_phase1.py` from the root. This is a 48-case complete reference comparison, not a high-performance solver. Actual solution sets, classifications, time/memory metadata and source hashes are saved in [datasets/phase-1](../datasets/phase-1/README.md). Recheck with `python verification/check_phase1_artifacts.py`. The small comparison format is separate from the future distributed-search manifest; the latter still requires semantic coverage/restart validation before use.
+
+## Phase 2 foundation examples
+
+`python experiments/run_phase2.py` generates the versioned guarantee catalogue and narrow derivation/local-certificate examples. `python -m verification.check_phase2_artifacts` checks them independently. This is a theorem/examples dataset, not a performance benchmark. Optimized search comparisons, stage-separated costs, coverage and restart validation are Phase 3 work.

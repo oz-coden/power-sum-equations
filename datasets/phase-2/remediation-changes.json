@@ -1,0 +1,1242 @@
+{
+  "implementation_commit": "6b90123b54e4fec42b2feaf06f6ae8b14d434e64",
+  "baseline_commit": "15909dcffbc8fdacf714c252369e6d70493896c5",
+  "reason": "Phase 2 audit corrections; metadata and guard contracts updated",
+  "map_cells": [
+    {
+      "cell_id": "MAP001",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": "1",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "1"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": "1",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "1"
+      }
+    },
+    {
+      "cell_id": "MAP002",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      },
+      "after": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      }
+    },
+    {
+      "cell_id": "MAP003",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": null,
+          "infinite": true,
+          "structure": {}
+        },
+        "display": "○"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": null,
+          "infinite": true,
+          "structure": {}
+        },
+        "display": "○"
+      }
+    },
+    {
+      "cell_id": "MAP004",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      },
+      "after": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      }
+    },
+    {
+      "cell_id": "MAP005",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": null,
+          "infinite": true,
+          "structure": {}
+        },
+        "display": "○"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": null,
+          "infinite": true,
+          "structure": {}
+        },
+        "display": "○"
+      }
+    },
+    {
+      "cell_id": "MAP006",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": "1",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "1"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": "1",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "1"
+      }
+    },
+    {
+      "cell_id": "MAP007",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": null,
+          "infinite": true,
+          "structure": {}
+        },
+        "display": "○"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": null,
+          "infinite": true,
+          "structure": {}
+        },
+        "display": "○"
+      }
+    },
+    {
+      "cell_id": "MAP008",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "4",
+          "upper": "4",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "4"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "4",
+          "upper": "4",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "4"
+      }
+    },
+    {
+      "cell_id": "MAP009",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "2",
+          "upper": "2",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "2"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "2",
+          "upper": "2",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "2"
+      }
+    },
+    {
+      "cell_id": "MAP010",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": "1",
+          "infinite": false,
+          "structure": {
+            "only_all_zero": true
+          }
+        },
+        "display": "1"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": "1",
+          "infinite": false,
+          "structure": {
+            "only_all_zero": true
+          }
+        },
+        "display": "1"
+      }
+    },
+    {
+      "cell_id": "MAP011",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      },
+      "after": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      }
+    },
+    {
+      "cell_id": "MAP012",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "4",
+          "upper": "4",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "4"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "4",
+          "upper": "4",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "4"
+      }
+    },
+    {
+      "cell_id": "MAP013",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": null,
+          "infinite": true,
+          "structure": {
+            "only_permutation_trivial": true
+          }
+        },
+        "display": "○＝"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": null,
+          "infinite": true,
+          "structure": {
+            "only_permutation_trivial": true
+          }
+        },
+        "display": "○＝"
+      }
+    },
+    {
+      "cell_id": "MAP014",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": null,
+          "infinite": true,
+          "structure": {
+            "only_permutation_trivial": true
+          }
+        },
+        "display": "○＝"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": null,
+          "infinite": true,
+          "structure": {
+            "only_permutation_trivial": true
+          }
+        },
+        "display": "○＝"
+      }
+    },
+    {
+      "cell_id": "MAP015",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": "1",
+          "infinite": false,
+          "structure": {
+            "only_permutation_trivial": true
+          }
+        },
+        "display": "1＝"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": "1",
+          "infinite": false,
+          "structure": {
+            "only_permutation_trivial": true
+          }
+        },
+        "display": "1＝"
+      }
+    },
+    {
+      "cell_id": "MAP016",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": null,
+          "infinite": true,
+          "structure": {
+            "only_permutation_trivial": true
+          }
+        },
+        "display": "○＝"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": null,
+          "infinite": true,
+          "structure": {
+            "only_permutation_trivial": true
+          }
+        },
+        "display": "○＝"
+      }
+    },
+    {
+      "cell_id": "MAP017",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      },
+      "after": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      }
+    },
+    {
+      "cell_id": "MAP018",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      },
+      "after": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      }
+    },
+    {
+      "cell_id": "MAP019",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": "1",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "1"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": "1",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "1"
+      }
+    },
+    {
+      "cell_id": "MAP020",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      },
+      "after": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      }
+    },
+    {
+      "cell_id": "MAP021",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": "1",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "1"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": "1",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "1"
+      }
+    },
+    {
+      "cell_id": "MAP022",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      },
+      "after": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      }
+    },
+    {
+      "cell_id": "MAP023",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "2",
+          "upper": "2",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "2"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "2",
+          "upper": "2",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "2"
+      }
+    },
+    {
+      "cell_id": "MAP024",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": "1",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "1"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": "1",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "1"
+      }
+    },
+    {
+      "cell_id": "MAP025",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": "1",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "1"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": "1",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "1"
+      }
+    },
+    {
+      "cell_id": "MAP026",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "4",
+          "upper": null,
+          "infinite": true,
+          "structure": {}
+        },
+        "display": "○"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "4",
+          "upper": null,
+          "infinite": true,
+          "structure": {}
+        },
+        "display": "○"
+      }
+    },
+    {
+      "cell_id": "MAP027",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "3",
+          "upper": null,
+          "infinite": true,
+          "structure": {}
+        },
+        "display": "○"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "3",
+          "upper": null,
+          "infinite": true,
+          "structure": {}
+        },
+        "display": "○"
+      }
+    },
+    {
+      "cell_id": "MAP028",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "13",
+          "upper": "13",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "13"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "13",
+          "upper": "13",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "13"
+      }
+    },
+    {
+      "cell_id": "MAP029",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": "81",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "1↑/81↓"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": "81",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "1↑/81↓"
+      }
+    },
+    {
+      "cell_id": "MAP030",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": null,
+          "infinite": true,
+          "structure": {}
+        },
+        "display": "○"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": null,
+          "infinite": true,
+          "structure": {}
+        },
+        "display": "○"
+      }
+    },
+    {
+      "cell_id": "MAP031",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      },
+      "after": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      }
+    },
+    {
+      "cell_id": "MAP032",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "2",
+          "upper": null,
+          "infinite": true,
+          "structure": {
+            "only_zero_padded_cancellation": true
+          }
+        },
+        "display": "○"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "2",
+          "upper": null,
+          "infinite": true,
+          "structure": {
+            "only_zero_padded_cancellation": true
+          }
+        },
+        "display": "○"
+      }
+    },
+    {
+      "cell_id": "MAP033",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "2",
+          "upper": null,
+          "infinite": true,
+          "structure": {
+            "only_zero_padded_cancellation": true
+          }
+        },
+        "display": "○"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "2",
+          "upper": null,
+          "infinite": true,
+          "structure": {
+            "only_zero_padded_cancellation": true
+          }
+        },
+        "display": "○"
+      }
+    },
+    {
+      "cell_id": "MAP034",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "2",
+          "upper": "2",
+          "infinite": false,
+          "structure": {
+            "only_zero_padded_cancellation": true
+          }
+        },
+        "display": "2"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "2",
+          "upper": "2",
+          "infinite": false,
+          "structure": {
+            "only_zero_padded_cancellation": true
+          }
+        },
+        "display": "2"
+      }
+    },
+    {
+      "cell_id": "MAP035",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": "1",
+          "infinite": false,
+          "structure": {
+            "only_zero_padded_cancellation": true
+          }
+        },
+        "display": "1"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "1",
+          "upper": "1",
+          "infinite": false,
+          "structure": {
+            "only_zero_padded_cancellation": true
+          }
+        },
+        "display": "1"
+      }
+    },
+    {
+      "cell_id": "MAP036",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      },
+      "after": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      }
+    },
+    {
+      "cell_id": "MAP037",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      },
+      "after": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      }
+    },
+    {
+      "cell_id": "MAP038",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "2",
+          "upper": null,
+          "infinite": true,
+          "structure": {}
+        },
+        "display": "○"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "2",
+          "upper": null,
+          "infinite": true,
+          "structure": {}
+        },
+        "display": "○"
+      }
+    },
+    {
+      "cell_id": "MAP039",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "2",
+          "upper": null,
+          "infinite": true,
+          "structure": {}
+        },
+        "display": "○"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "2",
+          "upper": null,
+          "infinite": true,
+          "structure": {}
+        },
+        "display": "○"
+      }
+    },
+    {
+      "cell_id": "MAP040",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "2",
+          "upper": null,
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "2↑"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "2",
+          "upper": null,
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "2↑"
+      }
+    },
+    {
+      "cell_id": "MAP041",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "5",
+          "upper": null,
+          "infinite": true,
+          "structure": {}
+        },
+        "display": "○"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "5",
+          "upper": null,
+          "infinite": true,
+          "structure": {}
+        },
+        "display": "○"
+      }
+    },
+    {
+      "cell_id": "MAP042",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "5",
+          "upper": null,
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "5↑"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "5",
+          "upper": null,
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "5↑"
+      }
+    },
+    {
+      "cell_id": "MAP043",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "unknown",
+        "guarantee": {
+          "lower": "0",
+          "upper": null,
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "？"
+      },
+      "after": {
+        "existence": "unknown",
+        "guarantee": {
+          "lower": "0",
+          "upper": null,
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "？"
+      }
+    },
+    {
+      "cell_id": "MAP044",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      },
+      "after": {
+        "existence": "no",
+        "guarantee": {
+          "lower": "0",
+          "upper": "0",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "×"
+      }
+    },
+    {
+      "cell_id": "MAP045",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "16",
+          "upper": "16",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "16"
+      },
+      "after": {
+        "existence": "yes",
+        "guarantee": {
+          "lower": "16",
+          "upper": "16",
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "16"
+      }
+    },
+    {
+      "cell_id": "MAP046",
+      "changed_record_fields": [
+        "open_problem"
+      ],
+      "before": {
+        "existence": "unknown",
+        "guarantee": {
+          "lower": "0",
+          "upper": null,
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "？"
+      },
+      "after": {
+        "existence": "unknown",
+        "guarantee": {
+          "lower": "0",
+          "upper": null,
+          "infinite": false,
+          "structure": {}
+        },
+        "display": "？"
+      }
+    }
+  ],
+  "map_guarantees_unchanged": true,
+  "view_symbols_unchanged": true,
+  "scope": "saved catalogue comparison only; previously false out-of-catalogue guarantees are corrected, not retained"
+}
