@@ -573,6 +573,29 @@
       "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
       "novelty": "not established; prior art and rederivation distinguished",
       "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "C118",
+      "statement": "R008の大きな整数による1対2立方和の定数3の表現",
+      "dependencies": [],
+      "source": [
+        "R008"
+      ],
+      "evidence": "R008 Introduction identity3; verification/literature_boundary4.py",
+      "novelty": "known witness / elementary derived witness"
+    },
+    {
+      "id": "C119",
+      "statement": "R008の定数3の証人へ負の2の立方を追加すると1対3の定数−5を表現",
+      "dependencies": [
+        "C118",
+        "T208"
+      ],
+      "source": [
+        "R008"
+      ],
+      "evidence": "R008 Introduction identity3; verification/literature_boundary4.py",
+      "novelty": "known witness / elementary derived witness"
     }
   ],
   "source_role_notice": "Sources include comparisons and prior art; proof edges alone specify dependencies. R060 Conjecture 6 is not a premise."

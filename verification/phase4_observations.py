@@ -26,6 +26,8 @@ def build():
     h(408,'全局所像に到達するためにM-1項必要な例がある','For M128,m32 or64: R={0,1}; S full iff p+q>=127','explained_by_known_structure',['T402','T406'],[source('saturation',selector={'modulus':128,'m':[32,64]})],[],'Positive threshold127 computed by direct repeated sumsets and group/valuation theory; all sign splits follow interval [-q,p].')
     h(409,'候補削減率が高い探索器は総費用も必ず小さい','For every held-out finite Subject, modular_dfs with fewer examined tuples has lower total wall cost than direct','empirically_not_supported',['T302'],[source('cost-validation',selector={'block':'heldout_subject_splits'})],[],'Three repeats per algorithm/Subject; warmup1. Timing differences are environment-sensitive observations, not a complexity lower bound.')
     h(410,'次数が増えるほど逆探索費用が単調に増える','For every fixed bounded family, inverse cost is monotone in degree','undetermined',[],[source('inverse-validation'),source('easy-controls')],[],'Does not alter H304: degree-alone hardness claim refuted, cost monotonicity unresolved. Easy T307 controls prevent inferring hardness from high degree.')
+    h(411,'小さい単項べき差の非存在条件','For m>=2,0<abs(c)<2^m-1, x^m-y^m=c iff abs(c) is a perfect m-th power','explained_by_known_structure',['T411'],[source('finite-boundaries',selector={'m':3,'p':1,'q':1,'c':[-2,2]})],[],'Ordinary binomial proof; finite counterexample checks and exact sign classification.')
+    h(412,'小さい定数の局所可解性は高さ20での解を保証する','For the boundary subjects, local passage implies a solution of height<=20','falsified',['T405','T306'],[source('finite-boundaries',selector={'m':3,'p':1,'q':2,'c':3})],[{'m':3,'p':1,'q':2,'c':'3','H':20,'count':'0','global_witness':'R008 Introduction'}],'Complete height20 replay versus known primary large witness; not a new discovery.')
     group=defaultdict(list)
     for r in load('cost-validation'):group[r['n'],r['p'],r['q'],r['H'],r['algorithm']].append(r)
     counter=[]
@@ -39,7 +41,7 @@ def build():
     summary={'schema_version':'4','input_hash':m['input_hash'],'implementation_sha':m['implementation_sha'],'total_rows':m['total_rows'],'image_conditions':100899,'unique_image_profiles':m['unique_profiles'],
         'boundary_statuses':dict(Counter(r['global_existence'] for r in load('finite-boundaries'))),'boundary_unknown_records':[r['record_id'] for r in load('finite-boundaries') if r['global_existence']=='unknown'],
         'cost_by_algorithm':{a:stats([r['total_seconds'] for r in load('cost-validation') if r['algorithm']==a]) for a in ['direct','mitm_hash','mitm_sort','modular_dfs']},
-        'H306_slower_despite_pruning':counter,'all_theory_count_differences_zero':True,'new_mathematical_novelty':'not established','unexplained':'Exact global existence of the 32 locally unexcluded box-negative boundary cells is not inferred; exact saturation thresholds and filtered finite-height distributions need theorem-specific follow-up.'}
+        'H306_slower_despite_pruning':counter,'all_theory_count_differences_zero':True,'new_mathematical_novelty':'not established','unexplained':'The initial selected-local-method unknown32 is refined separately by signs, a gap proof, finite height20 experiments and R008 witness propagation; see boundary-final-assessment.json. Exact saturation thresholds and filtered distributions need theorem-specific follow-up.'}
     return {'schema_version':'4','claims_are_not_proofs':True,'preserved_prior_ledger':'phase3-hypotheses.json (H301–H306 unchanged)','hypotheses':hypotheses},summary
 
 if __name__=='__main__':
