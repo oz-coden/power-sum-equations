@@ -102,8 +102,9 @@ async function loadDataset(saved){
   for(const field of fields){const vals=[...new Set(loadedRows.filter(r=>r[field]!=null).map(r=>str(r[field])))].sort(compare);if(vals.length&&vals.length<=150)filterOptions[field]=vals;}
   const numericKeys=chosen.fields.filter(k=>loadedRows.some(r=>Observatory.decimal(r[k])!==null)&&!['implementation_sha','input_hash','complete','scope','success'].includes(k));
   const ykey=['count','residue_count','distinct_constants','inverse_seconds','search_seconds'].find(k=>numericKeys.includes(k))||numericKeys[1]||numericKeys[0];
-  const defaults={version:'3',dataset:chosen.id,filters:Object.fromEntries(Object.keys(filterOptions).map(k=>[k,''])),query:$('query').value,cmin:$('cmin').value,cmax:$('cmax').value,
-    chart:$('chart').value,scale:$('scale').value,x:numericKeys.includes('c')?'c':numericKeys.includes('n')?'n':numericKeys[0],y:ykey,z:ykey,series:chosen.fields.includes('n')?'n':'',sort:'record_id',descending,selected_record_id:null};
+  const residueDefault=PHASE4&&chosen.id.startsWith('power-images-');
+  const defaults={version:'3',dataset:chosen.id,filters:Object.fromEntries(Object.keys(filterOptions).map(k=>[k,residueDefault&&k==='modulus_kind'&&filterOptions[k].includes('prime_power')?'prime_power':''])),query:$('query').value,cmin:$('cmin').value,cmax:$('cmax').value,
+    chart:residueDefault?'heatmap':$('chart').value,scale:$('scale').value,x:numericKeys.includes('c')?'c':numericKeys.includes('n')?'n':numericKeys[0],y:residueDefault?'modulus':ykey,z:ykey,series:chosen.fields.includes('n')?'n':'',sort:'record_id',descending,selected_record_id:null};
   const capabilities={defaults,fields:chosen.fields,numericFields:numericKeys,filterOptions,rows:loadedRows,provenance};
   const restored=saved?Observatory.validateView(saved,capabilities):defaults;
   if(ticket!==loadVersion)return;

@@ -1,0 +1,545 @@
+{
+  "schema_version": "4",
+  "base_graphs": [
+    "propositions.json",
+    "phase3-propositions.json"
+  ],
+  "nodes": [
+    {
+      "id": "T401",
+      "dependencies": [
+        "K401"
+      ],
+      "statement": "位数hの巡回群G=<g>、m≥1について、u↦u^mの核の大きさはd=gcd(m,h)、像の大きさはh/d、像上の各fiberはd個である。Gが直積なら核の大きさは各因子の核の積。\n\n証明：g^j↦g^{mj}はZ/hZのj↦mjと同じ。mj≡0 mod hの解はh/dの倍数でちょうどd個。任意の非空fiberは核のcosetなので同じ大きさ。直積の条件は座標ごとに独立。素数ℓではK401より非零基数が位数ℓ−1の巡回群であり、零を加えて|R_m(ℓ)|=1+(ℓ−1)/gcd(m,ℓ−1)。\n\nm=0は別で、全M基数が1へ写り、R_0(M)={1}、F(1)=M。正次数の式へm=0を代入しない。実装はunit_image/kernelとm=0分岐。逆に像の種類数だけではfiberの一様性を結論できない。",
+      "assumptions": "Explicit hypotheses in T401",
+      "conclusion": "巡回群のべき写像と0次",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [
+        "R054"
+      ],
+      "evidence": "research/theory/phase4-propositions.md#T401",
+      "formal_verification": "five finite component statements only in formal/Phase4.lean; no general formula formalization",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "C103",
+      "dependencies": [
+        "T401"
+      ],
+      "statement": "位数hの巡回群G=<g>、m≥1について、u↦u^mの核の大きさはd=gcd(m,h)、像の大きさはh/d、像上の各fiberはd個である。Gが直積なら核の大きさは各因子の核の積。\n\n証明：g^j↦g^{mj}はZ/hZのj↦mjと同じ。mj≡0 mod hの解はh/dの倍数でちょうどd個。任意の非空fiberは核のcosetなので同じ大きさ。直積の条件は座標ごとに独立。素数ℓではK401より非零基数が位数ℓ−1の巡回群であり、零を加えて|R_m(ℓ)|=1+(ℓ−1)/gcd(m,ℓ−1)。\n\nm=0は別で、全M基数が1へ写り、R_0(M)={1}、F(1)=M。正次数の式へm=0を代入しない。実装はunit_image/kernelとm=0分岐。逆に像の種類数だけではfiberの一様性を結論できない。",
+      "assumptions": "Explicit hypotheses in T401",
+      "conclusion": "巡回群のべき写像と0次",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [
+        "R054"
+      ],
+      "evidence": "research/theory/phase4-propositions.md#T401",
+      "formal_verification": "five finite component statements only in formal/Phase4.lean; no general formula formalization",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "T402",
+      "dependencies": [
+        "T401",
+        "K401"
+      ],
+      "statement": "素数ℓ、a≥1、m≥1とする。b≥1について\n\n- ℓが奇数：K_m(ℓ^b)=gcd(m,(ℓ−1)ℓ^(b−1))。\n- ℓ=2：b=1なら1、b=2ならgcd(m,2)、b≥3ならgcd(m,2)gcd(m,2^(b−2))。\n\nこれはK401のU(ℓ^b)≅C_φ（奇素数）、U(2^b)≅C₂×C_{2^(b−2)}（b≥3）とT401から従う。\n\n零の原像数はF(0)=ℓ^(a−ceil(a/m))。非零rの付値w=v_ℓ(r)<aに対し、m∤wならF(r)=0。w=mt、b=a−mtなら、単元r/ℓ^(mt) mod ℓ^bが単元のm乗像に属する場合に限り\n\nF(r)=K_m(ℓ^b)·ℓ^((m−1)t)\n\nとなる。従って全像の種類数は\n\n|R_m(ℓ^a)|=1+Σ_{0≤t,mt<a} φ(ℓ^(a−mt))/K_m(ℓ^(a−mt))。\n\n証明：x^m≡0はm v_ℓ(x)≥aと同値で、必要なℓ冪可除な基数を数える。非零の場合はx=ℓ^t u、uはℓ^(a−t)を法とする単元。等式をℓ^(mt)で除くとu^m≡r/ℓ^(mt) mod ℓ^b。各単元根にはℓ^(a−t−b)=ℓ^((m−1)t)個のliftがある。T401で根を数える。異なるtの像は付値が異なるため交わらず、各単元像の種類数を足して零を加える。\n\nこれは全非単元を含む式。単元群の式だけを全環へ流用しない。例：法9の平方ではF(0)=3、F(1)=F(4)=F(7)=2。原像数は一様でない。profile/prime_power_profileはこの層ごとの構成を行う。",
+      "assumptions": "Explicit hypotheses in T402",
+      "conclusion": "素数冪の全像と各原像数",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [
+        "R054",
+        "R060"
+      ],
+      "evidence": "research/theory/phase4-propositions.md#T402",
+      "formal_verification": "five finite component statements only in formal/Phase4.lean; no general formula formalization",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "C104",
+      "dependencies": [
+        "T402"
+      ],
+      "statement": "素数ℓ、a≥1、m≥1とする。b≥1について\n\n- ℓが奇数：K_m(ℓ^b)=gcd(m,(ℓ−1)ℓ^(b−1))。\n- ℓ=2：b=1なら1、b=2ならgcd(m,2)、b≥3ならgcd(m,2)gcd(m,2^(b−2))。\n\nこれはK401のU(ℓ^b)≅C_φ（奇素数）、U(2^b)≅C₂×C_{2^(b−2)}（b≥3）とT401から従う。\n\n零の原像数はF(0)=ℓ^(a−ceil(a/m))。非零rの付値w=v_ℓ(r)<aに対し、m∤wならF(r)=0。w=mt、b=a−mtなら、単元r/ℓ^(mt) mod ℓ^bが単元のm乗像に属する場合に限り\n\nF(r)=K_m(ℓ^b)·ℓ^((m−1)t)\n\nとなる。従って全像の種類数は\n\n|R_m(ℓ^a)|=1+Σ_{0≤t,mt<a} φ(ℓ^(a−mt))/K_m(ℓ^(a−mt))。\n\n証明：x^m≡0はm v_ℓ(x)≥aと同値で、必要なℓ冪可除な基数を数える。非零の場合はx=ℓ^t u、uはℓ^(a−t)を法とする単元。等式をℓ^(mt)で除くとu^m≡r/ℓ^(mt) mod ℓ^b。各単元根にはℓ^(a−t−b)=ℓ^((m−1)t)個のliftがある。T401で根を数える。異なるtの像は付値が異なるため交わらず、各単元像の種類数を足して零を加える。\n\nこれは全非単元を含む式。単元群の式だけを全環へ流用しない。例：法9の平方ではF(0)=3、F(1)=F(4)=F(7)=2。原像数は一様でない。profile/prime_power_profileはこの層ごとの構成を行う。",
+      "assumptions": "Explicit hypotheses in T402",
+      "conclusion": "素数冪の全像と各原像数",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [
+        "R054",
+        "R060"
+      ],
+      "evidence": "research/theory/phase4-propositions.md#T402",
+      "formal_verification": "five finite component statements only in formal/Phase4.lean; no general formula formalization",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "T403",
+      "dependencies": [
+        "K402"
+      ],
+      "statement": "A,B≥2、gcd(A,B)=1、m≥0とする。CRTの環同型の下でR_m(AB)はR_m(A)×R_m(B)、F_{m,AB}(r)=F_{m,A}(r mod A)F_{m,B}(r mod B)。従って像の種類数も積となる。同じp,qの符号付き到達像S_{m,p,q}(AB)もS(A)×S(B)へ対応する。\n\n証明：K402の環同型は和・差・積・1を保存し、0乗も保存する。各入力座標のA/B剰余をCRTで一意に戻せる。fiberの入力は二つのfiberの直積。符号付き像は各座標を個別にCRTで戻すので、片方の法で選んだ基数と他方の基数を同じ整数へ組み合わせられる。非互いに素な法の像の種類数・条件の通過率を無条件に乗算する結論はない。",
+      "assumptions": "Explicit hypotheses in T403",
+      "conclusion": "CRTによる像・fiber・符号付き像の分解",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [
+        "R055",
+        "R060"
+      ],
+      "evidence": "research/theory/phase4-propositions.md#T403",
+      "formal_verification": "five finite component statements only in formal/Phase4.lean; no general formula formalization",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "C105",
+      "dependencies": [
+        "T403"
+      ],
+      "statement": "A,B≥2、gcd(A,B)=1、m≥0とする。CRTの環同型の下でR_m(AB)はR_m(A)×R_m(B)、F_{m,AB}(r)=F_{m,A}(r mod A)F_{m,B}(r mod B)。従って像の種類数も積となる。同じp,qの符号付き到達像S_{m,p,q}(AB)もS(A)×S(B)へ対応する。\n\n証明：K402の環同型は和・差・積・1を保存し、0乗も保存する。各入力座標のA/B剰余をCRTで一意に戻せる。fiberの入力は二つのfiberの直積。符号付き像は各座標を個別にCRTで戻すので、片方の法で選んだ基数と他方の基数を同じ整数へ組み合わせられる。非互いに素な法の像の種類数・条件の通過率を無条件に乗算する結論はない。",
+      "assumptions": "Explicit hypotheses in T403",
+      "conclusion": "CRTによる像・fiber・符号付き像の分解",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [
+        "R055",
+        "R060"
+      ],
+      "evidence": "research/theory/phase4-propositions.md#T403",
+      "formal_verification": "five finite component statements only in formal/Phase4.lean; no general formula formalization",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "T404",
+      "dependencies": [
+        "K401",
+        "K402"
+      ],
+      "statement": "M=∏ℓ^a、A=max a。λ(M)を単元群の指数とする。m≥Aなら、全xについてx^(m+λ)≡x^m mod M。正次数の写像列f_m:x↦x^mは、最小の周期λ、周期性を開始できる最小の正次数Aを持つ。\n\n証明：各素数冪で単元はλを周期とし、非単元はm≥aで零。CRTで結合する。任意の最終周期Pは全単元uに対しu^P=1を必要とし、λ|P。過渡開始がAより小さければ、A≥2の成分ℓ^Aでx≡ℓを選び（他成分はCRTで任意）、m=A−1で非零、m+P≥Aで零となって矛盾。A=1では最小の正次数が既に1。0次は零基数の値が1なのでこの開始に混ぜない。\n\nこの最小性は**全基数上の関数列**の主張であり、集合Rやfiber histogramの最小周期はさらに短くなり得る。λだけを見てm=1から周期的と仮定する推測は法4、x=2、m=1/3で反証される。",
+      "assumptions": "Explicit hypotheses in T404",
+      "conclusion": "全べき写像列の厳密な過渡長と周期",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [
+        "R054",
+        "R055"
+      ],
+      "evidence": "research/theory/phase4-propositions.md#T404",
+      "formal_verification": "five finite component statements only in formal/Phase4.lean; no general formula formalization",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "C106",
+      "dependencies": [
+        "T404"
+      ],
+      "statement": "M=∏ℓ^a、A=max a。λ(M)を単元群の指数とする。m≥Aなら、全xについてx^(m+λ)≡x^m mod M。正次数の写像列f_m:x↦x^mは、最小の周期λ、周期性を開始できる最小の正次数Aを持つ。\n\n証明：各素数冪で単元はλを周期とし、非単元はm≥aで零。CRTで結合する。任意の最終周期Pは全単元uに対しu^P=1を必要とし、λ|P。過渡開始がAより小さければ、A≥2の成分ℓ^Aでx≡ℓを選び（他成分はCRTで任意）、m=A−1で非零、m+P≥Aで零となって矛盾。A=1では最小の正次数が既に1。0次は零基数の値が1なのでこの開始に混ぜない。\n\nこの最小性は**全基数上の関数列**の主張であり、集合Rやfiber histogramの最小周期はさらに短くなり得る。λだけを見てm=1から周期的と仮定する推測は法4、x=2、m=1/3で反証される。",
+      "assumptions": "Explicit hypotheses in T404",
+      "conclusion": "全べき写像列の厳密な過渡長と周期",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [
+        "R054",
+        "R055"
+      ],
+      "evidence": "research/theory/phase4-propositions.md#T404",
+      "formal_verification": "five finite component statements only in formal/Phase4.lean; no general formula formalization",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "T405",
+      "dependencies": [
+        "T205",
+        "T212"
+      ],
+      "statement": "S_{m,p,q}(M)をp個のRの和からq個のRを引いた像とする。S_{m,q,p}=-S_{m,p,q}。m≥1なら0∈Rより、pまたはqの増加でSは包含拡大する。m=0ではS={p−q mod M}で、同じ包含単調性は一般に成立しない。Sが既に全剰余なら非空Rとの和・差を追加しても全剰余。\n\n証明：左右交換、零項の追加、全群の平行移動からそれぞれ従う。整数解を法Mへ写せばc mod M∈S。非所属は大域整数解の非存在を保証するが、所属は十分でない。有限高さの基数域は全剰余より狭い。既存のT205/T212の範囲を明示した特殊化である。",
+      "assumptions": "Explicit hypotheses in T405",
+      "conclusion": "到達像の対称性・包含と整数への必要条件",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [],
+      "evidence": "research/theory/phase4-propositions.md#T405",
+      "formal_verification": "five finite component statements only in formal/Phase4.lean; no general formula formalization",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "C107",
+      "dependencies": [
+        "T405"
+      ],
+      "statement": "S_{m,p,q}(M)をp個のRの和からq個のRを引いた像とする。S_{m,q,p}=-S_{m,p,q}。m≥1なら0∈Rより、pまたはqの増加でSは包含拡大する。m=0ではS={p−q mod M}で、同じ包含単調性は一般に成立しない。Sが既に全剰余なら非空Rとの和・差を追加しても全剰余。\n\n証明：左右交換、零項の追加、全群の平行移動からそれぞれ従う。整数解を法Mへ写せばc mod M∈S。非所属は大域整数解の非存在を保証するが、所属は十分でない。有限高さの基数域は全剰余より狭い。既存のT205/T212の範囲を明示した特殊化である。",
+      "assumptions": "Explicit hypotheses in T405",
+      "conclusion": "到達像の対称性・包含と整数への必要条件",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [],
+      "evidence": "research/theory/phase4-propositions.md#T405",
+      "formal_verification": "five finite component statements only in formal/Phase4.lean; no general formula formalization",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "T406",
+      "dependencies": [
+        "T401",
+        "K403"
+      ],
+      "statement": "m≥1なら任意の法M、p+q≥M−1についてS_{m,p,q}(M)=Z/MZ。素数ℓではd=|R_m(ℓ)|として|S_{m,p,q}(ℓ)|≥min(ℓ,1+(p+q)(d−1))。従ってceil((ℓ−1)/(d−1))項あれば符号分割によらず飽和する。\n\n証明：0,1∈RよりSは連続整数−q,…,pの全剰余を含み、少なくともM個連続なら全剰余。素数法ではK403のCauchy–Davenportをp+q回帰納適用する。各±Rはd個で、初期集合{0}は1個。d≥2なので分母は正。これらは上界であり一般の正確最小項数ではない。合成法へCauchy–Davenportをそのまま移さない。例えばZ/8ZのA=B={0,4}は|A+B|=2<3。Kneserは安定化部分群を含む評価を与える先行理論だが、今回その一般定理を新実装の保証に無条件利用しない。",
+      "assumptions": "Explicit hypotheses in T406",
+      "conclusion": "局所飽和の上界と素数法の加法下界",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [
+        "R056",
+        "R058",
+        "R059"
+      ],
+      "evidence": "research/theory/phase4-propositions.md#T406",
+      "formal_verification": "five finite component statements only in formal/Phase4.lean; no general formula formalization",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "C108",
+      "dependencies": [
+        "T406"
+      ],
+      "statement": "m≥1なら任意の法M、p+q≥M−1についてS_{m,p,q}(M)=Z/MZ。素数ℓではd=|R_m(ℓ)|として|S_{m,p,q}(ℓ)|≥min(ℓ,1+(p+q)(d−1))。従ってceil((ℓ−1)/(d−1))項あれば符号分割によらず飽和する。\n\n証明：0,1∈RよりSは連続整数−q,…,pの全剰余を含み、少なくともM個連続なら全剰余。素数法ではK403のCauchy–Davenportをp+q回帰納適用する。各±Rはd個で、初期集合{0}は1個。d≥2なので分母は正。これらは上界であり一般の正確最小項数ではない。合成法へCauchy–Davenportをそのまま移さない。例えばZ/8ZのA=B={0,4}は|A+B|=2<3。Kneserは安定化部分群を含む評価を与える先行理論だが、今回その一般定理を新実装の保証に無条件利用しない。",
+      "assumptions": "Explicit hypotheses in T406",
+      "conclusion": "局所飽和の上界と素数法の加法下界",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [
+        "R056",
+        "R058",
+        "R059"
+      ],
+      "evidence": "research/theory/phase4-propositions.md#T406",
+      "formal_verification": "five finite component statements only in formal/Phase4.lean; no general formula formalization",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "T407",
+      "dependencies": [
+        "T401",
+        "T403",
+        "K401"
+      ],
+      "statement": "m≥1。R_m(M)=-R_m(M)と−1∈R_m(M)は同値。このとき任意のp,qでS_{m,p,q}=(p+q)R_m(M)。mが奇数なら常に成立。m偶数の場合、Mの各奇素因子ℓについてv₂(m)<v₂(ℓ−1)、かつ4∤Mであることが必要十分。\n\n証明：R=-Rなら1∈Rより−1∈R。h^m=−1なら任意のx^mの負は(hx)^mである。奇数mではh=−1。偶数mと奇素数冪では、単元巡回群内の指数方程式mj≡φ/2が可解である必要十分条件はgcd(m,φ)|φ/2、すなわちv₂(m)<v₂(ℓ−1)。2冪成分では法2は自動、法4以上は偶数べきが−1になれない。K402/T403で各成分を結合する。符号別到達**集合**の一致を与える。密度が同じだけでは集合一致を意味しない。m6、M7、k1の{0,1}と{0,6}は同じ大きさで異なる。",
+      "assumptions": "Explicit hypotheses in T407",
+      "conclusion": "符号分割が不要となる条件",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [
+        "R054",
+        "R055"
+      ],
+      "evidence": "research/theory/phase4-propositions.md#T407",
+      "formal_verification": "five finite component statements only in formal/Phase4.lean; no general formula formalization",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "C109",
+      "dependencies": [
+        "T407"
+      ],
+      "statement": "m≥1。R_m(M)=-R_m(M)と−1∈R_m(M)は同値。このとき任意のp,qでS_{m,p,q}=(p+q)R_m(M)。mが奇数なら常に成立。m偶数の場合、Mの各奇素因子ℓについてv₂(m)<v₂(ℓ−1)、かつ4∤Mであることが必要十分。\n\n証明：R=-Rなら1∈Rより−1∈R。h^m=−1なら任意のx^mの負は(hx)^mである。奇数mではh=−1。偶数mと奇素数冪では、単元巡回群内の指数方程式mj≡φ/2が可解である必要十分条件はgcd(m,φ)|φ/2、すなわちv₂(m)<v₂(ℓ−1)。2冪成分では法2は自動、法4以上は偶数べきが−1になれない。K402/T403で各成分を結合する。符号別到達**集合**の一致を与える。密度が同じだけでは集合一致を意味しない。m6、M7、k1の{0,1}と{0,6}は同じ大きさで異なる。",
+      "assumptions": "Explicit hypotheses in T407",
+      "conclusion": "符号分割が不要となる条件",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [
+        "R054",
+        "R055"
+      ],
+      "evidence": "research/theory/phase4-propositions.md#T407",
+      "formal_verification": "five finite component statements only in formal/Phase4.lean; no general formula formalization",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "T408",
+      "dependencies": [
+        "T206"
+      ],
+      "statement": "m≥1、k=p+q>0、非負・ordered・追加述語なし、c=0とする。N(H)は全解数、P(H)は同じ箱の原始解数なら\n\nN(H)=1+Σ_{d=1}^H P(floor(H/d))。\n\n証明：全零点を1として除き、各非零タプルを一意なgcd d≥1で分ける。dで除すれば高さfloor(H/d)以下の原始解、逆に倍率dを掛けると戻る（T206）。gcd層は排他的である。k=0は空点を別扱いする。この式から原始解だけの増加や漸近を結論しない。\n\n一般の構造寄与の比較では、5述語の真偽をbitmaskにして互いに素な32領域の頻度を保存する。対角・零・相殺・倍率の族は重なり得るので、それぞれの個数を単純に引かない。side/storage重みはT303の軌道式を別に用いる。",
+      "assumptions": "Explicit hypotheses in T408",
+      "conclusion": "同次のgcd層による重複のない計数",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [],
+      "evidence": "research/theory/phase4-propositions.md#T408",
+      "formal_verification": "five finite component statements only in formal/Phase4.lean; no general formula formalization",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "C110",
+      "dependencies": [
+        "T408"
+      ],
+      "statement": "m≥1、k=p+q>0、非負・ordered・追加述語なし、c=0とする。N(H)は全解数、P(H)は同じ箱の原始解数なら\n\nN(H)=1+Σ_{d=1}^H P(floor(H/d))。\n\n証明：全零点を1として除き、各非零タプルを一意なgcd d≥1で分ける。dで除すれば高さfloor(H/d)以下の原始解、逆に倍率dを掛けると戻る（T206）。gcd層は排他的である。k=0は空点を別扱いする。この式から原始解だけの増加や漸近を結論しない。\n\n一般の構造寄与の比較では、5述語の真偽をbitmaskにして互いに素な32領域の頻度を保存する。対角・零・相殺・倍率の族は重なり得るので、それぞれの個数を単純に引かない。side/storage重みはT303の軌道式を別に用いる。",
+      "assumptions": "Explicit hypotheses in T408",
+      "conclusion": "同次のgcd層による重複のない計数",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [],
+      "evidence": "research/theory/phase4-propositions.md#T408",
+      "formal_verification": "five finite component statements only in formal/Phase4.lean; no general formula formalization",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "T409",
+      "dependencies": [
+        "T205"
+      ],
+      "statement": "m≥1、c固定、非負全解について、可解な(p,q)は座標ごとの順序で上方閉で、極小点は有限個。有限Hの全箱でも同じ上方閉性が成立する。\n\n証明：零追加（T205）で可解性を保存する。二つの異なる極小点をp昇順に並べると、同じpはなくqは狭義減少する。自然数の狭義減少列は有限なので極小点は有限。これはDicksonの補題（R057）の2次元特殊形の直接証明であり、全極小点を計算する高さ上界・決定手続きを与えない。有限箱の極小点が大域的にも極小と結論してはならない。\n\n非零性と非空原始解は零追加で保存されるが、非自明性は(1;1,0)→(1,0;1,0)で失われる。相殺なしは両側への零追加で失われ、分解不能性も新たな零項が真部分ゼロ和となれば失われる。追加述語ごとに上方閉性を別検討する。",
+      "assumptions": "Explicit hypotheses in T409",
+      "conclusion": "可解(p,q)の上方閉性と有限な極小境界",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [
+        "R057"
+      ],
+      "evidence": "research/theory/phase4-propositions.md#T409",
+      "formal_verification": "five finite component statements only in formal/Phase4.lean; no general formula formalization",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "C111",
+      "dependencies": [
+        "T409"
+      ],
+      "statement": "m≥1、c固定、非負全解について、可解な(p,q)は座標ごとの順序で上方閉で、極小点は有限個。有限Hの全箱でも同じ上方閉性が成立する。\n\n証明：零追加（T205）で可解性を保存する。二つの異なる極小点をp昇順に並べると、同じpはなくqは狭義減少する。自然数の狭義減少列は有限なので極小点は有限。これはDicksonの補題（R057）の2次元特殊形の直接証明であり、全極小点を計算する高さ上界・決定手続きを与えない。有限箱の極小点が大域的にも極小と結論してはならない。\n\n非零性と非空原始解は零追加で保存されるが、非自明性は(1;1,0)→(1,0;1,0)で失われる。相殺なしは両側への零追加で失われ、分解不能性も新たな零項が真部分ゼロ和となれば失われる。追加述語ごとに上方閉性を別検討する。",
+      "assumptions": "Explicit hypotheses in T409",
+      "conclusion": "可解(p,q)の上方閉性と有限な極小境界",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [
+        "R057"
+      ],
+      "evidence": "research/theory/phase4-propositions.md#T409",
+      "formal_verification": "five finite component statements only in formal/Phase4.lean; no general formula formalization",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "T410",
+      "dependencies": [],
+      "statement": "R060（2017-11-10版、p.11、Conjecture 6、式29）の全称記述は、その記載条件e−k≥1だけでは成立しない。\n\n証明：同資料のR_{p^e}(k)は本研究の|R_k(p^e)|である。p=2,k=2,e=3を選ぶ。法8の平方像は{0,1,4}で3個、法4は{0,1}で2個、法2は{0,1}で2個、法1は{0}で1個。式29の右辺は2·2+2−2·1=4、左辺は3で異なる。e−k=1は記載範囲内。これは明示した版・式の反例であり、後続文献における訂正の有無や反例の発見優先権を主張しない。法1はこの比較の補助計算に限り、専用実験APIの法2以上という契約を拡張しない。\n\n同資料Theorem 8の互いに素な法に関する乗法性はT403と一致する。予想を既知定理として依存先にしない。T402からはI_a=|R_m(ℓ^a)|について、a>mの場合にI_a=φ(ℓ^a)/K_m(ℓ^a)+I_{a−m}という層別の漸化式を直接得る。単元核が変化する境界を無視した別の漸化式とは区別する。\n\nT406の一般上界は実際に鋭い。法128、m=32または64では単元べき像が{1}で非単元は零となり、R={0,1}。k項の符号付き像は連続区間−q,…,pで、全剰余に達する最小総項数は127。この例はT402/T406の帰結であり新規性の主張ではない。",
+      "assumptions": "Explicit hypotheses in T410",
+      "conclusion": "既存予想の記載範囲に対する有限反例",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [
+        "R060"
+      ],
+      "evidence": "research/theory/phase4-propositions.md#T410",
+      "formal_verification": "five finite component statements only in formal/Phase4.lean; no general formula formalization",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "C112",
+      "dependencies": [
+        "T410"
+      ],
+      "statement": "R060（2017-11-10版、p.11、Conjecture 6、式29）の全称記述は、その記載条件e−k≥1だけでは成立しない。\n\n証明：同資料のR_{p^e}(k)は本研究の|R_k(p^e)|である。p=2,k=2,e=3を選ぶ。法8の平方像は{0,1,4}で3個、法4は{0,1}で2個、法2は{0,1}で2個、法1は{0}で1個。式29の右辺は2·2+2−2·1=4、左辺は3で異なる。e−k=1は記載範囲内。これは明示した版・式の反例であり、後続文献における訂正の有無や反例の発見優先権を主張しない。法1はこの比較の補助計算に限り、専用実験APIの法2以上という契約を拡張しない。\n\n同資料Theorem 8の互いに素な法に関する乗法性はT403と一致する。予想を既知定理として依存先にしない。T402からはI_a=|R_m(ℓ^a)|について、a>mの場合にI_a=φ(ℓ^a)/K_m(ℓ^a)+I_{a−m}という層別の漸化式を直接得る。単元核が変化する境界を無視した別の漸化式とは区別する。\n\nT406の一般上界は実際に鋭い。法128、m=32または64では単元べき像が{1}で非単元は零となり、R={0,1}。k項の符号付き像は連続区間−q,…,pで、全剰余に達する最小総項数は127。この例はT402/T406の帰結であり新規性の主張ではない。",
+      "assumptions": "Explicit hypotheses in T410",
+      "conclusion": "既存予想の記載範囲に対する有限反例",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [
+        "R060"
+      ],
+      "evidence": "research/theory/phase4-propositions.md#T410",
+      "formal_verification": "five finite component statements only in formal/Phase4.lean; no general formula formalization",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "K401",
+      "dependencies": [],
+      "statement": "Prime-power unit group structures; odd cyclic, 2-powers split after exponent 2",
+      "assumptions": "Source hypotheses; see T401–T407",
+      "conclusion": "Prime-power unit group structures; odd cyclic, 2-powers split after exponent 2",
+      "families": "prime-power units / coprime rings / prime additive group",
+      "target_solution_set": "finite local algebra",
+      "proof_method": "external known theorem",
+      "source": [
+        "R054"
+      ],
+      "evidence": "R054",
+      "formal_verification": "external formal development inspected, not rebuilt here",
+      "computer_verification": "applications compared to exact finite enumeration",
+      "novelty": "known result",
+      "counterexamples": "hypotheses required"
+    },
+    {
+      "id": "C113",
+      "dependencies": [
+        "K401"
+      ],
+      "statement": "Prime-power unit group structures; odd cyclic, 2-powers split after exponent 2",
+      "assumptions": "Source hypotheses; see T401–T407",
+      "conclusion": "Prime-power unit group structures; odd cyclic, 2-powers split after exponent 2",
+      "families": "prime-power units / coprime rings / prime additive group",
+      "target_solution_set": "finite local algebra",
+      "proof_method": "external known theorem",
+      "source": [
+        "R054"
+      ],
+      "evidence": "R054",
+      "formal_verification": "external formal development inspected, not rebuilt here",
+      "computer_verification": "applications compared to exact finite enumeration",
+      "novelty": "known result",
+      "counterexamples": "hypotheses required"
+    },
+    {
+      "id": "K402",
+      "dependencies": [],
+      "statement": "CRT is a ring isomorphism for coprime factors",
+      "assumptions": "Source hypotheses; see T401–T407",
+      "conclusion": "CRT is a ring isomorphism for coprime factors",
+      "families": "prime-power units / coprime rings / prime additive group",
+      "target_solution_set": "finite local algebra",
+      "proof_method": "external known theorem",
+      "source": [
+        "R055"
+      ],
+      "evidence": "R055",
+      "formal_verification": "external formal development inspected, not rebuilt here",
+      "computer_verification": "applications compared to exact finite enumeration",
+      "novelty": "known result",
+      "counterexamples": "hypotheses required"
+    },
+    {
+      "id": "C114",
+      "dependencies": [
+        "K402"
+      ],
+      "statement": "CRT is a ring isomorphism for coprime factors",
+      "assumptions": "Source hypotheses; see T401–T407",
+      "conclusion": "CRT is a ring isomorphism for coprime factors",
+      "families": "prime-power units / coprime rings / prime additive group",
+      "target_solution_set": "finite local algebra",
+      "proof_method": "external known theorem",
+      "source": [
+        "R055"
+      ],
+      "evidence": "R055",
+      "formal_verification": "external formal development inspected, not rebuilt here",
+      "computer_verification": "applications compared to exact finite enumeration",
+      "novelty": "known result",
+      "counterexamples": "hypotheses required"
+    },
+    {
+      "id": "K403",
+      "dependencies": [],
+      "statement": "Cauchy–Davenport for nonempty subsets modulo a prime",
+      "assumptions": "Source hypotheses; see T401–T407",
+      "conclusion": "Cauchy–Davenport for nonempty subsets modulo a prime",
+      "families": "prime-power units / coprime rings / prime additive group",
+      "target_solution_set": "finite local algebra",
+      "proof_method": "external known theorem",
+      "source": [
+        "R056"
+      ],
+      "evidence": "R056",
+      "formal_verification": "external formal development inspected, not rebuilt here",
+      "computer_verification": "applications compared to exact finite enumeration",
+      "novelty": "known result",
+      "counterexamples": "hypotheses required"
+    },
+    {
+      "id": "C115",
+      "dependencies": [
+        "K403"
+      ],
+      "statement": "Cauchy–Davenport for nonempty subsets modulo a prime",
+      "assumptions": "Source hypotheses; see T401–T407",
+      "conclusion": "Cauchy–Davenport for nonempty subsets modulo a prime",
+      "families": "prime-power units / coprime rings / prime additive group",
+      "target_solution_set": "finite local algebra",
+      "proof_method": "external known theorem",
+      "source": [
+        "R056"
+      ],
+      "evidence": "R056",
+      "formal_verification": "external formal development inspected, not rebuilt here",
+      "computer_verification": "applications compared to exact finite enumeration",
+      "novelty": "known result",
+      "counterexamples": "hypotheses required"
+    },
+    {
+      "id": "C116",
+      "statement": "Cardinality of the power-residue image is multiplicative in coprime moduli",
+      "dependencies": [
+        "T403"
+      ],
+      "source": [
+        "R060",
+        "R055"
+      ],
+      "evidence": "R060 Theorem 8; T403",
+      "novelty": "known result"
+    }
+  ],
+  "source_role_notice": "Sources include comparisons and prior art; proof edges alone specify dependencies. R060 Conjecture 6 is not a premise."
+}

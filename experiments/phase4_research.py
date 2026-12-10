@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from powersum.residue4 import profile,reach,sumset
 from powersum.v2 import Equation,Subject,properties,FILTERS
 from powersum.search import solve,ALGORITHMS
-from powersum.easy_inverse import recover
+from powersum.easy_inverse import recover,root_floor
 from verification.search_checker import check as check_search
 from verification.local_v2_checker import check as check_local
 from powersum.local_v2 import generate as generate_local,request_for
@@ -101,16 +101,24 @@ def generate(out):
                 t=time.perf_counter();payload=json.dumps(r);serialization=time.perf_counter()-t
                 t=time.perf_counter();(out/'cost-probe.tmp').write_text(payload);save=time.perf_counter()-t
                 costs.append(row('cost-validation',len(costs),n=n,m=n,p=p,q=q,k=p+q,H=H,c=str(c),subject=s.to_dict(),algorithm=a,repeat=repeat,count=r['guarantee']['lower'],candidate_total=r['candidate_total'],examined=r['examined'],excluded=r['excluded_without_equation_evaluation'],
-                    reduction_approx=1-int(r['examined'])/int(r['candidate_total']),search_seconds=search,verification_seconds=verify,serialization_seconds=serialization,save_seconds=save,total_seconds=search+verify+serialization+save+condition_generation+condition_check,condition_generation_seconds=condition_generation,condition_check_seconds=condition_check,local_conditions_applied_by_solver=[4,7,8,9] if a=='modular_dfs' else [],peak_python_bytes=str(peak),phases_seconds=r['phases_seconds'],block='heldout_subject_splits',scope='finite',domain='nonnegative',quotient='ordered'))
+                    reduction_approx=1-int(r['examined'])/int(r['candidate_total']),search_seconds=search,verification_seconds=verify,serialization_seconds=serialization,save_seconds=save,total_seconds=search+verify+serialization+save+condition_generation+condition_check,condition_generation_seconds=condition_generation,condition_check_seconds=condition_check,local_conditions_applied_by_solver=r['moduli'] if a=='modular_dfs' else [],peak_python_bytes=str(peak),phases_seconds=r['phases_seconds'],block='heldout_subject_splits',scope='finite',domain='nonnegative',quotient='ordered'))
         for task,mode in [('decision','exists'),('any_preimage','one'),('all_preimages','all'),('count','count'),('minimum','minimum')]:
             t=time.perf_counter_ns()
             for _ in range(100):outc=sum(v**n*(1 if i<p else -1) for i,v in enumerate(z))
             forward=(time.perf_counter_ns()-t)/100/1e9;r=solve(s,'mitm_hash',mode=mode);check_search(r,s.to_dict(),r['bounds'])
             inverse.append(row('inverse-validation',len(inverse),n=n,m=n,p=p,q=q,k=p+q,H=H,c=str(c),task=task,algorithm='mitm_hash',input_bits=max(z).bit_length(),output_bits=abs(c).bit_length(),
                 forward_seconds=forward,inverse_seconds=r['total_seconds'],count_lower=r['guarantee']['lower'],count_upper=r['guarantee']['upper'],complete=r['complete'],stop_reason=r['stop_reason'],success=r['existence']=='yes',
-                result=r,original_recovered=[list(map(str,z[:p])),list(map(str,z[p:]))] in r['solutions'],input_tuple=[list(map(str,z[:p])),list(map(str,z[p:]))],subject=s.to_dict(),domain='nonnegative',quotient='ordered',distribution='fixed maximal ascending/clamped bases; not a hardness sample'))
+                guarantee_kind='exact' if r['complete'] else 'lower_bound',result=r,original_recovered=[list(map(str,z[:p])),list(map(str,z[p:]))] in r['solutions'],input_tuple=[list(map(str,z[:p])),list(map(str,z[p:]))],subject=s.to_dict(),domain='nonnegative',quotient='ordered',distribution='fixed maximal ascending/clamped bases; not a hardness sample'))
     if (out/'cost-probe.tmp').exists():(out/'cost-probe.tmp').unlink()
     entries.append(write(out,'cost-validation',costs));entries.append(write(out,'inverse-validation',inverse))
+    controls=[]
+    for n,H,repeat in itertools.product(spec['cost']['degrees'],spec['cost']['heights'],range(3)):
+        z=tuple(min(H,i+1) for i in range(3));c=sum(v**n for v in z);t=time.perf_counter();a=recover(c,n,3,H);greedy=time.perf_counter()-t
+        t=time.perf_counter();b=root_floor(H**n,n,H);root=time.perf_counter()-t
+        controls.append(row('easy-controls',len(controls),n=n,m=n,p=3,q=0,k=3,H=H,c=str(c),repeat=repeat,domain='nonnegative',quotient='side',
+            input_tuple=list(map(str,z)),recovered_multiset=list(map(str,a)),greedy_seconds=greedy,single_power=str(H**n),exact_root=str(b),root_seconds=root,
+            dominance=all(t**n>3*(t-1)**n for t in range(1,H+1)),cancellation_constant='0',cancellation_original=[[str(H)],[str(H)]],cancellation_alternative=[['0'],['0']],original_identifiable=False,proof_ids=['T307']))
+    entries.append(write(out,'easy-controls',controls))
     budget()
     if sum(f.stat().st_size for f in out.iterdir() if f.is_file())>50_000_000:raise ValueError('Research output cap')
     manifest['datasets'].extend(entries);manifest['total_rows']+=sum(e['rows'] for e in entries);manifest['research_stage']={'wall_seconds':time.perf_counter()-start,'max_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'finite_families':len(summaries),'subjects_for_cost':40,'search_contract_unchanged':'m<=64, k<=8'}

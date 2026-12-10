@@ -103,6 +103,11 @@ def verify(out):
     for r in tables['inverse-validation']:
         replay(r['result'],r['subject'],r['result']['bounds'])
         if r['count_lower']!=r['result']['guarantee']['lower'] or r['count_upper']!=r['result']['guarantee']['upper'] or r['complete']!=r['result']['complete']:raise ValueError('Inverse task guarantee')
+    for r in tables['easy-controls']:
+        n,H=r['m'],r['H'];z=list(map(int,r['input_tuple']));a=list(map(int,r['recovered_multiset']))
+        if sorted(z)!=a or sum(power(v,n) for v in a)!=int(r['c']) or not all(power(t,n)>3*power(t-1,n) for t in range(1,H+1)):raise ValueError('Dominance control')
+        b=int(r['exact_root'])
+        if power(b,n)!=int(r['single_power']) or b!=H or r['original_identifiable'] is not False or H<=0:raise ValueError('Root/cancellation control')
     if time.perf_counter()-start>180:raise TimeoutError('Independent research verification cap')
     return {'status':'PASS','rows':total,'signed_conditions':len(tables['signed-reach']),'finite_families':len(families),'constant_image_rows':len(image_rows),'boundary_cells':len(tables['finite-boundaries']),'cost_repeats':len(tables['cost-validation']),'inverse_tasks':len(tables['inverse-validation']),'wall_seconds':time.perf_counter()-start,'independence':'no powersum/producer imports; repeated multiplication, tuple replay, independent predicates; deterministic blocks not statistical independence'}
 

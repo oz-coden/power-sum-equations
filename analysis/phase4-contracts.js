@@ -5,12 +5,13 @@ const Observatory4=(()=>{
  const object=x=>x&&typeof x==='object'&&!Array.isArray(x);
  const digest=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
  const sha=x=>typeof x==='string'&&/^[a-f0-9]{40}$/.test(x);
- const allowed=id=>/^power-images-[0-9]{2}$/.test(id)||/^constant-images-m[2-8]$/.test(id)||['signed-reach','saturation','constant-families','constant-window','finite-boundaries','cost-validation','inverse-validation'].includes(id);
+ const allowed=id=>/^power-images-[0-9]{2}$/.test(id)||/^constant-images-m[2-8]$/.test(id)||['signed-reach','saturation','constant-families','constant-window','finite-boundaries','cost-validation','inverse-validation','easy-controls'].includes(id);
  function entry(e,pool=false){
   required(object(e)&&typeof e.id==='string'&&(pool?/^power-image-pool-[0-9]{2}$/.test(e.id):allowed(e.id)),'未知のPhase 4 dataset');
   required(e.path===e.id+'.jsonl.gz'&&e.csv===e.id+'.csv.gz','Phase 4 path不一致');
   required(digest(e.sha256)&&['rows','bytes','compressed_bytes'].every(k=>Number.isSafeInteger(e[k])&&e[k]>0),'Phase 4 hash/size');
   required(Array.isArray(e.fields)&&new Set(e.fields).size===e.fields.length&&['record_id','implementation_sha','input_hash'].every(k=>e.fields.includes(k)),'Phase 4 fields');
+  if(e.id.startsWith('power-images-'))required(object(e.image_pool),'剰余image pool必須');
   if(e.image_pool)entry(e.image_pool,true);
  }
  function validateManifest(m){
@@ -28,6 +29,13 @@ const Observatory4=(()=>{
    if(e.id.startsWith('power-images-')){
     required(Number.isInteger(r.m)&&r.n===r.m&&r.m>=0&&r.m<=200&&Number.isInteger(r.modulus)&&r.modulus>=2&&r.modulus<=10000,'剰余専用範囲');
     required(r.record_id===`P4R-${r.modulus}-${r.m}`&&r.experiment_id==='power-image-census'&&r.complete===true,'剰余cell束縛');
+   }else{
+    const family=e.id.startsWith('constant-images-')?'constant-images':e.id;
+    required(r.experiment_id===family&&new RegExp('^P4-'+family+'-[0-9]{6}$').test(r.record_id),'Phase 4 family/ID束縛');
+    required(typeof r.complete==='boolean'&&['exact','lower_bound'].includes(r.guarantee_kind),'Phase 4保証種別');
+    required(r.scope==='finite'&&r.domain===(['signed-reach','saturation'].includes(e.id)?'residue_ring':'nonnegative'),'Phase 4定義域・範囲');
+    if(e.id.startsWith('constant-images-'))required(e.id==='constant-images-m'+r.n&&typeof r.c==='string'&&typeof r.count==='string','定数像degree/value束縛');
+    if(e.id==='inverse-validation')required(r.guarantee_kind===(r.complete?'exact':'lower_bound'),'未完了計数をexactとしない');
    }
   }
   required(e.fields.every(k=>union.has(k)),'Phase 4 field union');

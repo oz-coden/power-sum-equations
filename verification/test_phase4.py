@@ -63,6 +63,11 @@ class Phase4(unittest.TestCase):
         s=Subject(Equation(2,1,2,0),1,nontrivial=True)
         self.assertTrue(s.contains((1,),(1,0)))
         self.assertFalse(Subject(Equation(2,2,2,0),1,nontrivial=True).contains((1,0),(1,0)))
+    def test_literature_boundary_counterexample(self):
+        sizes={M:len({pow(x,2,M) for x in range(M)}) for M in [1,2,4,8]}
+        self.assertEqual(sizes,{1:1,2:2,4:2,8:3})
+        self.assertNotEqual(sizes[8],2*sizes[4]+sizes[2]-2*sizes[1])
+
     def test_data_tampering(self):
         import hashlib
         with tempfile.TemporaryDirectory() as tmp:
