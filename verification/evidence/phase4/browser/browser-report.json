@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "browser": "136.0.7103.25",
+  "transport": "real local HTTP; actual generated gzip datasets",
+  "first_load_seconds": 1.4139342310000131,
+  "wall_seconds": 3.448752801000012,
+  "js_heap_bytes": {
+    "usedSize": 6822908,
+    "totalSize": 26468352,
+    "embedderHeapUsedSize": 20031400,
+    "backingStorageSize": 1254980
+  },
+  "checks": [
+    "default uncropped prime-power heatmap",
+    "verified lazy image/fiber lookup",
+    "filter and axis changes",
+    "hash-bound view restore",
+    "full6464-row exact frequency aggregation",
+    "square-difference local obstruction",
+    "exact export",
+    "greater-than2^53 preservation",
+    "invalid save disabled",
+    "updated boundary guarantees with raw provenance"
+  ],
+  "page_errors": []
+}

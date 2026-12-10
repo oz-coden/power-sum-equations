@@ -25,3 +25,7 @@ python analysis/serve.py
 読込み時に展開後JSONLのSHA-256と行数をmanifestへ照合し、不一致なら表示を停止する。再生成途中の版混在や高速なデータセット切替で別版を誤表示しない。CSVをExcel等へ入れる場合は大整数列を文字列としてimportする。IEEE浮動小数として読む処理系にはJSONLを推奨する。
 
 監査対応後の[集計・描画・来歴契約](contracts.md)と[今回の検証証拠](../research/phase-3/audit-remediation.md)を参照。読込みはschema/version、dataset識別、fields、bytes/hash/行数、行とmanifestの実装SHA/input_hashを検査し、search-resultsだけ明示した継承契約を使う。検証完了まで保存を停止し、表示条件・仮説メモには検証済みsnapshotの来歴を付ける。
+
+## Phase 4：広域データ
+
+[http://127.0.0.1:8765/analysis/?phase=4](http://127.0.0.1:8765/analysis/?phase=4)で31datasets・143329summary行を法/次数familyごとに観察できる。初期ヒートマップは909点を省略なく表示。正確な剰余集合/fiberはhash検証後に必要部分だけ読込み、全抽出行の頻度集計と点描画の上限を区別する。[操作例・制約](../research/phase-4/observatory-guide.md)、[データ辞書](../research/phase-4/data-dictionary.md)、[検証画像](../verification/evidence/phase4/browser/residue-heatmap.png)を参照。Phase 3のデータ・数値比較契約を保持する。

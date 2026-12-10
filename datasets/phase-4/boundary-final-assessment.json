@@ -1,0 +1,601 @@
+{
+  "schema_version": "4-literature-refinement",
+  "experiment_id": "boundary-literature-propagation",
+  "implementation_sha": "fc9ee245724d062912b9923930f23414aff98695",
+  "source_hashes": {
+    "verification/literature_boundary4.py": "c246545544f9a2f42ef644c219a6dd327adc5f6505c65c6dadc52d2f7b0d712b"
+  },
+  "parent_sha256": "a0f9aa338c87bfe8bb59065b6244bff56f36981cca2a5a959e35a51aa9fa7c43",
+  "input_hash": "0c8c306886656f7558d7f58e5e1e5d2028c6ebaf4707da15ee8c1a9cc7d58710",
+  "reference_id": "R008",
+  "source_url": "https://arxiv.org/html/2007.01209v4",
+  "source_location": "Introduction, displayed identity for k3; version4 2026-12-01",
+  "original_checked": "primary text read and exact integer identity checked 2026-12-10 JST",
+  "literature_witness": [
+    [
+      "569936821221962380720"
+    ],
+    [
+      "569936821113563493509",
+      "472715493453327032"
+    ]
+  ],
+  "cells": [
+    {
+      "record_id": "P4-finite-boundaries-000040",
+      "initial_status": "unknown",
+      "n": 2,
+      "p": 0,
+      "q": 3,
+      "c": "2",
+      "updated_global_existence": "no",
+      "reason": "one-sided sign",
+      "witness": null,
+      "proof_ids": [
+        "T215"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000041",
+      "initial_status": "unknown",
+      "n": 2,
+      "p": 0,
+      "q": 3,
+      "c": "3",
+      "updated_global_existence": "no",
+      "reason": "one-sided sign",
+      "witness": null,
+      "proof_ids": [
+        "T215"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000042",
+      "initial_status": "unknown",
+      "n": 2,
+      "p": 0,
+      "q": 3,
+      "c": "4",
+      "updated_global_existence": "no",
+      "reason": "one-sided sign",
+      "witness": null,
+      "proof_ids": [
+        "T215"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000043",
+      "initial_status": "unknown",
+      "n": 2,
+      "p": 0,
+      "q": 3,
+      "c": "5",
+      "updated_global_existence": "no",
+      "reason": "one-sided sign",
+      "witness": null,
+      "proof_ids": [
+        "T215"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000121",
+      "initial_status": "unknown",
+      "n": 2,
+      "p": 3,
+      "q": 0,
+      "c": "-5",
+      "updated_global_existence": "no",
+      "reason": "one-sided sign",
+      "witness": null,
+      "proof_ids": [
+        "T215"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000122",
+      "initial_status": "unknown",
+      "n": 2,
+      "p": 3,
+      "q": 0,
+      "c": "-4",
+      "updated_global_existence": "no",
+      "reason": "one-sided sign",
+      "witness": null,
+      "proof_ids": [
+        "T215"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000123",
+      "initial_status": "unknown",
+      "n": 2,
+      "p": 3,
+      "q": 0,
+      "c": "-3",
+      "updated_global_existence": "no",
+      "reason": "one-sided sign",
+      "witness": null,
+      "proof_ids": [
+        "T215"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000124",
+      "initial_status": "unknown",
+      "n": 2,
+      "p": 3,
+      "q": 0,
+      "c": "-2",
+      "updated_global_existence": "no",
+      "reason": "one-sided sign",
+      "witness": null,
+      "proof_ids": [
+        "T215"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000160",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 0,
+      "q": 1,
+      "c": "1",
+      "updated_global_existence": "no",
+      "reason": "one-sided sign",
+      "witness": null,
+      "proof_ids": [
+        "T215"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000171",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 0,
+      "q": 2,
+      "c": "1",
+      "updated_global_existence": "no",
+      "reason": "one-sided sign",
+      "witness": null,
+      "proof_ids": [
+        "T215"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000172",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 0,
+      "q": 2,
+      "c": "2",
+      "updated_global_existence": "no",
+      "reason": "one-sided sign",
+      "witness": null,
+      "proof_ids": [
+        "T215"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000182",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 0,
+      "q": 3,
+      "c": "1",
+      "updated_global_existence": "no",
+      "reason": "one-sided sign",
+      "witness": null,
+      "proof_ids": [
+        "T215"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000183",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 0,
+      "q": 3,
+      "c": "2",
+      "updated_global_existence": "no",
+      "reason": "one-sided sign",
+      "witness": null,
+      "proof_ids": [
+        "T215"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000184",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 0,
+      "q": 3,
+      "c": "3",
+      "updated_global_existence": "no",
+      "reason": "one-sided sign",
+      "witness": null,
+      "proof_ids": [
+        "T215"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000191",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 1,
+      "q": 0,
+      "c": "-1",
+      "updated_global_existence": "no",
+      "reason": "one-sided sign",
+      "witness": null,
+      "proof_ids": [
+        "T215"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000201",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 1,
+      "q": 1,
+      "c": "-2",
+      "updated_global_existence": "no",
+      "reason": "small monomial difference gap",
+      "witness": null,
+      "proof_ids": [
+        "T411"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000205",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 1,
+      "q": 1,
+      "c": "2",
+      "updated_global_existence": "no",
+      "reason": "small monomial difference gap",
+      "witness": null,
+      "proof_ids": [
+        "T411"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000216",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 1,
+      "q": 2,
+      "c": "2",
+      "updated_global_existence": "yes",
+      "reason": "height7 identity, side exchange",
+      "witness": [
+        [
+          "7"
+        ],
+        [
+          "5",
+          "6"
+        ]
+      ],
+      "proof_ids": [
+        "T204"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000217",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 1,
+      "q": 2,
+      "c": "3",
+      "updated_global_existence": "yes",
+      "reason": "R008 introduction exact witness",
+      "witness": [
+        [
+          "569936821221962380720"
+        ],
+        [
+          "569936821113563493509",
+          "472715493453327032"
+        ]
+      ],
+      "proof_ids": [
+        "C118"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672",
+      "reference_ids": [
+        "R008"
+      ]
+    },
+    {
+      "record_id": "P4-finite-boundaries-000220",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 1,
+      "q": 3,
+      "c": "-5",
+      "updated_global_existence": "yes",
+      "reason": "R008 witness with one negative cube2",
+      "witness": [
+        [
+          "569936821221962380720"
+        ],
+        [
+          "569936821113563493509",
+          "472715493453327032",
+          "2"
+        ]
+      ],
+      "proof_ids": [
+        "C118",
+        "T208",
+        "C119"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672",
+      "reference_ids": [
+        "R008"
+      ]
+    },
+    {
+      "record_id": "P4-finite-boundaries-000229",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 1,
+      "q": 3,
+      "c": "4",
+      "updated_global_existence": "unknown",
+      "reason": "not settled by current follow-up",
+      "witness": null,
+      "proof_ids": [],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000234",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 2,
+      "q": 0,
+      "c": "-2",
+      "updated_global_existence": "no",
+      "reason": "one-sided sign",
+      "witness": null,
+      "proof_ids": [
+        "T215"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000235",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 2,
+      "q": 0,
+      "c": "-1",
+      "updated_global_existence": "no",
+      "reason": "one-sided sign",
+      "witness": null,
+      "proof_ids": [
+        "T215"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000244",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 2,
+      "q": 1,
+      "c": "-3",
+      "updated_global_existence": "yes",
+      "reason": "R008 witness and side exchange",
+      "witness": [
+        [
+          "569936821113563493509",
+          "472715493453327032"
+        ],
+        [
+          "569936821221962380720"
+        ]
+      ],
+      "proof_ids": [
+        "C118",
+        "T204"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672",
+      "reference_ids": [
+        "R008"
+      ]
+    },
+    {
+      "record_id": "P4-finite-boundaries-000245",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 2,
+      "q": 1,
+      "c": "-2",
+      "updated_global_existence": "yes",
+      "reason": "height7 identity, side exchange",
+      "witness": [
+        [
+          "5",
+          "6"
+        ],
+        [
+          "7"
+        ]
+      ],
+      "proof_ids": [
+        "T204"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000254",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 2,
+      "q": 2,
+      "c": "-4",
+      "updated_global_existence": "yes",
+      "reason": "height20 witness, with side exchange if required",
+      "witness": [
+        [
+          "2",
+          "11"
+        ],
+        [
+          "7",
+          "10"
+        ]
+      ],
+      "proof_ids": [
+        "T204",
+        "T218"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000262",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 2,
+      "q": 2,
+      "c": "4",
+      "updated_global_existence": "yes",
+      "reason": "height20 witness, with side exchange if required",
+      "witness": [
+        [
+          "7",
+          "10"
+        ],
+        [
+          "2",
+          "11"
+        ]
+      ],
+      "proof_ids": [
+        "T204",
+        "T218"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000266",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 3,
+      "q": 0,
+      "c": "-3",
+      "updated_global_existence": "no",
+      "reason": "one-sided sign",
+      "witness": null,
+      "proof_ids": [
+        "T215"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000267",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 3,
+      "q": 0,
+      "c": "-2",
+      "updated_global_existence": "no",
+      "reason": "one-sided sign",
+      "witness": null,
+      "proof_ids": [
+        "T215"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000268",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 3,
+      "q": 0,
+      "c": "-1",
+      "updated_global_existence": "no",
+      "reason": "one-sided sign",
+      "witness": null,
+      "proof_ids": [
+        "T215"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000276",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 3,
+      "q": 1,
+      "c": "-4",
+      "updated_global_existence": "unknown",
+      "reason": "not settled by current follow-up",
+      "witness": null,
+      "proof_ids": [],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000285",
+      "initial_status": "unknown",
+      "n": 3,
+      "p": 3,
+      "q": 1,
+      "c": "5",
+      "updated_global_existence": "yes",
+      "reason": "R008 witness, negative cube2, side exchange",
+      "witness": [
+        [
+          "569936821113563493509",
+          "472715493453327032",
+          "2"
+        ],
+        [
+          "569936821221962380720"
+        ]
+      ],
+      "proof_ids": [
+        "C118",
+        "T208",
+        "T204",
+        "C119"
+      ],
+      "source_dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672",
+      "reference_ids": [
+        "R008"
+      ]
+    }
+  ],
+  "updated_statuses": {
+    "no": 22,
+    "yes": 8,
+    "unknown": 2
+  },
+  "whole_boundary_counts": {
+    "yes": 250,
+    "no": 320,
+    "unknown": 2
+  },
+  "new_search": "none; primary witness propagation only",
+  "novelty": "known source and elementary propagation, no discovery claim"
+}

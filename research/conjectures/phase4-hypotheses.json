@@ -1,0 +1,640 @@
+{
+  "schema_version": "4",
+  "claims_are_not_proofs": true,
+  "preserved_prior_ledger": "phase3-hypotheses.json (H301–H306 unchanged)",
+  "hypotheses": [
+    {
+      "id": "H401",
+      "proposer": "AI-assisted data observation and implementation-owner mathematical review",
+      "proposed_date_jst": "2026-12-10",
+      "description": "次数が素数かどうかだけで剰余像の大きさが決まる",
+      "formal": "For fixed prime modulus, prime exponents have equal image cardinality",
+      "quantifiers": "For fixed prime modulus, prime exponents have equal image cardinality",
+      "status": "falsified",
+      "scope": "Explicit hypotheses and data bounds; see formal statement",
+      "discovery_data": [
+        {
+          "dataset_id": "power-images-00",
+          "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+          "record_ids": [
+            "P4R-7-3"
+          ],
+          "selector": null
+        },
+        {
+          "dataset_id": "power-images-00",
+          "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+          "record_ids": [
+            "P4R-7-5"
+          ],
+          "selector": null
+        },
+        {
+          "dataset_id": "power-images-09",
+          "dataset_sha256": "da076919cbcc4c749a9f2c3a7dc5096bb2ccc648b9469ca884940f596dcdff08",
+          "record_ids": [
+            "P4R-617-11"
+          ],
+          "selector": null
+        },
+        {
+          "dataset_id": "power-images-09",
+          "dataset_sha256": "da076919cbcc4c749a9f2c3a7dc5096bb2ccc648b9469ca884940f596dcdff08",
+          "record_ids": [
+            "P4R-617-13"
+          ],
+          "selector": null
+        }
+      ],
+      "dataset_input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+      "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+      "related_proofs": [
+        "T401"
+      ],
+      "related_references": [],
+      "counterexamples": [
+        {
+          "M": 7,
+          "m": [
+            3,
+            5
+          ],
+          "counts": [
+            "3",
+            "7"
+          ]
+        }
+      ],
+      "validation": "Held-out prime M617: m11 and13 have counts57 and617; gcd(m,M-1), not degree primality, explains both.",
+      "proof_status": "ordinary proof of corrected statement or finite refutation; numerical timings are observations only",
+      "novelty": "No novelty or priority established",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "state": "falsified",
+          "reason": "data, independent replay, literature comparison and ordinary explanation"
+        }
+      ]
+    },
+    {
+      "id": "H402",
+      "proposer": "AI-assisted data observation and implementation-owner mathematical review",
+      "proposed_date_jst": "2026-12-10",
+      "description": "素数法の公式を全合成法へ適用できる",
+      "formal": "For all M>=2,m>=1, |R_m(M)|=1+(M-1)/gcd(m,M-1)",
+      "quantifiers": "For all M>=2,m>=1, |R_m(M)|=1+(M-1)/gcd(m,M-1)",
+      "status": "falsified",
+      "scope": "Explicit hypotheses and data bounds; see formal statement",
+      "discovery_data": [
+        {
+          "dataset_id": "power-images-00",
+          "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+          "record_ids": [
+            "P4R-6-2"
+          ],
+          "selector": null
+        }
+      ],
+      "dataset_input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+      "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+      "related_proofs": [
+        "T402",
+        "T403"
+      ],
+      "related_references": [],
+      "counterexamples": [
+        {
+          "M": 6,
+          "m": 2,
+          "actual": "4",
+          "incorrect_prediction": "6",
+          "image": [
+            0,
+            1,
+            3,
+            4
+          ]
+        }
+      ],
+      "validation": "Full prime-power/CRT formula checked on all100899 conditions; composite formula is not used.",
+      "proof_status": "ordinary proof of corrected statement or finite refutation; numerical timings are observations only",
+      "novelty": "No novelty or priority established",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "state": "falsified",
+          "reason": "data, independent replay, literature comparison and ordinary explanation"
+        }
+      ]
+    },
+    {
+      "id": "H403",
+      "proposer": "AI-assisted data observation and implementation-owner mathematical review",
+      "proposed_date_jst": "2026-12-10",
+      "description": "全剰余の原像数が一様になる",
+      "formal": "Every nonempty fiber of x^m on Z/MZ has the same size",
+      "quantifiers": "Every nonempty fiber of x^m on Z/MZ has the same size",
+      "status": "falsified",
+      "scope": "Explicit hypotheses and data bounds; see formal statement",
+      "discovery_data": [
+        {
+          "dataset_id": "power-images-00",
+          "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+          "record_ids": [
+            "P4R-9-2"
+          ],
+          "selector": null
+        },
+        {
+          "dataset_id": "power-images-11",
+          "dataset_sha256": "5a2e586e33cc9122321e7e08267487a089d963c782417d77f866591f5dd6c177",
+          "record_ids": [
+            "P4R-729-2"
+          ],
+          "selector": null
+        }
+      ],
+      "dataset_input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+      "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+      "related_proofs": [
+        "T402"
+      ],
+      "related_references": [],
+      "counterexamples": [
+        {
+          "M": 9,
+          "m": 2,
+          "F0": "3",
+          "F1": "2"
+        }
+      ],
+      "validation": "Holdout M729: F0=27, F1=2. Unit fibers uniform on a fixed group; nonunit valuation layers differ.",
+      "proof_status": "ordinary proof of corrected statement or finite refutation; numerical timings are observations only",
+      "novelty": "No novelty or priority established",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "state": "falsified",
+          "reason": "data, independent replay, literature comparison and ordinary explanation"
+        }
+      ]
+    },
+    {
+      "id": "H404",
+      "proposer": "AI-assisted data observation and implementation-owner mathematical review",
+      "proposed_date_jst": "2026-12-10",
+      "description": "単元群の指数を周期としてm=1から全写像が周期的",
+      "formal": "For every M,x and m>=1, x^(m+lambda(M))=x^m modM",
+      "quantifiers": "For every M,x and m>=1, x^(m+lambda(M))=x^m modM",
+      "status": "falsified",
+      "scope": "Explicit hypotheses and data bounds; see formal statement",
+      "discovery_data": [
+        {
+          "dataset_id": "power-images-00",
+          "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+          "record_ids": [
+            "P4R-4-1"
+          ],
+          "selector": null
+        },
+        {
+          "dataset_id": "power-images-00",
+          "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+          "record_ids": [
+            "P4R-4-3"
+          ],
+          "selector": null
+        }
+      ],
+      "dataset_input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+      "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+      "related_proofs": [
+        "T404"
+      ],
+      "related_references": [],
+      "counterexamples": [
+        {
+          "M": 4,
+          "x": 2,
+          "m": 1,
+          "lambda": 2,
+          "values": [
+            2,
+            0
+          ]
+        }
+      ],
+      "validation": "Corrected full-map threshold A=max prime exponents proved; finite tests include M2..129. Image-set periods may be shorter.",
+      "proof_status": "ordinary proof of corrected statement or finite refutation; numerical timings are observations only",
+      "novelty": "No novelty or priority established",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "state": "falsified",
+          "reason": "data, independent replay, literature comparison and ordinary explanation"
+        }
+      ]
+    },
+    {
+      "id": "H405",
+      "proposer": "AI-assisted data observation and implementation-owner mathematical review",
+      "proposed_date_jst": "2026-12-10",
+      "description": "同じ到達密度なら正負の分割を区別しなくてよい",
+      "formal": "Same cardinality of signed reachable sets implies identical sets",
+      "quantifiers": "Same cardinality of signed reachable sets implies identical sets",
+      "status": "falsified",
+      "scope": "Explicit hypotheses and data bounds; see formal statement",
+      "discovery_data": [
+        {
+          "dataset_id": "signed-reach",
+          "dataset_sha256": "faf0fc58e2eb5bec3e1f13e987da8b727a34385c155c462d6266fb84206710c2",
+          "record_ids": [],
+          "selector": {
+            "m": 6,
+            "modulus": 7,
+            "k": 1
+          }
+        }
+      ],
+      "dataset_input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+      "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+      "related_proofs": [
+        "T407"
+      ],
+      "related_references": [],
+      "counterexamples": [
+        {
+          "m": 6,
+          "M": 7,
+          "positive": [
+            0,
+            1
+          ],
+          "negative": [
+            0,
+            6
+          ]
+        }
+      ],
+      "validation": "Held-out M81,m6 also has equal counts and unequal sets; exact sets, not densities, retained.",
+      "proof_status": "ordinary proof of corrected statement or finite refutation; numerical timings are observations only",
+      "novelty": "No novelty or priority established",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "state": "falsified",
+          "reason": "data, independent replay, literature comparison and ordinary explanation"
+        }
+      ]
+    },
+    {
+      "id": "H406",
+      "proposer": "AI-assisted data observation and implementation-owner mathematical review",
+      "proposed_date_jst": "2026-12-10",
+      "description": "奇数次数では総項数を固定すると符号分割によらず局所像が同じ",
+      "formal": "For odd m>=1 and all M,p,q: S_m,p,q=(p+q)R_m",
+      "quantifiers": "For odd m>=1 and all M,p,q: S_m,p,q=(p+q)R_m",
+      "status": "explained_by_known_structure",
+      "scope": "Explicit hypotheses and data bounds; see formal statement",
+      "discovery_data": [
+        {
+          "dataset_id": "signed-reach",
+          "dataset_sha256": "faf0fc58e2eb5bec3e1f13e987da8b727a34385c155c462d6266fb84206710c2",
+          "record_ids": [],
+          "selector": {
+            "odd_m": true
+          }
+        }
+      ],
+      "dataset_input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+      "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+      "related_proofs": [
+        "T407"
+      ],
+      "related_references": [],
+      "counterexamples": [],
+      "validation": "Discovery M<=32 versus held-out M49/64/81/125/128; all p+q<=6. Corrected criterion also covers some even degrees.",
+      "proof_status": "ordinary proof of corrected statement or finite refutation; numerical timings are observations only",
+      "novelty": "No novelty or priority established",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "state": "explained_by_known_structure",
+          "reason": "data, independent replay, literature comparison and ordinary explanation"
+        }
+      ]
+    },
+    {
+      "id": "H407",
+      "proposer": "AI-assisted data observation and implementation-owner mathematical review",
+      "proposed_date_jst": "2026-12-10",
+      "description": "公開原稿R060式29は記載範囲全体に成立する",
+      "formal": "For prime p,k>=1,e-k>=1: I_e=p I_(e-1)+I_(e-k)-p I_(e-k-1)",
+      "quantifiers": "For prime p,k>=1,e-k>=1: I_e=p I_(e-1)+I_(e-k)-p I_(e-k-1)",
+      "status": "falsified_as_printed",
+      "scope": "Explicit hypotheses and data bounds; see formal statement",
+      "discovery_data": [
+        {
+          "dataset_id": "power-images-00",
+          "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+          "record_ids": [
+            "P4R-8-2"
+          ],
+          "selector": null
+        },
+        {
+          "dataset_id": "power-images-00",
+          "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+          "record_ids": [
+            "P4R-4-2"
+          ],
+          "selector": null
+        },
+        {
+          "dataset_id": "power-images-00",
+          "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+          "record_ids": [
+            "P4R-2-2"
+          ],
+          "selector": null
+        }
+      ],
+      "dataset_input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+      "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+      "related_proofs": [
+        "T410"
+      ],
+      "related_references": [
+        "R060"
+      ],
+      "counterexamples": [
+        {
+          "p": 2,
+          "k": 2,
+          "e": 3,
+          "lhs": "3",
+          "rhs": "4",
+          "I0": "1",
+          "version": "R060 2017-11-10 p11 equation29"
+        }
+      ],
+      "validation": "Original PDF visually checked; exact images enumerated independently; Lean finite statement checked. Later corrections and priority unknown.",
+      "proof_status": "ordinary proof of corrected statement or finite refutation; numerical timings are observations only",
+      "novelty": "No novelty or priority established",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "state": "falsified_as_printed",
+          "reason": "data, independent replay, literature comparison and ordinary explanation"
+        }
+      ]
+    },
+    {
+      "id": "H408",
+      "proposer": "AI-assisted data observation and implementation-owner mathematical review",
+      "proposed_date_jst": "2026-12-10",
+      "description": "全局所像に到達するためにM-1項必要な例がある",
+      "formal": "For M128,m32 or64: R={0,1}; S full iff p+q>=127",
+      "quantifiers": "For M128,m32 or64: R={0,1}; S full iff p+q>=127",
+      "status": "explained_by_known_structure",
+      "scope": "Explicit hypotheses and data bounds; see formal statement",
+      "discovery_data": [
+        {
+          "dataset_id": "saturation",
+          "dataset_sha256": "62619aa7ef545a43ac6459e366385e71550244242768f1717baa35928363b72b",
+          "record_ids": [],
+          "selector": {
+            "modulus": 128,
+            "m": [
+              32,
+              64
+            ]
+          }
+        }
+      ],
+      "dataset_input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+      "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+      "related_proofs": [
+        "T402",
+        "T406"
+      ],
+      "related_references": [],
+      "counterexamples": [],
+      "validation": "Positive threshold127 computed by direct repeated sumsets and group/valuation theory; all sign splits follow interval [-q,p].",
+      "proof_status": "ordinary proof of corrected statement or finite refutation; numerical timings are observations only",
+      "novelty": "No novelty or priority established",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "state": "explained_by_known_structure",
+          "reason": "data, independent replay, literature comparison and ordinary explanation"
+        }
+      ]
+    },
+    {
+      "id": "H409",
+      "proposer": "AI-assisted data observation and implementation-owner mathematical review",
+      "proposed_date_jst": "2026-12-10",
+      "description": "候補削減率が高い探索器は総費用も必ず小さい",
+      "formal": "For every held-out finite Subject, modular_dfs with fewer examined tuples has lower total wall cost than direct",
+      "quantifiers": "For every held-out finite Subject, modular_dfs with fewer examined tuples has lower total wall cost than direct",
+      "status": "empirically_not_supported",
+      "scope": "Explicit hypotheses and data bounds; see formal statement",
+      "discovery_data": [
+        {
+          "dataset_id": "cost-validation",
+          "dataset_sha256": "67f2c09639f526a1bdcb2684cecd80e36e7031fcfb5a28f52d56a7c8aa520442",
+          "record_ids": [],
+          "selector": {
+            "block": "heldout_subject_splits"
+          }
+        }
+      ],
+      "dataset_input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+      "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+      "related_proofs": [
+        "T302"
+      ],
+      "related_references": [],
+      "counterexamples": [],
+      "validation": "Three repeats per algorithm/Subject; warmup1. Timing differences are environment-sensitive observations, not a complexity lower bound.",
+      "proof_status": "ordinary proof of corrected statement or finite refutation; numerical timings are observations only",
+      "novelty": "No novelty or priority established",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "state": "empirically_not_supported",
+          "reason": "data, independent replay, literature comparison and ordinary explanation"
+        }
+      ]
+    },
+    {
+      "id": "H410",
+      "proposer": "AI-assisted data observation and implementation-owner mathematical review",
+      "proposed_date_jst": "2026-12-10",
+      "description": "次数が増えるほど逆探索費用が単調に増える",
+      "formal": "For every fixed bounded family, inverse cost is monotone in degree",
+      "quantifiers": "For every fixed bounded family, inverse cost is monotone in degree",
+      "status": "undetermined",
+      "scope": "Explicit hypotheses and data bounds; see formal statement",
+      "discovery_data": [
+        {
+          "dataset_id": "inverse-validation",
+          "dataset_sha256": "ef4b3b906190cd0f2d1519887752b804fe6c8bcfbbc6dbff3a33648c1fa48dc2",
+          "record_ids": [],
+          "selector": null
+        },
+        {
+          "dataset_id": "easy-controls",
+          "dataset_sha256": "803eadbd4eb2c36222e62adea8327a576b263b6d0895189de71959a9ade9131d",
+          "record_ids": [],
+          "selector": null
+        }
+      ],
+      "dataset_input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+      "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+      "related_proofs": [],
+      "related_references": [],
+      "counterexamples": [],
+      "validation": "Does not alter H304: degree-alone hardness claim refuted, cost monotonicity unresolved. Easy T307 controls prevent inferring hardness from high degree.",
+      "proof_status": "ordinary proof of corrected statement or finite refutation; numerical timings are observations only",
+      "novelty": "No novelty or priority established",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "state": "undetermined",
+          "reason": "data, independent replay, literature comparison and ordinary explanation"
+        }
+      ]
+    },
+    {
+      "id": "H411",
+      "proposer": "AI-assisted data observation and implementation-owner mathematical review",
+      "proposed_date_jst": "2026-12-10",
+      "description": "小さい単項べき差の非存在条件",
+      "formal": "For m>=2 and integer c with 0<abs(c)<2^m-1: (exists nonnegative x,y with x^m-y^m=c) iff (exists nonnegative z with z^m=abs(c))",
+      "quantifiers": "For m>=2 and integer c with 0<abs(c)<2^m-1: (exists nonnegative x,y with x^m-y^m=c) iff (exists nonnegative z with z^m=abs(c))",
+      "status": "explained_by_known_structure",
+      "scope": "Explicit hypotheses and data bounds; see formal statement",
+      "discovery_data": [
+        {
+          "dataset_id": "finite-boundaries",
+          "dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672",
+          "record_ids": [],
+          "selector": {
+            "m": 3,
+            "p": 1,
+            "q": 1,
+            "c": [
+              -2,
+              2
+            ]
+          }
+        }
+      ],
+      "dataset_input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+      "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+      "related_proofs": [
+        "T411"
+      ],
+      "related_references": [],
+      "counterexamples": [
+        {
+          "n": 11,
+          "p": 3,
+          "q": 0,
+          "H": 3,
+          "reduction": 0.90625,
+          "modular_median_seconds": 0.0025830430001860805,
+          "direct_median_seconds": 0.002520778000189239,
+          "record_ids": [
+            "P4-cost-validation-000009",
+            "P4-cost-validation-000010",
+            "P4-cost-validation-000011",
+            "P4-cost-validation-000000",
+            "P4-cost-validation-000001",
+            "P4-cost-validation-000002"
+          ]
+        },
+        {
+          "n": 18,
+          "p": 3,
+          "q": 0,
+          "H": 3,
+          "reduction": 0.90625,
+          "modular_median_seconds": 0.0024408090002907556,
+          "direct_median_seconds": 0.002408030000196959,
+          "record_ids": [
+            "P4-cost-validation-000249",
+            "P4-cost-validation-000250",
+            "P4-cost-validation-000251",
+            "P4-cost-validation-000240",
+            "P4-cost-validation-000241",
+            "P4-cost-validation-000242"
+          ]
+        }
+      ],
+      "validation": "Ordinary binomial proof; finite counterexample checks and exact sign classification.",
+      "proof_status": "ordinary proof of corrected statement or finite refutation; numerical timings are observations only",
+      "novelty": "No novelty or priority established",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "state": "explained_by_known_structure",
+          "reason": "data, independent replay, literature comparison and ordinary explanation"
+        }
+      ]
+    },
+    {
+      "id": "H412",
+      "proposer": "AI-assisted data observation and implementation-owner mathematical review",
+      "proposed_date_jst": "2026-12-10",
+      "description": "小さい定数の局所可解性は高さ20での解を保証する",
+      "formal": "For the specified boundary Subjects: passing the finite congruence tests implies a nonnegative solution of height<=20",
+      "quantifiers": "For the specified boundary Subjects: passing the finite congruence tests implies a nonnegative solution of height<=20",
+      "status": "falsified",
+      "scope": "Explicit hypotheses and data bounds; see formal statement",
+      "discovery_data": [
+        {
+          "dataset_id": "finite-boundaries",
+          "dataset_sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672",
+          "record_ids": [],
+          "selector": {
+            "m": 3,
+            "p": 1,
+            "q": 2,
+            "c": 3
+          }
+        }
+      ],
+      "dataset_input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+      "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+      "related_proofs": [
+        "T405",
+        "T306"
+      ],
+      "related_references": [],
+      "counterexamples": [
+        {
+          "m": 3,
+          "p": 1,
+          "q": 2,
+          "c": "3",
+          "H": 20,
+          "count": "0",
+          "global_witness": "R008 Introduction"
+        }
+      ],
+      "validation": "Complete height20 replay versus known primary large witness; not a new discovery.",
+      "proof_status": "ordinary proof of corrected statement or finite refutation; numerical timings are observations only",
+      "novelty": "No novelty or priority established",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "state": "falsified",
+          "reason": "data, independent replay, literature comparison and ordinary explanation"
+        }
+      ]
+    }
+  ]
+}
