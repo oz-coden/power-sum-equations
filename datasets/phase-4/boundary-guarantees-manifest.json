@@ -1,0 +1,67 @@
+{
+  "schema_version": "4-boundary-1",
+  "specification": {
+    "version": "4-boundary-1",
+    "degrees": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "constants": [
+      -5,
+      5
+    ],
+    "maximum_side_terms": 3,
+    "maximum_total_terms": 4,
+    "initial_height": 5,
+    "domain": "nonnegative",
+    "quotient": "ordered",
+    "filters": [],
+    "stages": [
+      "initial",
+      "refined",
+      "final"
+    ],
+    "witness_selection": "lexicographically first ordered tuple in the complete H5 box; one witness only"
+  },
+  "implementation_sha": "6cad35d787c8ca284dc46ea309ff1ea4e5991330",
+  "input_hash": "f3abe2d7bafd4024e2609f7c7503a12c57c21ada5c1e167b7743d697171f3385",
+  "source_hashes": {
+    "verification/boundary_guarantees4.py": "7cffd3fcf6b55c90c17df132143aaa7f59f1710ffe98b71eec9644866bddaf73",
+    "analysis/boundary-contracts.js": "4892b994295e6e2a3666a536c71eccfcba7da249b66f860a22a433cb59eb749b"
+  },
+  "inputs": {
+    "primary_manifest": {
+      "path": "datasets/phase-4/manifest.json",
+      "bytes": 55395,
+      "sha256": "57191a0fc3fdb3fcec6cb9aa0c5906b3c6d4eea793fe737667deaa9b346ab458"
+    },
+    "boundary": {
+      "path": "datasets/phase-4/finite-boundaries.jsonl.gz",
+      "bytes": 6973,
+      "sha256": "b3c419d148944629d1dbf06d76b59fb12950e813724a0bb295cc230c2b30faf0"
+    },
+    "refinement": {
+      "path": "datasets/phase-4/boundary-refinement.json",
+      "bytes": 13596,
+      "sha256": "a0f9aa338c87bfe8bb59065b6244bff56f36981cca2a5a959e35a51aa9fa7c43"
+    },
+    "final": {
+      "path": "datasets/phase-4/boundary-final-assessment.json",
+      "bytes": 15432,
+      "sha256": "5695f15cd1c829392bbdb15aa6b9ad4fe762241a537c88f54acef1af8f7d6fd0"
+    },
+    "followup": {
+      "path": "verification/evidence/phase4/boundary-followup.json.gz",
+      "bytes": 1660,
+      "sha256": "21f130d0dbcfed64d2f15f9db7331b9120583c299f13f7f4a76d5332be4b2a34"
+    }
+  },
+  "layer": {
+    "path": "datasets/phase-4/boundary-guarantees.json",
+    "bytes": 1087811,
+    "sha256": "96682299fd17f09de1c28a326ed4325bfe9abd91872ba6a0646279c8721b262b"
+  },
+  "parent_audited_sha": "4761a76c8533973ee98ad7338d54f18154063d27"
+}
