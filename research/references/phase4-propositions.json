@@ -607,6 +607,42 @@
       "evidence": "research/phase-4/mathematical-results.md#modular-order",
       "proof_method": "x=M-1 gives residue -1; x^m is nonnegative over nonnegative reals",
       "novelty": "standard order obstruction, no novelty claim"
+    },
+    {
+      "id": "T412",
+      "dependencies": [
+        "T401",
+        "T402",
+        "T410"
+      ],
+      "statement": "For p prime, k>=1 and e>=k+1, I_e-p I_(e-1)-I_(e-k)+p I_(e-k-1) is -1 exactly at (2,2,3), and zero otherwise.",
+      "assumptions": "p prime; k positive; integer e>=k+1; I0=1; U_e only for e>=1",
+      "conclusion": "corrected range and unique boundary exception",
+      "source": [
+        "R060",
+        "R061",
+        "R062"
+      ],
+      "evidence": "research/theory/phase4-recurrence-supplement.md",
+      "proof_method": "ordinary proof via image partition and unit-kernel stabilization",
+      "status": "ordinary_proof_candidate_pending_independent_review",
+      "formal_verification": "not formalized; existing Lean24 unchanged",
+      "computer_verification": "verification.recurrence_supplement4; finite evidence only",
+      "novelty": "not established; no priority claim"
+    },
+    {
+      "id": "C121",
+      "dependencies": [
+        "T412"
+      ],
+      "statement": "Corrected prime-power image recurrence range",
+      "source": [
+        "R060",
+        "R061",
+        "R062"
+      ],
+      "evidence": "research/theory/phase4-recurrence-supplement.md",
+      "status": "candidate_pending_independent_review"
     }
   ],
   "source_role_notice": "Sources include comparisons and prior art; proof edges alone specify dependencies. R060 Conjecture 6 is not a premise."
