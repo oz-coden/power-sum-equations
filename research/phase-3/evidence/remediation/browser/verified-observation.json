@@ -1,0 +1,60 @@
+{
+  "status": "proposed",
+  "view": {
+    "version": "3",
+    "dataset": "forward-inverse",
+    "provenance": {
+      "dataset": "forward-inverse",
+      "dataset_sha256": "449294513c25678ad273a76a1e37064f2e6b69c92e9b1490179ed816c3b8013f",
+      "rows": 635,
+      "implementation_sha": "c5f9c27f2562afbcc754a48a5e47400abcb3d1c6",
+      "input_hash": "64187da4ab732cb85bd04b1249addb0ee992633df2453ad6d1efbc6278113c10",
+      "schema_version": "3",
+      "specification_version": "3",
+      "provenance_contract": "explicit row/manifest equality"
+    },
+    "filters": {
+      "n": "64",
+      "p": "",
+      "q": "",
+      "k": "",
+      "H": "",
+      "domain": "",
+      "quotient": "",
+      "guarantee_kind": "",
+      "task": "single_power_preimage",
+      "algorithm": ""
+    },
+    "query": "",
+    "cmin": "",
+    "cmax": "",
+    "chart": "scatter",
+    "x": "c",
+    "y": "inverse_seconds",
+    "z": "inverse_seconds",
+    "series": "n",
+    "scale": "linear",
+    "sort": "record_id",
+    "descending": false
+  },
+  "note": "",
+  "record_ids": [
+    "forward-inverse-000593"
+  ],
+  "selected_record_id": "forward-inverse-000593",
+  "provenance": {
+    "dataset": "forward-inverse",
+    "dataset_sha256": "449294513c25678ad273a76a1e37064f2e6b69c92e9b1490179ed816c3b8013f",
+    "rows": 635,
+    "implementation_sha": "c5f9c27f2562afbcc754a48a5e47400abcb3d1c6",
+    "input_hash": "64187da4ab732cb85bd04b1249addb0ee992633df2453ad6d1efbc6278113c10",
+    "schema_version": "3",
+    "specification_version": "3",
+    "provenance_contract": "explicit row/manifest equality"
+  },
+  "dataset_revision": 2,
+  "manifest_input_hash": "64187da4ab732cb85bd04b1249addb0ee992633df2453ad6d1efbc6278113c10",
+  "implementation_sha": "c5f9c27f2562afbcc754a48a5e47400abcb3d1c6",
+  "created_at": "2026-12-09T11:29:07.212Z",
+  "verification": "human observation; no truth or independence claim"
+}

@@ -1,0 +1,230 @@
+{
+  "schema_version": "3",
+  "claims_are_not_proofs": true,
+  "hypotheses": [
+    {
+      "id": "H301",
+      "description": "非負平方差の可解定数は2 mod4を避ける",
+      "formal": "forall H>=0,x,y in [0,H], (x^2-y^2)%4 != 2",
+      "status": "explained_by_known_result",
+      "discovery_data": [
+        "constant-fibers: n2,p1,q1,H1/2/4"
+      ],
+      "validation_data": "H=5 and H=7, independent repeated multiplication (verification/hypothesis_checks.py)",
+      "scope": "nonnegative ordered bases; all heights after T211 proof",
+      "observation": "有限像には法4の障害が再現される",
+      "related_proofs": [
+        "T211"
+      ],
+      "counterexamples": [],
+      "limitations": "文献上の既知結果。新規性なし",
+      "proposer": "AI-assisted research prototype; implementation-owner review",
+      "proposed_date_jst": "2026-12-09",
+      "generation_method": "observations plus explicit counterexample construction",
+      "quantifiers": "forall H>=0,x,y in [0,H], (x^2-y^2)%4 != 2",
+      "related_references": [],
+      "novelty": "not established; known principles separated",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "state": "explained_by_known_result",
+          "reason": "initial bounded data and ordinary mathematical explanation"
+        }
+      ]
+    },
+    {
+      "id": "H302",
+      "description": "局所合同条件を満たす定数は同じ有限箱に原像を持つ",
+      "formal": "for fixed m,p,q,H and finite moduli, locally feasible implies finite integer witness",
+      "status": "falsified",
+      "discovery_data": [
+        "reachable-residues",
+        "finite-solvability"
+      ],
+      "validation_data": "m2,p1,q1,H1,c3; local mod4/mod8 feasible but no integer pair in [0,1]^2",
+      "scope": "local sets for unbounded bases versus bounded integer box",
+      "observation": "合同像の通過を十分条件と読み違えやすい",
+      "related_proofs": [
+        "T302"
+      ],
+      "counterexamples": [
+        {
+          "n": 2,
+          "p": 1,
+          "q": 1,
+          "H": 1,
+          "c": "3",
+          "moduli": [
+            4,
+            8
+          ],
+          "bounded_constants": [
+            "-1",
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "limitations": "上の反例は範囲の違いも含む。大域の局所大域原理を反証したとの主張ではない",
+      "proposer": "AI-assisted research prototype; implementation-owner review",
+      "proposed_date_jst": "2026-12-09",
+      "generation_method": "observations plus explicit counterexample construction",
+      "quantifiers": "for fixed m,p,q,H and finite moduli, locally feasible implies finite integer witness",
+      "related_references": [],
+      "novelty": "not established; known principles separated",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "state": "falsified",
+          "reason": "initial bounded data and ordinary mathematical explanation"
+        }
+      ]
+    },
+    {
+      "id": "H303",
+      "description": "同次均衡型の個数は次数一致ならH^0程度にとどまる",
+      "formal": "N_(m=2,p=q=1,c=0)(H)=O(1)",
+      "status": "falsified",
+      "discovery_data": [
+        "constant-fibers: n2,p1,q1,c0"
+      ],
+      "validation_data": "H5/7独立箱。x=yのH+1解を構成",
+      "scope": "nonnegative ordered full solutions; fixed c0",
+      "observation": "H^(k-m)だけでは対角解の寄与を落とす",
+      "related_proofs": [
+        "T220"
+      ],
+      "counterexamples": [
+        {
+          "family": "(t;t), t=0..H",
+          "count": "H+1"
+        }
+      ],
+      "limitations": "自明族や原始解を除いた解析的モデルの否定ではない",
+      "proposer": "AI-assisted research prototype; implementation-owner review",
+      "proposed_date_jst": "2026-12-09",
+      "generation_method": "observations plus explicit counterexample construction",
+      "quantifiers": "N_(m=2,p=q=1,c=0)(H)=O(1)",
+      "related_references": [],
+      "novelty": "not established; known principles separated",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "state": "falsified",
+          "reason": "initial bounded data and ordinary mathematical explanation"
+        }
+      ]
+    },
+    {
+      "id": "H304",
+      "description": "次数が高いことだけで、すべての有界逆算問題に困難性が保証される",
+      "formal": "High degree alone is sufficient to exclude efficiently invertible bounded power-sum families",
+      "status": "falsified_as_universal_rule",
+      "discovery_data": [
+        "forward-inverse"
+      ],
+      "validation_data": "T307の支配条件付き正和と単項整数根の構成・全35多重集合比較",
+      "scope": "positive-sum control, B4,k3; a general lower-bound statement was never established",
+      "observation": "高次数では最大項が他の項を支配し、greedy復元が可能",
+      "related_proofs": [
+        "T307"
+      ],
+      "counterexamples": [
+        {
+          "n": 11,
+          "p": 3,
+          "q": 0,
+          "B": 4,
+          "construction": "dominance-certified greedy"
+        }
+      ],
+      "limitations": "T307は効率的な復元アルゴリズムを持つ対照族であり、次数だけを根拠とする一律困難性を否定する。同一族・同一費用モデルにおける次数と逆算費用の単調性、問題固有の下界、平均ケース・暗号学的困難性は未判定。実測時間の大小とアルゴリズム上界を区別する。",
+      "proposer": "AI-assisted research prototype; implementation-owner review",
+      "proposed_date_jst": "2026-12-09",
+      "generation_method": "observations plus explicit counterexample construction",
+      "quantifiers": "For every bounded power-sum family, high degree alone excludes an efficient exact inversion algorithm",
+      "related_references": [],
+      "novelty": "not established; known principles separated",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "state": "falsified_as_universal_rule",
+          "reason": "initial bounded data and ordinary mathematical explanation",
+          "original_description": "次数増大は有限箱の逆算を常に難しくする",
+          "original_formal": "increasing m monotonically increases inverse difficulty for bounded bases",
+          "original_quantifiers": "increasing m monotonically increases inverse difficulty for bounded bases"
+        },
+        {
+          "date": "2026-12-09",
+          "state": "falsified_as_universal_rule",
+          "reason": "L01: 棄却対象を高次数だけによる一律困難性の保証へ限定。旧formalの費用単調性はT307だけでは反証できないため別の未判定課題として保持。"
+        }
+      ],
+      "monotonicity_question": {
+        "status": "undetermined",
+        "statement": "For one fixed problem family and one fixed algorithm/cost model, is inverse cost nondecreasing in degree?",
+        "required_contract": "Fix p,q,B,domain,output task, target construction/distribution, algorithm, input/output bit encoding and bit-operation cost measure before comparison. No such matched monotonicity theorem/counterexample is established here.",
+        "evidence_limit": "T307 supplies an inversion upper bound for a dominance-certified family, not a cost decrease with increasing degree; host elapsed times prove no general lower bound."
+      }
+    },
+    {
+      "id": "H305",
+      "description": "有限像の中央密度は高さの増加で減少しない",
+      "formal": "for fixed m>=1,p,q and fixed finite integer interval I, |C_H intersect I|/|I| is nondecreasing in H",
+      "status": "explained_by_elementary_inclusion",
+      "discovery_data": [
+        "image-growth"
+      ],
+      "validation_data": "H5/7とI=[-20,20]。C_H subset C_(H+1)を箱包含から証明",
+      "scope": "fixed window, domain nonnegative; all filters fixed and height-independent",
+      "observation": "像の外端を分母に取る密度とは違う",
+      "related_proofs": [
+        "T218"
+      ],
+      "counterexamples": [],
+      "limitations": "密度が1へ収束することや増加速度は保証しない",
+      "proposer": "AI-assisted research prototype; implementation-owner review",
+      "proposed_date_jst": "2026-12-09",
+      "generation_method": "observations plus explicit counterexample construction",
+      "quantifiers": "for fixed m>=1,p,q and fixed finite integer interval I, |C_H intersect I|/|I| is nondecreasing in H",
+      "related_references": [],
+      "novelty": "not established; known principles separated",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "state": "explained_by_elementary_inclusion",
+          "reason": "initial bounded data and ordinary mathematical explanation"
+        }
+      ]
+    },
+    {
+      "id": "H306",
+      "description": "合同枝刈りの削減率が高い方式は総費用も必ず小さい",
+      "formal": "larger excluded fraction implies smaller end-to-end elapsed time",
+      "status": "under_test",
+      "discovery_data": [
+        "search-pruning",
+        "algorithm-performance"
+      ],
+      "validation_data": "別の高さ・符号分割で測定予定。単一hostの3反復は一般性能の証明ではない",
+      "scope": "same Subject/output requirements, include setup/check/save cost",
+      "observation": "合同生成・検査の固定費用や出力数によって優劣が変わる候補",
+      "related_proofs": [],
+      "counterexamples": [],
+      "limitations": "時間は非決定的。差の因果関係・他機種への外挿は未確定",
+      "proposer": "AI-assisted research prototype; implementation-owner review",
+      "proposed_date_jst": "2026-12-09",
+      "generation_method": "observations plus explicit counterexample construction",
+      "quantifiers": "larger excluded fraction implies smaller end-to-end elapsed time",
+      "related_references": [],
+      "novelty": "not established; known principles separated",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "state": "under_test",
+          "reason": "initial bounded data and ordinary mathematical explanation"
+        }
+      ]
+    }
+  ]
+}

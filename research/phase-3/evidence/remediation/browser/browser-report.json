@@ -1,0 +1,1005 @@
+{
+  "assessment": "implementation-owner self-verification; not an independent audit",
+  "executed_at_utc": "2026-12-09T11:28:39.908358+00:00",
+  "datasets": [
+    {
+      "id": "power-residues",
+      "rows": 2015,
+      "checks": [
+        {
+          "chart": "scatter",
+          "scale": "linear",
+          "valid_points": 2015,
+          "drawn_points": 2015
+        },
+        {
+          "chart": "scatter",
+          "scale": "log",
+          "valid_points": 2015,
+          "drawn_points": 2015
+        },
+        {
+          "chart": "line",
+          "scale": "linear",
+          "valid_points": 2015,
+          "drawn_points": 2015
+        },
+        {
+          "chart": "line",
+          "scale": "log",
+          "valid_points": 2015,
+          "drawn_points": 2015
+        },
+        {
+          "chart": "heatmap",
+          "scale": "linear",
+          "valid_points": 2015,
+          "drawn_points": 2015
+        },
+        {
+          "chart": "heatmap",
+          "scale": "log",
+          "valid_points": 2015,
+          "drawn_points": 2015
+        },
+        {
+          "chart": "histogram",
+          "scale": "linear",
+          "valid_points": 65,
+          "drawn_points": 65
+        },
+        {
+          "chart": "histogram",
+          "scale": "log",
+          "valid_points": 65,
+          "drawn_points": 65
+        }
+      ],
+      "json_export_sha256": "b1f7e59f9a04f596bd3fb2e1cdaa635c170e55b7d657fe67ee929a18c68cb298",
+      "csv_export_sha256": "817f09f0962a9ca2661110b129c4265d6a40af9ed7e45180d02b55aa6b6e3808"
+    },
+    {
+      "id": "reachable-residues",
+      "rows": 1890,
+      "checks": [
+        {
+          "chart": "scatter",
+          "scale": "linear",
+          "valid_points": 1890,
+          "drawn_points": 1890
+        },
+        {
+          "chart": "scatter",
+          "scale": "log",
+          "valid_points": 1890,
+          "drawn_points": 1890
+        },
+        {
+          "chart": "line",
+          "scale": "linear",
+          "valid_points": 1890,
+          "drawn_points": 1890
+        },
+        {
+          "chart": "line",
+          "scale": "log",
+          "valid_points": 1890,
+          "drawn_points": 1890
+        },
+        {
+          "chart": "heatmap",
+          "scale": "linear",
+          "valid_points": 1890,
+          "drawn_points": 1890
+        },
+        {
+          "chart": "heatmap",
+          "scale": "log",
+          "valid_points": 1890,
+          "drawn_points": 1890
+        },
+        {
+          "chart": "histogram",
+          "scale": "linear",
+          "valid_points": 21,
+          "drawn_points": 21
+        },
+        {
+          "chart": "histogram",
+          "scale": "log",
+          "valid_points": 21,
+          "drawn_points": 21
+        }
+      ],
+      "json_export_sha256": "6ad272f9993e67e4041f4dc33ea7dcfb36ed457cca3dd5d05494bf2540cc95bb",
+      "csv_export_sha256": "faa99035bac036981e4016c39ac358ee8c105380a8157d47bb32ac108bd03c6c"
+    },
+    {
+      "id": "constant-fibers",
+      "rows": 3618,
+      "checks": [
+        {
+          "chart": "scatter",
+          "scale": "linear",
+          "valid_points": 3618,
+          "drawn_points": 2500
+        },
+        {
+          "chart": "scatter",
+          "scale": "log",
+          "valid_points": 3618,
+          "drawn_points": 2500
+        },
+        {
+          "chart": "line",
+          "scale": "linear",
+          "valid_points": 3618,
+          "drawn_points": 2500
+        },
+        {
+          "chart": "line",
+          "scale": "log",
+          "valid_points": 3618,
+          "drawn_points": 2500
+        },
+        {
+          "chart": "heatmap",
+          "scale": "linear",
+          "valid_points": 3618,
+          "drawn_points": 2500
+        },
+        {
+          "chart": "heatmap",
+          "scale": "log",
+          "valid_points": 3618,
+          "drawn_points": 2500
+        },
+        {
+          "chart": "histogram",
+          "scale": "linear",
+          "valid_points": 1309,
+          "drawn_points": 1309
+        },
+        {
+          "chart": "histogram",
+          "scale": "log",
+          "valid_points": 1309,
+          "drawn_points": 1309
+        }
+      ],
+      "json_export_sha256": "a0f369bc091352af1012ad165f3505eec2f3fd4773f18cdba350063fc82a890a",
+      "csv_export_sha256": "a340d169223a1ac4d978134d29580e1f6cc771bd9e1c87d9109aec56f78e27ad"
+    },
+    {
+      "id": "finite-solvability",
+      "rows": 4920,
+      "checks": [
+        {
+          "chart": "scatter",
+          "scale": "linear",
+          "valid_points": 4920,
+          "drawn_points": 2500
+        },
+        {
+          "chart": "scatter",
+          "scale": "log",
+          "valid_points": 899,
+          "drawn_points": 899
+        },
+        {
+          "chart": "line",
+          "scale": "linear",
+          "valid_points": 4920,
+          "drawn_points": 2500
+        },
+        {
+          "chart": "line",
+          "scale": "log",
+          "valid_points": 899,
+          "drawn_points": 899
+        },
+        {
+          "chart": "heatmap",
+          "scale": "linear",
+          "valid_points": 4920,
+          "drawn_points": 2500
+        },
+        {
+          "chart": "heatmap",
+          "scale": "log",
+          "valid_points": 899,
+          "drawn_points": 899
+        },
+        {
+          "chart": "histogram",
+          "scale": "linear",
+          "valid_points": 41,
+          "drawn_points": 41
+        },
+        {
+          "chart": "histogram",
+          "scale": "log",
+          "valid_points": 41,
+          "drawn_points": 41
+        }
+      ],
+      "json_export_sha256": "ed098728776ba75282a87cfb7a9ac7e93bbedb10b0034d7c567d416bfb84a259",
+      "csv_export_sha256": "32348460aceb2d83d5a14c66b6c8e5bd0428b36516b6137455a371f22ee46277"
+    },
+    {
+      "id": "image-growth",
+      "rows": 120,
+      "checks": [
+        {
+          "chart": "scatter",
+          "scale": "linear",
+          "valid_points": 120,
+          "drawn_points": 120
+        },
+        {
+          "chart": "scatter",
+          "scale": "log",
+          "valid_points": 120,
+          "drawn_points": 120
+        },
+        {
+          "chart": "line",
+          "scale": "linear",
+          "valid_points": 120,
+          "drawn_points": 120
+        },
+        {
+          "chart": "line",
+          "scale": "log",
+          "valid_points": 120,
+          "drawn_points": 120
+        },
+        {
+          "chart": "heatmap",
+          "scale": "linear",
+          "valid_points": 120,
+          "drawn_points": 120
+        },
+        {
+          "chart": "heatmap",
+          "scale": "log",
+          "valid_points": 120,
+          "drawn_points": 120
+        },
+        {
+          "chart": "histogram",
+          "scale": "linear",
+          "valid_points": 6,
+          "drawn_points": 6
+        },
+        {
+          "chart": "histogram",
+          "scale": "log",
+          "valid_points": 6,
+          "drawn_points": 6
+        }
+      ],
+      "json_export_sha256": "45aa7f994e14e8a31ccc90e20ad67ecfb4128dcf8806acba5cb8688a2b79b36a",
+      "csv_export_sha256": "5141b2b4cfa431c907d9319887642366414dca4ef5152fbf93e8b9f382055fb9"
+    },
+    {
+      "id": "fiber-frequency",
+      "rows": 372,
+      "checks": [
+        {
+          "chart": "scatter",
+          "scale": "linear",
+          "valid_points": 372,
+          "drawn_points": 372
+        },
+        {
+          "chart": "scatter",
+          "scale": "log",
+          "valid_points": 372,
+          "drawn_points": 372
+        },
+        {
+          "chart": "line",
+          "scale": "linear",
+          "valid_points": 372,
+          "drawn_points": 372
+        },
+        {
+          "chart": "line",
+          "scale": "log",
+          "valid_points": 372,
+          "drawn_points": 372
+        },
+        {
+          "chart": "heatmap",
+          "scale": "linear",
+          "valid_points": 372,
+          "drawn_points": 372
+        },
+        {
+          "chart": "heatmap",
+          "scale": "log",
+          "valid_points": 372,
+          "drawn_points": 372
+        },
+        {
+          "chart": "histogram",
+          "scale": "linear",
+          "valid_points": 6,
+          "drawn_points": 6
+        },
+        {
+          "chart": "histogram",
+          "scale": "log",
+          "valid_points": 6,
+          "drawn_points": 6
+        }
+      ],
+      "json_export_sha256": "aebc5e7aa93c664d036c6ce77e9ae516fa20e2cbc09c3a5396dd331b53ef9566",
+      "csv_export_sha256": "866805adef04c8ec97ad820bd206ce5b026549ccc53cb265283fec4eb376b8bd"
+    },
+    {
+      "id": "constant-classes",
+      "rows": 2520,
+      "checks": [
+        {
+          "chart": "scatter",
+          "scale": "linear",
+          "valid_points": 2520,
+          "drawn_points": 2500
+        },
+        {
+          "chart": "scatter",
+          "scale": "log",
+          "valid_points": 1418,
+          "drawn_points": 1418
+        },
+        {
+          "chart": "line",
+          "scale": "linear",
+          "valid_points": 2520,
+          "drawn_points": 2500
+        },
+        {
+          "chart": "line",
+          "scale": "log",
+          "valid_points": 1418,
+          "drawn_points": 1418
+        },
+        {
+          "chart": "heatmap",
+          "scale": "linear",
+          "valid_points": 2520,
+          "drawn_points": 2500
+        },
+        {
+          "chart": "heatmap",
+          "scale": "log",
+          "valid_points": 1418,
+          "drawn_points": 1418
+        },
+        {
+          "chart": "histogram",
+          "scale": "linear",
+          "valid_points": 6,
+          "drawn_points": 6
+        },
+        {
+          "chart": "histogram",
+          "scale": "log",
+          "valid_points": 6,
+          "drawn_points": 6
+        }
+      ],
+      "json_export_sha256": "1a899e2cea03a6b0bf24f1a9f9289ac98825b12e0ec61095f55d1d6c660ef3a2",
+      "csv_export_sha256": "f02f0cca189437e4fbf021e6ba7569364fef531c29ec52d6025438b1c58d2cb3"
+    },
+    {
+      "id": "search-pruning",
+      "rows": 40,
+      "checks": [
+        {
+          "chart": "scatter",
+          "scale": "linear",
+          "valid_points": 40,
+          "drawn_points": 40
+        },
+        {
+          "chart": "scatter",
+          "scale": "log",
+          "valid_points": 40,
+          "drawn_points": 40
+        },
+        {
+          "chart": "line",
+          "scale": "linear",
+          "valid_points": 40,
+          "drawn_points": 40
+        },
+        {
+          "chart": "line",
+          "scale": "log",
+          "valid_points": 40,
+          "drawn_points": 40
+        },
+        {
+          "chart": "heatmap",
+          "scale": "linear",
+          "valid_points": 40,
+          "drawn_points": 40
+        },
+        {
+          "chart": "heatmap",
+          "scale": "log",
+          "valid_points": 40,
+          "drawn_points": 40
+        },
+        {
+          "chart": "histogram",
+          "scale": "linear",
+          "valid_points": 20,
+          "drawn_points": 20
+        },
+        {
+          "chart": "histogram",
+          "scale": "log",
+          "valid_points": 20,
+          "drawn_points": 20
+        }
+      ],
+      "json_export_sha256": "129a42e21e0aa5a548bfe6cbec7865ea2384fdcd419baf41ac41a18eb613ee5c",
+      "csv_export_sha256": "b3bdd500c51199c7402ecdc3a6393046256eff28bd8ec27f07132f9048710660"
+    },
+    {
+      "id": "search-results",
+      "rows": 40,
+      "checks": [
+        {
+          "chart": "scatter",
+          "scale": "linear",
+          "valid_points": 40,
+          "drawn_points": 40
+        },
+        {
+          "chart": "scatter",
+          "scale": "log",
+          "valid_points": 40,
+          "drawn_points": 40
+        },
+        {
+          "chart": "line",
+          "scale": "linear",
+          "valid_points": 40,
+          "drawn_points": 40
+        },
+        {
+          "chart": "line",
+          "scale": "log",
+          "valid_points": 40,
+          "drawn_points": 40
+        },
+        {
+          "chart": "heatmap",
+          "scale": "linear",
+          "valid_points": 40,
+          "drawn_points": 40
+        },
+        {
+          "chart": "heatmap",
+          "scale": "log",
+          "valid_points": 40,
+          "drawn_points": 40
+        },
+        {
+          "chart": "histogram",
+          "scale": "linear",
+          "valid_points": 5,
+          "drawn_points": 5
+        },
+        {
+          "chart": "histogram",
+          "scale": "log",
+          "valid_points": 5,
+          "drawn_points": 5
+        }
+      ],
+      "json_export_sha256": "a98e0911677b9f12c896817875ac7175a2a96fcf89677c9651cc298080377973",
+      "csv_export_sha256": "4c4b297bbefc0831cf9419cc4cef91246aa402d6509724db1722b0095bd5ac73"
+    },
+    {
+      "id": "algorithm-performance",
+      "rows": 120,
+      "checks": [
+        {
+          "chart": "scatter",
+          "scale": "linear",
+          "valid_points": 120,
+          "drawn_points": 120
+        },
+        {
+          "chart": "scatter",
+          "scale": "log",
+          "valid_points": 120,
+          "drawn_points": 120
+        },
+        {
+          "chart": "line",
+          "scale": "linear",
+          "valid_points": 120,
+          "drawn_points": 120
+        },
+        {
+          "chart": "line",
+          "scale": "log",
+          "valid_points": 120,
+          "drawn_points": 120
+        },
+        {
+          "chart": "heatmap",
+          "scale": "linear",
+          "valid_points": 120,
+          "drawn_points": 120
+        },
+        {
+          "chart": "heatmap",
+          "scale": "log",
+          "valid_points": 120,
+          "drawn_points": 120
+        },
+        {
+          "chart": "histogram",
+          "scale": "linear",
+          "valid_points": 20,
+          "drawn_points": 20
+        },
+        {
+          "chart": "histogram",
+          "scale": "log",
+          "valid_points": 20,
+          "drawn_points": 20
+        }
+      ],
+      "json_export_sha256": "b08ef2ae12adb24bc6e00293a2fa0ce2ae2a093f74cfeb9312172fc23e46ef59",
+      "csv_export_sha256": "b279a1fe63f2b1e8ede3b38efec3c64073921f7e2684efa74ece59f6ba1b32a1"
+    },
+    {
+      "id": "forward-inverse",
+      "rows": 635,
+      "checks": [
+        {
+          "chart": "scatter",
+          "scale": "linear",
+          "valid_points": 635,
+          "drawn_points": 635
+        },
+        {
+          "chart": "scatter",
+          "scale": "log",
+          "valid_points": 635,
+          "drawn_points": 635
+        },
+        {
+          "chart": "line",
+          "scale": "linear",
+          "valid_points": 635,
+          "drawn_points": 635
+        },
+        {
+          "chart": "line",
+          "scale": "log",
+          "valid_points": 635,
+          "drawn_points": 635
+        },
+        {
+          "chart": "heatmap",
+          "scale": "linear",
+          "valid_points": 635,
+          "drawn_points": 635
+        },
+        {
+          "chart": "heatmap",
+          "scale": "log",
+          "valid_points": 635,
+          "drawn_points": 635
+        },
+        {
+          "chart": "histogram",
+          "scale": "linear",
+          "valid_points": 229,
+          "drawn_points": 229
+        },
+        {
+          "chart": "histogram",
+          "scale": "log",
+          "valid_points": 229,
+          "drawn_points": 229
+        }
+      ],
+      "json_export_sha256": "450eb6f47bf3d0b35a740601655030c913d0997ede4036419a9708c4037fc2e9",
+      "csv_export_sha256": "877ed7ed6d5d9845567ffea2e091ba28e2a4fb77857a7bfe623b373b19961c0a"
+    },
+    {
+      "id": "forward-cost",
+      "rows": 585,
+      "checks": [
+        {
+          "chart": "scatter",
+          "scale": "linear",
+          "valid_points": 567,
+          "drawn_points": 567
+        },
+        {
+          "chart": "scatter",
+          "scale": "log",
+          "valid_points": 567,
+          "drawn_points": 567
+        },
+        {
+          "chart": "line",
+          "scale": "linear",
+          "valid_points": 567,
+          "drawn_points": 567
+        },
+        {
+          "chart": "line",
+          "scale": "log",
+          "valid_points": 567,
+          "drawn_points": 567
+        },
+        {
+          "chart": "heatmap",
+          "scale": "linear",
+          "valid_points": 567,
+          "drawn_points": 567
+        },
+        {
+          "chart": "heatmap",
+          "scale": "log",
+          "valid_points": 567,
+          "drawn_points": 567
+        },
+        {
+          "chart": "histogram",
+          "scale": "linear",
+          "valid_points": 181,
+          "drawn_points": 181
+        },
+        {
+          "chart": "histogram",
+          "scale": "log",
+          "valid_points": 181,
+          "drawn_points": 181
+        }
+      ],
+      "json_export_sha256": "e35760b2c041bbe973f8904e61b6211b87b2638b21740f3a34b15adaf6159b25",
+      "csv_export_sha256": "74815dcc4bd15915c53a45a30adfc264c5c82f71bfc1603c8650fa774553b6d1"
+    },
+    {
+      "id": "accepted-map",
+      "rows": 46,
+      "checks": [
+        {
+          "chart": "scatter",
+          "scale": "linear",
+          "valid_points": 46,
+          "drawn_points": 46
+        },
+        {
+          "chart": "scatter",
+          "scale": "log",
+          "valid_points": 43,
+          "drawn_points": 43
+        },
+        {
+          "chart": "line",
+          "scale": "linear",
+          "valid_points": 46,
+          "drawn_points": 46
+        },
+        {
+          "chart": "line",
+          "scale": "log",
+          "valid_points": 43,
+          "drawn_points": 43
+        },
+        {
+          "chart": "heatmap",
+          "scale": "linear",
+          "valid_points": 46,
+          "drawn_points": 46
+        },
+        {
+          "chart": "heatmap",
+          "scale": "log",
+          "valid_points": 43,
+          "drawn_points": 43
+        },
+        {
+          "chart": "histogram",
+          "scale": "linear",
+          "valid_points": 9,
+          "drawn_points": 9
+        },
+        {
+          "chart": "histogram",
+          "scale": "log",
+          "valid_points": 9,
+          "drawn_points": 9
+        }
+      ],
+      "json_export_sha256": "f1d12ae6552887f024a8cc2d62ac99b63b4c78a8e9e5c34f82b4ad76d31cd9c4",
+      "csv_export_sha256": "348d3f27c9d96f2d3ab5fadab90d334d3abf01e16ea42a603fbb16f1032deffb"
+    }
+  ],
+  "rejections": [
+    {
+      "fixture": "implementation_sha",
+      "error": "行の来歴がmanifestと不一致: implementation_sha"
+    },
+    {
+      "fixture": "input_hash",
+      "error": "specification/source hashとinput_hashが不一致"
+    },
+    {
+      "fixture": "schema_version",
+      "error": "対応外のmanifest schema/version"
+    },
+    {
+      "fixture": "spec_version",
+      "error": "対応外のmanifest schema/version"
+    },
+    {
+      "fixture": "mixed_entry",
+      "error": "entry path/compression契約が不一致"
+    },
+    {
+      "fixture": "fields_missing",
+      "error": "entry必須fieldsが欠落"
+    },
+    {
+      "fixture": "fields_union",
+      "error": "fieldsと行のfield unionが不一致"
+    },
+    {
+      "fixture": "row_count",
+      "error": "行数がmanifestと一致しない"
+    },
+    {
+      "fixture": "hash",
+      "error": "manifest とデータのhashが一致しない"
+    },
+    {
+      "fixture": "entry_id",
+      "error": "未知・重複データセットentry"
+    },
+    {
+      "fixture": "entry_provenance",
+      "error": "entry来歴がmanifestと不一致: implementation_sha"
+    },
+    {
+      "fixture": "input_binding",
+      "error": "specification/source hashとinput_hashが不一致"
+    },
+    {
+      "fixture": "inheritance_contract",
+      "error": "来歴継承契約が不正"
+    },
+    {
+      "fixture": "row_implementation_sha_missing",
+      "error": "行の来歴がmanifestと不一致: implementation_sha"
+    },
+    {
+      "fixture": "row_implementation_sha_type",
+      "error": "行の来歴がmanifestと不一致: implementation_sha"
+    },
+    {
+      "fixture": "row_implementation_sha_different",
+      "error": "行の来歴がmanifestと不一致: implementation_sha"
+    },
+    {
+      "fixture": "row_input_hash_missing",
+      "error": "行の来歴がmanifestと不一致: input_hash"
+    },
+    {
+      "fixture": "row_input_hash_type",
+      "error": "行の来歴がmanifestと不一致: input_hash"
+    },
+    {
+      "fixture": "row_input_hash_different",
+      "error": "行の来歴がmanifestと不一致: input_hash"
+    },
+    {
+      "fixture": "mixed_row",
+      "error": "別データセットのレコード・識別情報"
+    },
+    {
+      "fixture": "duplicate_id",
+      "error": "別データセットのレコード・識別情報"
+    },
+    {
+      "fixture": "non_object",
+      "error": "レコードはobjectである必要がある"
+    },
+    {
+      "fixture": "invalid_JSONL",
+      "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+    },
+    {
+      "fixture": "broken_gzip",
+      "error": "Failed to fetch"
+    }
+  ],
+  "synthetic_geometry": [
+    {
+      "case": "positive_constant",
+      "graph_scale_checks": 8
+    },
+    {
+      "case": "negative_constant",
+      "graph_scale_checks": 8
+    },
+    {
+      "case": "zero",
+      "graph_scale_checks": 8
+    },
+    {
+      "case": "identical",
+      "graph_scale_checks": 8
+    },
+    {
+      "case": "rounded_integers",
+      "graph_scale_checks": 8
+    },
+    {
+      "case": "opposite_huge",
+      "graph_scale_checks": 8
+    },
+    {
+      "case": "omissions",
+      "graph_scale_checks": 8
+    }
+  ],
+  "page_errors": [],
+  "browser": "136.0.7103.25",
+  "browser_executable_sha256": "ba673577f66d10414c0acd052b3e956f8eedcde60af4fec4e2156515615fe233",
+  "transport": "loopback HTTP",
+  "before_M01": {
+    "bars_before_unused_y_change": 3,
+    "bars_after_unused_y_change": 2,
+    "notice": "有効行 19、欠損・対数非正値など 20 行を非表示。座標は浮動小数近似。ヒートマップはX/Yごとの色＝選択した数値列（濃いほど大）。同座標の別行は集約せず重なるため、固定条件で絞り込む。頻度はXの厳密値で集約し、棒の選択は代表行を表示。",
+    "reference_after_wrong_c_positive_filter": {
+      "1": 17,
+      "2": 2
+    }
+  },
+  "before_M02": [
+    {
+      "cx": "NaN",
+      "cy": "330"
+    }
+  ],
+  "before_M03": {
+    "export_sha": "ffffffffffffffffffffffffffffffffffffffff",
+    "row_sha": "c5f9c27f2562afbcc754a48a5e47400abcb3d1c6",
+    "export_input_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "row_input_hash": "64187da4ab732cb85bd04b1249addb0ee992633df2453ad6d1efbc6278113c10"
+  },
+  "M01": [
+    {
+      "unused_y": "count",
+      "scale": "linear",
+      "frequency": {
+        "1": 34,
+        "2": 4,
+        "7": 1
+      }
+    },
+    {
+      "unused_y": "count",
+      "scale": "log",
+      "frequency": {
+        "1": 34,
+        "2": 4,
+        "7": 1
+      }
+    },
+    {
+      "unused_y": "c",
+      "scale": "linear",
+      "frequency": {
+        "1": 34,
+        "2": 4,
+        "7": 1
+      }
+    },
+    {
+      "unused_y": "c",
+      "scale": "log",
+      "frequency": {
+        "1": 34,
+        "2": 4,
+        "7": 1
+      }
+    },
+    {
+      "unused_y": "minimum_height",
+      "scale": "linear",
+      "frequency": {
+        "1": 34,
+        "2": 4,
+        "7": 1
+      }
+    },
+    {
+      "unused_y": "minimum_height",
+      "scale": "log",
+      "frequency": {
+        "1": 34,
+        "2": 4,
+        "7": 1
+      }
+    }
+  ],
+  "M02": {
+    "record_id": "forward-inverse-000593",
+    "c": "1219760487635835700138573862562971820755615294131238401",
+    "geometry": {
+      "points": [
+        {
+          "cx": "505",
+          "cy": "190",
+          "r": "3.8",
+          "fill": "#147768",
+          "fill-opacity": "0.75",
+          "data-record-id": "forward-inverse-000593"
+        }
+      ],
+      "lines": [],
+      "labels": [
+        "0.00117",
+        "1.22e+54",
+        "0.00117",
+        "1.22e+54",
+        "0.00117",
+        "1.22e+54",
+        "0.00117",
+        "1.22e+54",
+        "0.00117",
+        "1.22e+54",
+        "0.00117",
+        "1.22e+54",
+        "c（近似座標）",
+        "inverse_seconds · 単位はデータ辞書を参照"
+      ],
+      "titles": [
+        "forward-inverse-000593 | c=1219760487635835700138573862562971820755615294131238401 | inverse_seconds=0.001171807"
+      ]
+    }
+  },
+  "large_histogram": {
+    "input_rows": 7000,
+    "groups": 3000,
+    "drawn_points": 2500,
+    "frequency_sum": 7000,
+    "notice": "集計対象 7000行 / 抽出 7000行、X欠損 0行、厳密群 3000。描画 2500点 / 有効 3000点、上限による省略 500点。描画不能: なし。座標・色は浮動小数近似。数学的に異なる厳密整数が同座標に重なる場合がある。全行は表・exportに保持。未使用Y列は集計に影響しない。対数Yは集計後の頻度に適用。棒の選択は代表行を表示。Xが描画不能でも頻度を集計し、描画のみ除外。"
+  },
+  "races": [
+    "late old success ignored",
+    "late old failure ignored",
+    "pending load has no exportable snapshot",
+    "query edited during loading retained",
+    "saved provenance matches committed dataset"
+  ],
+  "status": "PASS",
+  "target_head": "e45ca3df714fcece3fccb4d21d0a795940a7ad49",
+  "static_inputs_sha256": {
+    "analysis/index.html": "7b914127c5addd80fded357986b24ee7847514d086c57f969e659797a30a403f",
+    "analysis/contracts.js": "dcbecdfa833d78f19b3bd7b50e2fe8afeb0fdb3ecffd2bf7237b281a93ff90b3",
+    "analysis/style.css": "b2918e9211cdbf64c118b3d66fd5885eea1c91853871fd7cdd2d96e7e4f719f6",
+    "analysis/serve.py": "14a9205de6ef29bfe8b9f35a34886e61cf2a0c988ddde8f06f4d421336f6d632",
+    "analysis/README.md": "9fb164f109f96169e081fbaaef801be8276f4cc1832f8bbdb275cbe52731cc87",
+    "analysis/contracts.md": "27ef76967c4b550d4edbe11a803818a3e041e495b1cdc95343dcb022bae5fe84",
+    "analysis/app.js": "dab8cb7375115e62218336fb3d1e94fa5b31e8e1e9ba5afff01d6a85c8261f63",
+    "verification/browser_phase3_remediation.py": "da1457292490e95db005dfa30c7db3bd21805306dd1170f577cbb07eda37e1bf"
+  }
+}

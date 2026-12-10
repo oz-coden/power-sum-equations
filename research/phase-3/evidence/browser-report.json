@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "browser": "Playwright bundled Chromium",
+  "checks": [
+    "dataset selection",
+    "filters",
+    "axes",
+    "line/log",
+    "histogram",
+    "heatmap",
+    "raw lookup",
+    "exact >2^53",
+    "data export",
+    "observation export",
+    "invalid input display",
+    "hash mismatch rejection"
+  ],
+  "page_errors": [],
+  "renderer_version": "Chromium 136.0.7103.25",
+  "playwright": "1.62.0",
+  "delivery": "request routing of exact local files to http://localhost; executor network isolation prevents cross-session loopback",
+  "screenshot": "observatory.png",
+  "screenshot_sha256": "990ec270608978d3b8ac5f229ccd175fbe32a0588f15ac2756f92fb8393058a1"
+}

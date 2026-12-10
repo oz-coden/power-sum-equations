@@ -53,3 +53,7 @@ Always supply the expected subject/request independently. The stored bundles con
 The public map checker validates schema, exact types, ledger/source IDs and mathematical semantics; `_check_semantics` is an internal function with preconditions. CLI and artifact paths use the complete public entry point. The view checker independently checks full sign-split coverage and rejects contradictory fixed/axis p/q scope. See [the remediation record](../research/phase-2/audit-remediation.md).
 
 The future shard manifest still needs semantic coverage/restart checks. Local-condition and narrow derivation certificates do not establish large-search coverage. Ordinary proofs, finite counterexample checks, kernel-checked components and audits are separately identified in the research reports.
+
+## Phase 3
+
+`run_phase3.py`は旧14工程と新5工程を実行する。新しい有限探索の別算術replay、checkpoint境界、データ全行再検算、Lean新3補題を含む。性能の反復測定とブラウザ任意テストは通常CIから分離する。[詳細](../research/phase-3/verification-report.md)。

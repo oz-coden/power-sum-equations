@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "assessment": "implementation-owner self-verification; independent differential confirmation required",
+  "baseline_sha": "90b65e53f229725921e8f3c709c36cad0e6c7533",
+  "implementation_sha": "cc1979af9ae19664dacc508b991c19e3294c3014",
+  "implementation_tree": "439e7f20df77377e5f038d89023bcf2a3bda2068",
+  "data_implementation_sha": "c5f9c27f2562afbcc754a48a5e47400abcb3d1c6",
+  "numeric_real_cases": [
+    {
+      "dataset": "algorithm-performance",
+      "x": "total_seconds",
+      "y": "search_seconds",
+      "points": 120,
+      "before_backwards": 21,
+      "after_backwards": 0
+    },
+    {
+      "dataset": "forward-cost",
+      "x": "forward_seconds",
+      "y": "output_bits",
+      "points": 585,
+      "before_backwards": 29,
+      "after_backwards": 0
+    },
+    {
+      "dataset": "forward-inverse",
+      "x": "inverse_seconds",
+      "y": "forward_seconds",
+      "points": 522,
+      "before_backwards": 4,
+      "after_backwards": 0
+    }
+  ],
+  "normal_graph_scale_cases": 104,
+  "noninteger_graph_scale_series_cases": 48,
+  "boundary_graph_scale_cases": 80,
+  "underflow_graph_scale_cases": 8,
+  "rejected_view_fixtures": 26,
+  "rejected_data_fixtures": 42,
+  "late_response_scenarios": 2,
+  "direction": [
+    {
+      "descending": true,
+      "restored_and_switched": true
+    },
+    {
+      "descending": false,
+      "restored_and_switched": true
+    }
+  ],
+  "page_errors": [],
+  "transport": "real loopback HTTP for normal, adversarial and delayed responses; no request routing",
+  "browser": "136.0.7103.25",
+  "browser_sha256": "ba673577f66d10414c0acd052b3e956f8eedcde60af4fec4e2156515615fe233",
+  "source_sha256": {
+    "analysis/app.js": "1da776a10003cce5dd1a339238e4d7ea2a6356673e6c69e7742a1834442f31f3",
+    "analysis/contracts.js": "163622bede93632c4c642a6d389f5df6ff9179dd31952ddf0c8999bc8b75adcd",
+    "verification/browser_phase3_numeric.py": "b8a19113fe729cbcfa70cd58a21793eebc04dd7fcd525ef5d3c1dbfdcc425a93"
+  },
+  "integration": {
+    "stages": 19,
+    "unittest": 70,
+    "javascript_groups": 16,
+    "lean_lemmas": 19,
+    "z3_models": 3,
+    "rows": 16921,
+    "search_replays": 40,
+    "input_hashes": 288
+  }
+}
