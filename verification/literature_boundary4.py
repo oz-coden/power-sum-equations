@@ -31,14 +31,19 @@ def check(data):
     expected=hashlib.sha256(canonical({'parent_sha256':data['parent_sha256'],'witness':w,'sources':data['source_hashes']})).hexdigest()
     if expected!=data['input_hash']:raise ValueError('Literature input hash')
     before={r['record_id']:r for r in json.loads(parent.read_text())['cells']}
+    if len(data['cells'])!=len(before) or {r['record_id'] for r in data['cells']}!=set(before):raise ValueError('Assessment coverage/duplicates')
     for r in data['cells']:
         b=before[r['record_id']]
         if (r['n'],r['p'],r['q'],r['c'])!=(b['n'],b['p'],b['q'],b['c']):raise ValueError('Changed Subject')
         if r['updated_global_existence']=='yes':
             x,y=[[int(a) for a in side] for side in r['witness']]
             if len(x)!=r['p'] or len(y)!=r['q'] or sum(a*a*a for a in x)-sum(a*a*a for a in y)!=int(r['c']):raise ValueError('Propagated witness')
-        elif r['updated_global_existence']=='no' and b['updated_global_existence']!='no':raise ValueError('Unjustified nonexistence')
+        elif r['updated_global_existence']=='no':
+            n,p,q,c=r['n'],r['p'],r['q'],int(r['c'])
+            if not (p==0 and c>0 or q==0 and c<0 or n==3 and p==q==1 and abs(c)==2):raise ValueError('Unjustified nonexistence')
     if data['updated_statuses']!=dict(Counter(r['updated_global_existence'] for r in data['cells'])):raise ValueError('Status aggregation')
+    expected_counts={'yes':242+data['updated_statuses'].get('yes',0),'no':298+data['updated_statuses'].get('no',0),'unknown':data['updated_statuses'].get('unknown',0)}
+    if data['whole_boundary_counts']!=expected_counts:raise ValueError('Whole map aggregation')
     return {'status':'PASS','initial_unknown':32,'final_statuses':data['updated_statuses'],'whole_map':data['whole_boundary_counts'],'scope':'known primary witness propagation; no new large search'}
 
 if __name__=='__main__':

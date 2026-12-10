@@ -596,6 +596,17 @@
       ],
       "evidence": "R008 Introduction identity3; verification/literature_boundary4.py",
       "novelty": "known witness / elementary derived witness"
+    },
+    {
+      "id": "C120",
+      "statement": "奇数m>=1では非負xのx^m=-1は不可解だが任意の有限法で可解",
+      "dependencies": [
+        "T215"
+      ],
+      "source": [],
+      "evidence": "research/phase-4/mathematical-results.md#modular-order",
+      "proof_method": "x=M-1 gives residue -1; x^m is nonnegative over nonnegative reals",
+      "novelty": "standard order obstruction, no novelty claim"
     }
   ],
   "source_role_notice": "Sources include comparisons and prior art; proof edges alone specify dependencies. R060 Conjecture 6 is not a premise."
