@@ -2,6 +2,7 @@
 // Exact records retain their source representation. Decimal ordering and
 // integer filters are separate from approximate plotting coordinates.
 const PHASE4=new URLSearchParams(location.search).get('phase')==='4', DATA_ROOT='../datasets/phase-'+(PHASE4?'4':'3')+'/', DataContract=PHASE4?Observatory4:Observatory;
+if(PHASE4)document.querySelector('.eyebrow').textContent='GENERALIZED POWER-SUM EQUATIONS / PHASE 4';
 const poolCache=new Map();
 const $=id=>document.getElementById(id), fields=['n','m','p','q','k','H','modulus','modulus_kind','block','domain','quotient','guarantee_kind','task','algorithm'];
 const palette=['#147768','#ba7347','#668734','#766c9c','#c25162','#397c9a','#9c8b48'];

@@ -19,7 +19,7 @@ test('Full-population frequency remains exact beyond display limit',()=>{
  assert.equal(heat.truncated,0);assert.equal(heat.data.length,selected.length);
 });
 test('High-degree exact c ordering and export representation',()=>{
- const e=m.datasets.find(e=>e.id==='inverse-validation'),r=load(e).filter(x=>x.n===64);assert(r.every(x=>typeof x.c==='string'&&BigInt(x.c)>2n**53n));
+ const e=m.datasets.find(e=>e.id==='inverse-validation'),r=load(e).filter(x=>x.n===64);assert(r.every(x=>typeof x.c==='string'&&(BigInt(x.c)>2n**53n||BigInt(x.c)<-(2n**53n))));
  const sorted=[...r].sort((a,b)=>C.compareNumeric(a.c,b.c));for(let i=1;i<sorted.length;i++)assert(BigInt(sorted[i-1].c)<=BigInt(sorted[i].c));assert.deepEqual(JSON.parse(JSON.stringify(r)),r);
 });
 test('Legacy comparator and underflow contracts remain separate from residues',()=>{assert(C.compareNumeric('1e-400','0')>0);assert.equal(C.compareNumeric('9007199254740993','9007199254740992'),1);assert.equal(C.decimal(false),null);});

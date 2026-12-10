@@ -60,7 +60,7 @@ def generate(out,max_m=100,max_modulus=1000,seconds=180):
             'initial_grid_conditions':sum(1 for M in range(2,min(512,max_modulus)+1) for m in range(min(64,max_m)+1)),
             'positive_degree_conditions':max_m*(max_modulus-1),'complete':True,'stop_reason':'complete','wall_seconds':time.perf_counter()-start,'cpu_seconds':time.process_time()-cpu,
             'maximum_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'environment':{'python':platform.python_version(),'platform':platform.platform()},
-            'output_bytes':sum(p.stat().st_size for p in out.iterdir() if p.is_file()),'seed':20261210,'sampling':'exhaustive; formula-related blocks are not statistically independent'}
+            'output_bytes':sum((out/e[k]).stat().st_size for e in entries+pool_entries for k in ['path','csv']),'seed':20261210,'sampling':'exhaustive; formula-related blocks are not statistically independent'}
     (out/'manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');return report
 
 if __name__=='__main__':

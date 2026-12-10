@@ -121,7 +121,7 @@ def generate(out):
     entries.append(write(out,'easy-controls',controls))
     budget()
     if sum(f.stat().st_size for f in out.iterdir() if f.is_file())>50_000_000:raise ValueError('Research output cap')
-    manifest['datasets'].extend(entries);manifest['total_rows']+=sum(e['rows'] for e in entries);manifest['research_stage']={'wall_seconds':time.perf_counter()-start,'max_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'finite_families':len(summaries),'subjects_for_cost':40,'search_contract_unchanged':'m<=64, k<=8'}
+    manifest['datasets'].extend(entries);manifest['total_compressed_data_bytes']=sum((out/e[k]).stat().st_size for e in manifest['datasets']+manifest['image_pools'] for k in ['path','csv']);manifest['total_rows']+=sum(e['rows'] for e in entries);manifest['research_stage']={'wall_seconds':time.perf_counter()-start,'max_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'finite_families':len(summaries),'subjects_for_cost':40,'search_contract_unchanged':'m<=64, k<=8'}
     (out/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n');return manifest
 
 if __name__=='__main__':
