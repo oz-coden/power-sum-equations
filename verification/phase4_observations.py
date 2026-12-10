@@ -1,8 +1,30 @@
 """Traceable observations and hypotheses; finite evidence is never a global proof."""
-import argparse,gzip,json,statistics
+import argparse,gzip,json,statistics,re,copy
 from collections import Counter,defaultdict
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'datasets/phase-4'
+
+def hypothesis_index(hypotheses):
+    """Stable identity; an array position is never a hypothesis identifier."""
+    result = {}
+    for h in hypotheses:
+        ident = h.get('id')
+        if not isinstance(ident, str) or not re.fullmatch(r'H[0-9]{3}', ident) or ident in result:
+            raise ValueError('Invalid or duplicate hypothesis ID')
+        result[ident] = h
+    return result
+
+
+def hypothesis(hypotheses, ident):
+    index = hypothesis_index(hypotheses)
+    if ident not in index:
+        raise ValueError('Unknown hypothesis ID: ' + str(ident))
+    return index[ident]
+
+
+def bind_counterexamples(hypotheses, ident, evidence):
+    hypothesis(hypotheses, ident)['counterexamples'] = copy.deepcopy(evidence)
+
 
 def build():
     m=json.loads((OUT/'manifest.json').read_text());by={e['id']:e for e in m['datasets']};cache={}
@@ -22,7 +44,7 @@ def build():
     h(405,'同じ到達密度なら正負の分割を区別しなくてよい','Same cardinality of signed reachable sets implies identical sets','falsified',['T407'],[source('signed-reach',selector={'m':6,'modulus':7,'k':1})],[{'m':6,'M':7,'positive':[0,1],'negative':[0,6]}],'Held-out M81,m6 also has equal counts and unequal sets; exact sets, not densities, retained.')
     h(406,'奇数次数では総項数を固定すると符号分割によらず局所像が同じ','For odd m>=1 and all M,p,q: S_m,p,q=(p+q)R_m','explained_by_known_structure',['T407'],[source('signed-reach',selector={'odd_m':True})],[],'Discovery M<=32 versus held-out M49/64/81/125/128; all p+q<=6. Corrected criterion also covers some even degrees.')
     h(407,'公開原稿R060式29は記載範囲全体に成立する','For prime p,k>=1,e-k>=1: I_e=p I_(e-1)+I_(e-k)-p I_(e-k-1)','falsified_as_printed',['T410'],[cell(8,2),cell(4,2),cell(2,2)],[{'p':2,'k':2,'e':3,'lhs':'3','rhs':'4','I0':'1','version':'R060 2017-11-10 p11 equation29'}],'Original PDF visually checked; exact images enumerated independently; Lean finite statement checked. Later corrections and priority unknown.')
-    hypotheses[-1]['related_references']=['R060']
+    hypothesis(hypotheses, 'H407')['related_references']=['R060']
     h(408,'全局所像に到達するためにM-1項必要な例がある','For M128,m32 or64: R={0,1}; S full iff p+q>=127','explained_by_known_structure',['T402','T406'],[source('saturation',selector={'modulus':128,'m':[32,64]})],[],'Positive threshold127 computed by direct repeated sumsets and group/valuation theory; all sign splits follow interval [-q,p].')
     h(409,'候補削減率が高い探索器は総費用も必ず小さい','For every held-out finite Subject, modular_dfs with fewer examined tuples has lower total wall cost than direct','empirically_not_supported',['T302'],[source('cost-validation',selector={'block':'heldout_subject_splits'})],[],'Three repeats per algorithm/Subject; warmup1. Timing differences are environment-sensitive observations, not a complexity lower bound.')
     h(410,'次数が増えるほど逆探索費用が単調に増える','For every fixed bounded family, inverse cost is monotone in degree','undetermined',[],[source('inverse-validation'),source('easy-controls')],[],'Does not alter H304: degree-alone hardness claim refuted, cost monotonicity unresolved. Easy T307 controls prevent inferring hardness from high degree.')
@@ -36,7 +58,16 @@ def build():
         d=group[n,p,q,H,'direct'];ma=statistics.median(r['total_seconds'] for r in rows);md=statistics.median(r['total_seconds'] for r in d)
         if int(rows[0]['examined'])<int(rows[0]['candidate_total']) and ma>md:
             counter.append({'n':n,'p':p,'q':q,'H':H,'reduction':rows[0]['reduction_approx'],'modular_median_seconds':ma,'direct_median_seconds':md,'record_ids':[r['record_id'] for r in rows+d]})
-    hypotheses[-2]['counterexamples']=counter
+    bind_counterexamples(hypotheses, 'H409', counter)
+    # Preserve the original state/history, and explicitly record the prior misbinding.
+    for ident, before, after in [('H409', [], counter), ('H411', counter, [])]:
+        target = hypothesis(hypotheses, ident)
+        target['history'].append({
+            'date': '2026-12-10', 'state': target['status'], 'event': 'evidence_correction',
+            'audit_id': 'M01', 'audited_sha': '4761a76c8533973ee98ad7338d54f18154063d27',
+            'reason': 'Performance observations belong to H409; positional registration had attached them to H411.',
+            'before_counterexamples': copy.deepcopy(before), 'after_counterexamples': copy.deepcopy(after),
+            'dataset_id': 'cost-validation', 'dataset_sha256': by['cost-validation']['sha256']})
     def stats(vals):return {'median_seconds':statistics.median(vals),'min_seconds':min(vals),'max_seconds':max(vals),'measurements':len(vals)}
     summary={'schema_version':'4','input_hash':m['input_hash'],'implementation_sha':m['implementation_sha'],'total_rows':m['total_rows'],'image_conditions':100899,'unique_image_profiles':m['unique_profiles'],
         'boundary_statuses':dict(Counter(r['global_existence'] for r in load('finite-boundaries'))),'boundary_unknown_records':[r['record_id'] for r in load('finite-boundaries') if r['global_existence']=='unknown'],

@@ -456,7 +456,42 @@
         "T302"
       ],
       "related_references": [],
-      "counterexamples": [],
+      "counterexamples": [
+        {
+          "n": 11,
+          "p": 3,
+          "q": 0,
+          "H": 3,
+          "reduction": 0.90625,
+          "modular_median_seconds": 0.0025830430001860805,
+          "direct_median_seconds": 0.002520778000189239,
+          "record_ids": [
+            "P4-cost-validation-000009",
+            "P4-cost-validation-000010",
+            "P4-cost-validation-000011",
+            "P4-cost-validation-000000",
+            "P4-cost-validation-000001",
+            "P4-cost-validation-000002"
+          ]
+        },
+        {
+          "n": 18,
+          "p": 3,
+          "q": 0,
+          "H": 3,
+          "reduction": 0.90625,
+          "modular_median_seconds": 0.0024408090002907556,
+          "direct_median_seconds": 0.002408030000196959,
+          "record_ids": [
+            "P4-cost-validation-000249",
+            "P4-cost-validation-000250",
+            "P4-cost-validation-000251",
+            "P4-cost-validation-000240",
+            "P4-cost-validation-000241",
+            "P4-cost-validation-000242"
+          ]
+        }
+      ],
       "validation": "Three repeats per algorithm/Subject; warmup1. Timing differences are environment-sensitive observations, not a complexity lower bound.",
       "proof_status": "ordinary proof of corrected statement or finite refutation; numerical timings are observations only",
       "novelty": "No novelty or priority established",
@@ -465,6 +500,53 @@
           "date": "2026-12-10",
           "state": "empirically_not_supported",
           "reason": "data, independent replay, literature comparison and ordinary explanation"
+        },
+        {
+          "date": "2026-12-10",
+          "state": "empirically_not_supported",
+          "event": "evidence_correction",
+          "audit_id": "M01",
+          "audited_sha": "4761a76c8533973ee98ad7338d54f18154063d27",
+          "reason": "Performance observations belong to H409; positional registration had attached them to H411.",
+          "before_counterexamples": [],
+          "after_counterexamples": [
+            {
+              "n": 11,
+              "p": 3,
+              "q": 0,
+              "H": 3,
+              "reduction": 0.90625,
+              "modular_median_seconds": 0.0025830430001860805,
+              "direct_median_seconds": 0.002520778000189239,
+              "record_ids": [
+                "P4-cost-validation-000009",
+                "P4-cost-validation-000010",
+                "P4-cost-validation-000011",
+                "P4-cost-validation-000000",
+                "P4-cost-validation-000001",
+                "P4-cost-validation-000002"
+              ]
+            },
+            {
+              "n": 18,
+              "p": 3,
+              "q": 0,
+              "H": 3,
+              "reduction": 0.90625,
+              "modular_median_seconds": 0.0024408090002907556,
+              "direct_median_seconds": 0.002408030000196959,
+              "record_ids": [
+                "P4-cost-validation-000249",
+                "P4-cost-validation-000250",
+                "P4-cost-validation-000251",
+                "P4-cost-validation-000240",
+                "P4-cost-validation-000241",
+                "P4-cost-validation-000242"
+              ]
+            }
+          ],
+          "dataset_id": "cost-validation",
+          "dataset_sha256": "67f2c09639f526a1bdcb2684cecd80e36e7031fcfb5a28f52d56a7c8aa520442"
         }
       ]
     },
@@ -538,42 +620,7 @@
         "T411"
       ],
       "related_references": [],
-      "counterexamples": [
-        {
-          "n": 11,
-          "p": 3,
-          "q": 0,
-          "H": 3,
-          "reduction": 0.90625,
-          "modular_median_seconds": 0.0025830430001860805,
-          "direct_median_seconds": 0.002520778000189239,
-          "record_ids": [
-            "P4-cost-validation-000009",
-            "P4-cost-validation-000010",
-            "P4-cost-validation-000011",
-            "P4-cost-validation-000000",
-            "P4-cost-validation-000001",
-            "P4-cost-validation-000002"
-          ]
-        },
-        {
-          "n": 18,
-          "p": 3,
-          "q": 0,
-          "H": 3,
-          "reduction": 0.90625,
-          "modular_median_seconds": 0.0024408090002907556,
-          "direct_median_seconds": 0.002408030000196959,
-          "record_ids": [
-            "P4-cost-validation-000249",
-            "P4-cost-validation-000250",
-            "P4-cost-validation-000251",
-            "P4-cost-validation-000240",
-            "P4-cost-validation-000241",
-            "P4-cost-validation-000242"
-          ]
-        }
-      ],
+      "counterexamples": [],
       "validation": "Ordinary binomial proof; finite counterexample checks and exact sign classification.",
       "proof_status": "ordinary proof of corrected statement or finite refutation; numerical timings are observations only",
       "novelty": "No novelty or priority established",
@@ -582,6 +629,53 @@
           "date": "2026-12-10",
           "state": "explained_by_known_structure",
           "reason": "data, independent replay, literature comparison and ordinary explanation"
+        },
+        {
+          "date": "2026-12-10",
+          "state": "explained_by_known_structure",
+          "event": "evidence_correction",
+          "audit_id": "M01",
+          "audited_sha": "4761a76c8533973ee98ad7338d54f18154063d27",
+          "reason": "Performance observations belong to H409; positional registration had attached them to H411.",
+          "before_counterexamples": [
+            {
+              "n": 11,
+              "p": 3,
+              "q": 0,
+              "H": 3,
+              "reduction": 0.90625,
+              "modular_median_seconds": 0.0025830430001860805,
+              "direct_median_seconds": 0.002520778000189239,
+              "record_ids": [
+                "P4-cost-validation-000009",
+                "P4-cost-validation-000010",
+                "P4-cost-validation-000011",
+                "P4-cost-validation-000000",
+                "P4-cost-validation-000001",
+                "P4-cost-validation-000002"
+              ]
+            },
+            {
+              "n": 18,
+              "p": 3,
+              "q": 0,
+              "H": 3,
+              "reduction": 0.90625,
+              "modular_median_seconds": 0.0024408090002907556,
+              "direct_median_seconds": 0.002408030000196959,
+              "record_ids": [
+                "P4-cost-validation-000249",
+                "P4-cost-validation-000250",
+                "P4-cost-validation-000251",
+                "P4-cost-validation-000240",
+                "P4-cost-validation-000241",
+                "P4-cost-validation-000242"
+              ]
+            }
+          ],
+          "after_counterexamples": [],
+          "dataset_id": "cost-validation",
+          "dataset_sha256": "67f2c09639f526a1bdcb2684cecd80e36e7031fcfb5a28f52d56a7c8aa520442"
         }
       ]
     },

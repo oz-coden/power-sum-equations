@@ -19,3 +19,7 @@ python analysis/serve.py
 追加実装なしにデータ、ヒートマップ、原レコード、条件付きexportを利用できる。Phase 4 PRは独立監査までmainへマージしない。
 
 [可解境界の更新](boundary-refinement.md)：初期32未判定を2へ縮小。理論、592704候補の追試、既知証人の伝播を分離する。[境界画面](../../analysis/boundary.html)。
+
+## 独立監査対応
+
+M01～M03の対応は[保証追跡](guarantee-tracing.md)と[対応報告](audit-remediation.md)を参照。R060の補足は[文献比較](recurrence-literature-followup.md)と[T412候補](../theory/phase4-recurrence-supplement.md)に分離する。自己確認は独立合格を意味しない。
