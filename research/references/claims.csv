@@ -115,3 +115,4 @@ C113,"Prime-power unit group structures; odd cyclic, 2-powers split after expone
 C114,CRT is a ring isomorphism for coprime factors,Known Result,Source hypotheses; see T401–T407,R055,R055,original declaration/statement inspected,external theorem not independently rebuilt,literature,K402
 C115,Cauchy–Davenport for nonempty subsets modulo a prime,Known Result,Source hypotheses; see T401–T407,R056,R056,original declaration/statement inspected,external theorem not independently rebuilt,literature,K403
 C116,Cardinality of the power-residue image is multiplicative in coprime moduli,Known Result,fixed positive degree; coprime moduli,R060;R055,R060 p.8 Theorem 8; T403,original selected text; direct proof T403,no novelty claim,literature,T403
+C117,単項差の小さい定数に対する完全分類,Proposition,"m>=2,nonnegative,0<abs(c)<2^m-1",,research/theory/phase4-propositions.md#T411,ordinary binomial proof; independent finite checks,novelty unconfirmed; elementary gap argument,rederivation,T411

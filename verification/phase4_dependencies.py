@@ -18,7 +18,7 @@ def check():
         if n['id'].startswith('C') and n['id'] not in claimids:raise ValueError('Missing claim')
     proof=(ROOT/'research/theory/phase4-propositions.md').read_text();known=ids|refids
     if extract_ids(proof)-known:raise ValueError('Unknown prose ID '+str(extract_ids(proof)-known))
-    for tid in [f'T{i}' for i in range(401,411)]:
+    for tid in [f'T{i}' for i in range(401,412)]:
         if f'## {tid}：' not in proof:raise ValueError('Missing ordinary proof')
     # Preserve every audited research, arithmetic, search and legacy data file.
     paths=subprocess.check_output(['git','ls-tree','-r','--name-only',ACCEPTED,'powersum','formal','datasets','research/theory','research/conjectures','research/phase-0','research/phase-1','research/phase-2','research/phase-3','analysis/contracts.js'],cwd=ROOT,text=True).splitlines()

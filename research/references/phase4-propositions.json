@@ -539,6 +539,40 @@
       ],
       "evidence": "R060 Theorem 8; T403",
       "novelty": "known result"
+    },
+    {
+      "id": "T411",
+      "dependencies": [],
+      "statement": "単項差の小さい定数に対する完全分類 [C117]\n\nm≥2、非負基数、0<|c|<2^m−1とする。x^m−y^m=cが可解である必要十分条件は|c|が完全m乗であること。この場合、小さい側の基数は0で、大きい側は|c|の厳密m乗根で一意。\n\n証明：左右交換でc>0としてよい。x>y。もしy≥1ならx≥y+1であり、二項定理よりx^m−y^m≥(y+1)^m−y^m=Σ_{j=0}^{m−1}binom(m,j)y^j≥2^m−1となり矛盾。従ってy=0でx^m=c。逆は直接代入。端点c=2^m−1では(2,1)が解となるため、上の狭義不等式を外せない。\n\n特に立方差±2は非負整数域で不可解である。既存T215の片側の符号条件、T204の交換、T205の零追加、保存データの7^3−6^3−5^3=2と合わせ、初期boundary表の「選択した法で未排除」と、理論・別高さデータで更新した判定を分離する。これは標準的なべきの間隔の再導出であり、新規性を主張しない。\n",
+      "assumptions": "m>=2,nonnegative,0<abs(c)<2^m-1",
+      "conclusion": "単項差の小さい定数に対する完全分類",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [],
+      "evidence": "research/theory/phase4-propositions.md#T411",
+      "formal_verification": "ordinary proof only; finite checks in test_phase4",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
+    },
+    {
+      "id": "C117",
+      "dependencies": [
+        "T411"
+      ],
+      "statement": "単項差の小さい定数に対する完全分類 [C117]\n\nm≥2、非負基数、0<|c|<2^m−1とする。x^m−y^m=cが可解である必要十分条件は|c|が完全m乗であること。この場合、小さい側の基数は0で、大きい側は|c|の厳密m乗根で一意。\n\n証明：左右交換でc>0としてよい。x>y。もしy≥1ならx≥y+1であり、二項定理よりx^m−y^m≥(y+1)^m−y^m=Σ_{j=0}^{m−1}binom(m,j)y^j≥2^m−1となり矛盾。従ってy=0でx^m=c。逆は直接代入。端点c=2^m−1では(2,1)が解となるため、上の狭義不等式を外せない。\n\n特に立方差±2は非負整数域で不可解である。既存T215の片側の符号条件、T204の交換、T205の零追加、保存データの7^3−6^3−5^3=2と合わせ、初期boundary表の「選択した法で未排除」と、理論・別高さデータで更新した判定を分離する。これは標準的なべきの間隔の再導出であり、新規性を主張しない。\n",
+      "assumptions": "m>=2,nonnegative,0<abs(c)<2^m-1",
+      "conclusion": "単項差の小さい定数に対する完全分類",
+      "families": "finite residue rings / explicit integer Subjects; see proof",
+      "target_solution_set": "explicit domain and predicates; no implicit local-to-global sufficiency",
+      "proof_method": "ordinary proof; known structure specialization or finite counterexample",
+      "source": [],
+      "evidence": "research/theory/phase4-propositions.md#T411",
+      "formal_verification": "ordinary proof only; finite checks in test_phase4",
+      "computer_verification": "verification.test_phase4; phase4_residue_checker; phase4_research_checker",
+      "novelty": "not established; prior art and rederivation distinguished",
+      "counterexamples": "explicit boundary counterexamples in proof and hypothesis ledger"
     }
   ],
   "source_role_notice": "Sources include comparisons and prior art; proof edges alone specify dependencies. R060 Conjecture 6 is not a premise."

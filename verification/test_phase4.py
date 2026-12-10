@@ -68,6 +68,13 @@ class Phase4(unittest.TestCase):
         self.assertEqual(sizes,{1:1,2:2,4:2,8:3})
         self.assertNotEqual(sizes[8],2*sizes[4]+sizes[2]-2*sizes[1])
 
+    def test_small_monomial_gap(self):
+        for m in range(2,8):
+            for x,y in product(range(15),repeat=2):
+                c=x**m-y**m
+                if 0<abs(c)<2**m-1:self.assertTrue(min(x,y)==0)
+        self.assertEqual(7**3-6**3-5**3,2)
+
     def test_data_tampering(self):
         import hashlib
         with tempfile.TemporaryDirectory() as tmp:
