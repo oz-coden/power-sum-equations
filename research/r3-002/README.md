@@ -28,6 +28,8 @@ python analysis/serve.py
 
 既存Observatoryの描画器をbyte不変で利用する。新規データ専用の検証barrierを通過してから表示・保存する。10表示条件には、全符号平面、三閾値、CRTの成分別比較、非単元寄与、反例、次数0を含む。
 
+[検証報告](verification-report.md)と[保存証拠](../../verification/evidence/r3-002/README.md)を併せて確認する。
+
 ## 再現
 
 ```sh
