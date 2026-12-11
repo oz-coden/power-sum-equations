@@ -1,0 +1,38 @@
+{
+  "namespace": "R3-002",
+  "stage": "pre-generation freeze; these are candidates, not established results",
+  "proposer": "AI-assisted theoretical analysis of accepted R3-001 proofs and the research questions",
+  "novelty": "unconfirmed for every candidate",
+  "hypotheses": [
+    {
+      "id": "R3-002-H01",
+      "statement": "For every m>=1 and coprime factors Mi>=2, tau_exists(m, product Mi)=max_i tau_exists(m,Mi).",
+      "status": "candidate; seek counterexample or sufficient conditions"
+    },
+    {
+      "id": "R3-002-H02",
+      "statement": "For each m>=1,M>=2,k>=0, a balanced split attains maximum cardinality and every split has cardinality at least |kR|.",
+      "status": "two separate universal clauses; test each and retain counterexamples"
+    },
+    {
+      "id": "R3-002-H03",
+      "statement": "The square formula P05 for |R-R|-|R+R| extends unchanged to all positive even degrees at 2^a, a>=2.",
+      "status": "deliberately strong generalization to challenge, not an expected theorem"
+    },
+    {
+      "id": "R3-002-H04",
+      "statement": "For R={0} union (1+B Z/MZ), B|M, B>=2 and h=M/B>1: pure k<B has 1+k*h elements (k>=1), mixed p,q>=1 has min(B,p+q+1)*h; tau_plus=tau_all=B, tau_exists=max(2,B-1). If h=1 all thresholds B-1.",
+      "status": "theoretical candidate derived before new numerical data; write full proof and boundary checks"
+    },
+    {
+      "id": "R3-002-H05",
+      "statement": "For 3^a, a>=2, positive even m not divisible by3, R=A union B with A=1+3Z and B=nonunit power image; R-R is full, |R+R|=2*3^(a-1)+|B+B| and thresholds (tau_plus,tau_exists,tau_all)=(3,2,3), without m>=a.",
+      "status": "theoretical candidate extending the coset proof; no novelty claim"
+    },
+    {
+      "id": "R3-002-H06",
+      "statement": "For every positive degree, tau_exists<=tau_plus<=tau_all<=M-1; fixed-split CRT is an exact product and tau_all is the maximum of component tau_all.",
+      "status": "theoretical candidate; independent proof including saturation persistence required"
+    }
+  ]
+}
