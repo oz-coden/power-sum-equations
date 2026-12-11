@@ -625,10 +625,27 @@
       ],
       "evidence": "research/theory/phase4-recurrence-supplement.md",
       "proof_method": "ordinary proof via image partition and unit-kernel stabilization",
-      "status": "ordinary_proof_candidate_pending_independent_review",
+      "status": "verified_supplement_independent_AI_evaluation_passed",
       "formal_verification": "not formalized; existing Lean24 unchanged",
       "computer_verification": "verification.recurrence_supplement4; finite evidence only",
-      "novelty": "not established; no priority claim"
+      "novelty": "not established; no priority claim",
+      "independent_review": {
+        "assessment": "independent AI mathematical assessment; not human expert peer review",
+        "result": "PASS",
+        "audit_url": "https://github.com/oz-coden/power-sum-equations/pull/5#issuecomment-7591590695",
+        "independent_proof_and_code_url": "https://github.com/oz-coden/power-sum-equations/pull/5#issuecomment-7591566725",
+        "audited_sha": "30ebafa263148de6d1ba7dfdc0aa6a88b6f8aaec",
+        "audited_tree": "c43a476cb0da41b892141b7e93766eb5b1ce6ac6",
+        "updated_date_jst": "2026-12-11",
+        "ordinary_proof": "independent_AI_evaluation_passed",
+        "finite_checks": "verified",
+        "source_correspondence": "confirmed",
+        "general_formal_proof": "not_performed",
+        "human_expert_review": "not_performed",
+        "mathematical_novelty": "unconfirmed",
+        "discovery_priority": "unconfirmed",
+        "author_inquiry": "not_performed"
+      }
     },
     {
       "id": "C121",
@@ -642,7 +659,24 @@
         "R062"
       ],
       "evidence": "research/theory/phase4-recurrence-supplement.md",
-      "status": "candidate_pending_independent_review"
+      "status": "verified_supplement_independent_AI_evaluation_passed",
+      "independent_review": {
+        "assessment": "independent AI mathematical assessment; not human expert peer review",
+        "result": "PASS",
+        "audit_url": "https://github.com/oz-coden/power-sum-equations/pull/5#issuecomment-7591590695",
+        "independent_proof_and_code_url": "https://github.com/oz-coden/power-sum-equations/pull/5#issuecomment-7591566725",
+        "audited_sha": "30ebafa263148de6d1ba7dfdc0aa6a88b6f8aaec",
+        "audited_tree": "c43a476cb0da41b892141b7e93766eb5b1ce6ac6",
+        "updated_date_jst": "2026-12-11",
+        "ordinary_proof": "independent_AI_evaluation_passed",
+        "finite_checks": "verified",
+        "source_correspondence": "confirmed",
+        "general_formal_proof": "not_performed",
+        "human_expert_review": "not_performed",
+        "mathematical_novelty": "unconfirmed",
+        "discovery_priority": "unconfirmed",
+        "author_inquiry": "not_performed"
+      }
     }
   ],
   "source_role_notice": "Sources include comparisons and prior art; proof edges alone specify dependencies. R060 Conjecture 6 is not a premise."

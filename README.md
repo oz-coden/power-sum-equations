@@ -20,9 +20,13 @@ The first objective is solvability itself. Three complementary approaches expand
 
 Counting, distribution, primitive solutions, minimality and decomposition are additional research dimensions. General propositions and their special cases are studied with explicit proof dependencies. Software supports mathematics, while resulting computational and verification methods may have independent research value. Solving a particular open problem is not required for project success. The general equation format itself is not claimed to be new.
 
-**Current stage:** Phases 0–3 passed independent audits and are merged. Phase 3 was finalized at `86807274738f6c1a64dfbde16db1051931784b14`, with the audited tree `de809fa7`. Phase 4 uses this foundation for 100,899 exact residue conditions, finite-image and boundary studies, counterexamples and reproducible mathematical observations. Phase 4 remains subject to independent audit. Large unknown-region searches require a separate execution gate.
+**Current stage:** Phases 0–4 passed independent AI audits and are merged. Phase 4 was finalized at `77db92199a51b4156f501c6079980a1bf95c5be6`, with tree `c43a476cb0da41b892141b7e93766eb5b1ce6ac6` identical to the audited content. Phase 5 integrates proofs, data and evidence into six continuing research tracks; it does not end the research. Its initial integration work is submitted for separate review. Large unknown-region searches require a separate, currently unmet execution gate.
 
 ## Start here
+
+- [Phase 5 integration and continuing research](research/phase-5/README.md), [56 propositions](research/phase-5/proposition-catalogue.csv), [RQ crosswalk](research/phase-5/rq-crosswalk.md) and [six research tracks](research/phase-5/research-tracks.md).
+- [Standalone recurrence correction note, English/Japanese and reproduction](research/notes/power-residue-recurrence/README.md). The ordinary proof of T412 passed independent AI evaluation; mathematical novelty, priority and human expert peer review remain unconfirmed.
+- [Researcher data guide](research/phase-5/researcher-guide.md) and [ready-to-use Observatory tours](analysis/tours.html): 44 datasets, 160,250 primary rows, plus a separate 10,138-row exact-image dictionary.
 
 - [Phase 4 research results](research/phase-4/README.md), [mathematical explanations](research/phase-4/mathematical-results.md), [interactive data use](research/phase-4/observatory-guide.md), [exact datasets](datasets/phase-4/README.md)
 
@@ -64,7 +68,7 @@ Start the interactive analysis of the checked-in compressed datasets:
 
 ```sh
 python analysis/serve.py
-# Open http://127.0.0.1:8765/analysis/
+# Open http://127.0.0.1:8765/analysis/tours.html
 ```
 
 The viewer supports exact integer filters, sortable tables, axes/series, heatmaps, scatter/line/frequency plots, raw-record lookup and observation/data export. Plot coordinates are approximate; stored integers remain exact. [Hypotheses and counterexamples](research/phase-3/hypotheses-and-observations.md) are kept separate from proven propositions.
@@ -73,11 +77,11 @@ The viewer supports exact integer filters, sortable tables, axes/series, heatmap
 
 | Path | Contents |
 |---|---|
-| `research/phase-0/`, `phase-1/`, `phase-2/`, `phase-3/` | Accepted prior work and current theory, analysis and plans |
+| `research/phase-0/`, `phase-1/`, `phase-2/`, `phase-3/`, `phase-4/`, `phase-5/` | Accepted prior work and current theory, analysis and plans |
 | `research/theory/`, `research/references/` | Proofs, source/claim ledgers, integration and dependency graph |
 | `powersum/` | Versioned exact reference APIs, guarantees, map queries and bounded inference |
 | `verification/`, `formal/` | Separate checking paths, schemas, regressions and Lean component proofs |
-| `datasets/` | 27 original records, 48 Phase 1 boxes, the accepted Phase 2 catalogue and bounded Phase 3 data |
+| `datasets/` | 27 original records, 48 Phase 1 boxes, the accepted Phase 2 catalogue and bounded Phase 3/4 data |
 | `experiments/` | Reproducible bounded examples and future search-manifest contract |
 | `docs/`, `LICENSES/` | Research, reproducibility, notation, rights and citation policy |
 

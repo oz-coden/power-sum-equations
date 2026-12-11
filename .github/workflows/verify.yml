@@ -34,7 +34,9 @@ jobs:
       - name: Run exact, independent, certificate and formal checks
         env:
           POWERSUM_LEAN: ${{ runner.temp }}/lean-4.19.0-linux/bin/lean
-        run: python verification/run_phase4.py --cff-schema "$RUNNER_TEMP/cff-schema.json" --output "$RUNNER_TEMP/phase4-report.json"
+        run: |
+          python verification/run_phase5.py --cff-schema "$RUNNER_TEMP/cff-schema.json" --output "$RUNNER_TEMP/phase5-report.json"
+          python -m verification.check_phase5_evidence
       - name: Install pinned browser verification runtime
         run: |
           python -m pip install playwright==1.62.0
@@ -46,6 +48,13 @@ jobs:
           unzip -q "$RUNNER_TEMP/chrome.zip" -d "$RUNNER_TEMP"
       - name: Validate boundary history with real HTTP and Chromium
         run: python verification/browser_boundary4.py --browser-executable "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --output "$RUNNER_TEMP/boundary-browser"
+      - name: Validate research tours with real HTTP and Chromium
+        run: python verification/browser_phase5.py --browser-executable "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --output "$RUNNER_TEMP/phase5-browser"
+      - name: Upload research tour verification evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase5-research-tours
+          path: ${{ runner.temp }}/phase5-browser
       - name: Upload browser verification evidence
         uses: actions/upload-artifact@v4
         with:
@@ -54,5 +63,5 @@ jobs:
       - name: Upload self-verification report
         uses: actions/upload-artifact@v4
         with:
-          name: phase4-self-verification
-          path: ${{ runner.temp }}/phase4-report.json
+          name: phase5-self-verification
+          path: ${{ runner.temp }}/phase5-report.json

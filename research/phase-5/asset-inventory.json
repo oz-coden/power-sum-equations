@@ -1,0 +1,39 @@
+{
+  "schema_version": "5",
+  "source_baseline": "30ebafa263148de6d1ba7dfdc0aa6a88b6f8aaec",
+  "accepted_merge": "77db92199a51b4156f501c6079980a1bf95c5be6",
+  "accepted_tree": "c43a476cb0da41b892141b7e93766eb5b1ce6ac6",
+  "propositions": 56,
+  "declaration_nodes": 186,
+  "references": 66,
+  "claims": 121,
+  "inference_rules": 16,
+  "complete_boxes": 48,
+  "known_solution_records": 27,
+  "datasets": {
+    "phase3": {
+      "datasets": 13,
+      "rows": 16921,
+      "manifest_sha256": "b581f9efb269d1f8e004b3dfa34f9b9e8f5954b3ffa5b17a17c7ffc8ca94e535"
+    },
+    "phase4": {
+      "datasets": 31,
+      "rows": 143329,
+      "manifest_sha256": "57191a0fc3fdb3fcec6cb9aa0c5906b3c6d4eea793fe737667deaa9b346ab458"
+    }
+  },
+  "primary_manifest_rows": 160250,
+  "image_pool_files": 16,
+  "image_pool_rows": 10138,
+  "boundary_cells": 572,
+  "boundary_stage_nodes": 1716,
+  "boundary_evidence_roots": 6,
+  "boundary_final_statuses": {
+    "no": 320,
+    "unknown": 2,
+    "yes": 250
+  },
+  "counting_policy": "Count primary manifest rows once; CSV and JSONL are encodings; image pools are deduplicated auxiliary dictionaries; boundary history nodes are guarantees, not independent parameter cells. Derived families overlap mathematically. No sum is a count of independent observations.",
+  "initial_reviewed_references": 62,
+  "new_bibliographic_leads": 4
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "5",
+  "as_of_jst": "2026-12-11",
+  "historical_source_policy": "Hash-bound historical proof and finite-evidence files are immutable; their candidate wording records their generation state. This file and proposition/claim ledgers provide current review metadata.",
+  "propositions": {
+    "T412": {
+      "claim_id": "C121",
+      "status": "verified_supplement_independent_AI_evaluation_passed",
+      "historical_proof": "research/theory/phase4-recurrence-supplement.md",
+      "historical_proof_sha256": "a0fad91a93fc32847c1676d22788432070180e0bdc47cb5d18a762c678b1bc46",
+      "assessment": "independent AI mathematical assessment; not human expert peer review",
+      "result": "PASS",
+      "audit_url": "https://github.com/oz-coden/power-sum-equations/pull/5#issuecomment-7591590695",
+      "independent_proof_and_code_url": "https://github.com/oz-coden/power-sum-equations/pull/5#issuecomment-7591566725",
+      "audited_sha": "30ebafa263148de6d1ba7dfdc0aa6a88b6f8aaec",
+      "audited_tree": "c43a476cb0da41b892141b7e93766eb5b1ce6ac6",
+      "updated_date_jst": "2026-12-11",
+      "ordinary_proof": "independent_AI_evaluation_passed",
+      "finite_checks": "verified",
+      "source_correspondence": "confirmed",
+      "general_formal_proof": "not_performed",
+      "human_expert_review": "not_performed",
+      "mathematical_novelty": "unconfirmed",
+      "discovery_priority": "unconfirmed",
+      "author_inquiry": "not_performed"
+    }
+  },
+  "history": "research/phase-5/status-history.json"
+}

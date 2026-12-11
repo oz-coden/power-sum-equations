@@ -1,0 +1,180 @@
+{
+  "schema_version": "5",
+  "checked_date_jst": "2026-12-11",
+  "retrievals": [
+    {
+      "name": "zenodo",
+      "url": "https://zenodo.org/api/records/8283150",
+      "status": 200,
+      "bytes": 4613,
+      "sha256": "dcc8e65ef721e543c6688d9bc773d390c35382b6f0bfde9f431fe0610ef4b2ba",
+      "content_type": "application/json",
+      "file": "zenodo.json",
+      "seconds": 5.7345860980000225
+    },
+    {
+      "name": "zenodo_versions",
+      "url": "https://zenodo.org/api/records/8283150/versions",
+      "status": 200,
+      "bytes": 4747,
+      "sha256": "8bd4f9dfa410ec17ba94ec3c91de3194f657b49487bd37cbd3ff751340eb4c07",
+      "content_type": "application/json",
+      "file": "zenodo_versions.json",
+      "seconds": 6.6995847080000885
+    },
+    {
+      "name": "seraj2022",
+      "url": "https://nntdm.net/papers/nntdm-28/NNTDM-28-4-730-743.pdf",
+      "status": 200,
+      "bytes": 201283,
+      "sha256": "d5a6ef5f60b97e8a897f6eef1ef1e1aead6e9ee6485c2ecdc0bbac90bcbe38c3",
+      "content_type": "application/pdf",
+      "file": "seraj2022.pdf",
+      "seconds": 8.60678064299998
+    },
+    {
+      "name": "seraj2023",
+      "url": "https://math.colgate.edu/~integers/x62/x62.pdf",
+      "status": 200,
+      "bytes": 263770,
+      "sha256": "df19cc7a101a7eb729e34835778ddded4e53a2de06c524d2a987995029f4fb42",
+      "content_type": "application/pdf",
+      "file": "seraj2023.pdf",
+      "seconds": 7.622640451999928
+    },
+    {
+      "name": "mathar",
+      "url": "https://oeis.org/A293482/a293482.pdf?download=1",
+      "status": 200,
+      "bytes": 309230,
+      "sha256": "069d6b86c5b2177a394ccbe01a14e5d316d95a3c875be6a59da7b0fc6f53965c",
+      "content_type": "application/pdf",
+      "file": "mathar.pdf",
+      "seconds": 5.228530968999962
+    },
+    {
+      "name": "korolev",
+      "url": "https://www.mathnet.ru/links/a682a9ee790b025988d7995d0513ecc7/im4110_eng.pdf",
+      "status": 200,
+      "bytes": 131714,
+      "sha256": "d9ada99e6e9632f38182e67779f27fed82adb06462c444d2d123a585675f9c3f",
+      "content_type": "text/html; charset=Windows-1251",
+      "file": "korolev.html",
+      "seconds": 13.593431969999983
+    },
+    {
+      "name": "zenodo_pdf",
+      "url": "https://zenodo.org/api/records/8283150/files/x62.pdf/content",
+      "status": 200,
+      "content_type": "application/octet-stream,application/octet-stream",
+      "bytes": 263770,
+      "file": "zenodo_pdf.pdf",
+      "sha256": "df19cc7a101a7eb729e34835778ddded4e53a2de06c524d2a987995029f4fb42"
+    },
+    {
+      "name": "journal_index",
+      "url": "https://math.colgate.edu/~integers/vol23.html",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 41105,
+      "file": "journal_index.html",
+      "sha256": "1e78178f4e189b8f5b9db389f801f67404868c6e9910f55b6902742efbdb20ab"
+    },
+    {
+      "name": "author_publications",
+      "url": "https://existsforall.com/publications/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 116886,
+      "file": "author_publications.html",
+      "sha256": "6919629dff87a7ed55035c38b7a5d1582f2d0989ad89dc57e2c0a134c3bdb517"
+    },
+    {
+      "name": "new2026",
+      "url": "https://articles.math.cas.cz/10.21136/CMJ.2026.0032-25",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 10777,
+      "file": "new2026.html",
+      "sha256": "8713262f4ed2c434750659076847371d5c5b0dbfba1cba1b611bedb846476461"
+    },
+    {
+      "name": "korolev_metadata",
+      "url": "https://www.mathnet.ru/eng/im4110",
+      "status": 200,
+      "content_type": "text/html; charset=Windows-1251",
+      "bytes": 30075,
+      "file": "korolev_metadata.html",
+      "sha256": "fc3d01680814a14cca51734376bcc784c6b3037b6327e2b1fb35875166238c56"
+    },
+    {
+      "name": "stangl_metadata",
+      "url": "https://www.tandfonline.com/toc/umma20/69/4",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "extra_failed_retrieval": {
+    "url": "https://www.mathnet.ru/php/getFT.phtml?jrnid=im&paperid=4110&what=fullteng&option_lang=eng",
+    "result": "HTTP403; not PDF inspection"
+  },
+  "public_zenodo_versions": {
+    "endpoint": "https://zenodo.org/api/records/8283150/versions",
+    "total": 1,
+    "all_returned_public_records_inspected": true,
+    "pagination_next_present": false,
+    "versions": [
+      {
+        "record_id": 8283150,
+        "concept_id": "8283149",
+        "doi": "10.5281/zenodo.8283150",
+        "created": "2023-08-25T12:27:55.433373+00:00",
+        "modified": "2024-07-11T11:24:26.795341+00:00",
+        "version_relation": [
+          {
+            "index": 0,
+            "is_last": true,
+            "parent": {
+              "pid_type": "recid",
+              "pid_value": "8283149"
+            }
+          }
+        ],
+        "license": "cc-by-4.0",
+        "files": [
+          {
+            "name": "x62.pdf",
+            "bytes": 263770,
+            "checksum": "md5:e8045705ea1832157777ec00fab46529"
+          }
+        ]
+      }
+    ],
+    "journal_and_zenodo_pdf_bytes_equal": true,
+    "sha256": "df19cc7a101a7eb729e34835778ddded4e53a2de06c524d2a987995029f4fb42",
+    "limitation": "Public version records only, not private drafts or every publication channel; metadata revision5 is not five article versions."
+  },
+  "journal_correction_check": {
+    "url": "https://math.colgate.edu/~integers/vol23.html",
+    "location": "A62 entry and surrounding A61/A63 entries",
+    "result": "No correction/erratum link displayed beside A62 in this retrieved index; not evidence of global absence"
+  },
+  "author_publications_check": {
+    "url": "https://existsforall.com/publications/",
+    "result": "Lists the 2022 and 2023 articles and links the same sources; no separate correction displayed at these entries"
+  },
+  "original_pdf_policy": "No third-party original PDF bundled; hashes/URLs identify inspected versions.",
+  "text_inspection": {
+    "R060": "Full extracted text; Definition5/eq22 p8 and Conjecture6/eq29 p11 compared to audit; source image check included in prior independent audit",
+    "R061": "Full extracted text; Theorem1.1 p731; Lemmas2.2/2.3 p734; matched exact formulas",
+    "R062": "Full extracted text; Theorem1 p2; section2 p3; bibliographic refs p5",
+    "R063": "Bibliographic entries only; original not obtained",
+    "R064": "Publisher metadata and search-indexed reference page; full text incomplete",
+    "R065": "Bibliographic/publisher-index information only; original not obtained",
+    "R066": "Official abstract, metadata and references; no full text"
+  },
+  "ji2001_primary_link_attempt": {
+    "url": "https://njsfdxzrb.paperonce.org/oa/darticle.aspx?id=200101001&type=view",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  "ji2001_primary_link_origin": "MathOverflow question72201, answer source link34; original journal URL discovered but HTTP503 prevented original-text inspection"
+}

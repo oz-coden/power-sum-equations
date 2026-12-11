@@ -1,0 +1,27 @@
+{
+  "schema_version": "5",
+  "assessment": "editorial rendering and mathematical-text comparison, not general formal proof",
+  "rendering_date_jst": "2026-12-11",
+  "pandoc": "pandoc 3.1.11.1",
+  "engine": "tectonic; XeTeX-based PDF generation",
+  "fonts": [
+    "DejaVu Serif",
+    "DejaVu Sans Mono",
+    "Noto Serif CJK JP",
+    "Latin Modern Math"
+  ],
+  "pages": {
+    "en": 5,
+    "ja": 4
+  },
+  "review": "All pages rendered to raster contact sheets and inspected; proof/formula pages inspected separately. Embedded Unicode CJK and math fonts verified. Long DOI text produces TeX overfull-box warnings within page margins; no clipped mathematical text observed.",
+  "artifact_sha256": {
+    "note.en.md": "630681418cfc13e854b7a302051920310e19d2026e3ccf57cb7f7e901b7ec753",
+    "note.ja.md": "f67e9c38108411bbbe80ab1743b52af0e8fd16c96457fc7f1126728f71a5957b",
+    "note.en.pdf": "ac1f1405c4b852688d8c6340e445a70e21598146b62592c9320bf79490f495a4",
+    "note.ja.pdf": "0c2f780fd43c25a85fafff42373f7dc311f4ca5b1c64d18baa163a2661fc603f",
+    "theorem-contract.json": "b52e27103d5d086bf54b0e5994813f520cbfd1533bc062b55594375c2344a004",
+    "minimal_counterexample.py": "60f52fa2746b52b86baea11e0a37bef13588f2ca2a74a6af504d35f4beec3397",
+    "verify_finite.py": "0b3061e017bb51316e5e41cc19d7c7fd92b396965ac34e06a3078edfc35414b9"
+  }
+}
