@@ -1,0 +1,187 @@
+{
+  "status": "PASS",
+  "proof_auxiliaries": {
+    "P03_discovery": 139,
+    "P07_two_power_discovery": 80,
+    "P07_three_power_discovery": 40,
+    "CRT_frontiers_discovery": 140,
+    "CRT_exact_sets_discovery": 9240,
+    "P03_confirmation": 18,
+    "CRT_frontiers_confirmation": 28,
+    "CRT_exact_sets_confirmation": 1848,
+    "P07_three_power_confirmation": 10
+  },
+  "new_local_nodes": 8,
+  "P07_families": 130,
+  "signed_rows_overlapping_prior_R3_001_Subjects": 5562,
+  "overlap_notice": "prior observations, not new blind Subjects; older Phase3/4 overlap also possible",
+  "counterexamples": [
+    {
+      "id": "R3-002-CE01",
+      "refutes": "R3-002-H03",
+      "m": 4,
+      "M": 8,
+      "R": [
+        0,
+        1
+      ],
+      "plus": [
+        0,
+        1,
+        2
+      ],
+      "minus": [
+        0,
+        1,
+        7
+      ],
+      "record_ids": [
+        "R32S-main-8-4-2-0",
+        "R32S-main-8-4-1-1"
+      ]
+    },
+    {
+      "id": "R3-002-CE02",
+      "kind": "known MSTD example after translation, NOT a power-residue counterexample",
+      "M": 61,
+      "A": [
+        0,
+        1,
+        2,
+        5,
+        9,
+        10,
+        12,
+        59
+      ],
+      "plus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        24,
+        57,
+        59,
+        60
+      ],
+      "minus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        47,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "source": "R3-002-R01, introduction example"
+    }
+  ],
+  "scope": "finite auxiliaries and implementation checks; normal proofs in mathematics.md and valuation-gap.md; no novelty or global integer solvability claim",
+  "manifest_sha256": "161bd3f74cc7cee41ae9fbb9df7083580f3bdaafff1c7f74ffe29fe64b532434",
+  "pre_generation_commit": "88676298d0d8e5554ac984783cbe52de0eaeabf2",
+  "discovery_freeze_commit": "1a1d6037f0b222db5692e600c7f6dc6e68409ee2",
+  "hypotheses": [
+    {
+      "id": "R3-002-H01",
+      "status": "finite_support_only; general equality unresolved",
+      "result": "No counterexample among168 composite main families. P02 gives exact intersection condition, not universal equality."
+    },
+    {
+      "id": "R3-002-H02",
+      "status": "finite_support_only; both universal clauses unresolved",
+      "result": {
+        "discovery_signed_rows": 29850,
+        "confirmation_signed_rows": 4620,
+        "balanced_failures": 0,
+        "negative_delta_rows": 0,
+        "toward_balance_decreases": 0
+      }
+    },
+    {
+      "id": "R3-002-H03",
+      "status": "refuted",
+      "counterexample": "R3-002-CE01"
+    },
+    {
+      "id": "R3-002-H04",
+      "status": "ordinary_proof_owner_checked; independent review pending",
+      "proof": "R3-002-P03",
+      "finite_cases": 157
+    },
+    {
+      "id": "R3-002-H05",
+      "status": "ordinary_proof_owner_checked; independent review pending",
+      "proof": "R3-002-P05",
+      "nonunit_examples": [
+        "R32S-main-27-2-2-0",
+        "R32S-main-243-4-2-0"
+      ]
+    },
+    {
+      "id": "R3-002-H06",
+      "status": "ordinary_proof_owner_checked; independent review pending",
+      "proof": [
+        "R3-002-P01",
+        "R3-002-P02"
+      ]
+    },
+    {
+      "id": "R3-002-H07",
+      "status": "post_observation_candidate",
+      "statement": "tau_all=tau_plus for all power-residue images; 420 finite families support this, general proof absent"
+    },
+    {
+      "id": "R3-002-H08",
+      "status": "post_observation_candidate",
+      "statement": "tau_plus-tau_exists at most1; observed gap0 in301 and gap1 in119 families, no general conclusion"
+    }
+  ],
+  "same_density_different_set_rows": {
+    "discovery": 4772,
+    "confirmation": 781
+  },
+  "novelty": "unconfirmed",
+  "limitations": [
+    "Prime-power/CRT blocks are mathematically dependent.",
+    "No separate two-power confirmation modulus was fixed.",
+    "P07 is post-confirmation ordinary derivation, not held-out prediction.",
+    "All prior R3-001 rows were already observed.",
+    "Local saturation does not imply global integer solvability."
+  ]
+}

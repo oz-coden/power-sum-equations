@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "complete": true,
+  "stop_reason": "complete_fixed_plan",
+  "joint_wall_seconds": 5.693409427000006,
+  "limits": {
+    "seconds_total_generation_and_independent_check": 60,
+    "memory_bytes_per_worker": 536870912,
+    "saved_bytes": 50000000,
+    "maximum_primary_rows": 50000
+  },
+  "measurements": [
+    {
+      "stage": "calibration",
+      "result": {
+        "status": "PASS",
+        "families": [
+          {
+            "m": 2,
+            "M": 8,
+            "wall_seconds": 0.00019924299999729556,
+            "tau_plus": 4,
+            "image_count": 3
+          },
+          {
+            "m": 6,
+            "M": 81,
+            "wall_seconds": 0.0016749679999747968,
+            "tau_plus": 9,
+            "image_count": 10
+          },
+          {
+            "m": 32,
+            "M": 256,
+            "wall_seconds": 0.19137669200006258,
+            "tau_plus": 128,
+            "image_count": 3
+          }
+        ],
+        "wall_seconds": 0.19328227999994851,
+        "projected_formal_seconds": 19.67652465774178,
+        "projection_rule": "1.5*(max larger-pilot joint seconds/M^2 * sum main M^2 + primary_rows*0.00005); estimate only"
+      }
+    },
+    {
+      "stage": "generation",
+      "result": {
+        "status": "PASS",
+        "rows": 35088,
+        "wall_seconds": 2.437924767000027,
+        "max_rss_kib": 157260
+      }
+    },
+    {
+      "stage": "independent_check",
+      "result": {
+        "status": "PASS",
+        "total_rows": 35088,
+        "profiles": 873,
+        "main_families": 420,
+        "scout_families": 450,
+        "control_families": 3,
+        "wall_seconds": 2.8569947319999756,
+        "max_rss_kib": 269900,
+        "arithmetic": "repeated multiplication and independent set DP; no producer imports",
+        "source_sha": "aefcb20eb2fa02ee6c779842aa82c5cc7ee329ee",
+        "input_hash": "500cb6e5f9622bb88c38e51288d7a99ba51b124a8d011871b13519072887e89a"
+      }
+    }
+  ],
+  "source_sha": "aefcb20eb2fa02ee6c779842aa82c5cc7ee329ee",
+  "assessment": "implementation-owner execution with separate arithmetic paths, not independent audit"
+}

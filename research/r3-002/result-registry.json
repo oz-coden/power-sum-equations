@@ -102,6 +102,29 @@
       "general_formalization": "not performed",
       "human_specialist_review": "not performed",
       "novelty": "unconfirmed"
+    },
+    {
+      "id": "R3-002-P07",
+      "dependencies": [
+        "R3-002-P01",
+        "R3-002-P03",
+        "R3-002-P04",
+        "R3-002-P05"
+      ],
+      "kind": "ordinary_proof_after_confirmation_observation",
+      "scope": "valuation gap; exact thresholds for all positive even degrees over2/3 powers",
+      "proof": "research/r3-002/valuation-gap.md",
+      "general_formalization": "not performed",
+      "human_specialist_review": "not performed",
+      "novelty": "unconfirmed",
+      "known_components": {
+        "two_power_positive_thresholds": "known results of Subocz/Small as confirmed in R3-002-R05 introduction",
+        "references": [
+          "R3-002-R04",
+          "R3-002-R05"
+        ],
+        "mixed_sign_novelty": "unconfirmed"
+      }
     }
   ]
 }

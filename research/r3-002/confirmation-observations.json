@@ -1,0 +1,283 @@
+{
+  "block": "confirmation_only",
+  "data_manifest_sha256": "161bd3f74cc7cee41ae9fbb9df7083580f3bdaafff1c7f74ffe29fe64b532434",
+  "selected_signed_rows": 4620,
+  "balanced_failures": 0,
+  "balanced_first": [],
+  "negative_delta_rows": 0,
+  "decrease_first": [],
+  "toward_balance_decreases": 0,
+  "equal_density_different_set_rows": 781,
+  "crt_component_max_counterexamples": [],
+  "coset_cases": 18,
+  "coset_examples": [
+    {
+      "m": 6,
+      "M": 49,
+      "B": 7,
+      "h": 7,
+      "observed": [
+        7,
+        6,
+        7
+      ],
+      "expected": [
+        7,
+        6,
+        7
+      ]
+    },
+    {
+      "m": 12,
+      "M": 49,
+      "B": 7,
+      "h": 7,
+      "observed": [
+        7,
+        6,
+        7
+      ],
+      "expected": [
+        7,
+        6,
+        7
+      ]
+    },
+    {
+      "m": 18,
+      "M": 49,
+      "B": 7,
+      "h": 7,
+      "observed": [
+        7,
+        6,
+        7
+      ],
+      "expected": [
+        7,
+        6,
+        7
+      ]
+    },
+    {
+      "m": 24,
+      "M": 49,
+      "B": 7,
+      "h": 7,
+      "observed": [
+        7,
+        6,
+        7
+      ],
+      "expected": [
+        7,
+        6,
+        7
+      ]
+    },
+    {
+      "m": 4,
+      "M": 125,
+      "B": 5,
+      "h": 25,
+      "observed": [
+        5,
+        4,
+        5
+      ],
+      "expected": [
+        5,
+        4,
+        5
+      ]
+    },
+    {
+      "m": 8,
+      "M": 125,
+      "B": 5,
+      "h": 25,
+      "observed": [
+        5,
+        4,
+        5
+      ],
+      "expected": [
+        5,
+        4,
+        5
+      ]
+    },
+    {
+      "m": 12,
+      "M": 125,
+      "B": 5,
+      "h": 25,
+      "observed": [
+        5,
+        4,
+        5
+      ],
+      "expected": [
+        5,
+        4,
+        5
+      ]
+    },
+    {
+      "m": 16,
+      "M": 125,
+      "B": 5,
+      "h": 25,
+      "observed": [
+        5,
+        4,
+        5
+      ],
+      "expected": [
+        5,
+        4,
+        5
+      ]
+    }
+  ],
+  "p06_cases": [
+    {
+      "m": 2,
+      "M": 243,
+      "a": 5,
+      "m_less_a": true,
+      "nonunit_image": [
+        0,
+        9,
+        36,
+        63,
+        81,
+        90,
+        117,
+        144,
+        171,
+        198,
+        225
+      ],
+      "nonunit_double": [
+        0,
+        9,
+        18,
+        36,
+        45,
+        63,
+        72,
+        81,
+        90,
+        99,
+        117,
+        126,
+        144,
+        153,
+        162,
+        171,
+        180,
+        198,
+        207,
+        225,
+        234
+      ],
+      "pure2": 183,
+      "predicted": 183
+    },
+    {
+      "m": 4,
+      "M": 243,
+      "a": 5,
+      "m_less_a": true,
+      "nonunit_image": [
+        0,
+        81
+      ],
+      "nonunit_double": [
+        0,
+        81,
+        162
+      ],
+      "pure2": 165,
+      "predicted": 165
+    },
+    {
+      "m": 8,
+      "M": 243,
+      "a": 5,
+      "m_less_a": false,
+      "nonunit_image": [
+        0
+      ],
+      "nonunit_double": [
+        0
+      ],
+      "pure2": 163,
+      "predicted": 163
+    },
+    {
+      "m": 10,
+      "M": 243,
+      "a": 5,
+      "m_less_a": false,
+      "nonunit_image": [
+        0
+      ],
+      "nonunit_double": [
+        0
+      ],
+      "pure2": 163,
+      "predicted": 163
+    },
+    {
+      "m": 16,
+      "M": 243,
+      "a": 5,
+      "m_less_a": false,
+      "nonunit_image": [
+        0
+      ],
+      "nonunit_double": [
+        0
+      ],
+      "pure2": 163,
+      "predicted": 163
+    },
+    {
+      "m": 32,
+      "M": 243,
+      "a": 5,
+      "m_less_a": false,
+      "nonunit_image": [
+        0
+      ],
+      "nonunit_double": [
+        0
+      ],
+      "pure2": 163,
+      "predicted": 163
+    }
+  ],
+  "p05_generalization_failures": [],
+  "counts_by_delta": {
+    "0": 4247,
+    "6": 78,
+    "24": 36,
+    "45": 2,
+    "18": 2,
+    "3": 2,
+    "4": 4,
+    "5": 6,
+    "7": 10,
+    "8": 57,
+    "19": 1,
+    "9": 20,
+    "30": 2,
+    "15": 63,
+    "60": 1,
+    "78": 1,
+    "26": 84,
+    "80": 4
+  }
+}
