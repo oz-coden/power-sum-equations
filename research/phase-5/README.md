@@ -3,7 +3,7 @@
 Phase 4は[監査対象と同じtreeで確定](acceptance-phase4.md)した。Phase 5は研究終了ではなく、検証済み資産を独立した数学研究系列へ接続する段階である。本変更は独立確認前の初期成果であり、mainへ自動確定しない。
 
 - [日本語成果報告](executive-summary.md)、[検証結果](verification-report.md)、[限界](limitations.md)。
-- [全資産の再集計](asset-inventory.json)、[56命題の一覧](proposition-catalogue.csv)、[44データセットと全列の型](dataset-catalogue.json)。
+- [全資産の再集計](asset-inventory.json)、[18仮説・反例の索引](hypothesis-index.json)、[56命題の一覧](proposition-catalogue.csv)、[44データセットと全列の型](dataset-catalogue.json)。
 - [Mathar–Seraj訂正研究：日英ノート・再現コード](../notes/power-residue-recurrence/README.md)。
 - [研究者向けデータ案内](researcher-guide.md)、[復元可能な10表示条件](view-presets.json)。
 - [RQと成果の対応](rq-crosswalk.md)、[R1～R6の継続研究](research-tracks.md)。

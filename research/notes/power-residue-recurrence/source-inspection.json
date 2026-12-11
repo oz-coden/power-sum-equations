@@ -171,5 +171,10 @@
     "R064": "Publisher metadata and search-indexed reference page; full text incomplete",
     "R065": "Bibliographic/publisher-index information only; original not obtained",
     "R066": "Official abstract, metadata and references; no full text"
-  }
+  },
+  "ji2001_primary_link_attempt": {
+    "url": "https://njsfdxzrb.paperonce.org/oa/darticle.aspx?id=200101001&type=view",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  "ji2001_primary_link_origin": "MathOverflow question72201, answer source link34; original journal URL discovered but HTTP503 prevented original-text inspection"
 }

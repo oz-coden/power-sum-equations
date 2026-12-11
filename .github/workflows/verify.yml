@@ -34,7 +34,9 @@ jobs:
       - name: Run exact, independent, certificate and formal checks
         env:
           POWERSUM_LEAN: ${{ runner.temp }}/lean-4.19.0-linux/bin/lean
-        run: python verification/run_phase5.py --cff-schema "$RUNNER_TEMP/cff-schema.json" --output "$RUNNER_TEMP/phase5-report.json"
+        run: |
+          python verification/run_phase5.py --cff-schema "$RUNNER_TEMP/cff-schema.json" --output "$RUNNER_TEMP/phase5-report.json"
+          python -m verification.check_phase5_evidence
       - name: Install pinned browser verification runtime
         run: |
           python -m pip install playwright==1.62.0

@@ -1,5 +1,7 @@
 # A boundary correction for a prime-power residue-count recurrence
 
+Notation: the note uses k for the power degree and p for the prime, following the cited papers. These correspond to the project degree m and a local modulus prime; k in the note is not the project total variable count.
+
 A standalone research note on the boundary of Mathar's Conjecture 6 (2017-11-10, equation 29) and its relationship to Seraj's 2022/2023 formulas.
 
 - [English note](note.en.md) / [PDF](note.en.pdf).

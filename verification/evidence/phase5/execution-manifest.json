@@ -1,0 +1,55 @@
+{
+  "schema_version": "5",
+  "assessment": "implementation-owner self-verification, not independent audit",
+  "input_hash": "c1b2c49e572e2cfdbc6b804e97df3c5f4e0077633f2d0d3e7162a91f29f03d9c",
+  "verification_source_sha": "34103b02c118cb29e09b907b9f32a47af71d8ada",
+  "source_tree": "150ef1730f0f0b26dde0e374ef885b137291b74b",
+  "source_hashes": {
+    "verification/check_phase5.py": "cf0447ac3bc30ed54f2aa7a19a07992b91cb16fcccb133ba748c14bbb93f0872",
+    "verification/phase5_inventory.py": "0e8fddc6c08d86d872502de759094ffa092fcb84ce25a65fb85bd334e0730bd9",
+    "verification/run_phase5.py": "8a4d0eb7240118fe2e15de1b7007bb148418bdee3c42c943a79d826caf029f87",
+    "verification/browser_phase5.py": "324c512c7a1c73b35af7267a0283bcdce1bd72456a4987993678ce1b229c29f5",
+    "verification/test_phase5.py": "2f3b3eb453ed0bf88ffef9778c5971b8d9ec124cd6c40e08d2c56be7a529642d",
+    "research/notes/power-residue-recurrence/minimal_counterexample.py": "60f52fa2746b52b86baea11e0a37bef13588f2ca2a74a6af504d35f4beec3397",
+    "research/notes/power-residue-recurrence/verify_finite.py": "0b3061e017bb51316e5e41cc19d7c7fd92b396965ac34e06a3078edfc35414b9",
+    "research/notes/power-residue-recurrence/theorem-contract.json": "b52e27103d5d086bf54b0e5994813f520cbfd1533bc062b55594375c2344a004",
+    "research/theory/proposition-status.json": "5279d7b79b9c8a8e845182088be40fb510c4f2bb8927e94044c0e095b0435cb5",
+    "research/references/phase4-propositions.json": "14eb818b8aa68008696bc4dada1b0b79f4bdf2921b4525452b0845ec7468d97d",
+    "research/references/claims.csv": "704ee10a49eefdf0f926d07a08d3bae59e0cc9f012e5ba8cc674b9f3607bf87e",
+    "research/phase-5/view-presets.json": "5c7779a9894a20d2ce3a72f78630748865b590ab8e23c358641b09076d5f2bd0"
+  },
+  "phase4_audited_sha": "30ebafa263148de6d1ba7dfdc0aa6a88b6f8aaec",
+  "phase4_audited_tree": "c43a476cb0da41b892141b7e93766eb5b1ce6ac6",
+  "artifacts": {
+    "self-verification.json.gz": {
+      "sha256": "e5328d64e5ce38081290b69e69e260dbead8177eb15bcaec19bec512f978d1b3",
+      "bytes": 60136,
+      "uncompressed_sha256": "e42e1cdd052f6fb78d996b6845b45b4487f6045fb1f27d52e6dd4725078cfb1e"
+    },
+    "browser-tours.json.gz": {
+      "sha256": "018678ec4d1a71e555a7478630cca568a09668394b6ff75be6dd483b4ce633c1",
+      "bytes": 1807,
+      "uncompressed_sha256": "58fae1d1e2653eba7c85ad7694ffd2f16d667aa20a9ea06d49e3b52c0aaa6562"
+    },
+    "boundary-browser.json.gz": {
+      "sha256": "663c9b177a2029bfa94d4b375ab24b20f6e9bb87b162d3fec56738ff6eaae40a",
+      "bytes": 37993,
+      "uncompressed_sha256": "070791ca8b8ae03cdab6ad2a71fba7a93bbc199d26ae3dbc0ad199587749da43"
+    },
+    "prime-power.png": {
+      "sha256": "dcb93fd1d90c70d5352ad562f6ee542a52302a5b310fa5d94faddc50e8477a72",
+      "bytes": 300396
+    },
+    "squares-difference.png": {
+      "sha256": "e42ea19e0d2954d6145d030ff5f5f715dd8dbb7da07fd045a356c42267440cb5",
+      "bytes": 306870
+    }
+  },
+  "regression_stages": {
+    "legacy": 34,
+    "additional": 5
+  },
+  "validation_date_jst": "2026-12-11",
+  "normalization": "Transient absolute workspace paths replaced by explicit <repository>/<validation-workspace> tokens. Arithmetic, verdicts, source commit, digests and times are unchanged. Local browser boundary report records accepted baseline HEAD because the immutable boundary code/data were first checked before the source commit; current byte identity is separately verified.",
+  "scope": "Report/evidence packaging and its hash-validation helper are separate from the committed source run; mathematical generation/checker sources are unchanged. CI reruns on every final PR head. General theorem formalization, novelty and human review are not implied."
+}
