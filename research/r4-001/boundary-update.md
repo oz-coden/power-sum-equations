@@ -4,7 +4,7 @@
 
 疎な更新と全572セルの第4段階追加を比較した。後者は無変更570セルのcarryを重複保存し、旧3段階固定contractの拡張が必要になる。今回は**旧層を完全に凍結したまま2セルへ疎な追記**を採用する。新画面が現在状態を計算し、570セルは旧final保証をそのまま継承する。旧画面は旧snapshot専用として保持する。
 
-親はdatasets/phase-4/boundary-guarantees.json。新層はdatasets/r4-001/boundary-overlay.json。元Subject、parent_id、実証人、研究者入力、負側置換、左右交換、有限検査の根拠、最小性の範囲を束縛する。
+親はdatasets/phase-4/boundary-guarantees.json。新層はdatasets/r4-001/boundary-overlay.json。対象はm∈{2,3,4,6}、p,q∈{0,1,2,3}、p+q≤4、c∈{−5,…,5}の572セルである。元Subject、parent_id、実証人、研究者入力、負側置換、左右交換、有限検査の根拠、最小性の範囲を束縛する。
 
 | 段階 | 存在 | 非存在 | 研究内未判定 |
 |---|---:|---:|---:|
