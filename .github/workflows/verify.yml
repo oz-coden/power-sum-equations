@@ -37,6 +37,8 @@ jobs:
         run: |
           python verification/run_phase5.py --cff-schema "$RUNNER_TEMP/cff-schema.json" --output "$RUNNER_TEMP/phase5-report.json"
           python -m verification.check_phase5_evidence
+      - name: Verify R4-001 against the completed Phase 5 regression
+        run: python verification/run_r4_001.py --cff-schema "$RUNNER_TEMP/cff-schema.json" --phase5-report "$RUNNER_TEMP/phase5-report.json" --output "$RUNNER_TEMP/r4-001-report.json"
       - name: Install pinned browser verification runtime
         run: |
           python -m pip install playwright==1.62.0
@@ -50,6 +52,15 @@ jobs:
         run: python verification/browser_boundary4.py --browser-executable "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --output "$RUNNER_TEMP/boundary-browser"
       - name: Validate research tours with real HTTP and Chromium
         run: python verification/browser_phase5.py --browser-executable "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --output "$RUNNER_TEMP/phase5-browser"
+      - name: Validate current and historical R4-001 boundary versions
+        run: python verification/browser_r4_001.py --browser-executable "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --output "$RUNNER_TEMP/r4-001-browser"
+      - name: Upload R4-001 verification evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: r4-001-verification
+          path: |
+            ${{ runner.temp }}/r4-001-report.json
+            ${{ runner.temp }}/r4-001-browser
       - name: Upload research tour verification evidence
         uses: actions/upload-artifact@v4
         with:

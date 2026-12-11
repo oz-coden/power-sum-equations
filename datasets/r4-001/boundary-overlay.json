@@ -1,0 +1,326 @@
+{
+  "schema_version": "r4-001-boundary-1",
+  "research_id": "R4-001",
+  "implementation_sha": "40f954c38db2819a463e9e641f6fb50977543252",
+  "input_hash": "15b5207279967c041d637ad0324a5061d0e73a749098734cd09b655ffcf51e6b",
+  "preview": false,
+  "source_hashes": {
+    "experiments/r4_001.py": "0172a57009c5d0d4d20ae60902eea29e9f3c589170bd28dc7edab99cbf10c883",
+    "experiments/r4_001-spec.json": "98005abc09407957539579c9b7159aeffa670cbbb84e3b2f9b0746fde2dad1f9",
+    "verification/r4_001_oracle.py": "07c7cbabd405c1f80b7018812fc6bc0d9c9071990cc64165dbce63071cd33eb6",
+    "verification/r4_001_checker.py": "11037127c5c5fb7d9ec8ce0928a7866e7b19b70a23eda036bceef43950e5be93",
+    "analysis/r4-001-contracts.js": "060e1d11cabd5b22c48799b522eece7915893c74e7a0e91a3bd50000cb601548",
+    "analysis/r4-001-app.js": "32f2d124de03a8c2a8a90e4af0b84b2471b27fda9b3e86cbc0bb845710dbd878",
+    "analysis/r4-001.html": "d9bdbd52b353b5f4187f0ba718e1b10c1c0c7232e473331861c307aec5582d48",
+    "research/r4-001/mathematics.md": "251f2e736043854e2db10652c366f8ae02f9d9feaad0011a5da56cff963d9450",
+    "powersum/model.py": "ce480b5a792eaedc2d6696451ca5934bf722ba53b6508f7a805ee7aa804fe2e6",
+    "powersum/v2.py": "32a9cdd745dc5cd782f282262856cb7a0393a7d635fdbc46cf785938d0fe6206",
+    "powersum/search.py": "6e50ab15dddb3bb8af79530e17571854b84f480a457e33e8904dcc55df779a8c"
+  },
+  "specification": {
+    "schema_version": "r4-001-input-1",
+    "research_id": "R4-001",
+    "equation": {
+      "n": 3,
+      "p": 1,
+      "q": 3,
+      "c": "4"
+    },
+    "domain": "nonnegative",
+    "quotient": "ordered",
+    "filters": {
+      "nonzero": false,
+      "primitive": false,
+      "nontrivial": false,
+      "cancellation_reduced": false,
+      "indecomposable": false
+    },
+    "provided_witness": [
+      [
+        "34"
+      ],
+      [
+        "23",
+        "29",
+        "14"
+      ]
+    ],
+    "origin": "researcher-provided input in the R4-001 task, 2026-12-11 JST",
+    "origin_does_not_establish": [
+      "first discovery",
+      "independent discovery",
+      "literature priority"
+    ],
+    "heights": [
+      33,
+      34
+    ],
+    "limits": {
+      "generated_items_per_path": 10000,
+      "seconds_per_path": 10,
+      "serialized_result_bytes": 1048576
+    },
+    "independence": "reduced representative search and existing-engine point replay share proven reductions; the full-box pair oracle uses neither congruence nor order pruning"
+  },
+  "parent": {
+    "path": "datasets/phase-4/boundary-guarantees.json",
+    "bytes": 1087811,
+    "sha256": "96682299fd17f09de1c28a326ed4325bfe9abd91872ba6a0646279c8721b262b"
+  },
+  "finite_evidence": {
+    "path": "datasets/r4-001/finite-verification.json",
+    "bytes": 9065,
+    "sha256": "0be3987544664acb46d134f7641947d6caa0f298b0c76952de0931b46d33133c"
+  },
+  "roots": [
+    {
+      "node_id": "R4-001:provided",
+      "kind": "researcher_provided_witness",
+      "subject": {
+        "domain": "nonnegative",
+        "equation": {
+          "c": "4",
+          "n": 3,
+          "p": 1,
+          "q": 3
+        },
+        "filters": {
+          "cancellation_reduced": false,
+          "indecomposable": false,
+          "nontrivial": false,
+          "nonzero": false,
+          "primitive": false
+        },
+        "height": null,
+        "quotient": "ordered",
+        "schema_version": "2",
+        "zero_power": "one"
+      },
+      "witness": [
+        [
+          "34"
+        ],
+        [
+          "23",
+          "29",
+          "14"
+        ]
+      ],
+      "source": {
+        "path": "experiments/r4_001-spec.json",
+        "bytes": 836,
+        "sha256": "98005abc09407957539579c9b7159aeffa670cbbb84e3b2f9b0746fde2dad1f9"
+      },
+      "origin": "researcher-provided input in the R4-001 task, 2026-12-11 JST"
+    },
+    {
+      "node_id": "R4-001:finite:H34",
+      "kind": "finite_complete_verification",
+      "subject": {
+        "schema_version": "2",
+        "zero_power": "one",
+        "equation": {
+          "n": 3,
+          "p": 1,
+          "q": 3,
+          "c": "4"
+        },
+        "domain": "nonnegative",
+        "height": "34",
+        "quotient": "ordered",
+        "filters": {
+          "nonzero": false,
+          "primitive": false,
+          "nontrivial": false,
+          "cancellation_reduced": false,
+          "indecomposable": false
+        }
+      },
+      "evidence": {
+        "path": "datasets/r4-001/finite-verification.json",
+        "bytes": 9065,
+        "sha256": "0be3987544664acb46d134f7641947d6caa0f298b0c76952de0931b46d33133c"
+      },
+      "guarantees": {
+        "global_existence": true,
+        "empty_complete_box_height": "33",
+        "complete_box_height": "34",
+        "ordered_count_H33": "0",
+        "ordered_count_H34": "6",
+        "side_count_H34": "1",
+        "storage_count_H34": "1",
+        "global_minimum_height": "34",
+        "global_ordered_count_lower": "6",
+        "global_ordered_count_upper": null
+      }
+    }
+  ],
+  "updates": [
+    {
+      "record_id": "P4-finite-boundaries-000229",
+      "subject": {
+        "domain": "nonnegative",
+        "equation": {
+          "c": "4",
+          "n": 3,
+          "p": 1,
+          "q": 3
+        },
+        "filters": {
+          "cancellation_reduced": false,
+          "indecomposable": false,
+          "nontrivial": false,
+          "nonzero": false,
+          "primitive": false
+        },
+        "height": null,
+        "quotient": "ordered",
+        "schema_version": "2",
+        "zero_power": "one"
+      },
+      "stage": "r4-001",
+      "node_id": "P4-finite-boundaries-000229:r4-001",
+      "parent_id": "P4-finite-boundaries-000229:final",
+      "previous_status": "unknown",
+      "status": "yes",
+      "guarantee_kind": "researcher_witness",
+      "witness": [
+        [
+          "34"
+        ],
+        [
+          "14",
+          "23",
+          "29"
+        ]
+      ],
+      "witness_height": "34",
+      "finite_evidence_node": "R4-001:finite:H34",
+      "finite_evidence_swap": false,
+      "minimum_height": "34",
+      "finite_counts": {
+        "H33": "0",
+        "H34": "6",
+        "side_H34": "1",
+        "storage_H34": "1"
+      },
+      "global_count": {
+        "lower": "6",
+        "upper": null
+      },
+      "proof_ids": [
+        "R4-001-WITNESS",
+        "R4-001-COVERAGE",
+        "R4-001-MINIMUM"
+      ],
+      "transformation": {
+        "kind": "same_side_permutation",
+        "source_node": "R4-001:provided",
+        "positive_indices": [
+          0
+        ],
+        "negative_indices": [
+          2,
+          0,
+          1
+        ]
+      },
+      "reason": "研究者提供証人と独立完全検査による存在・最小高さ"
+    },
+    {
+      "record_id": "P4-finite-boundaries-000276",
+      "subject": {
+        "domain": "nonnegative",
+        "equation": {
+          "c": "-4",
+          "n": 3,
+          "p": 3,
+          "q": 1
+        },
+        "filters": {
+          "cancellation_reduced": false,
+          "indecomposable": false,
+          "nontrivial": false,
+          "nonzero": false,
+          "primitive": false
+        },
+        "height": null,
+        "quotient": "ordered",
+        "schema_version": "2",
+        "zero_power": "one"
+      },
+      "stage": "r4-001",
+      "node_id": "P4-finite-boundaries-000276:r4-001",
+      "parent_id": "P4-finite-boundaries-000276:final",
+      "previous_status": "unknown",
+      "status": "yes",
+      "guarantee_kind": "exchanged_witness",
+      "witness": [
+        [
+          "14",
+          "23",
+          "29"
+        ],
+        [
+          "34"
+        ]
+      ],
+      "witness_height": "34",
+      "finite_evidence_node": "R4-001:finite:H34",
+      "finite_evidence_swap": true,
+      "minimum_height": "34",
+      "finite_counts": {
+        "H33": "0",
+        "H34": "6",
+        "side_H34": "1",
+        "storage_H34": "1"
+      },
+      "global_count": {
+        "lower": "6",
+        "upper": null
+      },
+      "proof_ids": [
+        "T204",
+        "R4-001-MINIMUM"
+      ],
+      "transformation": {
+        "kind": "side_exchange",
+        "source_node": "P4-finite-boundaries-000229:r4-001"
+      },
+      "reason": "左右交換の全単射による存在・最小高さ・有限全解集合の伝播"
+    }
+  ],
+  "counts": {
+    "initial": {
+      "yes": 242,
+      "no": 298,
+      "unknown": 32
+    },
+    "refined": {
+      "yes": 246,
+      "no": 320,
+      "unknown": 6
+    },
+    "final": {
+      "yes": 250,
+      "no": 320,
+      "unknown": 2
+    },
+    "r4-001": {
+      "yes": 252,
+      "no": 320,
+      "unknown": 0
+    }
+  },
+  "history": {
+    "mode": "sparse append",
+    "historical_history_nodes": 1716,
+    "new_history_nodes": 2,
+    "total_history_nodes": 1718,
+    "historical_roots": 6,
+    "new_roots": 2,
+    "total_roots": 8,
+    "total_nodes": 1726
+  },
+  "scope": "Only two formerly unknown Subjects gain global existence. Finite six is not a global count."
+}
