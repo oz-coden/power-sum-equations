@@ -45,7 +45,7 @@ def main():
     elif path.endswith('/r3-001/'+entry['path']):route.fulfill(status=200,body=packed)
     else:route.continue_()
    bad.route('**/datasets/r3-001/*',route);bad.goto(base+'/analysis/r3-001.html');bad.wait_for_function('window.observatoryReady===true || document.getElementById("error").textContent.length>0')
-   if eid!=mm['datasets'][0]['id']:bad.locator('#dataset').select_option(eid)
+   if eid!=mm['datasets'][0]['id'] and not bad.locator('#error').inner_text():bad.locator('#dataset').select_option(eid)
    bad.wait_for_function('document.getElementById("error").textContent.length>0');assert bad.locator('#tbody tr').count()==0 and bad.locator('#plot [data-record-id]').count()==0 and bad.locator('#export').is_disabled() and bad.locator('#raw-link').get_attribute('href') is None
    report['mutations'].append({'kind':kind,'hashes_rebound':True,'rejected':True,'error':bad.locator('#error').inner_text()});bad.unroute('**/datasets/r3-001/*');bad.reload();bad.wait_for_function('window.observatoryReady===true');assert bad.locator('#error').inner_text()=='';bad.close()
   assert not errors;report.update(status='PASS',browser=browser.version,real_http=True,views=len(presets),exported_rows=sum(p['exported_rows'] for p in report['presets']),page_errors=errors);browser.close()

@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('fs'),path=require('path'),zlib=require('zlib'),crypto=require('crypto'),cp=require('child_process'),assert=require('assert'),C=require('../analysis/r3-001-contracts.js');
+const root=path.resolve(__dirname,'..'),read=p=>JSON.parse(fs.readFileSync(p)),base=root+'/datasets/r3-001/',m=read(base+'manifest.json'),decode=p=>zlib.gunzipSync(fs.readFileSync(p)).toString().trim().split('\n').map(JSON.parse),tables=Object.fromEntries(m.datasets.map(e=>[e.id,decode(base+e.path)])),pool=decode(base+m.auxiliary_pools[0].path);let groups=0,results=[];const check=(name,f)=>{f();groups++;},clone=x=>JSON.parse(JSON.stringify(x));
+check('all allocated Subjects and 55 direct profiles',()=>assert.strictEqual(C.verifyExperiment(m,tables,pool).main_rows,48040));
+check('canonical block SHA-256 agrees with Node crypto',()=>{for(let M=2;M<=1500;M++){const f=C.family(M),text=C.canonical(f.group),hash=crypto.createHash('sha256').update(text).digest('hex');assert.strictEqual(C.sha256(text),hash);assert.strictEqual(f.block,parseInt(hash.slice(0,2),16)%3===0?'holdout':'discovery');}});
+const temp=fs.mkdtempSync(require('os').tmpdir()+'/r3-response-fixtures-');
+try{
+ cp.execFileSync('python',['-m','verification.r3_response_fixtures','--output',temp],{cwd:root,timeout:90000});
+ for(const spec of read(temp+'/fixtures.json'))check(spec.kind,()=>{const d=temp+'/'+spec.directory,mm=read(d+'/manifest.json'),changed=Object.fromEntries(spec.changed.map(id=>[id,decode(d+'/'+id+'.jsonl.gz')]));let error;try{C.verifyExperiment(mm,{...tables,...Object.fromEntries(Object.entries(changed).filter(([k])=>k!=='image-pool'))},changed['image-pool']||pool);}catch(e){error=e.message;}assert(error,'semantic mutation accepted: '+spec.kind);assert(!/artifact hash|compressed bytes/.test(error),'test must reach semantic contract');results.push({kind:spec.kind,rejected:true,error,hashes_rebound:true});});
+ check('valid calibration manifest is not an allocated experiment',()=>{const p=clone(m);p.specification.mode='pilot1000';p.datasets=[p.datasets[0]];p.datasets[0].rows=1000;p.auxiliary_pools[0].rows=11;p.datasets[0].image_pool=clone(p.auxiliary_pools[0]);p.total_rows=1000;p.completed_power_conditions=1000;p.unexecuted_power_moduli=[1011,1500];assert.strictEqual(C.validateManifest(p).specification.mode,'pilot1000');});
+ check('full experiment verification requires every dataset body',()=>{const partial={...tables};delete partial['saturation-wide'];assert.throws(()=>C.verifyExperiment(m,partial,pool),/loaded dataset set/);});
+ check('no unpublished profile access',()=>assert.throws(()=>C.exactProfile(m,tables['power-wide-00'][0]),/not verified/));
+ const output={status:'PASS',groups,semantic_mutations:results.length,rows:48040,profiles:55,results};if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify(output,null,2));console.log(JSON.stringify(output));
+}finally{fs.rmSync(temp,{recursive:true,force:true});}

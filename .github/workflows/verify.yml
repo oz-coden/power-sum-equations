@@ -62,6 +62,8 @@ jobs:
         run: python verification/browser_r4_001.py --browser-executable "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --output "$RUNNER_TEMP/r4-001-browser"
       - name: Validate R3-001 exact views, exports and semantic rejection
         run: python verification/browser_r3_001.py --browser-executable "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --output "$RUNNER_TEMP/r3-001-browser"
+      - name: Validate corrected R3 mathematical contracts and semantic mutations
+        run: python verification/browser_r3_response.py --browser-executable "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --output "$RUNNER_TEMP/r3-response-browser"
       - name: Upload R3-001 research verification
         uses: actions/upload-artifact@v4
         with:
@@ -69,6 +71,7 @@ jobs:
           path: |
             ${{ runner.temp }}/r3-001-report.json
             ${{ runner.temp }}/r3-001-browser
+            ${{ runner.temp }}/r3-response-browser
       - name: Upload R4-001 verification evidence
         uses: actions/upload-artifact@v4
         with:

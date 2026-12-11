@@ -20,7 +20,14 @@
       ],
       "proof": "research/r3-001/mathematics.md",
       "status": "ordinary_proof_implementation_owner_checked",
-      "novelty": "unconfirmed"
+      "novelty": "unconfirmed",
+      "independent_ordinary_proof_review": {
+        "kind": "independent_AI_ordinary_proof_review",
+        "assessment": "PASS",
+        "url": "https://github.com/oz-coden/power-sum-equations/pull/8#issuecomment-7622051722",
+        "audited_head": "10bbcd933c3727a399db7c33afb7e8b8b237914e",
+        "scope": "ordinary proofs P01-P06, independent finite arithmetic and proof auxiliaries; no novelty/priority/human-peer-review/general-formalization claim"
+      }
     },
     {
       "id": "R3-001-P02",
@@ -31,7 +38,14 @@
       ],
       "proof": "research/r3-001/mathematics.md",
       "status": "ordinary_proof_implementation_owner_checked",
-      "novelty": "known_group_structure_specialization"
+      "novelty": "known_group_structure_specialization",
+      "independent_ordinary_proof_review": {
+        "kind": "independent_AI_ordinary_proof_review",
+        "assessment": "PASS",
+        "url": "https://github.com/oz-coden/power-sum-equations/pull/8#issuecomment-7622051722",
+        "audited_head": "10bbcd933c3727a399db7c33afb7e8b8b237914e",
+        "scope": "ordinary proofs P01-P06, independent finite arithmetic and proof auxiliaries; no novelty/priority/human-peer-review/general-formalization claim"
+      }
     },
     {
       "id": "R3-001-P03",
@@ -42,7 +56,14 @@
       ],
       "proof": "research/r3-001/mathematics.md",
       "status": "ordinary_proof_implementation_owner_checked",
-      "novelty": "CRT_specialization"
+      "novelty": "CRT_specialization",
+      "independent_ordinary_proof_review": {
+        "kind": "independent_AI_ordinary_proof_review",
+        "assessment": "PASS",
+        "url": "https://github.com/oz-coden/power-sum-equations/pull/8#issuecomment-7622051722",
+        "audited_head": "10bbcd933c3727a399db7c33afb7e8b8b237914e",
+        "scope": "ordinary proofs P01-P06, independent finite arithmetic and proof auxiliaries; no novelty/priority/human-peer-review/general-formalization claim"
+      }
     },
     {
       "id": "R3-001-P04",
@@ -52,7 +73,14 @@
       ],
       "proof": "research/r3-001/mathematics.md",
       "status": "ordinary_proof_implementation_owner_checked",
-      "novelty": "valuation_CRT_combination"
+      "novelty": "valuation_CRT_combination",
+      "independent_ordinary_proof_review": {
+        "kind": "independent_AI_ordinary_proof_review",
+        "assessment": "PASS",
+        "url": "https://github.com/oz-coden/power-sum-equations/pull/8#issuecomment-7622051722",
+        "audited_head": "10bbcd933c3727a399db7c33afb7e8b8b237914e",
+        "scope": "ordinary proofs P01-P06, independent finite arithmetic and proof auxiliaries; no novelty/priority/human-peer-review/general-formalization claim"
+      }
     },
     {
       "id": "R3-001-P05",
@@ -63,7 +91,14 @@
       "proof": "research/r3-001/mathematics-addendum.md",
       "status": "ordinary_proof_implementation_owner_checked_after_new_data",
       "novelty": "known_square_residue_structure_combination",
-      "holdout_notice": "post-experiment explanation; not a preregistered holdout test"
+      "holdout_notice": "post-experiment explanation; not a preregistered holdout test",
+      "independent_ordinary_proof_review": {
+        "kind": "independent_AI_ordinary_proof_review",
+        "assessment": "PASS",
+        "url": "https://github.com/oz-coden/power-sum-equations/pull/8#issuecomment-7622051722",
+        "audited_head": "10bbcd933c3727a399db7c33afb7e8b8b237914e",
+        "scope": "ordinary proofs P01-P06, independent finite arithmetic and proof auxiliaries; no novelty/priority/human-peer-review/general-formalization claim"
+      }
     },
     {
       "id": "R3-001-P06",
@@ -74,7 +109,14 @@
       "proof": "research/r3-001/mathematics-addendum.md",
       "status": "ordinary_proof_implementation_owner_checked_after_new_data",
       "novelty": "known_group_coset_structure_combination",
-      "holdout_notice": "post-experiment explanation; not a preregistered holdout test"
+      "holdout_notice": "post-experiment explanation; not a preregistered holdout test",
+      "independent_ordinary_proof_review": {
+        "kind": "independent_AI_ordinary_proof_review",
+        "assessment": "PASS",
+        "url": "https://github.com/oz-coden/power-sum-equations/pull/8#issuecomment-7622051722",
+        "audited_head": "10bbcd933c3727a399db7c33afb7e8b8b237914e",
+        "scope": "ordinary proofs P01-P06, independent finite arithmetic and proof auxiliaries; no novelty/priority/human-peer-review/general-formalization claim"
+      }
     }
   ],
   "rejected_hypotheses": [
@@ -82,5 +124,20 @@
     "R3-001-H02",
     "R3-001-H03"
   ],
-  "independent_review": "pending; local namespace does not promote the existing 56 propositions or claim four novel theorems"
+  "independent_review": {
+    "mathematics": {
+      "kind": "independent_AI_ordinary_proof_review",
+      "assessment": "PASS",
+      "url": "https://github.com/oz-coden/power-sum-equations/pull/8#issuecomment-7622051722",
+      "audited_head": "10bbcd933c3727a399db7c33afb7e8b8b237914e",
+      "scope": "ordinary proofs P01-P06, independent finite arithmetic and proof auxiliaries; no novelty/priority/human-peer-review/general-formalization claim"
+    },
+    "overall_audit": "CONDITIONAL PASS; three UI contract findings await corrected-head differential audit",
+    "implementation_reaudit": "pending",
+    "literature_novelty": "unconfirmed",
+    "priority": "unconfirmed",
+    "human_specialist_review": "not claimed",
+    "general_formal_proof": "not claimed",
+    "preobservation_timing": "archived contents/parent order checked; no external pre-observation timestamp proof"
+  }
 }
