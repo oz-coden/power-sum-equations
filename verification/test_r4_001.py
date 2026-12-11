@@ -48,6 +48,7 @@ class R4001(unittest.TestCase):
     'finite Subject':lambda:l['updates'][0]['subject'].__setitem__('height','34'),
     'wrong constant':lambda:l['updates'][0]['subject']['equation'].__setitem__('c','-4'),
     'missing ordering':lambda:f['solutions']['ordered_solutions'].pop(),
+    'inconsistent solution height':lambda:f['solutions'].__setitem__('height','33'),
     'duplicate ordering':lambda:f['solutions']['ordered_solutions'].__setitem__(1,f['solutions']['ordered_solutions'][0]),
     'false H33 guarantee':lambda:f['guarantees'].__setitem__('ordered_count_H33','1'),
     'false minimum':lambda:f['guarantees'].__setitem__('global_minimum_height','33'),

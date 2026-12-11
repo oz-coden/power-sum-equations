@@ -1,0 +1,132 @@
+{
+  "schema_version": "r3-001-execution-evidence-1",
+  "assessment": "implementation-owner self-verification; independent review pending",
+  "execution_source_sha": "307f27afacdfb5000366be57564e8b0e3bb688f5",
+  "execution_source_tree": "c162e52d0e4b0e91732a6f9e0d190cc9c3d97063",
+  "formal_generation_source_sha": "a7fde6b26f062eee208cb0e0a148f018060fe48e",
+  "accepted_r4_sha": "a9af8652f05c83cfdb0f2adc6d067745c44ef304",
+  "source_hashes": {
+    "experiments/r3_001.py": "390aee42cd8e77cfa1dd4b084aa0db8c2c06d5bfa103b0c70f53701866a24187",
+    "experiments/r3_001-spec.json": "34112c64afccca536617c560ff5a1839b03124c33189a289f269c3c548713d9e",
+    "experiments/run_r3_001.py": "9eb73f0eb73e0380403f913948c76cecf1ae69aa59d201eac2ff6f91bbd1ea85",
+    "powersum/r3_residues.py": "ad147a13d408987679d3372b42e697377359a8afff51e810cc0815df0f72e645",
+    "powersum/residue4.py": "5978e3ee5fa1d107a72ec634ee66b13fdcd2e121a8d3e88bc4cc6deb9c7a6a9a",
+    "verification/r3_001_checker.py": "25e6563d0acc9a00fa16252ac23f218ab8389efe9d0d5333bb2fe388a49c8bae",
+    "verification/r3_001_assets.py": "018b9918969baaf738625052d75728ae32b4a03fe4be2da9cb8b36f71e4f933f",
+    "verification/test_r3_001.py": "6cc82bf6e92db2f0ac24263eb1f2ad9a55cf9f4f23397e409e5b3f9bc42b2942",
+    "verification/test_r3_001.cjs": "ea4da2125403c8822eacd6c73abd9fefe794a133d00f09cec5156043fcdaa6d7",
+    "verification/browser_r3_001.py": "37e0f3f57dd28e6e6028d1dc6fdece5934732f1f80d9a52afb7b578c14de772c",
+    "analysis/app.js": "49010672fe5bf05f6453f6ec0c9e48dc4b76a5a0040c9058b0b9fbb82aa8ae36",
+    "analysis/r3-001-bootstrap.js": "50f67b61003021a353bb2d4db773dccf6db58687e2bff74716902aca80c0b63a",
+    "analysis/r3-001-contracts.js": "3883cb897bbf571e64ca5fc3534efdaac4670a7e6acba9db82c2dfa9db1bd77c",
+    "analysis/r3-001.html": "aa15707cd934a8ddffa94f81b193dac016950e3f17763a533b9bf2312d74afe9",
+    "analysis/r3-001-tours.html": "8aa2ac6524399a08873ca6c73a1d0dbbc5c62fcd261eedb50d1c70fab852d585",
+    "analysis/r4-001-contracts.js": "81b5494955d0cede3522086b6b180d666cf2cf2ec94c48cae87ae67e92d292eb",
+    "analysis/r4-001-app.js": "0063bf828f8e06f8cb1d02fba079d45608f4bb6f6a475b1f25364ced8ad15b87",
+    "verification/r4_001_checker.py": "08d9ffeb699142fea188679d0186b5226f78350f0e1107d64042bbbca471a2d8",
+    "verification/r4_l01_sources.py": "1f24647947ccbaf964bacadf78076a8cdf9dce6cbad948e39a12897aec39aae0",
+    "research/r3-001/r4-l01-amendment.json": "f630629651bd1efeafd69ffe195950d8f116beb4babead336c50173d9b46dd3d",
+    "research/r3-001/mathematics.md": "cda4d429edea5d9c6e95ef5e55de09f2beb80eee37069729caece6b0f977b6d6",
+    "research/r3-001/mathematics-addendum.md": "a1dd0c6477fab5bce790791b2c52848552b6b59fb7f4356f7d087bdba0fa20aa",
+    "research/r3-001/result-registry.json": "0a2493048961d7764ab023be8e51cbed0e38ed6befe5bdfc6758df48809df89a",
+    "research/r3-001/presets.json": "801ac002d0d429d0ecdb7f6e6e6bee1721a1929aba4b0d199ef8ddac44af36f4"
+  },
+  "data_hashes": {
+    "datasets/r3-001/signed-wide.csv.gz": "fd8d6434f7c96637ef4461008276bde0d4a16ddfd8866c03798e46caefe52820",
+    "datasets/r3-001/calibration.json": "13685b087fa004f8b19758af6ee91c093b1379099f688a97185da0d55d6c345b",
+    "datasets/r3-001/independent-verification.json": "b72f0166f32f2a2348ce8eb44b632050e6b8cc14b67fc88833dcfe7f245292d8",
+    "datasets/r3-001/power-wide-00.csv.gz": "0d68d068b5881681f12fa298c30aac77226492042fd2a9ba7b26d6125404c47c",
+    "datasets/r3-001/image-pool.jsonl.gz": "26b850269c765c1b12aaf85b6c5f1df37c888af79d7fc192355f9c860b9bbc25",
+    "datasets/r3-001/power-wide-01.jsonl.gz": "6385f6286228c71a339707f05ec6aa28910c73a3b748749e2cb1bc9bed3589a9",
+    "datasets/r3-001/image-pool.csv.gz": "36c0ba1dac9aa3320e4027a5b11225bfbeb15adef369135eda0f9b26833a32b9",
+    "datasets/r3-001/power-wide-06.csv.gz": "d22ee25cd037b556a5f228289351d836120b3cd675a251bd2ebfca698a99f272",
+    "datasets/r3-001/power-wide-07.csv.gz": "04b7a11d0aaa12d0e2025e5ce77141059f928eead6c719e41660de72e414e30a",
+    "datasets/r3-001/power-wide-00.jsonl.gz": "e735aa3c3971d09baaad80453395aae213ca2c505b2cac0e6960f5c6fa6b0f7b",
+    "datasets/r3-001/power-wide-05.jsonl.gz": "0b5e33c05f74ebe796b610ac68a8568790eac6e0ee15b7c5514509dcb9880d53",
+    "datasets/r3-001/power-wide-04.csv.gz": "3c561495760b141a0e99c6a9cd68f6860ed49ff39ef292d67173f56aefb9b895",
+    "datasets/r3-001/execution.json": "c1a0314dc725bfd2262dca0f0482107cd70bd9bf2042c562031f7fec2ff2c9d2",
+    "datasets/r3-001/signed-wide.jsonl.gz": "abc5aaed5acf2037e61d4292286622a2390ab72b4affefe665d12a4caa0f7de2",
+    "datasets/r3-001/power-wide-02.csv.gz": "04a0d06f1c1d60a48ce06752a993e7bed519f1a449dc168afaf008e6cac2f324",
+    "datasets/r3-001/manifest.json": "e787fab95b29972d1094c1e490fda462a6a8853a14355309527f2829cadd69a2",
+    "datasets/r3-001/saturation-wide.jsonl.gz": "6b2c9de945e2b2d5768d7bf7085601b548b4259866f8ba1fb84491cd9f5928cd",
+    "datasets/r3-001/power-wide-07.jsonl.gz": "5e88082bb474390477a35d71ef1c6b8aa1567d56012072d18c668da6a4f47e10",
+    "datasets/r3-001/power-wide-03.csv.gz": "e8fcfc2837fea1ed0253fc88a1bba23493426b8502511e54c3c88663917b9aef",
+    "datasets/r3-001/saturation-wide.csv.gz": "0ab7b547244ac224bb977a91198d3f4eba8b18ae11624e4b84b11ca6bf64ab37",
+    "datasets/r3-001/power-wide-06.jsonl.gz": "9b8b0f8912f7a60c3d1e18995b25af781e4885082b7993efea4dcfdeb1a727a1",
+    "datasets/r3-001/README.md": "5a57e7ae37e7ef1c9cd7fd7445d3a6f83423f33ea81338ac42ff183e972c262c",
+    "datasets/r3-001/power-wide-02.jsonl.gz": "0fe6a63a2dce8d6d64ab6d32dce489c68cf002fb6a33e5b681d56d4fab3860f3",
+    "datasets/r3-001/power-wide-03.jsonl.gz": "4697d8ed3506925e2b0577a4dbba8f78beb3f10de24c3c93e4baca8d04a1bf87",
+    "datasets/r3-001/power-wide-05.csv.gz": "efa26020099b4d000c454e7b5d36319b0e90ff80249a2e3f38e29786e3c1af11",
+    "datasets/r3-001/power-wide-01.csv.gz": "3ea2e8ec7817b67b7fe4080f7a59b34794d168c336784d174ad892205250a6e7",
+    "datasets/r3-001/power-wide-04.jsonl.gz": "a7f3d0f5d397ba82584db219b1ad6e8c6b5b52eed0557cf4c83d0c62d9264459"
+  },
+  "artifacts": {
+    "self-verification.json.gz": {
+      "bytes": 70959,
+      "sha256": "96799edb1fc98852ff7827f1b2e426f30884f5c3368a864ce4ed7ecd99a6cfda",
+      "uncompressed_bytes": 216282,
+      "uncompressed_sha256": "258190c46cc2ee3824ce3100e9951f6dd100bc1d97dfe0da586fb44ae0e5916d",
+      "execution_context_source_sha": "307f27afacdfb5000366be57564e8b0e3bb688f5"
+    },
+    "r3-browser.json.gz": {
+      "bytes": 861,
+      "sha256": "dac6c34f9b1e617e7a7a35a88359b608b809e548d96e0f9f45374b30505271ad",
+      "uncompressed_bytes": 4980,
+      "uncompressed_sha256": "5e5ae34012e1ef078dbb865af8c4d118e81332bfe1bfe3cd7e63d041554c5fa5",
+      "execution_context_source_sha": "307f27afacdfb5000366be57564e8b0e3bb688f5"
+    },
+    "r4-browser.json.gz": {
+      "bytes": 38776,
+      "sha256": "314e79f39e4965e5b682f41e09bb29adddc8de1bfbc3984d82c9509e7279af3e",
+      "uncompressed_bytes": 1894493,
+      "uncompressed_sha256": "0034ad733dbdf7c47ee4fb69706f3e41f153aa6ad422f0e5efb1b078a1b2ed3c",
+      "execution_context_source_sha": "307f27afacdfb5000366be57564e8b0e3bb688f5"
+    },
+    "tours.json.gz": {
+      "bytes": 1809,
+      "sha256": "1537cf8b38f8a866cba91019cf39c9f75531895a29460fcefdd63801316e6ea2",
+      "uncompressed_bytes": 11243,
+      "uncompressed_sha256": "4e31ddf331e14242b1e4e9a02844daeec2ddb4ec64a37182bca1a02f459c4de0",
+      "execution_context_source_sha": "307f27afacdfb5000366be57564e8b0e3bb688f5"
+    },
+    "old-boundary.json.gz": {
+      "bytes": 37994,
+      "sha256": "94e7574497bc07556b74103cc4eacdb28c13e028ef4e43ef0e98525d579a30e4",
+      "uncompressed_bytes": 1891420,
+      "uncompressed_sha256": "d70c82e2ce4880ac3832c69e49784460fc0ab920786258b30ed5e1b708a9d859",
+      "execution_context_source_sha": "307f27afacdfb5000366be57564e8b0e3bb688f5"
+    },
+    "mixed-gain.png": {
+      "bytes": 265681,
+      "sha256": "4e3d262c7dacde9537e1210b72a5079d9660436a0d727bc975588fe4e24cd013",
+      "execution_context_source_sha": "307f27afacdfb5000366be57564e8b0e3bb688f5",
+      "kind": "unaltered real-browser screenshot"
+    },
+    "period.png": {
+      "bytes": 352650,
+      "sha256": "f46c4539109de7ca9a8b5a92ca310e445b58c7a6ae86db4da0dd81f8bbed562d",
+      "execution_context_source_sha": "307f27afacdfb5000366be57564e8b0e3bb688f5",
+      "kind": "unaltered real-browser screenshot"
+    },
+    "r4-height-witness.png": {
+      "bytes": 710105,
+      "sha256": "41b29b3e7693f3bab06dc70643982d751f5fdca891894f9f6c2813bb9d0f44a0",
+      "execution_context_source_sha": "307f27afacdfb5000366be57564e8b0e3bb688f5",
+      "kind": "unaltered real-browser screenshot"
+    }
+  },
+  "counts": {
+    "stages": 47,
+    "python_tests": 118,
+    "javascript_groups": 104,
+    "lean_auxiliaries": 24,
+    "z3_models": 3,
+    "new_rows": 48040,
+    "new_views": 8,
+    "new_view_export_rows": 1515,
+    "r4_semantic_mutations": 18,
+    "old_boundary_mutations": 23
+  },
+  "final_head_policy": "Source/math/UI hashes remain bound to this committed execution. A later evidence/report commit adds the saved artifacts and checker; final-head CI repeats the integration and browsers. Final PR/HEAD/tree/CI are recorded in the PR body to avoid a self-referential commit.",
+  "input_hash": "be1b9e0ff7f2f06638b3cb16a5a1d2d532c29739ebfb269277c45ebe7d6f97ad"
+}

@@ -1,0 +1,403 @@
+{
+  "schema_version": "r3-001-findings-1",
+  "input_hash": "83c3aa5fb8976d43e8641586f6cc591672b509012c5eb08016bb88b3e4246f9c",
+  "manifest_sha256": "e787fab95b29972d1094c1e490fda462a6a8853a14355309527f2829cadd69a2",
+  "counts": {
+    "discovery": {
+      "power_rows": 25500,
+      "uniform_nonpermutation": 127,
+      "zero_not_maximum": 15839,
+      "even_symmetric": 1360,
+      "period_minimum_attained": 131,
+      "group_families": 198
+    },
+    "holdout": {
+      "power_rows": 14500,
+      "uniform_nonpermutation": 96,
+      "zero_not_maximum": 8963,
+      "even_symmetric": 796,
+      "period_minimum_attained": 103,
+      "group_families": 113
+    }
+  },
+  "examples": {
+    "uniform_nonpermutation_discovery": [
+      "R3P-1014-13",
+      "R3P-1014-65",
+      "R3P-1014-91",
+      "R3P-1029-49",
+      "R3P-1050-5"
+    ],
+    "zero_not_maximum_discovery": [
+      "R3P-1002-2",
+      "R3P-1002-4",
+      "R3P-1002-6",
+      "R3P-1002-8",
+      "R3P-1002-10"
+    ],
+    "even_symmetric_discovery": [
+      "R3P-1018-2",
+      "R3P-1018-6",
+      "R3P-1018-10",
+      "R3P-1018-14",
+      "R3P-1018-18"
+    ],
+    "uniform_nonpermutation_holdout": [
+      "R3P-1017-3",
+      "R3P-1017-9",
+      "R3P-1017-15",
+      "R3P-1017-27",
+      "R3P-1017-33"
+    ],
+    "zero_not_maximum_holdout": [
+      "R3P-1001-2",
+      "R3P-1001-3",
+      "R3P-1001-4",
+      "R3P-1001-5",
+      "R3P-1001-6"
+    ],
+    "even_symmetric_holdout": [
+      "R3P-1009-2",
+      "R3P-1009-4",
+      "R3P-1009-6",
+      "R3P-1009-8",
+      "R3P-1009-10"
+    ]
+  },
+  "signed": {
+    "equal_density_different_positive_nonexchange_pairs": 712,
+    "examples": [
+      {
+        "first": "R3S-7-6-1-1",
+        "second": "R3S-7-6-2-0",
+        "m": 6,
+        "modulus": 7,
+        "k": 2,
+        "count": "3",
+        "first_residues": [
+          0,
+          1,
+          6
+        ],
+        "second_residues": [
+          0,
+          1,
+          2
+        ],
+        "block": "discovery"
+      },
+      {
+        "first": "R3S-7-6-2-1",
+        "second": "R3S-7-6-3-0",
+        "m": 6,
+        "modulus": 7,
+        "k": 3,
+        "count": "4",
+        "first_residues": [
+          0,
+          1,
+          2,
+          6
+        ],
+        "second_residues": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "block": "discovery"
+      },
+      {
+        "first": "R3S-7-6-2-2",
+        "second": "R3S-7-6-3-1",
+        "m": 6,
+        "modulus": 7,
+        "k": 4,
+        "count": "5",
+        "first_residues": [
+          0,
+          1,
+          2,
+          5,
+          6
+        ],
+        "second_residues": [
+          0,
+          1,
+          2,
+          3,
+          6
+        ],
+        "block": "discovery"
+      },
+      {
+        "first": "R3S-7-6-2-2",
+        "second": "R3S-7-6-4-0",
+        "m": 6,
+        "modulus": 7,
+        "k": 4,
+        "count": "5",
+        "first_residues": [
+          0,
+          1,
+          2,
+          5,
+          6
+        ],
+        "second_residues": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "block": "discovery"
+      },
+      {
+        "first": "R3S-7-6-3-1",
+        "second": "R3S-7-6-4-0",
+        "m": 6,
+        "modulus": 7,
+        "k": 4,
+        "count": "5",
+        "first_residues": [
+          0,
+          1,
+          2,
+          3,
+          6
+        ],
+        "second_residues": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "block": "discovery"
+      },
+      {
+        "first": "R3S-7-6-3-2",
+        "second": "R3S-7-6-4-1",
+        "m": 6,
+        "modulus": 7,
+        "k": 5,
+        "count": "6",
+        "first_residues": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6
+        ],
+        "second_residues": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "block": "discovery"
+      },
+      {
+        "first": "R3S-7-6-3-2",
+        "second": "R3S-7-6-5-0",
+        "m": 6,
+        "modulus": 7,
+        "k": 5,
+        "count": "6",
+        "first_residues": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6
+        ],
+        "second_residues": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "block": "discovery"
+      },
+      {
+        "first": "R3S-7-6-4-1",
+        "second": "R3S-7-6-5-0",
+        "m": 6,
+        "modulus": 7,
+        "k": 5,
+        "count": "6",
+        "first_residues": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "second_residues": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "block": "discovery"
+      }
+    ],
+    "maximum_mixed_gain": 26,
+    "maximum_gain_record": {
+      "block": "discovery",
+      "complete": true,
+      "density_approx": 1.0,
+      "density_denominator": "81",
+      "density_numerator": "81",
+      "domain": "residue_ring",
+      "full": true,
+      "gain_over_pure": 26,
+      "group_family": [
+        [
+          2,
+          [
+            1
+          ]
+        ],
+        [
+          3,
+          [
+            3
+          ]
+        ]
+      ],
+      "guarantee_kind": "exact",
+      "implementation_sha": "a7fde6b26f062eee208cb0e0a148f018060fe48e",
+      "input_hash": "83c3aa5fb8976d43e8641586f6cc591672b509012c5eb08016bb88b3e4246f9c",
+      "k": 2,
+      "m": 4,
+      "modulus": 81,
+      "n": 4,
+      "negation_invariant": false,
+      "p": 1,
+      "pure_count": "55",
+      "q": 1,
+      "quotient": "ordered",
+      "record_id": "R3S-81-4-1-1",
+      "residue_count": "81",
+      "residues": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "scope": "finite_residue_ring"
+    }
+  },
+  "saturation": {
+    "full_positive_threshold_rows": 108,
+    "zero_degree_non_saturation": 12,
+    "beyond_window_threshold_rows": 12,
+    "largest_positive_threshold": 32
+  },
+  "predictions": {
+    "P01_holdout": 14390,
+    "P02_holdout": 14500,
+    "P04_holdout": 14500,
+    "P01_discovery": 25332,
+    "P02_discovery": 25500,
+    "P04_discovery": 25500,
+    "signed_discovery": 2310,
+    "P03_discovery": 81,
+    "signed_holdout": 594,
+    "P03_holdout": 27
+  },
+  "unexplained": {
+    "R3-001-O01": "General mixed-sign cardinality gains outside the symmetric case remain unclassified; finite exact values are saved.",
+    "R3-001-O02": "CRT reduces positive saturation to prime powers, but a general sharp prime-power threshold formula is not established here.",
+    "limits": "The four preregistered explanations do not classify all additive growth. Later exploratory conjectures are not fresh confirmatory holdout tests."
+  },
+  "novelty": "unconfirmed; known group/valuation/CRT results are distinguished from the independent P01 sequence-minimality derivation"
+}

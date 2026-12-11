@@ -25,3 +25,7 @@ Version 2 explicitly uses 0^0=1. Historical positive-integer results retain thei
 ## Continuing research R4-001
 
 [Phase 5正式確定](r4-001/acceptance-phase5.md)後、[R4-001](r4-001/README.md)で初期572セルを252存在・320非存在へ分類した。証人は研究者提供入力、最小高さ34とH34有限全解は別の完全検査による。旧未判定状態は過去の履歴として保持する。R1～R6は継続し、一般的な全方程式分類の完了や大規模探索の許可を意味しない。
+
+## Continuing research R3-001
+
+[R3-001成果と再現方法](r3-001/README.md)、[通常証明](r3-001/mathematics.md)、[平方の符号分割の説明](r3-001/mathematics-addendum.md)、[観察条件](../analysis/r3-001-tours.html)。旧データを保持し、48,040行の新規有限実験を独立算術で検証する。局所飽和と大域存在、通常証明と有限検証、事前固定の予測と実験後の説明を区別する。独立確認前のmainマージは行わない。

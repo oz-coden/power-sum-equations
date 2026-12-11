@@ -1,0 +1,9 @@
+{
+ "timing":"before R3-001 new generation; supplementary inspection of already observed Phase4 data",
+ "hypothesis":"R3-001-H03",
+ "status":"rejected also for positive degree, without relying on side-exchange alone",
+ "m":2,"modulus":4,"k":2,
+ "records":[{"record_id":"P4-signed-reach-000732","p":1,"q":1,"residues":[0,1,3]},{"record_id":"P4-signed-reach-000733","p":2,"q":0,"residues":[0,1,2]}],
+ "explanation":"R_2(4)={0,1}; its difference set and double sum have the same cardinality three and different missing residues.",
+ "notice":"This is an old-data counterexample, not a new holdout observation."
+}

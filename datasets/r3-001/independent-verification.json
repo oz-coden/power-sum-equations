@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "source_sha": "a7fde6b26f062eee208cb0e0a148f018060fe48e",
+  "input_hash": "83c3aa5fb8976d43e8641586f6cc591672b509012c5eb08016bb88b3e4246f9c",
+  "power_conditions": 40000,
+  "signed_conditions": 7920,
+  "saturation_rows": 120,
+  "total_rows": 48040,
+  "independent_power_base_evaluations": 48020000,
+  "blocks": {
+    "holdout": 16510,
+    "discovery": 31530
+  },
+  "predictions": {
+    "P01_holdout": 14390,
+    "P02_holdout": 14500,
+    "P04_holdout": 14500,
+    "P01_discovery": 25332,
+    "P02_discovery": 25500,
+    "P04_discovery": 25500,
+    "signed_discovery": 2310,
+    "P03_discovery": 81,
+    "signed_holdout": 594,
+    "P03_holdout": 27
+  },
+  "wall_seconds": 20.844351326999913,
+  "maximum_rss_kib": 119616,
+  "arithmetic": "full-base pow and separate set convolution; no producer imports",
+  "scope": "finite exact checks plus proof auxiliaries; not a general formal proof"
+}

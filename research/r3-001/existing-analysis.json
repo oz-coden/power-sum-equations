@@ -1,0 +1,5185 @@
+{
+  "schema_version": "r3-001-existing-1",
+  "phase4_manifest_sha256": "57191a0fc3fdb3fcec6cb9aa0c5906b3c6d4eea793fe737667deaa9b346ab458",
+  "sources": {
+    "power-images-00": {
+      "rows": 6464,
+      "sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+      "path": "datasets/phase-4/power-images-00.jsonl.gz"
+    },
+    "power-images-01": {
+      "rows": 6464,
+      "sha256": "ae16732ff456b45d1b67071dda7742baea52ff624685e3847f5f405a1fbc4294",
+      "path": "datasets/phase-4/power-images-01.jsonl.gz"
+    },
+    "power-images-02": {
+      "rows": 6464,
+      "sha256": "ac5d58934774a7cd199975f421b8bb802e77dad3c2074c82a8e9701db71d7b5a",
+      "path": "datasets/phase-4/power-images-02.jsonl.gz"
+    },
+    "power-images-03": {
+      "rows": 6464,
+      "sha256": "41f30bf2b84daa5df0053a521f8c2ebfbc6c54e40263015a714014ba278157f5",
+      "path": "datasets/phase-4/power-images-03.jsonl.gz"
+    },
+    "power-images-04": {
+      "rows": 6464,
+      "sha256": "e5ea3337c2194a41552ab0cfa2444ea5f4cac4468c974508a4e2aa7e2b09239b",
+      "path": "datasets/phase-4/power-images-04.jsonl.gz"
+    },
+    "power-images-05": {
+      "rows": 6464,
+      "sha256": "76535922014fc3d914988b0e8e5cb9620ed24f569fdb11545c816eb3f39d492b",
+      "path": "datasets/phase-4/power-images-05.jsonl.gz"
+    },
+    "power-images-06": {
+      "rows": 6464,
+      "sha256": "50e5cbd45bc5d403a13179210efcb7efbd3163fc8bbfd916d2e58161daaa3a1c",
+      "path": "datasets/phase-4/power-images-06.jsonl.gz"
+    },
+    "power-images-07": {
+      "rows": 6464,
+      "sha256": "ed91ec70a016b1d924e051df7cb51ad00e8cbccc6f8add12c1a45ec52902244a",
+      "path": "datasets/phase-4/power-images-07.jsonl.gz"
+    },
+    "power-images-08": {
+      "rows": 6464,
+      "sha256": "f4e0008763b1adfdfaaf7e1cf5a686a93ecb06cf63a6e0c7529fcd693c78e943",
+      "path": "datasets/phase-4/power-images-08.jsonl.gz"
+    },
+    "power-images-09": {
+      "rows": 6464,
+      "sha256": "da076919cbcc4c749a9f2c3a7dc5096bb2ccc648b9469ca884940f596dcdff08",
+      "path": "datasets/phase-4/power-images-09.jsonl.gz"
+    },
+    "power-images-10": {
+      "rows": 6464,
+      "sha256": "eb87d265c623c117bf88c6c143dc70cdaf03de5c0e5e1f3e797b82a5d4448d6a",
+      "path": "datasets/phase-4/power-images-10.jsonl.gz"
+    },
+    "power-images-11": {
+      "rows": 6464,
+      "sha256": "5a2e586e33cc9122321e7e08267487a089d963c782417d77f866591f5dd6c177",
+      "path": "datasets/phase-4/power-images-11.jsonl.gz"
+    },
+    "power-images-12": {
+      "rows": 6464,
+      "sha256": "298bdf8ddf29a114ad19878845c58e63adf46e6c3c14c0b60a84948d69b97edc",
+      "path": "datasets/phase-4/power-images-12.jsonl.gz"
+    },
+    "power-images-13": {
+      "rows": 6464,
+      "sha256": "adb8aef3be54754a632c369c352ff932bfe0ae4ef03d63693f3b4a69fa0834d0",
+      "path": "datasets/phase-4/power-images-13.jsonl.gz"
+    },
+    "power-images-14": {
+      "rows": 6464,
+      "sha256": "f56a1429f488f2b4946ec3b36870001bae0dc856bbd8861db6631319f82f0779",
+      "path": "datasets/phase-4/power-images-14.jsonl.gz"
+    },
+    "power-images-15": {
+      "rows": 3939,
+      "sha256": "3b1474704ea56ebc080c2c52ffa800bb9ff5add17aa6bf50b6be62785377b20e",
+      "path": "datasets/phase-4/power-images-15.jsonl.gz"
+    },
+    "signed-reach": {
+      "rows": 5460,
+      "sha256": "faf0fc58e2eb5bec3e1f13e987da8b727a34385c155c462d6266fb84206710c2",
+      "path": "datasets/phase-4/signed-reach.jsonl.gz"
+    },
+    "saturation": {
+      "rows": 195,
+      "sha256": "62619aa7ef545a43ac6459e366385e71550244242768f1717baa35928363b72b",
+      "path": "datasets/phase-4/saturation.jsonl.gz"
+    },
+    "constant-images-m2": {
+      "rows": 1367,
+      "sha256": "3360ce2329b74f97fb81316eb59a7b5073ad16a0d2add75e93ecc0fd2ee1efc7",
+      "path": "datasets/phase-4/constant-images-m2.jsonl.gz"
+    },
+    "constant-images-m3": {
+      "rows": 3136,
+      "sha256": "dc46d1827e53531d6741a1fdb158c061235f3d51a28d249bddc6aa9afb4be760",
+      "path": "datasets/phase-4/constant-images-m3.jsonl.gz"
+    },
+    "constant-images-m4": {
+      "rows": 3590,
+      "sha256": "299d6b190c8fb98cac3d5aaa5ab65973dfedd9be4ca78b29e32e7723666e92ae",
+      "path": "datasets/phase-4/constant-images-m4.jsonl.gz"
+    },
+    "constant-images-m5": {
+      "rows": 3829,
+      "sha256": "22f1bfa7798412b4c1ab645a97ac8c17322bd832c7975e1b030b53e0594ed880",
+      "path": "datasets/phase-4/constant-images-m5.jsonl.gz"
+    },
+    "constant-images-m6": {
+      "rows": 3829,
+      "sha256": "03f9ac6c327b6517654a3ff38415f2461b076bf773b1e0f17cce20e262daca11",
+      "path": "datasets/phase-4/constant-images-m6.jsonl.gz"
+    },
+    "constant-images-m7": {
+      "rows": 3829,
+      "sha256": "3e23ad9ef0382898abac02cc1d5831a572ef935096040f56f56bc262e48d9d2d",
+      "path": "datasets/phase-4/constant-images-m7.jsonl.gz"
+    },
+    "constant-images-m8": {
+      "rows": 3829,
+      "sha256": "0f79da888cd638c8f95d2babaafeaca8b48948bc8859bf995d42df5d5b79bacd",
+      "path": "datasets/phase-4/constant-images-m8.jsonl.gz"
+    },
+    "constant-families": {
+      "rows": 147,
+      "sha256": "b47683262f0b920cabc85432b32878a4e9a5774455f294584cf45a88c4869fb3",
+      "path": "datasets/phase-4/constant-families.jsonl.gz"
+    },
+    "constant-window": {
+      "rows": 11907,
+      "sha256": "7c0210bb2b17ce5205143e3a2491aaa52ee5f0aee58cb8e8da449f4a4ccab8c5",
+      "path": "datasets/phase-4/constant-window.jsonl.gz"
+    },
+    "finite-boundaries": {
+      "rows": 572,
+      "sha256": "381fb051fba6f77f05b1eb38675cdc444880f6f612a44c07d7456eb6f587a672",
+      "path": "datasets/phase-4/finite-boundaries.jsonl.gz"
+    },
+    "cost-validation": {
+      "rows": 480,
+      "sha256": "67f2c09639f526a1bdcb2684cecd80e36e7031fcfb5a28f52d56a7c8aa520442",
+      "path": "datasets/phase-4/cost-validation.jsonl.gz"
+    },
+    "inverse-validation": {
+      "rows": 200,
+      "sha256": "ef4b3b906190cd0f2d1519887752b804fe6c8bcfbbc6dbff3a33648c1fa48dc2",
+      "path": "datasets/phase-4/inverse-validation.jsonl.gz"
+    },
+    "easy-controls": {
+      "rows": 60,
+      "sha256": "803eadbd4eb2c36222e62adea8327a576b263b6d0895189de71959a9ade9131d",
+      "path": "datasets/phase-4/easy-controls.jsonl.gz"
+    }
+  },
+  "power_summary": {
+    "all": 100899,
+    "prime": 16968,
+    "degree_zero": 999,
+    "positive_degree": 99900,
+    "uniform_nonempty_fibers": 23165,
+    "permutations": 22266,
+    "uniform_nonpermutation": 899,
+    "zero_is_maximum": 40723,
+    "nonzero_peak_exceeds_zero": 59177,
+    "sign_symmetric": 55689,
+    "even_sign_symmetric": 5739,
+    "prime_power": 2525,
+    "composite_mixed": 81406
+  },
+  "cardinality_period_minimum_checks": 99204,
+  "signed": {
+    "rows": 5460,
+    "same_density_different_set_pairs_including_exchange": 3159,
+    "symmetric_sign_split_checks": 1932,
+    "largest_gain": 31
+  },
+  "saturation": {
+    "rows": 195,
+    "positive": 182,
+    "max_exact_threshold": 127
+  },
+  "finite": {
+    "families": 147,
+    "window_rows": 11907,
+    "zero_count_window_rows": 9681,
+    "balanced_symmetry_checks": 5103,
+    "predicate_sums": [
+      {
+        "degree": 2,
+        "support_rows": 1367,
+        "preimage_count_sum": "18647",
+        "primitive_sum": "16810",
+        "cancellation_free_sum": "11797",
+        "dataset_sha256": "3360ce2329b74f97fb81316eb59a7b5073ad16a0d2add75e93ecc0fd2ee1efc7"
+      },
+      {
+        "degree": 3,
+        "support_rows": 3136,
+        "preimage_count_sum": "18647",
+        "primitive_sum": "16810",
+        "cancellation_free_sum": "11797",
+        "dataset_sha256": "dc46d1827e53531d6741a1fdb158c061235f3d51a28d249bddc6aa9afb4be760"
+      },
+      {
+        "degree": 4,
+        "support_rows": 3590,
+        "preimage_count_sum": "18647",
+        "primitive_sum": "16810",
+        "cancellation_free_sum": "11797",
+        "dataset_sha256": "299d6b190c8fb98cac3d5aaa5ab65973dfedd9be4ca78b29e32e7723666e92ae"
+      },
+      {
+        "degree": 5,
+        "support_rows": 3829,
+        "preimage_count_sum": "18647",
+        "primitive_sum": "16810",
+        "cancellation_free_sum": "11797",
+        "dataset_sha256": "22f1bfa7798412b4c1ab645a97ac8c17322bd832c7975e1b030b53e0594ed880"
+      },
+      {
+        "degree": 6,
+        "support_rows": 3829,
+        "preimage_count_sum": "18647",
+        "primitive_sum": "16810",
+        "cancellation_free_sum": "11797",
+        "dataset_sha256": "03f9ac6c327b6517654a3ff38415f2461b076bf773b1e0f17cce20e262daca11"
+      },
+      {
+        "degree": 7,
+        "support_rows": 3829,
+        "preimage_count_sum": "18647",
+        "primitive_sum": "16810",
+        "cancellation_free_sum": "11797",
+        "dataset_sha256": "3e23ad9ef0382898abac02cc1d5831a572ef935096040f56f56bc262e48d9d2d"
+      },
+      {
+        "degree": 8,
+        "support_rows": 3829,
+        "preimage_count_sum": "18647",
+        "primitive_sum": "16810",
+        "cancellation_free_sum": "11797",
+        "dataset_sha256": "0f79da888cd638c8f95d2babaafeaca8b48948bc8859bf995d42df5d5b79bacd"
+      }
+    ]
+  },
+  "examples": {
+    "minimum_image_marks_carmichael_multiples": [
+      {
+        "record_id": "P4R-2-1",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 1.0,
+          "density_denominator": "2",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              1
+            ]
+          ],
+          "fiber_max": "1",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1
+          ],
+          "function_period": 1,
+          "guarantee_kind": "exact",
+          "image_id": "PI-2-1",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 1,
+          "modulus": 2,
+          "modulus_kind": "prime",
+          "n": 1,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "odd",
+          "prime_degree": false,
+          "prime_gcd": 1,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-2-1",
+          "record_id": "P4R-2-1",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "1",
+          "zero_fiber": "1"
+        },
+        "interpretation": {
+          "minimum": 2
+        }
+      },
+      {
+        "record_id": "P4R-2-2",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 1.0,
+          "density_denominator": "2",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              1
+            ]
+          ],
+          "fiber_max": "1",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1
+          ],
+          "function_period": 1,
+          "guarantee_kind": "exact",
+          "image_id": "PI-2-1",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 2,
+          "modulus": 2,
+          "modulus_kind": "prime",
+          "n": 2,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "even",
+          "prime_degree": true,
+          "prime_gcd": 1,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-2-1",
+          "record_id": "P4R-2-2",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "1",
+          "zero_fiber": "1"
+        },
+        "interpretation": {
+          "minimum": 2
+        }
+      },
+      {
+        "record_id": "P4R-2-3",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 1.0,
+          "density_denominator": "2",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              1
+            ]
+          ],
+          "fiber_max": "1",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1
+          ],
+          "function_period": 1,
+          "guarantee_kind": "exact",
+          "image_id": "PI-2-1",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 3,
+          "modulus": 2,
+          "modulus_kind": "prime",
+          "n": 3,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "odd",
+          "prime_degree": true,
+          "prime_gcd": 1,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-2-1",
+          "record_id": "P4R-2-3",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "1",
+          "zero_fiber": "1"
+        },
+        "interpretation": {
+          "minimum": 2
+        }
+      },
+      {
+        "record_id": "P4R-2-4",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 1.0,
+          "density_denominator": "2",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              1
+            ]
+          ],
+          "fiber_max": "1",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1
+          ],
+          "function_period": 1,
+          "guarantee_kind": "exact",
+          "image_id": "PI-2-1",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 4,
+          "modulus": 2,
+          "modulus_kind": "prime",
+          "n": 4,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": 1,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-2-1",
+          "record_id": "P4R-2-4",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "1",
+          "zero_fiber": "1"
+        },
+        "interpretation": {
+          "minimum": 2
+        }
+      },
+      {
+        "record_id": "P4R-2-5",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 1.0,
+          "density_denominator": "2",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              1
+            ]
+          ],
+          "fiber_max": "1",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1
+          ],
+          "function_period": 1,
+          "guarantee_kind": "exact",
+          "image_id": "PI-2-1",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 5,
+          "modulus": 2,
+          "modulus_kind": "prime",
+          "n": 5,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "odd",
+          "prime_degree": true,
+          "prime_gcd": 1,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-2-1",
+          "record_id": "P4R-2-5",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "1",
+          "zero_fiber": "1"
+        },
+        "interpretation": {
+          "minimum": 2
+        }
+      },
+      {
+        "record_id": "P4R-2-6",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 1.0,
+          "density_denominator": "2",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              1
+            ]
+          ],
+          "fiber_max": "1",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1
+          ],
+          "function_period": 1,
+          "guarantee_kind": "exact",
+          "image_id": "PI-2-1",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 6,
+          "modulus": 2,
+          "modulus_kind": "prime",
+          "n": 6,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": 1,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-2-1",
+          "record_id": "P4R-2-6",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "1",
+          "zero_fiber": "1"
+        },
+        "interpretation": {
+          "minimum": 2
+        }
+      },
+      {
+        "record_id": "P4R-2-7",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 1.0,
+          "density_denominator": "2",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              1
+            ]
+          ],
+          "fiber_max": "1",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1
+          ],
+          "function_period": 1,
+          "guarantee_kind": "exact",
+          "image_id": "PI-2-1",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 7,
+          "modulus": 2,
+          "modulus_kind": "prime",
+          "n": 7,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "odd",
+          "prime_degree": true,
+          "prime_gcd": 1,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-2-1",
+          "record_id": "P4R-2-7",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "1",
+          "zero_fiber": "1"
+        },
+        "interpretation": {
+          "minimum": 2
+        }
+      },
+      {
+        "record_id": "P4R-2-8",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 1.0,
+          "density_denominator": "2",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              1
+            ]
+          ],
+          "fiber_max": "1",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1
+          ],
+          "function_period": 1,
+          "guarantee_kind": "exact",
+          "image_id": "PI-2-1",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 8,
+          "modulus": 2,
+          "modulus_kind": "prime",
+          "n": 8,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": 1,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-2-1",
+          "record_id": "P4R-2-8",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "1",
+          "zero_fiber": "1"
+        },
+        "interpretation": {
+          "minimum": 2
+        }
+      }
+    ],
+    "even_degree_can_be_sign_symmetric": [
+      {
+        "record_id": "P4R-2-2",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 1.0,
+          "density_denominator": "2",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              1
+            ]
+          ],
+          "fiber_max": "1",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1
+          ],
+          "function_period": 1,
+          "guarantee_kind": "exact",
+          "image_id": "PI-2-1",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 2,
+          "modulus": 2,
+          "modulus_kind": "prime",
+          "n": 2,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "even",
+          "prime_degree": true,
+          "prime_gcd": 1,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-2-1",
+          "record_id": "P4R-2-2",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "1",
+          "zero_fiber": "1"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4R-2-4",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 1.0,
+          "density_denominator": "2",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              1
+            ]
+          ],
+          "fiber_max": "1",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1
+          ],
+          "function_period": 1,
+          "guarantee_kind": "exact",
+          "image_id": "PI-2-1",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 4,
+          "modulus": 2,
+          "modulus_kind": "prime",
+          "n": 4,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": 1,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-2-1",
+          "record_id": "P4R-2-4",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "1",
+          "zero_fiber": "1"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4R-2-6",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 1.0,
+          "density_denominator": "2",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              1
+            ]
+          ],
+          "fiber_max": "1",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1
+          ],
+          "function_period": 1,
+          "guarantee_kind": "exact",
+          "image_id": "PI-2-1",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 6,
+          "modulus": 2,
+          "modulus_kind": "prime",
+          "n": 6,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": 1,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-2-1",
+          "record_id": "P4R-2-6",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "1",
+          "zero_fiber": "1"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4R-2-8",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 1.0,
+          "density_denominator": "2",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              1
+            ]
+          ],
+          "fiber_max": "1",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1
+          ],
+          "function_period": 1,
+          "guarantee_kind": "exact",
+          "image_id": "PI-2-1",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 8,
+          "modulus": 2,
+          "modulus_kind": "prime",
+          "n": 8,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": 1,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-2-1",
+          "record_id": "P4R-2-8",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "1",
+          "zero_fiber": "1"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4R-2-10",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 1.0,
+          "density_denominator": "2",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              1
+            ]
+          ],
+          "fiber_max": "1",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1
+          ],
+          "function_period": 1,
+          "guarantee_kind": "exact",
+          "image_id": "PI-2-1",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 10,
+          "modulus": 2,
+          "modulus_kind": "prime",
+          "n": 10,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": 1,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-2-1",
+          "record_id": "P4R-2-10",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "1",
+          "zero_fiber": "1"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4R-2-12",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 1.0,
+          "density_denominator": "2",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              1
+            ]
+          ],
+          "fiber_max": "1",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1
+          ],
+          "function_period": 1,
+          "guarantee_kind": "exact",
+          "image_id": "PI-2-1",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 12,
+          "modulus": 2,
+          "modulus_kind": "prime",
+          "n": 12,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": 1,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-2-1",
+          "record_id": "P4R-2-12",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "1",
+          "zero_fiber": "1"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4R-2-14",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 1.0,
+          "density_denominator": "2",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              1
+            ]
+          ],
+          "fiber_max": "1",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1
+          ],
+          "function_period": 1,
+          "guarantee_kind": "exact",
+          "image_id": "PI-2-1",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 14,
+          "modulus": 2,
+          "modulus_kind": "prime",
+          "n": 14,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": 1,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-2-1",
+          "record_id": "P4R-2-14",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "1",
+          "zero_fiber": "1"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4R-2-16",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 1.0,
+          "density_denominator": "2",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              1
+            ]
+          ],
+          "fiber_max": "1",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1
+          ],
+          "function_period": 1,
+          "guarantee_kind": "exact",
+          "image_id": "PI-2-1",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 16,
+          "modulus": 2,
+          "modulus_kind": "prime",
+          "n": 16,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": 1,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-2-1",
+          "record_id": "P4R-2-16",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "1",
+          "zero_fiber": "1"
+        },
+        "interpretation": null
+      }
+    ],
+    "zero_is_not_always_peak": [
+      {
+        "record_id": "P4R-3-2",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 0.6666666666666666,
+          "density_denominator": "3",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              3,
+              1
+            ]
+          ],
+          "fiber_max": "2",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1,
+            2
+          ],
+          "function_period": 2,
+          "guarantee_kind": "exact",
+          "image_id": "PI-3-2",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 2,
+          "modulus": 3,
+          "modulus_kind": "prime",
+          "n": 2,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "even",
+          "prime_degree": true,
+          "prime_gcd": 2,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-3-2",
+          "record_id": "P4R-3-2",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "2",
+          "zero_fiber": "1"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4R-3-4",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 0.6666666666666666,
+          "density_denominator": "3",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              3,
+              1
+            ]
+          ],
+          "fiber_max": "2",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1,
+            2
+          ],
+          "function_period": 2,
+          "guarantee_kind": "exact",
+          "image_id": "PI-3-2",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 4,
+          "modulus": 3,
+          "modulus_kind": "prime",
+          "n": 4,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": 2,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-3-2",
+          "record_id": "P4R-3-4",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "2",
+          "zero_fiber": "1"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4R-3-6",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 0.6666666666666666,
+          "density_denominator": "3",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              3,
+              1
+            ]
+          ],
+          "fiber_max": "2",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1,
+            2
+          ],
+          "function_period": 2,
+          "guarantee_kind": "exact",
+          "image_id": "PI-3-2",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 6,
+          "modulus": 3,
+          "modulus_kind": "prime",
+          "n": 6,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": 2,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-3-2",
+          "record_id": "P4R-3-6",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "2",
+          "zero_fiber": "1"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4R-3-8",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 0.6666666666666666,
+          "density_denominator": "3",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              3,
+              1
+            ]
+          ],
+          "fiber_max": "2",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1,
+            2
+          ],
+          "function_period": 2,
+          "guarantee_kind": "exact",
+          "image_id": "PI-3-2",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 8,
+          "modulus": 3,
+          "modulus_kind": "prime",
+          "n": 8,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": 2,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-3-2",
+          "record_id": "P4R-3-8",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "2",
+          "zero_fiber": "1"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4R-3-10",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 0.6666666666666666,
+          "density_denominator": "3",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              3,
+              1
+            ]
+          ],
+          "fiber_max": "2",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1,
+            2
+          ],
+          "function_period": 2,
+          "guarantee_kind": "exact",
+          "image_id": "PI-3-2",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 10,
+          "modulus": 3,
+          "modulus_kind": "prime",
+          "n": 10,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": 2,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-3-2",
+          "record_id": "P4R-3-10",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "2",
+          "zero_fiber": "1"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4R-3-12",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 0.6666666666666666,
+          "density_denominator": "3",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              3,
+              1
+            ]
+          ],
+          "fiber_max": "2",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1,
+            2
+          ],
+          "function_period": 2,
+          "guarantee_kind": "exact",
+          "image_id": "PI-3-2",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 12,
+          "modulus": 3,
+          "modulus_kind": "prime",
+          "n": 12,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": 2,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-3-2",
+          "record_id": "P4R-3-12",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "2",
+          "zero_fiber": "1"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4R-3-14",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 0.6666666666666666,
+          "density_denominator": "3",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              3,
+              1
+            ]
+          ],
+          "fiber_max": "2",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1,
+            2
+          ],
+          "function_period": 2,
+          "guarantee_kind": "exact",
+          "image_id": "PI-3-2",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 14,
+          "modulus": 3,
+          "modulus_kind": "prime",
+          "n": 14,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": 2,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-3-2",
+          "record_id": "P4R-3-14",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "2",
+          "zero_fiber": "1"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4R-3-16",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 0.6666666666666666,
+          "density_denominator": "3",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 1,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              3,
+              1
+            ]
+          ],
+          "fiber_max": "2",
+          "fiber_min": "1",
+          "fiber_sizes": [
+            1,
+            2
+          ],
+          "function_period": 2,
+          "guarantee_kind": "exact",
+          "image_id": "PI-3-2",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 16,
+          "modulus": 3,
+          "modulus_kind": "prime",
+          "n": 16,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "1",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": 2,
+          "prime_prediction": "2",
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-3-2",
+          "record_id": "P4R-3-16",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "2",
+          "zero_fiber": "1"
+        },
+        "interpretation": null
+      }
+    ],
+    "uniform_does_not_imply_permutation": [
+      {
+        "record_id": "P4R-4-2",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 0.5,
+          "density_denominator": "4",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 2,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              2
+            ]
+          ],
+          "fiber_max": "2",
+          "fiber_min": "2",
+          "fiber_sizes": [
+            2
+          ],
+          "function_period": 2,
+          "guarantee_kind": "exact",
+          "image_id": "PI-4-2",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 2,
+          "modulus": 4,
+          "modulus_kind": "prime_power",
+          "n": 2,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "2",
+          "parity": "even",
+          "prime_degree": true,
+          "prime_gcd": null,
+          "prime_prediction": null,
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-4-2",
+          "record_id": "P4R-4-2",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "2",
+          "zero_fiber": "2"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4R-4-4",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 0.5,
+          "density_denominator": "4",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 2,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              2
+            ]
+          ],
+          "fiber_max": "2",
+          "fiber_min": "2",
+          "fiber_sizes": [
+            2
+          ],
+          "function_period": 2,
+          "guarantee_kind": "exact",
+          "image_id": "PI-4-2",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 4,
+          "modulus": 4,
+          "modulus_kind": "prime_power",
+          "n": 4,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "2",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": null,
+          "prime_prediction": null,
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-4-2",
+          "record_id": "P4R-4-4",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "2",
+          "zero_fiber": "2"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4R-4-6",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 0.5,
+          "density_denominator": "4",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 2,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              2
+            ]
+          ],
+          "fiber_max": "2",
+          "fiber_min": "2",
+          "fiber_sizes": [
+            2
+          ],
+          "function_period": 2,
+          "guarantee_kind": "exact",
+          "image_id": "PI-4-2",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 6,
+          "modulus": 4,
+          "modulus_kind": "prime_power",
+          "n": 6,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "2",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": null,
+          "prime_prediction": null,
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-4-2",
+          "record_id": "P4R-4-6",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "2",
+          "zero_fiber": "2"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4R-4-8",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 0.5,
+          "density_denominator": "4",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 2,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              2
+            ]
+          ],
+          "fiber_max": "2",
+          "fiber_min": "2",
+          "fiber_sizes": [
+            2
+          ],
+          "function_period": 2,
+          "guarantee_kind": "exact",
+          "image_id": "PI-4-2",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 8,
+          "modulus": 4,
+          "modulus_kind": "prime_power",
+          "n": 8,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "2",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": null,
+          "prime_prediction": null,
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-4-2",
+          "record_id": "P4R-4-8",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "2",
+          "zero_fiber": "2"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4R-4-10",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 0.5,
+          "density_denominator": "4",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 2,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              2
+            ]
+          ],
+          "fiber_max": "2",
+          "fiber_min": "2",
+          "fiber_sizes": [
+            2
+          ],
+          "function_period": 2,
+          "guarantee_kind": "exact",
+          "image_id": "PI-4-2",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 10,
+          "modulus": 4,
+          "modulus_kind": "prime_power",
+          "n": 10,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "2",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": null,
+          "prime_prediction": null,
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-4-2",
+          "record_id": "P4R-4-10",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "2",
+          "zero_fiber": "2"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4R-4-12",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 0.5,
+          "density_denominator": "4",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 2,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              2
+            ]
+          ],
+          "fiber_max": "2",
+          "fiber_min": "2",
+          "fiber_sizes": [
+            2
+          ],
+          "function_period": 2,
+          "guarantee_kind": "exact",
+          "image_id": "PI-4-2",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 12,
+          "modulus": 4,
+          "modulus_kind": "prime_power",
+          "n": 12,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "2",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": null,
+          "prime_prediction": null,
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-4-2",
+          "record_id": "P4R-4-12",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "2",
+          "zero_fiber": "2"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4R-4-14",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 0.5,
+          "density_denominator": "4",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 2,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              2
+            ]
+          ],
+          "fiber_max": "2",
+          "fiber_min": "2",
+          "fiber_sizes": [
+            2
+          ],
+          "function_period": 2,
+          "guarantee_kind": "exact",
+          "image_id": "PI-4-2",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 14,
+          "modulus": 4,
+          "modulus_kind": "prime_power",
+          "n": 14,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "2",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": null,
+          "prime_prediction": null,
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-4-2",
+          "record_id": "P4R-4-14",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "2",
+          "zero_fiber": "2"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4R-4-16",
+        "dataset": "power-images-00",
+        "dataset_sha256": "69aaedc88e1b9b1b5554c6b096b29db8f077c9552bb19820e9e2c1efe7497d95",
+        "values": {
+          "block": "discovery",
+          "complete": true,
+          "density_approx": 0.5,
+          "density_denominator": "4",
+          "density_numerator": "2",
+          "difference": "0",
+          "domain": "residue_ring",
+          "eventual_start": 2,
+          "experiment_id": "power-image-census",
+          "factorization": [
+            [
+              2,
+              2
+            ]
+          ],
+          "fiber_max": "2",
+          "fiber_min": "2",
+          "fiber_sizes": [
+            2
+          ],
+          "function_period": 2,
+          "guarantee_kind": "exact",
+          "image_id": "PI-4-2",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "m": 16,
+          "modulus": 4,
+          "modulus_kind": "prime_power",
+          "n": 16,
+          "nonunit_image_count": "1",
+          "nonunit_input_count": "2",
+          "parity": "even",
+          "prime_degree": false,
+          "prime_gcd": null,
+          "prime_prediction": null,
+          "proof_ids": [
+            "T401",
+            "T402",
+            "T403"
+          ],
+          "quotient": "ordered",
+          "raw_data_id": "PI-4-2",
+          "record_id": "P4R-4-16",
+          "residue_count": "2",
+          "scope": "finite_residue_ring",
+          "theory_count": "2",
+          "unit_image_count": "1",
+          "unit_input_count": "2",
+          "zero_fiber": "2"
+        },
+        "interpretation": null
+      }
+    ],
+    "same_density_different_sets": [
+      {
+        "record_id": "P4-signed-reach-000004",
+        "dataset": "signed-reach",
+        "dataset_sha256": "faf0fc58e2eb5bec3e1f13e987da8b727a34385c155c462d6266fb84206710c2",
+        "values": {
+          "block": "discovery",
+          "cauchy_davenport_lower": null,
+          "complete": true,
+          "density_approx": 0.25,
+          "density_denominator": "4",
+          "density_numerator": "1",
+          "domain": "residue_ring",
+          "experiment_id": "signed-reach",
+          "full": false,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 2,
+          "m": 0,
+          "modulus": 4,
+          "n": 0,
+          "negation_invariant": false,
+          "p": 1,
+          "proof_ids": [
+            "T405",
+            "T406",
+            "T407"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-signed-reach-000004",
+          "record_id": "P4-signed-reach-000004",
+          "residue_count": "1",
+          "residues": [
+            0
+          ],
+          "scope": "finite"
+        },
+        "interpretation": {
+          "other_record": "P4-signed-reach-000005",
+          "other_p": 2,
+          "other_q": 0,
+          "other_residues": [
+            2
+          ]
+        }
+      },
+      {
+        "record_id": "P4-signed-reach-000008",
+        "dataset": "signed-reach",
+        "dataset_sha256": "faf0fc58e2eb5bec3e1f13e987da8b727a34385c155c462d6266fb84206710c2",
+        "values": {
+          "block": "discovery",
+          "cauchy_davenport_lower": null,
+          "complete": true,
+          "density_approx": 0.25,
+          "density_denominator": "4",
+          "density_numerator": "1",
+          "domain": "residue_ring",
+          "experiment_id": "signed-reach",
+          "full": false,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 3,
+          "m": 0,
+          "modulus": 4,
+          "n": 0,
+          "negation_invariant": false,
+          "p": 2,
+          "proof_ids": [
+            "T405",
+            "T406",
+            "T407"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-signed-reach-000008",
+          "record_id": "P4-signed-reach-000008",
+          "residue_count": "1",
+          "residues": [
+            1
+          ],
+          "scope": "finite"
+        },
+        "interpretation": {
+          "other_record": "P4-signed-reach-000009",
+          "other_p": 3,
+          "other_q": 0,
+          "other_residues": [
+            3
+          ]
+        }
+      },
+      {
+        "record_id": "P4-signed-reach-000012",
+        "dataset": "signed-reach",
+        "dataset_sha256": "faf0fc58e2eb5bec3e1f13e987da8b727a34385c155c462d6266fb84206710c2",
+        "values": {
+          "block": "discovery",
+          "cauchy_davenport_lower": null,
+          "complete": true,
+          "density_approx": 0.25,
+          "density_denominator": "4",
+          "density_numerator": "1",
+          "domain": "residue_ring",
+          "experiment_id": "signed-reach",
+          "full": false,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 4,
+          "m": 0,
+          "modulus": 4,
+          "n": 0,
+          "negation_invariant": false,
+          "p": 2,
+          "proof_ids": [
+            "T405",
+            "T406",
+            "T407"
+          ],
+          "q": 2,
+          "quotient": "ordered",
+          "raw_data_id": "P4-signed-reach-000012",
+          "record_id": "P4-signed-reach-000012",
+          "residue_count": "1",
+          "residues": [
+            0
+          ],
+          "scope": "finite"
+        },
+        "interpretation": {
+          "other_record": "P4-signed-reach-000013",
+          "other_p": 3,
+          "other_q": 1,
+          "other_residues": [
+            2
+          ]
+        }
+      },
+      {
+        "record_id": "P4-signed-reach-000013",
+        "dataset": "signed-reach",
+        "dataset_sha256": "faf0fc58e2eb5bec3e1f13e987da8b727a34385c155c462d6266fb84206710c2",
+        "values": {
+          "block": "discovery",
+          "cauchy_davenport_lower": null,
+          "complete": true,
+          "density_approx": 0.25,
+          "density_denominator": "4",
+          "density_numerator": "1",
+          "domain": "residue_ring",
+          "experiment_id": "signed-reach",
+          "full": false,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 4,
+          "m": 0,
+          "modulus": 4,
+          "n": 0,
+          "negation_invariant": false,
+          "p": 3,
+          "proof_ids": [
+            "T405",
+            "T406",
+            "T407"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-signed-reach-000013",
+          "record_id": "P4-signed-reach-000013",
+          "residue_count": "1",
+          "residues": [
+            2
+          ],
+          "scope": "finite"
+        },
+        "interpretation": {
+          "other_record": "P4-signed-reach-000014",
+          "other_p": 4,
+          "other_q": 0,
+          "other_residues": [
+            0
+          ]
+        }
+      },
+      {
+        "record_id": "P4-signed-reach-000018",
+        "dataset": "signed-reach",
+        "dataset_sha256": "faf0fc58e2eb5bec3e1f13e987da8b727a34385c155c462d6266fb84206710c2",
+        "values": {
+          "block": "discovery",
+          "cauchy_davenport_lower": null,
+          "complete": true,
+          "density_approx": 0.25,
+          "density_denominator": "4",
+          "density_numerator": "1",
+          "domain": "residue_ring",
+          "experiment_id": "signed-reach",
+          "full": false,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 5,
+          "m": 0,
+          "modulus": 4,
+          "n": 0,
+          "negation_invariant": false,
+          "p": 3,
+          "proof_ids": [
+            "T405",
+            "T406",
+            "T407"
+          ],
+          "q": 2,
+          "quotient": "ordered",
+          "raw_data_id": "P4-signed-reach-000018",
+          "record_id": "P4-signed-reach-000018",
+          "residue_count": "1",
+          "residues": [
+            1
+          ],
+          "scope": "finite"
+        },
+        "interpretation": {
+          "other_record": "P4-signed-reach-000019",
+          "other_p": 4,
+          "other_q": 1,
+          "other_residues": [
+            3
+          ]
+        }
+      },
+      {
+        "record_id": "P4-signed-reach-000019",
+        "dataset": "signed-reach",
+        "dataset_sha256": "faf0fc58e2eb5bec3e1f13e987da8b727a34385c155c462d6266fb84206710c2",
+        "values": {
+          "block": "discovery",
+          "cauchy_davenport_lower": null,
+          "complete": true,
+          "density_approx": 0.25,
+          "density_denominator": "4",
+          "density_numerator": "1",
+          "domain": "residue_ring",
+          "experiment_id": "signed-reach",
+          "full": false,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 5,
+          "m": 0,
+          "modulus": 4,
+          "n": 0,
+          "negation_invariant": false,
+          "p": 4,
+          "proof_ids": [
+            "T405",
+            "T406",
+            "T407"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-signed-reach-000019",
+          "record_id": "P4-signed-reach-000019",
+          "residue_count": "1",
+          "residues": [
+            3
+          ],
+          "scope": "finite"
+        },
+        "interpretation": {
+          "other_record": "P4-signed-reach-000020",
+          "other_p": 5,
+          "other_q": 0,
+          "other_residues": [
+            1
+          ]
+        }
+      },
+      {
+        "record_id": "P4-signed-reach-000024",
+        "dataset": "signed-reach",
+        "dataset_sha256": "faf0fc58e2eb5bec3e1f13e987da8b727a34385c155c462d6266fb84206710c2",
+        "values": {
+          "block": "discovery",
+          "cauchy_davenport_lower": null,
+          "complete": true,
+          "density_approx": 0.25,
+          "density_denominator": "4",
+          "density_numerator": "1",
+          "domain": "residue_ring",
+          "experiment_id": "signed-reach",
+          "full": false,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 6,
+          "m": 0,
+          "modulus": 4,
+          "n": 0,
+          "negation_invariant": false,
+          "p": 3,
+          "proof_ids": [
+            "T405",
+            "T406",
+            "T407"
+          ],
+          "q": 3,
+          "quotient": "ordered",
+          "raw_data_id": "P4-signed-reach-000024",
+          "record_id": "P4-signed-reach-000024",
+          "residue_count": "1",
+          "residues": [
+            0
+          ],
+          "scope": "finite"
+        },
+        "interpretation": {
+          "other_record": "P4-signed-reach-000025",
+          "other_p": 4,
+          "other_q": 2,
+          "other_residues": [
+            2
+          ]
+        }
+      },
+      {
+        "record_id": "P4-signed-reach-000024",
+        "dataset": "signed-reach",
+        "dataset_sha256": "faf0fc58e2eb5bec3e1f13e987da8b727a34385c155c462d6266fb84206710c2",
+        "values": {
+          "block": "discovery",
+          "cauchy_davenport_lower": null,
+          "complete": true,
+          "density_approx": 0.25,
+          "density_denominator": "4",
+          "density_numerator": "1",
+          "domain": "residue_ring",
+          "experiment_id": "signed-reach",
+          "full": false,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 6,
+          "m": 0,
+          "modulus": 4,
+          "n": 0,
+          "negation_invariant": false,
+          "p": 3,
+          "proof_ids": [
+            "T405",
+            "T406",
+            "T407"
+          ],
+          "q": 3,
+          "quotient": "ordered",
+          "raw_data_id": "P4-signed-reach-000024",
+          "record_id": "P4-signed-reach-000024",
+          "residue_count": "1",
+          "residues": [
+            0
+          ],
+          "scope": "finite"
+        },
+        "interpretation": {
+          "other_record": "P4-signed-reach-000027",
+          "other_p": 6,
+          "other_q": 0,
+          "other_residues": [
+            2
+          ]
+        }
+      }
+    ],
+    "mixed_sign_gain": [
+      {
+        "record_id": "P4-signed-reach-001068",
+        "dataset": "signed-reach",
+        "dataset_sha256": "faf0fc58e2eb5bec3e1f13e987da8b727a34385c155c462d6266fb84206710c2",
+        "values": {
+          "block": "holdout",
+          "cauchy_davenport_lower": null,
+          "complete": true,
+          "density_approx": 0.75,
+          "density_denominator": "128",
+          "density_numerator": "96",
+          "domain": "residue_ring",
+          "experiment_id": "signed-reach",
+          "full": false,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 2,
+          "m": 2,
+          "modulus": 128,
+          "n": 2,
+          "negation_invariant": false,
+          "p": 1,
+          "proof_ids": [
+            "T405",
+            "T406",
+            "T407"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-signed-reach-001068",
+          "record_id": "P4-signed-reach-001068",
+          "residue_count": "96",
+          "residues": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            31,
+            32,
+            33,
+            35,
+            36,
+            37,
+            39,
+            40,
+            41,
+            43,
+            44,
+            45,
+            47,
+            48,
+            49,
+            51,
+            52,
+            53,
+            55,
+            56,
+            57,
+            59,
+            60,
+            61,
+            63,
+            64,
+            65,
+            67,
+            68,
+            69,
+            71,
+            72,
+            73,
+            75,
+            76,
+            77,
+            79,
+            80,
+            81,
+            83,
+            84,
+            85,
+            87,
+            88,
+            89,
+            91,
+            92,
+            93,
+            95,
+            96,
+            97,
+            99,
+            100,
+            101,
+            103,
+            104,
+            105,
+            107,
+            108,
+            109,
+            111,
+            112,
+            113,
+            115,
+            116,
+            117,
+            119,
+            120,
+            121,
+            123,
+            124,
+            125,
+            127
+          ],
+          "scope": "finite"
+        },
+        "interpretation": {
+          "gain": 31,
+          "pure_record": "P4-signed-reach-001069",
+          "pure_residues": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            8,
+            9,
+            10,
+            13,
+            16,
+            17,
+            18,
+            20,
+            21,
+            25,
+            26,
+            29,
+            32,
+            33,
+            34,
+            36,
+            37,
+            40,
+            41,
+            42,
+            45,
+            49,
+            50,
+            52,
+            53,
+            57,
+            58,
+            61,
+            64,
+            65,
+            66,
+            68,
+            69,
+            72,
+            73,
+            74,
+            77,
+            80,
+            81,
+            82,
+            84,
+            85,
+            89,
+            90,
+            93,
+            97,
+            98,
+            100,
+            101,
+            104,
+            105,
+            106,
+            109,
+            113,
+            114,
+            116,
+            117,
+            121,
+            122,
+            125
+          ]
+        }
+      },
+      {
+        "record_id": "P4-signed-reach-001740",
+        "dataset": "signed-reach",
+        "dataset_sha256": "faf0fc58e2eb5bec3e1f13e987da8b727a34385c155c462d6266fb84206710c2",
+        "values": {
+          "block": "holdout",
+          "cauchy_davenport_lower": null,
+          "complete": true,
+          "density_approx": 1.0,
+          "density_denominator": "81",
+          "density_numerator": "81",
+          "domain": "residue_ring",
+          "experiment_id": "signed-reach",
+          "full": true,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 2,
+          "m": 4,
+          "modulus": 81,
+          "n": 4,
+          "negation_invariant": false,
+          "p": 1,
+          "proof_ids": [
+            "T405",
+            "T406",
+            "T407"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-signed-reach-001740",
+          "record_id": "P4-signed-reach-001740",
+          "residue_count": "81",
+          "residues": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80
+          ],
+          "scope": "finite"
+        },
+        "interpretation": {
+          "gain": 26,
+          "pure_record": "P4-signed-reach-001741",
+          "pure_residues": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11,
+            13,
+            14,
+            16,
+            17,
+            19,
+            20,
+            22,
+            23,
+            25,
+            26,
+            28,
+            29,
+            31,
+            32,
+            34,
+            35,
+            37,
+            38,
+            40,
+            41,
+            43,
+            44,
+            46,
+            47,
+            49,
+            50,
+            52,
+            53,
+            55,
+            56,
+            58,
+            59,
+            61,
+            62,
+            64,
+            65,
+            67,
+            68,
+            70,
+            71,
+            73,
+            74,
+            76,
+            77,
+            79,
+            80
+          ]
+        }
+      },
+      {
+        "record_id": "P4-signed-reach-002832",
+        "dataset": "signed-reach",
+        "dataset_sha256": "faf0fc58e2eb5bec3e1f13e987da8b727a34385c155c462d6266fb84206710c2",
+        "values": {
+          "block": "holdout",
+          "cauchy_davenport_lower": null,
+          "complete": true,
+          "density_approx": 1.0,
+          "density_denominator": "81",
+          "density_numerator": "81",
+          "domain": "residue_ring",
+          "experiment_id": "signed-reach",
+          "full": true,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 2,
+          "m": 8,
+          "modulus": 81,
+          "n": 8,
+          "negation_invariant": false,
+          "p": 1,
+          "proof_ids": [
+            "T405",
+            "T406",
+            "T407"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-signed-reach-002832",
+          "record_id": "P4-signed-reach-002832",
+          "residue_count": "81",
+          "residues": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80
+          ],
+          "scope": "finite"
+        },
+        "interpretation": {
+          "gain": 26,
+          "pure_record": "P4-signed-reach-002833",
+          "pure_residues": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11,
+            13,
+            14,
+            16,
+            17,
+            19,
+            20,
+            22,
+            23,
+            25,
+            26,
+            28,
+            29,
+            31,
+            32,
+            34,
+            35,
+            37,
+            38,
+            40,
+            41,
+            43,
+            44,
+            46,
+            47,
+            49,
+            50,
+            52,
+            53,
+            55,
+            56,
+            58,
+            59,
+            61,
+            62,
+            64,
+            65,
+            67,
+            68,
+            70,
+            71,
+            73,
+            74,
+            76,
+            77,
+            79,
+            80
+          ]
+        }
+      },
+      {
+        "record_id": "P4-signed-reach-003924",
+        "dataset": "signed-reach",
+        "dataset_sha256": "faf0fc58e2eb5bec3e1f13e987da8b727a34385c155c462d6266fb84206710c2",
+        "values": {
+          "block": "holdout",
+          "cauchy_davenport_lower": null,
+          "complete": true,
+          "density_approx": 1.0,
+          "density_denominator": "81",
+          "density_numerator": "81",
+          "domain": "residue_ring",
+          "experiment_id": "signed-reach",
+          "full": true,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 2,
+          "m": 16,
+          "modulus": 81,
+          "n": 16,
+          "negation_invariant": false,
+          "p": 1,
+          "proof_ids": [
+            "T405",
+            "T406",
+            "T407"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-signed-reach-003924",
+          "record_id": "P4-signed-reach-003924",
+          "residue_count": "81",
+          "residues": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80
+          ],
+          "scope": "finite"
+        },
+        "interpretation": {
+          "gain": 26,
+          "pure_record": "P4-signed-reach-003925",
+          "pure_residues": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11,
+            13,
+            14,
+            16,
+            17,
+            19,
+            20,
+            22,
+            23,
+            25,
+            26,
+            28,
+            29,
+            31,
+            32,
+            34,
+            35,
+            37,
+            38,
+            40,
+            41,
+            43,
+            44,
+            46,
+            47,
+            49,
+            50,
+            52,
+            53,
+            55,
+            56,
+            58,
+            59,
+            61,
+            62,
+            64,
+            65,
+            67,
+            68,
+            70,
+            71,
+            73,
+            74,
+            76,
+            77,
+            79,
+            80
+          ]
+        }
+      },
+      {
+        "record_id": "P4-signed-reach-004652",
+        "dataset": "signed-reach",
+        "dataset_sha256": "faf0fc58e2eb5bec3e1f13e987da8b727a34385c155c462d6266fb84206710c2",
+        "values": {
+          "block": "holdout",
+          "cauchy_davenport_lower": null,
+          "complete": true,
+          "density_approx": 1.0,
+          "density_denominator": "81",
+          "density_numerator": "81",
+          "domain": "residue_ring",
+          "experiment_id": "signed-reach",
+          "full": true,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 2,
+          "m": 32,
+          "modulus": 81,
+          "n": 32,
+          "negation_invariant": false,
+          "p": 1,
+          "proof_ids": [
+            "T405",
+            "T406",
+            "T407"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-signed-reach-004652",
+          "record_id": "P4-signed-reach-004652",
+          "residue_count": "81",
+          "residues": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80
+          ],
+          "scope": "finite"
+        },
+        "interpretation": {
+          "gain": 26,
+          "pure_record": "P4-signed-reach-004653",
+          "pure_residues": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11,
+            13,
+            14,
+            16,
+            17,
+            19,
+            20,
+            22,
+            23,
+            25,
+            26,
+            28,
+            29,
+            31,
+            32,
+            34,
+            35,
+            37,
+            38,
+            40,
+            41,
+            43,
+            44,
+            46,
+            47,
+            49,
+            50,
+            52,
+            53,
+            55,
+            56,
+            58,
+            59,
+            61,
+            62,
+            64,
+            65,
+            67,
+            68,
+            70,
+            71,
+            73,
+            74,
+            76,
+            77,
+            79,
+            80
+          ]
+        }
+      },
+      {
+        "record_id": "P4-signed-reach-005380",
+        "dataset": "signed-reach",
+        "dataset_sha256": "faf0fc58e2eb5bec3e1f13e987da8b727a34385c155c462d6266fb84206710c2",
+        "values": {
+          "block": "holdout",
+          "cauchy_davenport_lower": null,
+          "complete": true,
+          "density_approx": 1.0,
+          "density_denominator": "81",
+          "density_numerator": "81",
+          "domain": "residue_ring",
+          "experiment_id": "signed-reach",
+          "full": true,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 2,
+          "m": 64,
+          "modulus": 81,
+          "n": 64,
+          "negation_invariant": false,
+          "p": 1,
+          "proof_ids": [
+            "T405",
+            "T406",
+            "T407"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-signed-reach-005380",
+          "record_id": "P4-signed-reach-005380",
+          "residue_count": "81",
+          "residues": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80
+          ],
+          "scope": "finite"
+        },
+        "interpretation": {
+          "gain": 26,
+          "pure_record": "P4-signed-reach-005381",
+          "pure_residues": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11,
+            13,
+            14,
+            16,
+            17,
+            19,
+            20,
+            22,
+            23,
+            25,
+            26,
+            28,
+            29,
+            31,
+            32,
+            34,
+            35,
+            37,
+            38,
+            40,
+            41,
+            43,
+            44,
+            46,
+            47,
+            49,
+            50,
+            52,
+            53,
+            55,
+            56,
+            58,
+            59,
+            61,
+            62,
+            64,
+            65,
+            67,
+            68,
+            70,
+            71,
+            73,
+            74,
+            76,
+            77,
+            79,
+            80
+          ]
+        }
+      },
+      {
+        "record_id": "P4-signed-reach-001768",
+        "dataset": "signed-reach",
+        "dataset_sha256": "faf0fc58e2eb5bec3e1f13e987da8b727a34385c155c462d6266fb84206710c2",
+        "values": {
+          "block": "holdout",
+          "cauchy_davenport_lower": null,
+          "complete": true,
+          "density_approx": 0.6,
+          "density_denominator": "125",
+          "density_numerator": "75",
+          "domain": "residue_ring",
+          "experiment_id": "signed-reach",
+          "full": false,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 2,
+          "m": 4,
+          "modulus": 125,
+          "n": 4,
+          "negation_invariant": false,
+          "p": 1,
+          "proof_ids": [
+            "T405",
+            "T406",
+            "T407"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-signed-reach-001768",
+          "record_id": "P4-signed-reach-001768",
+          "residue_count": "75",
+          "residues": [
+            0,
+            1,
+            4,
+            5,
+            6,
+            9,
+            10,
+            11,
+            14,
+            15,
+            16,
+            19,
+            20,
+            21,
+            24,
+            25,
+            26,
+            29,
+            30,
+            31,
+            34,
+            35,
+            36,
+            39,
+            40,
+            41,
+            44,
+            45,
+            46,
+            49,
+            50,
+            51,
+            54,
+            55,
+            56,
+            59,
+            60,
+            61,
+            64,
+            65,
+            66,
+            69,
+            70,
+            71,
+            74,
+            75,
+            76,
+            79,
+            80,
+            81,
+            84,
+            85,
+            86,
+            89,
+            90,
+            91,
+            94,
+            95,
+            96,
+            99,
+            100,
+            101,
+            104,
+            105,
+            106,
+            109,
+            110,
+            111,
+            114,
+            115,
+            116,
+            119,
+            120,
+            121,
+            124
+          ],
+          "scope": "finite"
+        },
+        "interpretation": {
+          "gain": 24,
+          "pure_record": "P4-signed-reach-001769",
+          "pure_residues": [
+            0,
+            1,
+            2,
+            6,
+            7,
+            11,
+            12,
+            16,
+            17,
+            21,
+            22,
+            26,
+            27,
+            31,
+            32,
+            36,
+            37,
+            41,
+            42,
+            46,
+            47,
+            51,
+            52,
+            56,
+            57,
+            61,
+            62,
+            66,
+            67,
+            71,
+            72,
+            76,
+            77,
+            81,
+            82,
+            86,
+            87,
+            91,
+            92,
+            96,
+            97,
+            101,
+            102,
+            106,
+            107,
+            111,
+            112,
+            116,
+            117,
+            121,
+            122
+          ]
+        }
+      },
+      {
+        "record_id": "P4-signed-reach-001771",
+        "dataset": "signed-reach",
+        "dataset_sha256": "faf0fc58e2eb5bec3e1f13e987da8b727a34385c155c462d6266fb84206710c2",
+        "values": {
+          "block": "holdout",
+          "cauchy_davenport_lower": null,
+          "complete": true,
+          "density_approx": 0.8,
+          "density_denominator": "125",
+          "density_numerator": "100",
+          "domain": "residue_ring",
+          "experiment_id": "signed-reach",
+          "full": false,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 3,
+          "m": 4,
+          "modulus": 125,
+          "n": 4,
+          "negation_invariant": false,
+          "p": 1,
+          "proof_ids": [
+            "T405",
+            "T406",
+            "T407"
+          ],
+          "q": 2,
+          "quotient": "ordered",
+          "raw_data_id": "P4-signed-reach-001771",
+          "record_id": "P4-signed-reach-001771",
+          "residue_count": "100",
+          "residues": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            26,
+            28,
+            29,
+            30,
+            31,
+            33,
+            34,
+            35,
+            36,
+            38,
+            39,
+            40,
+            41,
+            43,
+            44,
+            45,
+            46,
+            48,
+            49,
+            50,
+            51,
+            53,
+            54,
+            55,
+            56,
+            58,
+            59,
+            60,
+            61,
+            63,
+            64,
+            65,
+            66,
+            68,
+            69,
+            70,
+            71,
+            73,
+            74,
+            75,
+            76,
+            78,
+            79,
+            80,
+            81,
+            83,
+            84,
+            85,
+            86,
+            88,
+            89,
+            90,
+            91,
+            93,
+            94,
+            95,
+            96,
+            98,
+            99,
+            100,
+            101,
+            103,
+            104,
+            105,
+            106,
+            108,
+            109,
+            110,
+            111,
+            113,
+            114,
+            115,
+            116,
+            118,
+            119,
+            120,
+            121,
+            123,
+            124
+          ],
+          "scope": "finite"
+        },
+        "interpretation": {
+          "gain": 24,
+          "pure_record": "P4-signed-reach-001773",
+          "pure_residues": [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7,
+            8,
+            11,
+            12,
+            13,
+            16,
+            17,
+            18,
+            21,
+            22,
+            23,
+            26,
+            27,
+            28,
+            31,
+            32,
+            33,
+            36,
+            37,
+            38,
+            41,
+            42,
+            43,
+            46,
+            47,
+            48,
+            51,
+            52,
+            53,
+            56,
+            57,
+            58,
+            61,
+            62,
+            63,
+            66,
+            67,
+            68,
+            71,
+            72,
+            73,
+            76,
+            77,
+            78,
+            81,
+            82,
+            83,
+            86,
+            87,
+            88,
+            91,
+            92,
+            93,
+            96,
+            97,
+            98,
+            101,
+            102,
+            103,
+            106,
+            107,
+            108,
+            111,
+            112,
+            113,
+            116,
+            117,
+            118,
+            121,
+            122,
+            123
+          ]
+        }
+      }
+    ],
+    "universal_saturation_bound_slack": [
+      {
+        "record_id": "P4-saturation-000025",
+        "dataset": "saturation",
+        "dataset_sha256": "62619aa7ef545a43ac6459e366385e71550244242768f1717baa35928363b72b",
+        "values": {
+          "complete": true,
+          "domain": "residue_ring",
+          "experiment_id": "saturation",
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 1,
+          "m": 1,
+          "minimum_positive_terms": 1,
+          "modulus": 128,
+          "n": 1,
+          "p": 1,
+          "proof_ids": [
+            "T406"
+          ],
+          "q": 0,
+          "quotient": "ordered",
+          "raw_data_id": "P4-saturation-000025",
+          "record_id": "P4-saturation-000025",
+          "scope": "finite",
+          "universal_upper": 127
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4-saturation-000051",
+        "dataset": "saturation",
+        "dataset_sha256": "62619aa7ef545a43ac6459e366385e71550244242768f1717baa35928363b72b",
+        "values": {
+          "complete": true,
+          "domain": "residue_ring",
+          "experiment_id": "saturation",
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 2,
+          "m": 3,
+          "minimum_positive_terms": 2,
+          "modulus": 128,
+          "n": 3,
+          "p": 2,
+          "proof_ids": [
+            "T406"
+          ],
+          "q": 0,
+          "quotient": "ordered",
+          "raw_data_id": "P4-saturation-000051",
+          "record_id": "P4-saturation-000051",
+          "scope": "finite",
+          "universal_upper": 127
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4-saturation-000077",
+        "dataset": "saturation",
+        "dataset_sha256": "62619aa7ef545a43ac6459e366385e71550244242768f1717baa35928363b72b",
+        "values": {
+          "complete": true,
+          "domain": "residue_ring",
+          "experiment_id": "saturation",
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 2,
+          "m": 5,
+          "minimum_positive_terms": 2,
+          "modulus": 128,
+          "n": 5,
+          "p": 2,
+          "proof_ids": [
+            "T406"
+          ],
+          "q": 0,
+          "quotient": "ordered",
+          "raw_data_id": "P4-saturation-000077",
+          "record_id": "P4-saturation-000077",
+          "scope": "finite",
+          "universal_upper": 127
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4-saturation-000116",
+        "dataset": "saturation",
+        "dataset_sha256": "62619aa7ef545a43ac6459e366385e71550244242768f1717baa35928363b72b",
+        "values": {
+          "complete": true,
+          "domain": "residue_ring",
+          "experiment_id": "saturation",
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 2,
+          "m": 11,
+          "minimum_positive_terms": 2,
+          "modulus": 128,
+          "n": 11,
+          "p": 2,
+          "proof_ids": [
+            "T406"
+          ],
+          "q": 0,
+          "quotient": "ordered",
+          "raw_data_id": "P4-saturation-000116",
+          "record_id": "P4-saturation-000116",
+          "scope": "finite",
+          "universal_upper": 127
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4-saturation-000181",
+        "dataset": "saturation",
+        "dataset_sha256": "62619aa7ef545a43ac6459e366385e71550244242768f1717baa35928363b72b",
+        "values": {
+          "complete": true,
+          "domain": "residue_ring",
+          "experiment_id": "saturation",
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 2,
+          "m": 63,
+          "minimum_positive_terms": 2,
+          "modulus": 128,
+          "n": 63,
+          "p": 2,
+          "proof_ids": [
+            "T406"
+          ],
+          "q": 0,
+          "quotient": "ordered",
+          "raw_data_id": "P4-saturation-000181",
+          "record_id": "P4-saturation-000181",
+          "scope": "finite",
+          "universal_upper": 127
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4-saturation-000024",
+        "dataset": "saturation",
+        "dataset_sha256": "62619aa7ef545a43ac6459e366385e71550244242768f1717baa35928363b72b",
+        "values": {
+          "complete": true,
+          "domain": "residue_ring",
+          "experiment_id": "saturation",
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 1,
+          "m": 1,
+          "minimum_positive_terms": 1,
+          "modulus": 125,
+          "n": 1,
+          "p": 1,
+          "proof_ids": [
+            "T406"
+          ],
+          "q": 0,
+          "quotient": "ordered",
+          "raw_data_id": "P4-saturation-000024",
+          "record_id": "P4-saturation-000024",
+          "scope": "finite",
+          "universal_upper": 124
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4-saturation-000038",
+        "dataset": "saturation",
+        "dataset_sha256": "62619aa7ef545a43ac6459e366385e71550244242768f1717baa35928363b72b",
+        "values": {
+          "complete": true,
+          "domain": "residue_ring",
+          "experiment_id": "saturation",
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 4,
+          "m": 2,
+          "minimum_positive_terms": 4,
+          "modulus": 128,
+          "n": 2,
+          "p": 4,
+          "proof_ids": [
+            "T406"
+          ],
+          "q": 0,
+          "quotient": "ordered",
+          "raw_data_id": "P4-saturation-000038",
+          "record_id": "P4-saturation-000038",
+          "scope": "finite",
+          "universal_upper": 127
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4-saturation-000037",
+        "dataset": "saturation",
+        "dataset_sha256": "62619aa7ef545a43ac6459e366385e71550244242768f1717baa35928363b72b",
+        "values": {
+          "complete": true,
+          "domain": "residue_ring",
+          "experiment_id": "saturation",
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 2,
+          "m": 2,
+          "minimum_positive_terms": 2,
+          "modulus": 125,
+          "n": 2,
+          "p": 2,
+          "proof_ids": [
+            "T406"
+          ],
+          "q": 0,
+          "quotient": "ordered",
+          "raw_data_id": "P4-saturation-000037",
+          "record_id": "P4-saturation-000037",
+          "scope": "finite",
+          "universal_upper": 124
+        },
+        "interpretation": null
+      }
+    ],
+    "finite_support_large_gap": [
+      {
+        "record_id": "P4-constant-families-000137",
+        "dataset": "constant-families",
+        "dataset_sha256": "b47683262f0b920cabc85432b32878a4e9a5774455f294584cf45a88c4869fb3",
+        "values": {
+          "H": 7,
+          "block": "holdout",
+          "candidate_total": "512",
+          "complete": true,
+          "density_approx": 0.04938271604938271,
+          "density_denominator": "81",
+          "density_numerator": "4",
+          "distinct_constants": "120",
+          "domain": "nonnegative",
+          "experiment_id": "constant-families",
+          "guarantee_kind": "exact",
+          "image_max": "17294403",
+          "image_min": "0",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "interval_high": "40",
+          "interval_low": "-40",
+          "k": 3,
+          "largest_gap": "4085184",
+          "largest_gap_interval": [
+            "13209219",
+            "17294402"
+          ],
+          "m": 8,
+          "n": 8,
+          "p": 3,
+          "predicates": [],
+          "preimage_frequency": [
+            [
+              "1",
+              "8"
+            ],
+            [
+              "3",
+              "56"
+            ],
+            [
+              "6",
+              "56"
+            ]
+          ],
+          "proof_ids": [
+            "T408"
+          ],
+          "q": 0,
+          "quotient": "ordered",
+          "raw_data_id": "P4-constant-families-000137",
+          "record_id": "P4-constant-families-000137",
+          "scope": "finite",
+          "zero_fiber": "1",
+          "zero_gcd_distribution": [
+            [
+              "0",
+              "1"
+            ]
+          ]
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4-constant-families-000131",
+        "dataset": "constant-families",
+        "dataset_sha256": "b47683262f0b920cabc85432b32878a4e9a5774455f294584cf45a88c4869fb3",
+        "values": {
+          "H": 7,
+          "block": "holdout",
+          "candidate_total": "64",
+          "complete": true,
+          "density_approx": 0.037037037037037035,
+          "density_denominator": "81",
+          "density_numerator": "3",
+          "distinct_constants": "57",
+          "domain": "nonnegative",
+          "experiment_id": "constant-families",
+          "guarantee_kind": "exact",
+          "image_max": "5764801",
+          "image_min": "-5764801",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "interval_high": "40",
+          "interval_low": "-40",
+          "k": 2,
+          "largest_gap": "2405568",
+          "largest_gap_interval": [
+            "1679617",
+            "4085184"
+          ],
+          "m": 8,
+          "n": 8,
+          "p": 1,
+          "predicates": [],
+          "preimage_frequency": [
+            [
+              "1",
+              "56"
+            ],
+            [
+              "8",
+              "1"
+            ]
+          ],
+          "proof_ids": [
+            "T408"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-constant-families-000131",
+          "record_id": "P4-constant-families-000131",
+          "scope": "finite",
+          "zero_fiber": "8",
+          "zero_gcd_distribution": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "1"
+            ],
+            [
+              "3",
+              "1"
+            ],
+            [
+              "4",
+              "1"
+            ],
+            [
+              "5",
+              "1"
+            ],
+            [
+              "6",
+              "1"
+            ],
+            [
+              "7",
+              "1"
+            ]
+          ]
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4-constant-families-000134",
+        "dataset": "constant-families",
+        "dataset_sha256": "b47683262f0b920cabc85432b32878a4e9a5774455f294584cf45a88c4869fb3",
+        "values": {
+          "H": 7,
+          "block": "holdout",
+          "candidate_total": "512",
+          "complete": true,
+          "density_approx": 0.04938271604938271,
+          "density_denominator": "81",
+          "density_numerator": "4",
+          "distinct_constants": "232",
+          "domain": "nonnegative",
+          "experiment_id": "constant-families",
+          "guarantee_kind": "exact",
+          "image_max": "11529602",
+          "image_min": "-5764801",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "interval_high": "40",
+          "interval_low": "-40",
+          "k": 3,
+          "largest_gap": "2405568",
+          "largest_gap_interval": [
+            "7444418",
+            "9849985"
+          ],
+          "m": 8,
+          "n": 8,
+          "p": 2,
+          "predicates": [],
+          "preimage_frequency": [
+            [
+              "1",
+              "56"
+            ],
+            [
+              "2",
+              "168"
+            ],
+            [
+              "15",
+              "8"
+            ]
+          ],
+          "proof_ids": [
+            "T408"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-constant-families-000134",
+          "record_id": "P4-constant-families-000134",
+          "scope": "finite",
+          "zero_fiber": "15",
+          "zero_gcd_distribution": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "2"
+            ],
+            [
+              "2",
+              "2"
+            ],
+            [
+              "3",
+              "2"
+            ],
+            [
+              "4",
+              "2"
+            ],
+            [
+              "5",
+              "2"
+            ],
+            [
+              "6",
+              "2"
+            ],
+            [
+              "7",
+              "2"
+            ]
+          ]
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4-constant-families-000140",
+        "dataset": "constant-families",
+        "dataset_sha256": "b47683262f0b920cabc85432b32878a4e9a5774455f294584cf45a88c4869fb3",
+        "values": {
+          "H": 7,
+          "block": "holdout",
+          "candidate_total": "4096",
+          "complete": true,
+          "density_approx": 0.06172839506172839,
+          "density_denominator": "81",
+          "density_numerator": "5",
+          "distinct_constants": "708",
+          "domain": "nonnegative",
+          "experiment_id": "constant-families",
+          "guarantee_kind": "exact",
+          "image_max": "17294403",
+          "image_min": "-5764801",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "interval_high": "40",
+          "interval_low": "-40",
+          "k": 4,
+          "largest_gap": "2405568",
+          "largest_gap_interval": [
+            "13209219",
+            "15614786"
+          ],
+          "m": 8,
+          "n": 8,
+          "p": 3,
+          "predicates": [],
+          "preimage_frequency": [
+            [
+              "1",
+              "56"
+            ],
+            [
+              "3",
+              "336"
+            ],
+            [
+              "6",
+              "280"
+            ],
+            [
+              "22",
+              "8"
+            ],
+            [
+              "42",
+              "28"
+            ]
+          ],
+          "proof_ids": [
+            "T408"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-constant-families-000140",
+          "record_id": "P4-constant-families-000140",
+          "scope": "finite",
+          "zero_fiber": "22",
+          "zero_gcd_distribution": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "3"
+            ],
+            [
+              "2",
+              "3"
+            ],
+            [
+              "3",
+              "3"
+            ],
+            [
+              "4",
+              "3"
+            ],
+            [
+              "5",
+              "3"
+            ],
+            [
+              "6",
+              "3"
+            ],
+            [
+              "7",
+              "3"
+            ]
+          ]
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4-constant-families-000143",
+        "dataset": "constant-families",
+        "dataset_sha256": "b47683262f0b920cabc85432b32878a4e9a5774455f294584cf45a88c4869fb3",
+        "values": {
+          "H": 7,
+          "block": "holdout",
+          "candidate_total": "4096",
+          "complete": true,
+          "density_approx": 0.06172839506172839,
+          "density_denominator": "81",
+          "density_numerator": "5",
+          "distinct_constants": "708",
+          "domain": "nonnegative",
+          "experiment_id": "constant-families",
+          "guarantee_kind": "exact",
+          "image_max": "5764801",
+          "image_min": "-17294403",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "interval_high": "40",
+          "interval_low": "-40",
+          "k": 4,
+          "largest_gap": "2405568",
+          "largest_gap_interval": [
+            "-15614786",
+            "-13209219"
+          ],
+          "m": 8,
+          "n": 8,
+          "p": 1,
+          "predicates": [],
+          "preimage_frequency": [
+            [
+              "1",
+              "56"
+            ],
+            [
+              "3",
+              "336"
+            ],
+            [
+              "6",
+              "280"
+            ],
+            [
+              "22",
+              "8"
+            ],
+            [
+              "42",
+              "28"
+            ]
+          ],
+          "proof_ids": [
+            "T408"
+          ],
+          "q": 3,
+          "quotient": "ordered",
+          "raw_data_id": "P4-constant-families-000143",
+          "record_id": "P4-constant-families-000143",
+          "scope": "finite",
+          "zero_fiber": "22",
+          "zero_gcd_distribution": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "3"
+            ],
+            [
+              "2",
+              "3"
+            ],
+            [
+              "3",
+              "3"
+            ],
+            [
+              "4",
+              "3"
+            ],
+            [
+              "5",
+              "3"
+            ],
+            [
+              "6",
+              "3"
+            ],
+            [
+              "7",
+              "3"
+            ]
+          ]
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4-constant-families-000146",
+        "dataset": "constant-families",
+        "dataset_sha256": "b47683262f0b920cabc85432b32878a4e9a5774455f294584cf45a88c4869fb3",
+        "values": {
+          "H": 7,
+          "block": "holdout",
+          "candidate_total": "4096",
+          "complete": true,
+          "density_approx": 0.06172839506172839,
+          "density_denominator": "81",
+          "density_numerator": "5",
+          "distinct_constants": "869",
+          "domain": "nonnegative",
+          "experiment_id": "constant-families",
+          "guarantee_kind": "exact",
+          "image_max": "11529602",
+          "image_min": "-11529602",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "interval_high": "40",
+          "interval_low": "-40",
+          "k": 4,
+          "largest_gap": "1288990",
+          "largest_gap_interval": [
+            "8170371",
+            "9459360"
+          ],
+          "m": 8,
+          "n": 8,
+          "p": 2,
+          "predicates": [],
+          "preimage_frequency": [
+            [
+              "1",
+              "56"
+            ],
+            [
+              "2",
+              "336"
+            ],
+            [
+              "4",
+              "420"
+            ],
+            [
+              "28",
+              "56"
+            ],
+            [
+              "120",
+              "1"
+            ]
+          ],
+          "proof_ids": [
+            "T408"
+          ],
+          "q": 2,
+          "quotient": "ordered",
+          "raw_data_id": "P4-constant-families-000146",
+          "record_id": "P4-constant-families-000146",
+          "scope": "finite",
+          "zero_fiber": "120",
+          "zero_gcd_distribution": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "73"
+            ],
+            [
+              "2",
+              "17"
+            ],
+            [
+              "3",
+              "9"
+            ],
+            [
+              "4",
+              "5"
+            ],
+            [
+              "5",
+              "5"
+            ],
+            [
+              "6",
+              "5"
+            ],
+            [
+              "7",
+              "5"
+            ]
+          ]
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4-constant-families-000116",
+        "dataset": "constant-families",
+        "dataset_sha256": "b47683262f0b920cabc85432b32878a4e9a5774455f294584cf45a88c4869fb3",
+        "values": {
+          "H": 7,
+          "block": "holdout",
+          "candidate_total": "512",
+          "complete": true,
+          "density_approx": 0.04938271604938271,
+          "density_denominator": "81",
+          "density_numerator": "4",
+          "distinct_constants": "120",
+          "domain": "nonnegative",
+          "experiment_id": "constant-families",
+          "guarantee_kind": "exact",
+          "image_max": "2470629",
+          "image_min": "0",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "interval_high": "40",
+          "interval_low": "-40",
+          "k": 3,
+          "largest_gap": "543606",
+          "largest_gap_interval": [
+            "1927023",
+            "2470628"
+          ],
+          "m": 7,
+          "n": 7,
+          "p": 3,
+          "predicates": [],
+          "preimage_frequency": [
+            [
+              "1",
+              "8"
+            ],
+            [
+              "3",
+              "56"
+            ],
+            [
+              "6",
+              "56"
+            ]
+          ],
+          "proof_ids": [
+            "T408"
+          ],
+          "q": 0,
+          "quotient": "ordered",
+          "raw_data_id": "P4-constant-families-000116",
+          "record_id": "P4-constant-families-000116",
+          "scope": "finite",
+          "zero_fiber": "1",
+          "zero_gcd_distribution": [
+            [
+              "0",
+              "1"
+            ]
+          ]
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4-constant-families-000136",
+        "dataset": "constant-families",
+        "dataset_sha256": "b47683262f0b920cabc85432b32878a4e9a5774455f294584cf45a88c4869fb3",
+        "values": {
+          "H": 5,
+          "block": "discovery",
+          "candidate_total": "216",
+          "complete": true,
+          "density_approx": 0.04938271604938271,
+          "density_denominator": "81",
+          "density_numerator": "4",
+          "distinct_constants": "56",
+          "domain": "nonnegative",
+          "experiment_id": "constant-families",
+          "guarantee_kind": "exact",
+          "image_max": "1171875",
+          "image_min": "0",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "interval_high": "40",
+          "interval_low": "-40",
+          "k": 3,
+          "largest_gap": "325088",
+          "largest_gap_interval": [
+            "846787",
+            "1171874"
+          ],
+          "m": 8,
+          "n": 8,
+          "p": 3,
+          "predicates": [],
+          "preimage_frequency": [
+            [
+              "1",
+              "6"
+            ],
+            [
+              "3",
+              "30"
+            ],
+            [
+              "6",
+              "20"
+            ]
+          ],
+          "proof_ids": [
+            "T408"
+          ],
+          "q": 0,
+          "quotient": "ordered",
+          "raw_data_id": "P4-constant-families-000136",
+          "record_id": "P4-constant-families-000136",
+          "scope": "finite",
+          "zero_fiber": "1",
+          "zero_gcd_distribution": [
+            [
+              "0",
+              "1"
+            ]
+          ]
+        },
+        "interpretation": null
+      }
+    ],
+    "finite_window_minimum_height": [
+      {
+        "record_id": "P4-constant-window-000405",
+        "dataset": "constant-window",
+        "dataset_sha256": "7c0210bb2b17ce5205143e3a2491aaa52ee5f0aee58cb8e8da449f4a4ccab8c5",
+        "values": {
+          "H": 7,
+          "block": "holdout",
+          "c": "-40",
+          "candidate_total": "64",
+          "complete": true,
+          "count": "1",
+          "domain": "nonnegative",
+          "existence": "yes",
+          "experiment_id": "constant-window",
+          "global_absence_claimed": false,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 2,
+          "m": 2,
+          "minimum_height": "7",
+          "n": 2,
+          "p": 1,
+          "predicates": [],
+          "proof_ids": [
+            "T306"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-constant-window-000405",
+          "record_id": "P4-constant-window-000405",
+          "scope": "finite",
+          "status": "finite_exact"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4-constant-window-000412",
+        "dataset": "constant-window",
+        "dataset_sha256": "7c0210bb2b17ce5205143e3a2491aaa52ee5f0aee58cb8e8da449f4a4ccab8c5",
+        "values": {
+          "H": 7,
+          "block": "holdout",
+          "c": "-33",
+          "candidate_total": "64",
+          "complete": true,
+          "count": "1",
+          "domain": "nonnegative",
+          "existence": "yes",
+          "experiment_id": "constant-window",
+          "global_absence_claimed": false,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 2,
+          "m": 2,
+          "minimum_height": "7",
+          "n": 2,
+          "p": 1,
+          "predicates": [],
+          "proof_ids": [
+            "T306"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-constant-window-000412",
+          "record_id": "P4-constant-window-000412",
+          "scope": "finite",
+          "status": "finite_exact"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4-constant-window-000432",
+        "dataset": "constant-window",
+        "dataset_sha256": "7c0210bb2b17ce5205143e3a2491aaa52ee5f0aee58cb8e8da449f4a4ccab8c5",
+        "values": {
+          "H": 7,
+          "block": "holdout",
+          "c": "-13",
+          "candidate_total": "64",
+          "complete": true,
+          "count": "1",
+          "domain": "nonnegative",
+          "existence": "yes",
+          "experiment_id": "constant-window",
+          "global_absence_claimed": false,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 2,
+          "m": 2,
+          "minimum_height": "7",
+          "n": 2,
+          "p": 1,
+          "predicates": [],
+          "proof_ids": [
+            "T306"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-constant-window-000432",
+          "record_id": "P4-constant-window-000432",
+          "scope": "finite",
+          "status": "finite_exact"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4-constant-window-000458",
+        "dataset": "constant-window",
+        "dataset_sha256": "7c0210bb2b17ce5205143e3a2491aaa52ee5f0aee58cb8e8da449f4a4ccab8c5",
+        "values": {
+          "H": 7,
+          "block": "holdout",
+          "c": "13",
+          "candidate_total": "64",
+          "complete": true,
+          "count": "1",
+          "domain": "nonnegative",
+          "existence": "yes",
+          "experiment_id": "constant-window",
+          "global_absence_claimed": false,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 2,
+          "m": 2,
+          "minimum_height": "7",
+          "n": 2,
+          "p": 1,
+          "predicates": [],
+          "proof_ids": [
+            "T306"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-constant-window-000458",
+          "record_id": "P4-constant-window-000458",
+          "scope": "finite",
+          "status": "finite_exact"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4-constant-window-000478",
+        "dataset": "constant-window",
+        "dataset_sha256": "7c0210bb2b17ce5205143e3a2491aaa52ee5f0aee58cb8e8da449f4a4ccab8c5",
+        "values": {
+          "H": 7,
+          "block": "holdout",
+          "c": "33",
+          "candidate_total": "64",
+          "complete": true,
+          "count": "1",
+          "domain": "nonnegative",
+          "existence": "yes",
+          "experiment_id": "constant-window",
+          "global_absence_claimed": false,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 2,
+          "m": 2,
+          "minimum_height": "7",
+          "n": 2,
+          "p": 1,
+          "predicates": [],
+          "proof_ids": [
+            "T306"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-constant-window-000478",
+          "record_id": "P4-constant-window-000478",
+          "scope": "finite",
+          "status": "finite_exact"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4-constant-window-000485",
+        "dataset": "constant-window",
+        "dataset_sha256": "7c0210bb2b17ce5205143e3a2491aaa52ee5f0aee58cb8e8da449f4a4ccab8c5",
+        "values": {
+          "H": 7,
+          "block": "holdout",
+          "c": "40",
+          "candidate_total": "64",
+          "complete": true,
+          "count": "1",
+          "domain": "nonnegative",
+          "existence": "yes",
+          "experiment_id": "constant-window",
+          "global_absence_claimed": false,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 2,
+          "m": 2,
+          "minimum_height": "7",
+          "n": 2,
+          "p": 1,
+          "predicates": [],
+          "proof_ids": [
+            "T306"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-constant-window-000485",
+          "record_id": "P4-constant-window-000485",
+          "scope": "finite",
+          "status": "finite_exact"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4-constant-window-000648",
+        "dataset": "constant-window",
+        "dataset_sha256": "7c0210bb2b17ce5205143e3a2491aaa52ee5f0aee58cb8e8da449f4a4ccab8c5",
+        "values": {
+          "H": 7,
+          "block": "holdout",
+          "c": "-40",
+          "candidate_total": "512",
+          "complete": true,
+          "count": "2",
+          "domain": "nonnegative",
+          "existence": "yes",
+          "experiment_id": "constant-window",
+          "global_absence_claimed": false,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 3,
+          "m": 2,
+          "minimum_height": "7",
+          "n": 2,
+          "p": 2,
+          "predicates": [],
+          "proof_ids": [
+            "T306"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-constant-window-000648",
+          "record_id": "P4-constant-window-000648",
+          "scope": "finite",
+          "status": "finite_exact"
+        },
+        "interpretation": null
+      },
+      {
+        "record_id": "P4-constant-window-000649",
+        "dataset": "constant-window",
+        "dataset_sha256": "7c0210bb2b17ce5205143e3a2491aaa52ee5f0aee58cb8e8da449f4a4ccab8c5",
+        "values": {
+          "H": 7,
+          "block": "holdout",
+          "c": "-39",
+          "candidate_total": "512",
+          "complete": true,
+          "count": "2",
+          "domain": "nonnegative",
+          "existence": "yes",
+          "experiment_id": "constant-window",
+          "global_absence_claimed": false,
+          "guarantee_kind": "exact",
+          "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+          "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+          "k": 3,
+          "m": 2,
+          "minimum_height": "7",
+          "n": 2,
+          "p": 2,
+          "predicates": [],
+          "proof_ids": [
+            "T306"
+          ],
+          "q": 1,
+          "quotient": "ordered",
+          "raw_data_id": "P4-constant-window-000649",
+          "record_id": "P4-constant-window-000649",
+          "scope": "finite",
+          "status": "finite_exact"
+        },
+        "interpretation": null
+      }
+    ]
+  },
+  "wall_seconds": 3.6405559460000063,
+  "scope": "existing exploratory data, not newly held-out observations; supports and fixed windows are distinct"
+}
