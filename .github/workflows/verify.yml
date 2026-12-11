@@ -45,6 +45,7 @@ jobs:
         run: |
           python verification/run_r3_001.py --cff-schema "$RUNNER_TEMP/cff-schema.json" --r4-report "$RUNNER_TEMP/r4-001-report.json" --output "$RUNNER_TEMP/r3-001-report.json"
           python -m verification.check_r3_001_evidence
+          python -m verification.check_r3_response_evidence
       - name: Install pinned browser verification runtime
         run: |
           python -m pip install playwright==1.62.0
