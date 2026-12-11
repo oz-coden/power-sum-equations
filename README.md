@@ -20,9 +20,11 @@ The first objective is solvability itself. Three complementary approaches expand
 
 Counting, distribution, primitive solutions, minimality and decomposition are additional research dimensions. General propositions and their special cases are studied with explicit proof dependencies. Software supports mathematics, while resulting computational and verification methods may have independent research value. Solving a particular open problem is not required for project success. The general equation format itself is not claimed to be new.
 
-**Current stage:** Phases 0–2 passed independent audits and are merged. Phase 2 was finalized at `22b752d377c88d158a4f67c0535f92e3f770f4de`, with the same tree as audited `af2ab36`. Phase 3 adds finite complete search comparisons, reproducible experimental data and a working local analysis environment. It remains subject to independent audit; large unknown-region searches require a separate execution gate.
+**Current stage:** Phases 0–3 passed independent audits and are merged. Phase 3 was finalized at `86807274738f6c1a64dfbde16db1051931784b14`, with the audited tree `de809fa7`. Phase 4 uses this foundation for 100,899 exact residue conditions, finite-image and boundary studies, counterexamples and reproducible mathematical observations. Phase 4 remains subject to independent audit. Large unknown-region searches require a separate execution gate.
 
 ## Start here
+
+- [Phase 4 research results](research/phase-4/README.md), [mathematical explanations](research/phase-4/mathematical-results.md), [interactive data use](research/phase-4/observatory-guide.md), [exact datasets](datasets/phase-4/README.md)
 
 - [Phase 3 overview](research/phase-3/README.md), [local interactive observatory](analysis/README.md), [data dictionary](research/phase-3/data-dictionary.md) and [results](research/phase-3/results.md)
 

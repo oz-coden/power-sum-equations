@@ -1,0 +1,112 @@
+{
+  "schema_version": "4",
+  "input_hash": "7b70beff1907fa2b7e38f5fbef6ba17cbd7575cbc7027f6e2ba9626e89152be3",
+  "implementation_sha": "c8f147b452271290dc98dd2c02b721495dee38f9",
+  "total_rows": 143329,
+  "image_conditions": 100899,
+  "unique_image_profiles": 10138,
+  "boundary_statuses": {
+    "no": 298,
+    "yes": 242,
+    "unknown": 32
+  },
+  "boundary_unknown_records": [
+    "P4-finite-boundaries-000040",
+    "P4-finite-boundaries-000041",
+    "P4-finite-boundaries-000042",
+    "P4-finite-boundaries-000043",
+    "P4-finite-boundaries-000121",
+    "P4-finite-boundaries-000122",
+    "P4-finite-boundaries-000123",
+    "P4-finite-boundaries-000124",
+    "P4-finite-boundaries-000160",
+    "P4-finite-boundaries-000171",
+    "P4-finite-boundaries-000172",
+    "P4-finite-boundaries-000182",
+    "P4-finite-boundaries-000183",
+    "P4-finite-boundaries-000184",
+    "P4-finite-boundaries-000191",
+    "P4-finite-boundaries-000201",
+    "P4-finite-boundaries-000205",
+    "P4-finite-boundaries-000216",
+    "P4-finite-boundaries-000217",
+    "P4-finite-boundaries-000220",
+    "P4-finite-boundaries-000229",
+    "P4-finite-boundaries-000234",
+    "P4-finite-boundaries-000235",
+    "P4-finite-boundaries-000244",
+    "P4-finite-boundaries-000245",
+    "P4-finite-boundaries-000254",
+    "P4-finite-boundaries-000262",
+    "P4-finite-boundaries-000266",
+    "P4-finite-boundaries-000267",
+    "P4-finite-boundaries-000268",
+    "P4-finite-boundaries-000276",
+    "P4-finite-boundaries-000285"
+  ],
+  "cost_by_algorithm": {
+    "direct": {
+      "median_seconds": 0.0057981135000773065,
+      "min_seconds": 0.0022635409998201794,
+      "max_seconds": 0.026965513000050123,
+      "measurements": 120
+    },
+    "mitm_hash": {
+      "median_seconds": 0.0042958990002262,
+      "min_seconds": 0.0020380410003326688,
+      "max_seconds": 0.016299263999826508,
+      "measurements": 120
+    },
+    "mitm_sort": {
+      "median_seconds": 0.004162212999972326,
+      "min_seconds": 0.001967493999927683,
+      "max_seconds": 0.07852086899970345,
+      "measurements": 120
+    },
+    "modular_dfs": {
+      "median_seconds": 0.005014106500084381,
+      "min_seconds": 0.0022559090004961035,
+      "max_seconds": 0.01399394800000664,
+      "measurements": 120
+    }
+  },
+  "H306_slower_despite_pruning": [
+    {
+      "n": 11,
+      "p": 3,
+      "q": 0,
+      "H": 3,
+      "reduction": 0.90625,
+      "modular_median_seconds": 0.0025830430001860805,
+      "direct_median_seconds": 0.002520778000189239,
+      "record_ids": [
+        "P4-cost-validation-000009",
+        "P4-cost-validation-000010",
+        "P4-cost-validation-000011",
+        "P4-cost-validation-000000",
+        "P4-cost-validation-000001",
+        "P4-cost-validation-000002"
+      ]
+    },
+    {
+      "n": 18,
+      "p": 3,
+      "q": 0,
+      "H": 3,
+      "reduction": 0.90625,
+      "modular_median_seconds": 0.0024408090002907556,
+      "direct_median_seconds": 0.002408030000196959,
+      "record_ids": [
+        "P4-cost-validation-000249",
+        "P4-cost-validation-000250",
+        "P4-cost-validation-000251",
+        "P4-cost-validation-000240",
+        "P4-cost-validation-000241",
+        "P4-cost-validation-000242"
+      ]
+    }
+  ],
+  "all_theory_count_differences_zero": true,
+  "new_mathematical_novelty": "not established",
+  "unexplained": "The initial selected-local-method unknown32 is refined separately by signs, a gap proof, finite height20 experiments and R008 witness propagation; see boundary-final-assessment.json. Exact saturation thresholds and filtered distributions need theorem-specific follow-up."
+}

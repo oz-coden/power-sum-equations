@@ -1,7 +1,10 @@
 'use strict';
 // Exact records retain their source representation. Decimal ordering and
 // integer filters are separate from approximate plotting coordinates.
-const $=id=>document.getElementById(id), fields=['n','p','q','k','H','domain','quotient','guarantee_kind','task','algorithm'];
+const PHASE4=new URLSearchParams(location.search).get('phase')==='4', DATA_ROOT='../datasets/phase-'+(PHASE4?'4':'3')+'/', DataContract=PHASE4?Observatory4:Observatory;
+if(PHASE4)document.querySelector('.eyebrow').textContent='GENERALIZED POWER-SUM EQUATIONS / PHASE 4';
+const poolCache=new Map();
+const $=id=>document.getElementById(id), fields=['n','m','p','q','k','H','modulus','modulus_kind','block','domain','quotient','guarantee_kind','task','algorithm'];
 const palette=['#147768','#ba7347','#668734','#766c9c','#c25162','#397c9a','#9c8b48'];
 let manifest,entry,snapshot=null,viewValid=false,rows=[],filtered=[],page=0,descending=false,selected=null,restoring=false,loadVersion=0;
 const {text:str,compare,compareNumeric}=Observatory;
@@ -10,7 +13,9 @@ function option(select,value,label=value){const e=document.createElement('option
 function download(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 function state(){return{version:'3',dataset:snapshot?.entry.id,provenance:snapshot?.provenance,filters:Object.fromEntries([...document.querySelectorAll('[data-filter]')].map(e=>[e.dataset.filter,e.value])),query:$('query').value,cmin:$('cmin').value,cmax:$('cmax').value,chart:$('chart').value,x:$('x').value,y:$('y').value,z:$('z').value,series:$('series').value,scale:$('scale').value,sort:$('sort').value,descending,selected_record_id:selected?.record_id??null};}
 function persist(){if(!restoring&&snapshot&&viewValid)history.replaceState(null,'','#'+encodeURIComponent(JSON.stringify(state())));}
-function viewDetail(r){selected=r;$('detail').textContent=JSON.stringify(r,null,2);$('raw-link').href='../datasets/phase-3/'+entry.path;$('raw-link').textContent=entry.path+' / '+r.record_id;persist();}
+async function viewDetail(r){selected=r;const bound=snapshot,chosen=entry;$('detail').textContent=JSON.stringify(r,null,2);$('raw-link').href=DATA_ROOT+entry.path;$('raw-link').textContent=entry.path+' / '+r.record_id;persist();
+ if(PHASE4&&chosen.image_pool&&r.image_id)try{const e=chosen.image_pool;let pool=poolCache.get(e.sha256);if(!pool){const response=await fetch(DATA_ROOT+e.path);if(!response.ok)throw Error('image pool取得失敗');const bytes=new Uint8Array(await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());if(bytes.length!==e.bytes||await sha256(bytes)!==e.sha256)throw Error('image pool hash不一致');pool=new Map(new TextDecoder().decode(bytes).trim().split('\n').map(line=>{const v=JSON.parse(line);return[v.record_id,v];}));if(pool.size!==e.rows)throw Error('pool件数');poolCache.clear();poolCache.set(e.sha256,pool);}const resolved=pool.get(r.image_id);if(!resolved||resolved.modulus!==r.modulus||resolved.input_hash!==bound.provenance.input_hash||resolved.implementation_sha!==bound.provenance.implementation_sha)throw Error('image pool束縛');if(snapshot===bound&&selected===r)$('detail').textContent=JSON.stringify({record:r,exact_image_and_fibers:resolved},null,2);}catch(error){if(snapshot===bound&&selected===r)$('detail').textContent=JSON.stringify(r,null,2)+'\n画像poolを検証できない: '+error.message;}
+}
 function syncDirection(){$('direction').textContent=descending?'降順 ↑':'昇順 ↓';}
 function exportsEnabled(enabled){for(const id of ['export','json-export','save-view'])$(id).disabled=!enabled;}
 function apply(){
@@ -84,7 +89,7 @@ async function loadDataset(saved){
  clearDataset('読み込み中');
  try{
   if(!chosen)throw Error('未知のデータセット');
-  const response=await fetch('../datasets/phase-3/'+chosen.path);
+  const response=await fetch(DATA_ROOT+chosen.path);
   if(!response.ok)throw Error('データを取得できない: '+response.status);
   const compressed=new Uint8Array(await response.arrayBuffer());
   if(compressed.length!==chosen.compressed_bytes)throw Error('圧縮bytesがmanifestと一致しない');
@@ -93,13 +98,14 @@ async function loadDataset(saved){
   if(await sha256(bytes)!==chosen.sha256)throw Error('manifest とデータのhashが一致しない');
   const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
   const loadedRows=text.trim()?text.trim().split('\n').map(JSON.parse):[];
-  const provenance=Observatory.validateRows(manifest,chosen,loadedRows);
+  const provenance=DataContract.validateRows(manifest,chosen,loadedRows);
   const filterOptions={};
   for(const field of fields){const vals=[...new Set(loadedRows.filter(r=>r[field]!=null).map(r=>str(r[field])))].sort(compare);if(vals.length&&vals.length<=150)filterOptions[field]=vals;}
   const numericKeys=chosen.fields.filter(k=>loadedRows.some(r=>Observatory.decimal(r[k])!==null)&&!['implementation_sha','input_hash','complete','scope','success'].includes(k));
   const ykey=['count','residue_count','distinct_constants','inverse_seconds','search_seconds'].find(k=>numericKeys.includes(k))||numericKeys[1]||numericKeys[0];
-  const defaults={version:'3',dataset:chosen.id,filters:Object.fromEntries(Object.keys(filterOptions).map(k=>[k,''])),query:$('query').value,cmin:$('cmin').value,cmax:$('cmax').value,
-    chart:$('chart').value,scale:$('scale').value,x:numericKeys.includes('c')?'c':numericKeys.includes('n')?'n':numericKeys[0],y:ykey,z:ykey,series:chosen.fields.includes('n')?'n':'',sort:'record_id',descending,selected_record_id:null};
+  const residueDefault=PHASE4&&chosen.id.startsWith('power-images-');
+  const defaults={version:'3',dataset:chosen.id,filters:Object.fromEntries(Object.keys(filterOptions).map(k=>[k,residueDefault&&k==='modulus_kind'&&filterOptions[k].includes('prime_power')?'prime_power':''])),query:$('query').value,cmin:$('cmin').value,cmax:$('cmax').value,
+    chart:residueDefault?'heatmap':$('chart').value,scale:$('scale').value,x:numericKeys.includes('c')?'c':numericKeys.includes('n')?'n':numericKeys[0],y:residueDefault?'modulus':ykey,z:ykey,series:chosen.fields.includes('n')?'n':'',sort:'record_id',descending,selected_record_id:null};
   const capabilities={defaults,fields:chosen.fields,numericFields:numericKeys,filterOptions,rows:loadedRows,provenance};
   const restored=saved?Observatory.validateView(saved,capabilities):defaults;
   if(ticket!==loadVersion)return;
@@ -128,4 +134,4 @@ $('reset').onclick=()=>{for(const e of document.querySelectorAll('[data-filter]'
 $('export').onclick=()=>{if(!snapshot||!viewValid)return;const keys=entry.fields;const quote=v=>'"'+str(v).replaceAll('"','""')+'"';download(entry.id+'-filtered.csv',[keys.map(quote).join(','),...filtered.map(r=>keys.map(k=>quote(r[k])).join(','))].join('\n'),'text/csv;charset=utf-8');};
 $('json-export').onclick=()=>{if(!snapshot||!viewValid)return;download(entry.id+'-filtered.jsonl',filtered.map(r=>JSON.stringify(r)).join('\n')+'\n','application/x-ndjson');};
 $('save-view').onclick=()=>{if(!snapshot||!viewValid)return;download('observation.json',JSON.stringify({status:'proposed',view:state(),note:$('hypothesis').value,record_ids:filtered.map(r=>r.record_id),selected_record_id:selected?.record_id,provenance:snapshot.provenance,dataset_revision:snapshot.revision,manifest_input_hash:snapshot.provenance.input_hash,implementation_sha:snapshot.provenance.implementation_sha,created_at:new Date().toISOString(),verification:'human observation; no truth or independence claim'},null,2),'application/json');};
-(async()=>{try{clearDataset('読み込み中');const response=await fetch('../datasets/phase-3/manifest.json');if(!response.ok)throw Error('manifest取得失敗');manifest=Observatory.validateManifest(await response.json());if(await sha256(new TextEncoder().encode(Observatory.canonicalJSON({specification:manifest.specification,sources:manifest.source_hashes})))!==manifest.input_hash)throw Error('specification/source hashとinput_hashが不一致');for(const d of manifest.datasets)option($('dataset'),d.id,d.id+' ('+d.rows+')');let saved;if(location.hash.length>1){try{saved=JSON.parse(decodeURIComponent(location.hash.slice(1)));}catch{throw Error('表示条件URLのJSONが不正');}Observatory.validateViewHeader(saved,manifest.datasets.map(d=>d.id));}$('dataset').value=saved?.dataset||'constant-fibers';await loadDataset(saved);window.observatoryReady=true;}catch(err){clearDataset('読込み失敗');$('error').textContent=err.message;}})();
+(async()=>{try{clearDataset('読み込み中');const response=await fetch(DATA_ROOT+'manifest.json');if(!response.ok)throw Error('manifest取得失敗');manifest=DataContract.validateManifest(await response.json());if(await sha256(new TextEncoder().encode(Observatory.canonicalJSON({specification:manifest.specification,sources:manifest.source_hashes})))!==manifest.input_hash)throw Error('specification/source hashとinput_hashが不一致');for(const d of manifest.datasets)option($('dataset'),d.id,d.id+' ('+d.rows+')');let saved;if(location.hash.length>1){try{saved=JSON.parse(decodeURIComponent(location.hash.slice(1)));}catch{throw Error('表示条件URLのJSONが不正');}Observatory.validateViewHeader(saved,manifest.datasets.map(d=>d.id));}$('dataset').value=saved?.dataset||(PHASE4?manifest.datasets[0].id:'constant-fibers');await loadDataset(saved);window.observatoryReady=true;}catch(err){clearDataset('読込み失敗');$('error').textContent=err.message;}})();

@@ -11,6 +11,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -33,9 +34,25 @@ jobs:
       - name: Run exact, independent, certificate and formal checks
         env:
           POWERSUM_LEAN: ${{ runner.temp }}/lean-4.19.0-linux/bin/lean
-        run: python verification/run_phase3.py --cff-schema "$RUNNER_TEMP/cff-schema.json" --output "$RUNNER_TEMP/phase3-report.json"
+        run: python verification/run_phase4.py --cff-schema "$RUNNER_TEMP/cff-schema.json" --output "$RUNNER_TEMP/phase4-report.json"
+      - name: Install pinned browser verification runtime
+        run: |
+          python -m pip install playwright==1.62.0
+          curl --fail --location --retry 3 https://storage.googleapis.com/chrome-for-testing-public/136.0.7103.25/linux64/chrome-headless-shell-linux64.zip --output "$RUNNER_TEMP/chrome.zip"
+          python - "$RUNNER_TEMP/chrome.zip" <<'PYCODE'
+          import hashlib, pathlib, sys
+          assert hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest() == 'e70d60ab9cacc43a4120b3a5bd08afd764631ecb2ff9d4bb9c62fed0a2c46f4e'
+          PYCODE
+          unzip -q "$RUNNER_TEMP/chrome.zip" -d "$RUNNER_TEMP"
+      - name: Validate boundary history with real HTTP and Chromium
+        run: python verification/browser_boundary4.py --browser-executable "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --output "$RUNNER_TEMP/boundary-browser"
+      - name: Upload browser verification evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase4-boundary-browser
+          path: ${{ runner.temp }}/boundary-browser
       - name: Upload self-verification report
         uses: actions/upload-artifact@v4
         with:
-          name: phase3-self-verification
-          path: ${{ runner.temp }}/phase3-report.json
+          name: phase4-self-verification
+          path: ${{ runner.temp }}/phase4-report.json
