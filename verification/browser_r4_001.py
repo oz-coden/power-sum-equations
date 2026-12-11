@@ -20,6 +20,7 @@ def fixture(kind):
  elif kind=='false minimum':l['updates'][0]['minimum_height']='33'
  elif kind=='global count':l['updates'][0]['global_count']['upper']='6'
  elif kind=='missing ordering':s['ordered_solutions'].pop();f['solutions']=copy.deepcopy(s)
+ elif kind=='inconsistent solution height':s['height']='33';f['solutions']=copy.deepcopy(s)
  elif kind=='false complete finite result':f['guarantees']['ordered_count_H33']='1';l['roots'][1]['guarantees']=copy.deepcopy(f['guarantees'])
  elif kind=='false node tally':l['history']['total_history_nodes']=2288
  elif kind=='wrong tally':l['counts']['r4-001']['yes']=250
@@ -56,7 +57,7 @@ def main():
   # Historical mode must be functional even if the new manifest is unavailable.
   page.route('**/datasets/r4-001/manifest.json',lambda r:r.fulfill(status=503,body='unavailable'));page.locator('#version').select_option('phase5');page.wait_for_function('window.r4Ready===true');assert '存在 250 / 非存在 320 / 研究内未判定 2' in page.locator('#totals').inner_text();assert all(len(c['stages'])==3 for c in page.evaluate('window.r4Snapshot.cells'));page.screenshot(path=str(a.output/'historical.png'),full_page=True)
   page.locator('#version').select_option('current');page.wait_for_function("document.getElementById('error').textContent.length>0");assert page.evaluate('window.r4Snapshot') is None and page.locator('#map td').count()==0 and page.locator('#raw').get_attribute('href') is None;page.unroute('**/datasets/r4-001/manifest.json');page.locator('#reload').click();page.wait_for_function('window.r4Ready===true');assert page.locator('#error').inner_text()==''
-  kinds=['negative witness','numeric witness','boolean Subject','wrong Subject','wrong parent','missing update','unrelated cell','wrong swap','wrong permutation','false minimum','global count','missing ordering','false complete finite result','false node tally','wrong tally','old source SHA','parent layer hash']
+  kinds=['negative witness','numeric witness','boolean Subject','wrong Subject','wrong parent','missing update','unrelated cell','wrong swap','wrong permutation','false minimum','global count','missing ordering','inconsistent solution height','false complete finite result','false node tally','wrong tally','old source SHA','parent layer hash']
   for kind in kinds:
    blobs=fixture(kind);bad=ctx.new_page();bad.on('pageerror',lambda e:errors.append(str(e)))
    def handler(route):

@@ -33,6 +33,7 @@ const changes={
  'preview rejected':l=>l.preview=true};
 for(const[name,change]of Object.entries(changes))test(name,()=>{const bad=clone(l);change(bad);assert.throws(()=>R.validate(m,bad,f,f.solutions,parent));});
 test('missing finite ordering',()=>{const bad=clone(f);bad.solutions.ordered_solutions.pop();assert.throws(()=>R.validate(m,l,bad,bad.solutions,parent));});
+test('finite scalar height must match Subject',()=>{const bad=clone(f);bad.solutions.height='33';assert.throws(()=>R.validate(m,l,bad,bad.solutions,parent));});
 test('forged minimum in finite result',()=>{const bad=clone(f);bad.guarantees.global_minimum_height='33';assert.throws(()=>R.validate(m,l,bad,bad.solutions,parent));});
 test('manifest path traversal',()=>{const bad=clone(m);bad.artifacts.finite.path='../other';assert.throws(()=>R.descriptor(bad));});
 console.log(JSON.stringify({status:'PASS',groups,semantic_mutations:Object.keys(changes).length+3,scope:'R4 supplementary contracts; prior JS61 unchanged'}));

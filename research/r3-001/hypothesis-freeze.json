@@ -1,0 +1,15 @@
+{
+ "schema_version":"r3-001-hypothesis-freeze-1",
+ "timing":"after exploratory analysis of frozen old datasets; before generating or observing any new R3-001 data",
+ "local_ids":[
+  {"id":"R3-001-P01","claim":"For every M>=2 the image-cardinality, image-set and nonempty-fiber-multiset sequences in positive degree have minimum eventual period lambda(M) and first periodic degree max prime exponent","status":"ordinary_proof_proposed_before_holdout","dependencies":["T401","T402","T403","T404"],"new_data_prediction":"For m>=A, count==2^omega iff lambda divides m; prospective finite checks are auxiliaries, not the proof"},
+  {"id":"R3-001-P02","claim":"R_m(M)=-R_m(M) iff -1 is a unit m-th power; exact prime-power conditions in mathematics.md","status":"derived_from_known_group_structure","dependencies":["T401","T403","T405"],"new_data_prediction":"All fixed-total sign splits coincide as actual sets when the criterion holds"},
+  {"id":"R3-001-P03","claim":"The positive-sum local saturation threshold at a composite modulus is the maximum of the prime-power thresholds","status":"CRT_specialization_with_normal_proof","dependencies":["T403","T405","T406"],"new_data_prediction":"Exact positive saturation must agree with component maxima; m=0 excluded"},
+  {"id":"R3-001-P04","claim":"Uniform nonempty fibers are equivalent to equality of each valuation-layer fiber with the zero fiber, componentwise under CRT","status":"valuation_and_CRT_explanation","dependencies":["T402","T403"],"new_data_prediction":"Formula histogram, direct histogram, uniformity and non-permutation examples agree"},
+  {"id":"R3-001-H01","claim":"A uniform nonempty power-map fiber distribution must be a permutation","quantifiers":"all m>=1,M>=2","status":"rejected_on_old_data","counterexample":{"record_id":"P4R-4-2","m":2,"modulus":4,"fibers":[[0,2],[1,2]]}},
+  {"id":"R3-001-H02","claim":"The zero fiber is always a largest power-map fiber","quantifiers":"all m>=1,M>=2","status":"rejected_on_old_data","counterexample":{"record_id":"P4R-3-2","m":2,"modulus":3,"zero_fiber":1,"maximum":2}},
+  {"id":"R3-001-H03","claim":"Equal image densities at fixed m,M,k imply equal sign-split residue sets","quantifiers":"m>=0,M>=2,p+q=k","status":"rejected_on_old_data","counterexample":{"m":0,"modulus":4,"splits":[[1,1],[2,0]],"sets":[[0],[2]]},"followup":"Search positive-degree non-exchange counterexamples prospectively; do not silently drop the zero-degree failure"}
+ ],
+ "knownness":"P01-P04 are independent derivations/combinations of established results. Literature novelty and priority unconfirmed; no world-first claim.",
+ "holdout_interpretation":"prospective new parameter rows grouped by unit-group family; prior observations and CRT correlations remain; no statistical independence claim"
+}

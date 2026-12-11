@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Restore exact historical R3 source objects
+        run: python verification/import_r3_001_history.py
       - name: Install pinned validators
         run: python -m pip install -r requirements-validation.txt
       - name: Fetch pinned official CFF schema
@@ -39,6 +41,10 @@ jobs:
           python -m verification.check_phase5_evidence
       - name: Verify R4-001 against the completed Phase 5 regression
         run: python verification/run_r4_001.py --cff-schema "$RUNNER_TEMP/cff-schema.json" --phase5-report "$RUNNER_TEMP/phase5-report.json" --output "$RUNNER_TEMP/r4-001-report.json"
+      - name: Verify R3-001 research and the retained 43 stages
+        run: |
+          python verification/run_r3_001.py --cff-schema "$RUNNER_TEMP/cff-schema.json" --r4-report "$RUNNER_TEMP/r4-001-report.json" --output "$RUNNER_TEMP/r3-001-report.json"
+          python -m verification.check_r3_001_evidence
       - name: Install pinned browser verification runtime
         run: |
           python -m pip install playwright==1.62.0
@@ -54,6 +60,15 @@ jobs:
         run: python verification/browser_phase5.py --browser-executable "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --output "$RUNNER_TEMP/phase5-browser"
       - name: Validate current and historical R4-001 boundary versions
         run: python verification/browser_r4_001.py --browser-executable "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --output "$RUNNER_TEMP/r4-001-browser"
+      - name: Validate R3-001 exact views, exports and semantic rejection
+        run: python verification/browser_r3_001.py --browser-executable "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --output "$RUNNER_TEMP/r3-001-browser"
+      - name: Upload R3-001 research verification
+        uses: actions/upload-artifact@v4
+        with:
+          name: r3-001-verification
+          path: |
+            ${{ runner.temp }}/r3-001-report.json
+            ${{ runner.temp }}/r3-001-browser
       - name: Upload R4-001 verification evidence
         uses: actions/upload-artifact@v4
         with:

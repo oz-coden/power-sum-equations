@@ -1,0 +1,86 @@
+{
+  "namespace": "R3-001",
+  "global_accepted_registry_unchanged": true,
+  "imported_ids": [
+    "T401",
+    "T402",
+    "T403",
+    "T404",
+    "T405",
+    "T406"
+  ],
+  "nodes": [
+    {
+      "id": "R3-001-P01",
+      "dependencies": [
+        "T401",
+        "T402",
+        "T403",
+        "T404"
+      ],
+      "proof": "research/r3-001/mathematics.md",
+      "status": "ordinary_proof_implementation_owner_checked",
+      "novelty": "unconfirmed"
+    },
+    {
+      "id": "R3-001-P02",
+      "dependencies": [
+        "T401",
+        "T403",
+        "T405"
+      ],
+      "proof": "research/r3-001/mathematics.md",
+      "status": "ordinary_proof_implementation_owner_checked",
+      "novelty": "known_group_structure_specialization"
+    },
+    {
+      "id": "R3-001-P03",
+      "dependencies": [
+        "T403",
+        "T405",
+        "T406"
+      ],
+      "proof": "research/r3-001/mathematics.md",
+      "status": "ordinary_proof_implementation_owner_checked",
+      "novelty": "CRT_specialization"
+    },
+    {
+      "id": "R3-001-P04",
+      "dependencies": [
+        "T402",
+        "T403"
+      ],
+      "proof": "research/r3-001/mathematics.md",
+      "status": "ordinary_proof_implementation_owner_checked",
+      "novelty": "valuation_CRT_combination"
+    },
+    {
+      "id": "R3-001-P05",
+      "dependencies": [
+        "T401",
+        "T405"
+      ],
+      "proof": "research/r3-001/mathematics-addendum.md",
+      "status": "ordinary_proof_implementation_owner_checked_after_new_data",
+      "novelty": "known_square_residue_structure_combination",
+      "holdout_notice": "post-experiment explanation; not a preregistered holdout test"
+    },
+    {
+      "id": "R3-001-P06",
+      "dependencies": [
+        "T401",
+        "T402"
+      ],
+      "proof": "research/r3-001/mathematics-addendum.md",
+      "status": "ordinary_proof_implementation_owner_checked_after_new_data",
+      "novelty": "known_group_coset_structure_combination",
+      "holdout_notice": "post-experiment explanation; not a preregistered holdout test"
+    }
+  ],
+  "rejected_hypotheses": [
+    "R3-001-H01",
+    "R3-001-H02",
+    "R3-001-H03"
+  ],
+  "independent_review": "pending; local namespace does not promote the existing 56 propositions or claim four novel theorems"
+}

@@ -4,7 +4,18 @@ const digest=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b)
 const decode=b=>new TextDecoder('utf-8',{fatal:true}).decode(b);
 async function bytes(path){const r=await fetch('../'+path,{cache:'no-store'});if(!r.ok)throw Error('取得失敗 '+path+' '+r.status);return new Uint8Array(await r.arrayBuffer());}
 async function bound(e){const b=await bytes(e.path);if(b.length!==e.bytes||await digest(b)!==e.sha256)throw Error('bytes/hash不一致 '+e.path);return b;}
-function clear(msg){snapshot=null;window.r4Ready=false;window.r4Snapshot=null;$('map').replaceChildren();$('timeline').replaceChildren();$('detail').textContent=msg;$('totals').textContent='表示停止';$('raw').removeAttribute('href');$('provenance').textContent='';for(const id of ['degree','constant'])$(id).disabled=true;}
+let amendmentPromise;
+async function sourceBound(path,expected,m){
+ if(await digest(await bytes(path))===expected)return;
+ if(!amendmentPromise)amendmentPromise=(async()=>{
+  const a=JSON.parse(decode(await bytes('research/r3-001/r4-l01-amendment.json'))),allowed=['analysis/r4-001-app.js','analysis/r4-001-contracts.js','verification/r4_001_checker.py'];
+  if(a.schema_version!=='r4-l01-validator-amendment-1'||a.original_generation_sha!==m.implementation_sha||a.original_input_hash!==m.input_hash||Observatory.canonicalJSON(Object.keys(a.sources).sort())!==Observatory.canonicalJSON(allowed))throw Error('R4-L01 amendment binding');
+  for(const[p,e]of Object.entries(a.sources)){if(e.original_sha256!==m.binding.source_hashes[p]||e.original_snapshot!=='research/r3-001/r4-l01-original/'+p.split('/').at(-1)||await digest(await bytes(e.original_snapshot))!==e.original_sha256||await digest(await bytes(p))!==e.amended_sha256)throw Error('R4-L01 source bytes');}
+  return a;
+ })();
+ const a=await amendmentPromise;if(!a.sources[path]||a.sources[path].original_sha256!==expected)throw Error('R4 source hash不一致 '+path);
+}
+function clear(msg){amendmentPromise=undefined;snapshot=null;window.r4Ready=false;window.r4Snapshot=null;$('map').replaceChildren();$('timeline').replaceChildren();$('detail').textContent=msg;$('totals').textContent='表示停止';$('raw').removeAttribute('href');$('provenance').textContent='';for(const id of ['degree','constant'])$(id).disabled=true;}
 async function historical(){
  const frame=$('historical-validator');await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{frame.removeEventListener('load',loaded);reject(Error('旧版ページの取得時間上限'));},30000);function loaded(){if(!frame.contentWindow.location.href.endsWith('/boundary.html'))return;clearTimeout(timer);frame.removeEventListener('load',loaded);resolve();}frame.addEventListener('load',loaded);frame.src='boundary.html';});const start=performance.now();
  while(performance.now()-start<30000){const w=frame.contentWindow;if(w?.boundaryReady===true&&w.boundarySnapshot)return JSON.parse(JSON.stringify(w.boundarySnapshot));const error=w?.document?.getElementById('error')?.textContent;if(error)throw Error('旧保証の検査失敗: '+error);await new Promise(resolve=>setTimeout(resolve,50));}
@@ -18,7 +29,7 @@ function detail(cell){
 function render(){if(!snapshot)return;const n=Number($('degree').value),constant=$('constant').value;$('map').replaceChildren();const head=document.createElement('tr');for(const t of ['p / q','0','1','2','3']){const th=document.createElement('th');th.textContent=t;head.append(th);}$('map').append(head);for(let p=0;p<=3;p++){const tr=document.createElement('tr'),th=document.createElement('th');th.textContent=p;tr.append(th);for(let q=0;q<=3;q++){const td=document.createElement('td'),cell=snapshot.cells.find(c=>{const e=c.subject.equation;return e.n===n&&e.p===p&&e.q===q&&e.c===constant;});if(!cell)td.textContent='—';else{const status=cell.stages.at(-1).status;td.textContent=({yes:'≥1',no:'×',unknown:'?'})[status]+' / H5個数 '+cell.initial_box.ordered_count;td.dataset.recordId=cell.record_id;td.style.background=({yes:'#d5ede1',no:'#eee',unknown:'#fff0c6'})[status];td.style.cursor='pointer';td.onclick=()=>detail(cell);}tr.append(td);}$('map').append(tr);}}
 async function load(){const ticket=++revision,version=$('version').value;clear('保証と来歴を検査中');$('error').textContent='';$('reload').disabled=true;try{const parent=await historical();let checked=parent;if(version==='current'){
  const m=R4Boundary.descriptor(JSON.parse(decode(await bytes('datasets/r4-001/manifest.json'))));if(await digest(new TextEncoder().encode(Observatory.canonicalJSON(m.binding)))!==m.input_hash)throw Error('R4 input_hash不一致');
- await bound(m.binding.parent);await Promise.all(Object.entries(m.binding.source_hashes).map(async([p,h])=>{if(await digest(await bytes(p))!==h)throw Error('R4 source hash不一致 '+p);}));
+ await bound(m.binding.parent);await Promise.all(Object.entries(m.binding.source_hashes).map(([p,h])=>sourceBound(p,h,m)));
  const [layer,finite,solutions]=await Promise.all(['layer','finite','solutions'].map(async k=>JSON.parse(decode(await bound(m.artifacts[k])))));
  checked=R4Boundary.validate(m,layer,finite,solutions,parent);const provided=JSON.parse(decode(await bound(layer.roots[0].source)));if(Observatory.canonicalJSON(provided)!==Observatory.canonicalJSON(m.binding.specification))throw Error('提供入力と仕様の不一致');
  }

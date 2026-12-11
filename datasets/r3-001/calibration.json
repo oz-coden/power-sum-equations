@@ -1,0 +1,39 @@
+{
+  "conditions": 1000,
+  "generation": {
+    "wall_seconds": 0.14516130699996665,
+    "max_rss_kib": 20116,
+    "saved_data_bytes": 50257
+  },
+  "independent_check": {
+    "status": "PASS",
+    "source_sha": "a7fde6b26f062eee208cb0e0a148f018060fe48e",
+    "input_hash": "cc9a72b40515cabfeaee683cc38dd1b3d0cec6467c2686cb650787dafccef032",
+    "power_conditions": 1000,
+    "signed_conditions": 0,
+    "saturation_rows": 0,
+    "total_rows": 1000,
+    "independent_power_base_evaluations": 1005500,
+    "blocks": {
+      "holdout": 600,
+      "discovery": 400
+    },
+    "predictions": {
+      "P01_holdout": 596,
+      "P02_holdout": 600,
+      "P04_holdout": 600,
+      "P01_discovery": 400,
+      "P02_discovery": 400,
+      "P04_discovery": 400
+    },
+    "wall_seconds": 0.4575990460000412,
+    "maximum_rss_kib": 24288,
+    "arithmetic": "full-base pow and separate set convolution; no producer imports",
+    "scope": "finite exact checks plus proof auxiliaries; not a general formal proof"
+  },
+  "active_wall_seconds": 0.7363162600000805,
+  "projected_main_seconds_with_1_5_margin_plus_signed_reserve": 52.17897560000483,
+  "gate_seconds": 55,
+  "plan_source_sha": "0ba63015d146990c80405eb931554ef85e1f8feb",
+  "decision": "execute_predeclared_48040_row_allocation"
+}

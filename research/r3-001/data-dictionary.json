@@ -1,0 +1,2172 @@
+{
+  "power-wide-00": {
+    "record_id": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "n": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "m": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "modulus": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "domain": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "quotient": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "complete": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "scope": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "guarantee_kind": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "block": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "predeclared unit-group family block; mathematically correlated, not independent samples"
+    },
+    "implementation_sha": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "input_hash": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "residue_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "complete finite residue image cardinality, exact decimal"
+    },
+    "theory_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "difference": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_numerator": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_denominator": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "fiber_histogram": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "[fiber size, number of residues] pairs; both exact decimal strings"
+    },
+    "fiber_min": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "fiber_max": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "zero_fiber": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "zero_share_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "max_fiber_share_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "unit_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "nonunit_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "unit_input_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "nonunit_input_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "uniform_fibers": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "permutation": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "negation_invariant": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "eventual_start": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "maximum prime exponent A, not an observed window fit"
+    },
+    "function_period": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Carmichael lambda(M), a proven eventual minimum by P01"
+    },
+    "minimum_eventual_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "2^omega(M), valid after the declared transient"
+    },
+    "period_minimum_attained": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "m>=A and image count equals 2^omega(M)"
+    },
+    "factorization": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "modulus_kind": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "group_family": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "canonical prime-primary cyclic factors of unit group; block key"
+    },
+    "image_id": {
+      "json_types": [
+        "null",
+        "string"
+      ],
+      "meaning": "optional exact image/fiber auxiliary lookup; null means no saved full profile"
+    }
+  },
+  "power-wide-01": {
+    "record_id": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "n": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "m": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "modulus": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "domain": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "quotient": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "complete": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "scope": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "guarantee_kind": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "block": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "predeclared unit-group family block; mathematically correlated, not independent samples"
+    },
+    "implementation_sha": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "input_hash": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "residue_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "complete finite residue image cardinality, exact decimal"
+    },
+    "theory_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "difference": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_numerator": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_denominator": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "fiber_histogram": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "[fiber size, number of residues] pairs; both exact decimal strings"
+    },
+    "fiber_min": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "fiber_max": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "zero_fiber": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "zero_share_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "max_fiber_share_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "unit_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "nonunit_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "unit_input_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "nonunit_input_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "uniform_fibers": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "permutation": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "negation_invariant": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "eventual_start": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "maximum prime exponent A, not an observed window fit"
+    },
+    "function_period": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Carmichael lambda(M), a proven eventual minimum by P01"
+    },
+    "minimum_eventual_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "2^omega(M), valid after the declared transient"
+    },
+    "period_minimum_attained": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "m>=A and image count equals 2^omega(M)"
+    },
+    "factorization": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "modulus_kind": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "group_family": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "canonical prime-primary cyclic factors of unit group; block key"
+    },
+    "image_id": {
+      "json_types": [
+        "null",
+        "string"
+      ],
+      "meaning": "optional exact image/fiber auxiliary lookup; null means no saved full profile"
+    }
+  },
+  "power-wide-02": {
+    "record_id": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "n": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "m": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "modulus": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "domain": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "quotient": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "complete": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "scope": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "guarantee_kind": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "block": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "predeclared unit-group family block; mathematically correlated, not independent samples"
+    },
+    "implementation_sha": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "input_hash": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "residue_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "complete finite residue image cardinality, exact decimal"
+    },
+    "theory_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "difference": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_numerator": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_denominator": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "fiber_histogram": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "[fiber size, number of residues] pairs; both exact decimal strings"
+    },
+    "fiber_min": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "fiber_max": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "zero_fiber": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "zero_share_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "max_fiber_share_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "unit_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "nonunit_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "unit_input_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "nonunit_input_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "uniform_fibers": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "permutation": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "negation_invariant": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "eventual_start": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "maximum prime exponent A, not an observed window fit"
+    },
+    "function_period": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Carmichael lambda(M), a proven eventual minimum by P01"
+    },
+    "minimum_eventual_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "2^omega(M), valid after the declared transient"
+    },
+    "period_minimum_attained": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "m>=A and image count equals 2^omega(M)"
+    },
+    "factorization": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "modulus_kind": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "group_family": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "canonical prime-primary cyclic factors of unit group; block key"
+    },
+    "image_id": {
+      "json_types": [
+        "null"
+      ],
+      "meaning": "optional exact image/fiber auxiliary lookup; null means no saved full profile"
+    }
+  },
+  "power-wide-03": {
+    "record_id": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "n": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "m": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "modulus": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "domain": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "quotient": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "complete": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "scope": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "guarantee_kind": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "block": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "predeclared unit-group family block; mathematically correlated, not independent samples"
+    },
+    "implementation_sha": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "input_hash": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "residue_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "complete finite residue image cardinality, exact decimal"
+    },
+    "theory_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "difference": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_numerator": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_denominator": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "fiber_histogram": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "[fiber size, number of residues] pairs; both exact decimal strings"
+    },
+    "fiber_min": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "fiber_max": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "zero_fiber": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "zero_share_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "max_fiber_share_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "unit_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "nonunit_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "unit_input_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "nonunit_input_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "uniform_fibers": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "permutation": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "negation_invariant": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "eventual_start": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "maximum prime exponent A, not an observed window fit"
+    },
+    "function_period": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Carmichael lambda(M), a proven eventual minimum by P01"
+    },
+    "minimum_eventual_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "2^omega(M), valid after the declared transient"
+    },
+    "period_minimum_attained": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "m>=A and image count equals 2^omega(M)"
+    },
+    "factorization": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "modulus_kind": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "group_family": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "canonical prime-primary cyclic factors of unit group; block key"
+    },
+    "image_id": {
+      "json_types": [
+        "null"
+      ],
+      "meaning": "optional exact image/fiber auxiliary lookup; null means no saved full profile"
+    }
+  },
+  "power-wide-04": {
+    "record_id": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "n": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "m": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "modulus": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "domain": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "quotient": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "complete": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "scope": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "guarantee_kind": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "block": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "predeclared unit-group family block; mathematically correlated, not independent samples"
+    },
+    "implementation_sha": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "input_hash": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "residue_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "complete finite residue image cardinality, exact decimal"
+    },
+    "theory_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "difference": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_numerator": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_denominator": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "fiber_histogram": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "[fiber size, number of residues] pairs; both exact decimal strings"
+    },
+    "fiber_min": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "fiber_max": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "zero_fiber": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "zero_share_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "max_fiber_share_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "unit_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "nonunit_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "unit_input_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "nonunit_input_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "uniform_fibers": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "permutation": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "negation_invariant": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "eventual_start": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "maximum prime exponent A, not an observed window fit"
+    },
+    "function_period": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Carmichael lambda(M), a proven eventual minimum by P01"
+    },
+    "minimum_eventual_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "2^omega(M), valid after the declared transient"
+    },
+    "period_minimum_attained": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "m>=A and image count equals 2^omega(M)"
+    },
+    "factorization": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "modulus_kind": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "group_family": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "canonical prime-primary cyclic factors of unit group; block key"
+    },
+    "image_id": {
+      "json_types": [
+        "null",
+        "string"
+      ],
+      "meaning": "optional exact image/fiber auxiliary lookup; null means no saved full profile"
+    }
+  },
+  "power-wide-05": {
+    "record_id": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "n": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "m": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "modulus": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "domain": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "quotient": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "complete": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "scope": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "guarantee_kind": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "block": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "predeclared unit-group family block; mathematically correlated, not independent samples"
+    },
+    "implementation_sha": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "input_hash": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "residue_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "complete finite residue image cardinality, exact decimal"
+    },
+    "theory_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "difference": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_numerator": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_denominator": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "fiber_histogram": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "[fiber size, number of residues] pairs; both exact decimal strings"
+    },
+    "fiber_min": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "fiber_max": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "zero_fiber": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "zero_share_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "max_fiber_share_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "unit_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "nonunit_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "unit_input_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "nonunit_input_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "uniform_fibers": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "permutation": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "negation_invariant": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "eventual_start": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "maximum prime exponent A, not an observed window fit"
+    },
+    "function_period": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Carmichael lambda(M), a proven eventual minimum by P01"
+    },
+    "minimum_eventual_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "2^omega(M), valid after the declared transient"
+    },
+    "period_minimum_attained": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "m>=A and image count equals 2^omega(M)"
+    },
+    "factorization": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "modulus_kind": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "group_family": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "canonical prime-primary cyclic factors of unit group; block key"
+    },
+    "image_id": {
+      "json_types": [
+        "null"
+      ],
+      "meaning": "optional exact image/fiber auxiliary lookup; null means no saved full profile"
+    }
+  },
+  "power-wide-06": {
+    "record_id": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "n": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "m": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "modulus": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "domain": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "quotient": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "complete": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "scope": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "guarantee_kind": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "block": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "predeclared unit-group family block; mathematically correlated, not independent samples"
+    },
+    "implementation_sha": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "input_hash": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "residue_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "complete finite residue image cardinality, exact decimal"
+    },
+    "theory_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "difference": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_numerator": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_denominator": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "fiber_histogram": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "[fiber size, number of residues] pairs; both exact decimal strings"
+    },
+    "fiber_min": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "fiber_max": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "zero_fiber": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "zero_share_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "max_fiber_share_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "unit_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "nonunit_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "unit_input_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "nonunit_input_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "uniform_fibers": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "permutation": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "negation_invariant": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "eventual_start": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "maximum prime exponent A, not an observed window fit"
+    },
+    "function_period": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Carmichael lambda(M), a proven eventual minimum by P01"
+    },
+    "minimum_eventual_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "2^omega(M), valid after the declared transient"
+    },
+    "period_minimum_attained": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "m>=A and image count equals 2^omega(M)"
+    },
+    "factorization": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "modulus_kind": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "group_family": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "canonical prime-primary cyclic factors of unit group; block key"
+    },
+    "image_id": {
+      "json_types": [
+        "null"
+      ],
+      "meaning": "optional exact image/fiber auxiliary lookup; null means no saved full profile"
+    }
+  },
+  "power-wide-07": {
+    "record_id": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "n": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "m": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "modulus": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "domain": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "quotient": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "complete": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "scope": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "guarantee_kind": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "block": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "predeclared unit-group family block; mathematically correlated, not independent samples"
+    },
+    "implementation_sha": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "input_hash": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "residue_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "complete finite residue image cardinality, exact decimal"
+    },
+    "theory_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "difference": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_numerator": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_denominator": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "fiber_histogram": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "[fiber size, number of residues] pairs; both exact decimal strings"
+    },
+    "fiber_min": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "fiber_max": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "zero_fiber": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "zero_share_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "max_fiber_share_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "unit_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "nonunit_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "unit_input_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "nonunit_input_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "uniform_fibers": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "permutation": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "negation_invariant": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "eventual_start": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "maximum prime exponent A, not an observed window fit"
+    },
+    "function_period": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Carmichael lambda(M), a proven eventual minimum by P01"
+    },
+    "minimum_eventual_image_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "2^omega(M), valid after the declared transient"
+    },
+    "period_minimum_attained": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "m>=A and image count equals 2^omega(M)"
+    },
+    "factorization": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "modulus_kind": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "group_family": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "canonical prime-primary cyclic factors of unit group; block key"
+    },
+    "image_id": {
+      "json_types": [
+        "null",
+        "string"
+      ],
+      "meaning": "optional exact image/fiber auxiliary lookup; null means no saved full profile"
+    }
+  },
+  "signed-wide": {
+    "record_id": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "n": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "m": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "modulus": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "domain": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "quotient": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "complete": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "scope": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "guarantee_kind": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "block": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "predeclared unit-group family block; mathematically correlated, not independent samples"
+    },
+    "implementation_sha": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "input_hash": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "p": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "q": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "k": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "residues": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "full sorted finite residue image, no prefix sampling"
+    },
+    "residue_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "complete finite residue image cardinality, exact decimal"
+    },
+    "density_numerator": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_denominator": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "density_approx": {
+      "json_types": [
+        "approximate_float"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "pure_count": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "gain_over_pure": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "full": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "negation_invariant": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "group_family": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "canonical prime-primary cyclic factors of unit group; block key"
+    }
+  },
+  "saturation-wide": {
+    "record_id": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "n": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "m": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "modulus": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "domain": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "quotient": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "complete": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "scope": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "guarantee_kind": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "block": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "predeclared unit-group family block; mathematically correlated, not independent samples"
+    },
+    "implementation_sha": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "input_hash": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "minimum_positive_terms": {
+      "json_types": [
+        "integer",
+        "null"
+      ],
+      "meaning": "exact positive-sum local saturation; null at degree zero"
+    },
+    "best_threshold_in_window": {
+      "json_types": [
+        "integer",
+        "null"
+      ],
+      "meaning": "first k<=10 at which at least one split is full"
+    },
+    "all_splits_threshold_in_window": {
+      "json_types": [
+        "integer",
+        "null"
+      ],
+      "meaning": "first k<=10 at which every sign split is full; null is not reached in this window"
+    },
+    "window_maximum_terms": {
+      "json_types": [
+        "integer"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "universal_upper": {
+      "json_types": [
+        "integer",
+        "null"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "negation_invariant": {
+      "json_types": [
+        "boolean"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    },
+    "group_family": {
+      "json_types": [
+        "array"
+      ],
+      "meaning": "canonical prime-primary cyclic factors of unit group; block key"
+    },
+    "scope_notice": {
+      "json_types": [
+        "string"
+      ],
+      "meaning": "Exact source field; scope, IDs and finite parameter definitions in README.md"
+    }
+  }
+}

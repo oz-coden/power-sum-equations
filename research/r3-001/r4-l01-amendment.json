@@ -1,0 +1,28 @@
+{
+  "schema_version": "r4-l01-validator-amendment-1",
+  "original_generation_sha": "40f954c38db2819a463e9e641f6fb50977543252",
+  "original_input_hash": "15b5207279967c041d637ad0324a5061d0e73a749098734cd09b655ffcf51e6b",
+  "audited_r4_sha": "bb637bacf7e61760a91ca6f3699fccd3ef93f315",
+  "audited_r4_tree": "02753e15abc07a4c25a76518a917acd50bda426a",
+  "accepted_r4_sha": "a9af8652f05c83cfdb0f2adc6d067745c44ef304",
+  "validation_source_sha": "a7fde6b26f062eee208cb0e0a148f018060fe48e",
+  "sources": {
+    "analysis/r4-001-contracts.js": {
+      "original_sha256": "060e1d11cabd5b22c48799b522eece7915893c74e7a0e91a3bd50000cb601548",
+      "amended_sha256": "81b5494955d0cede3522086b6b180d666cf2cf2ec94c48cae87ae67e92d292eb",
+      "original_snapshot": "research/r3-001/r4-l01-original/r4-001-contracts.js"
+    },
+    "analysis/r4-001-app.js": {
+      "original_sha256": "32f2d124de03a8c2a8a90e4af0b84b2471b27fda9b3e86cbc0bb845710dbd878",
+      "amended_sha256": "0063bf828f8e06f8cb1d02fba079d45608f4bb6f6a475b1f25364ced8ad15b87",
+      "original_snapshot": "research/r3-001/r4-l01-original/r4-001-app.js"
+    },
+    "verification/r4_001_checker.py": {
+      "original_sha256": "11037127c5c5fb7d9ec8ce0928a7866e7b19b70a23eda036bceef43950e5be93",
+      "amended_sha256": "08d9ffeb699142fea188679d0186b5226f78350f0e1107d64042bbbca471a2d8",
+      "original_snapshot": "research/r3-001/r4-l01-original/r4_001_checker.py"
+    }
+  },
+  "mathematical_data_changed": false,
+  "change": "Require the redundant solution height to equal Subject.height; preserve historical generation provenance and bind the current validator separately."
+}

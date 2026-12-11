@@ -24,6 +24,8 @@ Counting, distribution, primitive solutions, minimality and decomposition are ad
 
 ## Start here
 
+- [R3-001: wide experimental mathematics, exact period explanations and counterexamples](research/r3-001/README.md), [new data and saved observation conditions](analysis/r3-001-tours.html). R4-001 is finalized at `a9af8652f05c83cfdb0f2adc6d067745c44ef304`; R3-001 is a separate result pending independent review.
+
 - [R4-001: cubic witnesses, complete finite boxes and the initial boundary](research/r4-001/README.md), [current versioned boundary viewer](analysis/r4-001.html), and [preserved Phase 4/5 viewer](analysis/boundary.html).
 
 - [Phase 5 integration and continuing research](research/phase-5/README.md), [56 propositions](research/phase-5/proposition-catalogue.csv), [RQ crosswalk](research/phase-5/rq-crosswalk.md) and [six research tracks](research/phase-5/research-tracks.md).

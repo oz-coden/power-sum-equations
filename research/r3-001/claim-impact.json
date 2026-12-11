@@ -1,0 +1,12 @@
+{
+ "target":"research/theory/phase4-propositions.md#T404",
+ "original_main_claim":"minimum eventual period lambda and minimum start A of the full power-function sequence",
+ "main_claim_changed":false,
+ "historical_caveat":"The frozen text leaves open whether image-set or fiber-histogram minimum periods can be shorter.",
+ "current_supplement":"R3-001-P01 excludes that possibility for the whole positive-degree sequence: image cardinality already has minimum period lambda and start A, using its minimum 2^omega at exactly the eventual multiples of lambda.",
+ "scope":"all positive degrees as a sequence, not coincident values or apparent periods in a finite observation window; degree zero excluded",
+ "dependencies":["T401","T402","T403","T404"],
+ "proof":"research/r3-001/mathematics.md",
+ "historical_bytes_and_audits_preserved":true,
+ "status":"implementation-owner ordinary proof checked; independent review pending"
+}

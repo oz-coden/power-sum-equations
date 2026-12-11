@@ -61,7 +61,7 @@ def semantic(finite,layer,parent,source_input):
  sols=finite['solutions'];need(sols['ordered_solutions']==enc,'complete ordered set differs')
  need(sols['side_representatives']==side_encoded and sols['storage_representatives']==side_encoded,'quotient sets')
  need(sols['exchanged_ordered_solutions']==[w[::-1] for w in enc],'exchanged complete set')
- subject=original[TARGETS[0]]['subject'];need(sols['subject']=={**subject,'height':'34'} and sols['complete'] is True and sols['global_total_count'] is None,'solution scope')
+ subject=original[TARGETS[0]]['subject'];need(sols['subject']=={**subject,'height':'34'} and sols['height']==sols['subject']['height'] and sols['complete'] is True and sols['global_total_count'] is None,'solution scope')
  minimum=min(max(z) for z in expected[34]);g=finite['guarantees'];need(g['global_existence'] is True,'existence boolean')
  need(not expected[33] and g=={'global_existence':True,'empty_complete_box_height':'33','complete_box_height':'34','ordered_count_H33':'0','ordered_count_H34':str(len(enc)),'side_count_H34':str(len(side)),'storage_count_H34':str(len(side)),'global_minimum_height':str(minimum),'global_ordered_count_lower':str(len(enc)),'global_ordered_count_upper':None},'finite/global/minimum guarantee')
  provided=finite['provided_input'];need(provided['witness']==source_input['provided_witness'] and provided['value']=='4','provided provenance')
@@ -105,7 +105,8 @@ def check(root=ROOT):
  b=m['binding'];need(set(b['source_hashes'])==set(SOURCE_PATHS),'source set')
  need(sha(canonical(b))==m['input_hash'],'input hash')
  for path,h in b['source_hashes'].items():
-  raw=(root/path).read_bytes();need(sha(raw)==h and subprocess.check_output(['git','show',m['implementation_sha']+':'+path],cwd=root)==raw,'source bytes/revision')
+  from verification.r4_l01_sources import check_source
+  check_source(root,m,path,h)
  def artifact(e):
   need(e['path'].startswith(('datasets/r4-001/','datasets/phase-4/','experiments/')) and '..' not in e['path'].split('/'),'artifact path')
   raw=(root/e['path']).read_bytes();need(type(e['bytes']) is int and len(raw)==e['bytes'] and sha(raw)==e['sha256'],'artifact bytes/hash');return json.loads(raw)

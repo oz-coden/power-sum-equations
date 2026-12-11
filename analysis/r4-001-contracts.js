@@ -35,7 +35,7 @@ const R4Boundary=(()=>{
   const spec=m.binding.specification;need(same(spec.equation,{n:3,p:1,q:3,c:'4'})&&spec.domain==='nonnegative'&&spec.quotient==='ordered'&&same(spec.filters,filters)&&same(spec.heights,[33,34])&&same(spec.provided_witness,[['34'],['23','29','14']]),'対象入力の契約');
   const before=box(33),all=box(34),encoded=all.map(z=>[[String(z[0])],z.slice(1).map(String)]),side=[...new Map(all.map(z=>{const w=[[String(z[0])],z.slice(1).sort((a,b)=>a-b).map(String)];return[JSON.stringify(w),w];})).values()];
   need(before.length===0&&all.length>0,'H33の独立完全検査');
-  need(same(solutions.subject,subject(false,'34'))&&solutions.complete===true&&solutions.global_total_count===null&&same(solutions.ordered_solutions,encoded)&&same(solutions.side_representatives,side)&&same(solutions.storage_representatives,side)&&same(solutions.exchanged_ordered_solutions,encoded.map(w=>[w[1],w[0]])),'有限全解集合・商・交換');
+  need(same(solutions.subject,subject(false,'34'))&&solutions.height===solutions.subject.height&&solutions.complete===true&&solutions.global_total_count===null&&same(solutions.ordered_solutions,encoded)&&same(solutions.side_representatives,side)&&same(solutions.storage_representatives,side)&&same(solutions.exchanged_ordered_solutions,encoded.map(w=>[w[1],w[0]])),'有限全解集合・商・交換');
   const minimum=String(Math.min(...all.map(z=>Math.max(...z))));
   const guarantees={global_existence:true,empty_complete_box_height:'33',complete_box_height:'34',ordered_count_H33:'0',ordered_count_H34:String(all.length),side_count_H34:String(side.length),storage_count_H34:String(side.length),global_minimum_height:minimum,global_ordered_count_lower:String(all.length),global_ordered_count_upper:null};
   need(same(finite.guarantees,guarantees),'有限/大域保証の混同');

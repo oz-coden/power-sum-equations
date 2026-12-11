@@ -1,0 +1,420 @@
+{
+  "schema_version": "r3-001-phase3-analysis-1",
+  "sources": {
+    "P3:power-residues": {
+      "sha256": "b1f7e59f9a04f596bd3fb2e1cdaa635c170e55b7d657fe67ee929a18c68cb298",
+      "rows": 2015
+    },
+    "P3:reachable-residues": {
+      "sha256": "6ad272f9993e67e4041f4dc33ea7dcfb36ed457cca3dd5d05494bf2540cc95bb",
+      "rows": 1890
+    },
+    "P3:constant-fibers": {
+      "sha256": "a0f369bc091352af1012ad165f3505eec2f3fd4773f18cdba350063fc82a890a",
+      "rows": 3618
+    },
+    "P3:image-growth": {
+      "sha256": "a01fd8e8ff033b92afcb3bd904cf9542a9bcfbcb5d9c7ff5d381d98f793dd0b3",
+      "rows": 120
+    },
+    "P3:fiber-frequency": {
+      "sha256": "aebc5e7aa93c664d036c6ce77e9ae516fa20e2cbc09c3a5396dd331b53ef9566",
+      "rows": 372
+    },
+    "P3:constant-classes": {
+      "sha256": "1a899e2cea03a6b0bf24f1a9f9289ac98825b12e0ec61095f55d1d6c660ef3a2",
+      "rows": 2520
+    },
+    "P4:signed-reach": {
+      "sha256": "faf0fc58e2eb5bec3e1f13e987da8b727a34385c155c462d6266fb84206710c2",
+      "rows": 5460
+    }
+  },
+  "fiber_support_rows": 3618,
+  "finite_families": 120,
+  "weighted_frequency_partitions_checked": 120,
+  "congruence_class_partitions_checked": 360,
+  "height_inclusion_pairs": 90,
+  "cross_phase_signed_intersection_rows": 1170,
+  "gap_examples": [
+    {
+      "record_id": "image-growth-000103",
+      "experiment_id": "image-growth",
+      "raw_data_id": "image-growth-000103",
+      "scope": "finite",
+      "complete": true,
+      "guarantee_kind": "exact",
+      "implementation_sha": "c5f9c27f2562afbcc754a48a5e47400abcb3d1c6",
+      "input_hash": "64187da4ab732cb85bd04b1249addb0ee992633df2453ad6d1efbc6278113c10",
+      "n": 6,
+      "p": 1,
+      "q": 0,
+      "k": 1,
+      "H": 6,
+      "domain": "nonnegative",
+      "quotient": "ordered",
+      "predicates": [],
+      "candidate_total": "7",
+      "seed": null,
+      "generation": "all tuples in [0,H]^k",
+      "distinct_constants": "7",
+      "image_min": "0",
+      "image_max": "46656",
+      "largest_internal_gap": "31030",
+      "internal_gaps": [
+        [
+          "2",
+          "63",
+          "62"
+        ],
+        [
+          "65",
+          "728",
+          "664"
+        ],
+        [
+          "730",
+          "4095",
+          "3366"
+        ],
+        [
+          "4097",
+          "15624",
+          "11528"
+        ],
+        [
+          "15626",
+          "46655",
+          "31030"
+        ]
+      ],
+      "interval_low": "-20",
+      "interval_high": "20",
+      "density_numerator": "2",
+      "density_denominator": "41",
+      "density_approx": 0.04878048780487805,
+      "mean_fiber_approx": 1.0,
+      "evidence": "finite tuple image; density in the fixed integer interval [-20,20]"
+    },
+    {
+      "record_id": "image-growth-000111",
+      "experiment_id": "image-growth",
+      "raw_data_id": "image-growth-000111",
+      "scope": "finite",
+      "complete": true,
+      "guarantee_kind": "exact",
+      "implementation_sha": "c5f9c27f2562afbcc754a48a5e47400abcb3d1c6",
+      "input_hash": "64187da4ab732cb85bd04b1249addb0ee992633df2453ad6d1efbc6278113c10",
+      "n": 6,
+      "p": 2,
+      "q": 0,
+      "k": 2,
+      "H": 6,
+      "domain": "nonnegative",
+      "quotient": "ordered",
+      "predicates": [],
+      "candidate_total": "49",
+      "seed": null,
+      "generation": "all tuples in [0,H]^k",
+      "distinct_constants": "28",
+      "image_min": "0",
+      "image_max": "93312",
+      "largest_internal_gap": "31030",
+      "internal_gaps": [
+        [
+          "3",
+          "63",
+          "61"
+        ],
+        [
+          "66",
+          "127",
+          "62"
+        ],
+        [
+          "129",
+          "728",
+          "600"
+        ],
+        [
+          "731",
+          "792",
+          "62"
+        ],
+        [
+          "794",
+          "1457",
+          "664"
+        ],
+        [
+          "1459",
+          "4095",
+          "2637"
+        ],
+        [
+          "4098",
+          "4159",
+          "62"
+        ],
+        [
+          "4161",
+          "4824",
+          "664"
+        ],
+        [
+          "4826",
+          "8191",
+          "3366"
+        ],
+        [
+          "8193",
+          "15624",
+          "7432"
+        ],
+        [
+          "15627",
+          "15688",
+          "62"
+        ],
+        [
+          "15690",
+          "16353",
+          "664"
+        ],
+        [
+          "16355",
+          "19720",
+          "3366"
+        ],
+        [
+          "19722",
+          "31249",
+          "11528"
+        ],
+        [
+          "31251",
+          "46655",
+          "15405"
+        ],
+        [
+          "46658",
+          "46719",
+          "62"
+        ],
+        [
+          "46721",
+          "47384",
+          "664"
+        ],
+        [
+          "47386",
+          "50751",
+          "3366"
+        ],
+        [
+          "50753",
+          "62280",
+          "11528"
+        ],
+        [
+          "62282",
+          "93311",
+          "31030"
+        ]
+      ],
+      "interval_low": "-20",
+      "interval_high": "20",
+      "density_numerator": "3",
+      "density_denominator": "41",
+      "density_approx": 0.07317073170731707,
+      "mean_fiber_approx": 1.75,
+      "evidence": "finite tuple image; density in the fixed integer interval [-20,20]"
+    },
+    {
+      "record_id": "image-growth-000107",
+      "experiment_id": "image-growth",
+      "raw_data_id": "image-growth-000107",
+      "scope": "finite",
+      "complete": true,
+      "guarantee_kind": "exact",
+      "implementation_sha": "c5f9c27f2562afbcc754a48a5e47400abcb3d1c6",
+      "input_hash": "64187da4ab732cb85bd04b1249addb0ee992633df2453ad6d1efbc6278113c10",
+      "n": 6,
+      "p": 1,
+      "q": 1,
+      "k": 2,
+      "H": 6,
+      "domain": "nonnegative",
+      "quotient": "ordered",
+      "predicates": [],
+      "candidate_total": "49",
+      "seed": null,
+      "generation": "all tuples in [0,H]^k",
+      "distinct_constants": "43",
+      "image_min": "-46656",
+      "image_max": "46656",
+      "largest_internal_gap": "15405",
+      "internal_gaps": [
+        [
+          "-46654",
+          "-46593",
+          "62"
+        ],
+        [
+          "-46591",
+          "-45928",
+          "664"
+        ],
+        [
+          "-45926",
+          "-42561",
+          "3366"
+        ],
+        [
+          "-42559",
+          "-31032",
+          "11528"
+        ],
+        [
+          "-31030",
+          "-15626",
+          "15405"
+        ],
+        [
+          "-15623",
+          "-15562",
+          "62"
+        ],
+        [
+          "-15560",
+          "-14897",
+          "664"
+        ],
+        [
+          "-14895",
+          "-11530",
+          "3366"
+        ],
+        [
+          "-11528",
+          "-4097",
+          "7432"
+        ],
+        [
+          "-4094",
+          "-4033",
+          "62"
+        ],
+        [
+          "-4031",
+          "-3368",
+          "664"
+        ],
+        [
+          "-3366",
+          "-730",
+          "2637"
+        ],
+        [
+          "-727",
+          "-666",
+          "62"
+        ],
+        [
+          "-664",
+          "-65",
+          "600"
+        ],
+        [
+          "-62",
+          "-2",
+          "61"
+        ],
+        [
+          "2",
+          "62",
+          "61"
+        ],
+        [
+          "65",
+          "664",
+          "600"
+        ],
+        [
+          "666",
+          "727",
+          "62"
+        ],
+        [
+          "730",
+          "3366",
+          "2637"
+        ],
+        [
+          "3368",
+          "4031",
+          "664"
+        ],
+        [
+          "4033",
+          "4094",
+          "62"
+        ],
+        [
+          "4097",
+          "11528",
+          "7432"
+        ],
+        [
+          "11530",
+          "14895",
+          "3366"
+        ],
+        [
+          "14897",
+          "15560",
+          "664"
+        ],
+        [
+          "15562",
+          "15623",
+          "62"
+        ],
+        [
+          "15626",
+          "31030",
+          "15405"
+        ],
+        [
+          "31032",
+          "42559",
+          "11528"
+        ],
+        [
+          "42561",
+          "45926",
+          "3366"
+        ],
+        [
+          "45928",
+          "46591",
+          "664"
+        ],
+        [
+          "46593",
+          "46654",
+          "62"
+        ]
+      ],
+      "interval_low": "-20",
+      "interval_high": "20",
+      "density_numerator": "3",
+      "density_denominator": "41",
+      "density_approx": 0.07317073170731707,
+      "mean_fiber_approx": 1.1395348837209303,
+      "evidence": "finite tuple image; density in the fixed integer interval [-20,20]"
+    }
+  ],
+  "interpretation": "Support tables omit zero fibers; class tables include zero classes. Totals count the same fixed tuples, not independent observations. Height inclusion is checked in fixed windows, not an expanding-range density assertion.",
+  "observation_status": "old-data analysis; not a prospective holdout test"
+}

@@ -1,0 +1,161 @@
+{
+  "status": "PASS",
+  "joint_wall_seconds": 25.597747459999937,
+  "seconds_limit": 60,
+  "measurements": [
+    {
+      "command": [
+        "experiments/r3_001.py",
+        "--pilot",
+        "--output",
+        "<calibration>"
+      ],
+      "wall_seconds": 0.21123580400001174,
+      "result": {
+        "status": "PASS",
+        "rows": 1000,
+        "generation": {
+          "wall_seconds": 0.14516130699996665,
+          "max_rss_kib": 20116,
+          "saved_data_bytes": 50257
+        }
+      }
+    },
+    {
+      "command": [
+        "verification/r3_001_checker.py",
+        "--data",
+        "<calibration>",
+        "--seconds",
+        "55"
+      ],
+      "wall_seconds": 0.5250804560000688,
+      "result": {
+        "status": "PASS",
+        "source_sha": "a7fde6b26f062eee208cb0e0a148f018060fe48e",
+        "input_hash": "cc9a72b40515cabfeaee683cc38dd1b3d0cec6467c2686cb650787dafccef032",
+        "power_conditions": 1000,
+        "signed_conditions": 0,
+        "saturation_rows": 0,
+        "total_rows": 1000,
+        "independent_power_base_evaluations": 1005500,
+        "blocks": {
+          "holdout": 600,
+          "discovery": 400
+        },
+        "predictions": {
+          "P01_holdout": 596,
+          "P02_holdout": 600,
+          "P04_holdout": 600,
+          "P01_discovery": 400,
+          "P02_discovery": 400,
+          "P04_discovery": 400
+        },
+        "wall_seconds": 0.4575990460000412,
+        "maximum_rss_kib": 24288,
+        "arithmetic": "full-base pow and separate set convolution; no producer imports",
+        "scope": "finite exact checks plus proof auxiliaries; not a general formal proof"
+      }
+    },
+    {
+      "command": [
+        "experiments/r3_001.py",
+        "--output",
+        "/workspace/scratch/a4514e543b7c/audit-repo/datasets/r3-001"
+      ],
+      "wall_seconds": 3.906753209000044,
+      "result": {
+        "status": "PASS",
+        "rows": 48040,
+        "generation": {
+          "wall_seconds": 3.8379815869999447,
+          "max_rss_kib": 57672,
+          "saved_data_bytes": 1683710
+        }
+      }
+    },
+    {
+      "command": [
+        "verification/r3_001_checker.py",
+        "--data",
+        "/workspace/scratch/a4514e543b7c/audit-repo/datasets/r3-001",
+        "--seconds",
+        "55.25297216599997",
+        "--output",
+        "/workspace/scratch/a4514e543b7c/audit-repo/datasets/r3-001/independent-verification.json"
+      ],
+      "wall_seconds": 20.949959621999938,
+      "result": {
+        "status": "PASS",
+        "source_sha": "a7fde6b26f062eee208cb0e0a148f018060fe48e",
+        "input_hash": "83c3aa5fb8976d43e8641586f6cc591672b509012c5eb08016bb88b3e4246f9c",
+        "power_conditions": 40000,
+        "signed_conditions": 7920,
+        "saturation_rows": 120,
+        "total_rows": 48040,
+        "independent_power_base_evaluations": 48020000,
+        "blocks": {
+          "holdout": 16510,
+          "discovery": 31530
+        },
+        "predictions": {
+          "P01_holdout": 14390,
+          "P02_holdout": 14500,
+          "P04_holdout": 14500,
+          "P01_discovery": 25332,
+          "P02_discovery": 25500,
+          "P04_discovery": 25500,
+          "signed_discovery": 2310,
+          "P03_discovery": 81,
+          "signed_holdout": 594,
+          "P03_holdout": 27
+        },
+        "wall_seconds": 20.844351326999913,
+        "maximum_rss_kib": 119616,
+        "arithmetic": "full-base pow and separate set convolution; no producer imports",
+        "scope": "finite exact checks plus proof auxiliaries; not a general formal proof"
+      }
+    }
+  ],
+  "calibration": {
+    "conditions": 1000,
+    "generation": {
+      "wall_seconds": 0.14516130699996665,
+      "max_rss_kib": 20116,
+      "saved_data_bytes": 50257
+    },
+    "independent_check": {
+      "status": "PASS",
+      "source_sha": "a7fde6b26f062eee208cb0e0a148f018060fe48e",
+      "input_hash": "cc9a72b40515cabfeaee683cc38dd1b3d0cec6467c2686cb650787dafccef032",
+      "power_conditions": 1000,
+      "signed_conditions": 0,
+      "saturation_rows": 0,
+      "total_rows": 1000,
+      "independent_power_base_evaluations": 1005500,
+      "blocks": {
+        "holdout": 600,
+        "discovery": 400
+      },
+      "predictions": {
+        "P01_holdout": 596,
+        "P02_holdout": 600,
+        "P04_holdout": 600,
+        "P01_discovery": 400,
+        "P02_discovery": 400,
+        "P04_discovery": 400
+      },
+      "wall_seconds": 0.4575990460000412,
+      "maximum_rss_kib": 24288,
+      "arithmetic": "full-base pow and separate set convolution; no producer imports",
+      "scope": "finite exact checks plus proof auxiliaries; not a general formal proof"
+    },
+    "active_wall_seconds": 0.7363162600000805,
+    "projected_main_seconds_with_1_5_margin_plus_signed_reserve": 52.17897560000483,
+    "gate_seconds": 55,
+    "plan_source_sha": "0ba63015d146990c80405eb931554ef85e1f8feb",
+    "decision": "execute_predeclared_48040_row_allocation"
+  },
+  "full_allocated_independent_coverage": true,
+  "total_rows": 48040
+}

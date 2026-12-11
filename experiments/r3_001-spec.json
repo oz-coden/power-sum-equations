@@ -1,0 +1,13 @@
+{
+  "schema_version":"r3-001-plan-1",
+  "research_id":"R3-001",
+  "accepted_r4_sha":"a9af8652f05c83cfdb0f2adc6d067745c44ef304",
+  "accepted_r4_tree":"02753e15abc07a4c25a76518a917acd50bda426a",
+  "limits":{"seconds_total_generation_and_independent_check":60,"memory_bytes":536870912,"saved_bytes":50000000,"maximum_new_rows":50000},
+  "power":{"requested_degrees":[1,100],"requested_moduli":[1001,1500],"planned_moduli":[1001,1400],"initial_conditions":1000,"order":"modulus major, degree minor","planned_conditions":40000},
+  "signed":{"degrees":[0,1,2,3,4,5,6,8,12,24],"moduli":[7,9,11,16,25,27,32,49,64,81,97,121],"maximum_terms":10,"signed_rows":7920,"saturation_rows":120,"positive_saturation_limit":"M-1 for positive degree; degree zero excluded"},
+  "allocation":"40000 power + 7920 signed + 120 saturation = 48040 new rows. Reserve within the strict 50000 total; moduli 1401..1500 are outside this execution allocation, not completed.",
+  "blocks":{"unit_group_family":"canonical prime-primary cyclic invariant factors of U(Z/MZ); all degrees and signs at a modulus share a block","assignment":"SHA256(canonical unit-group family), first byte mod 3 == 0 gives holdout; otherwise discovery","independence":"Group-equivalent moduli cannot cross blocks. CRT components, periodic degrees and prior Phase3/4 observations still correlate blocks; no statistical independence claim.","freeze":"plan committed before new observations; hypotheses and existing-data observations committed before new generation"},
+  "pilot_gate":{"projection_multiplier":1.5,"maximum_projected_seconds":55,"minimum_independent_coverage":"all generated conditions; direct modular arithmetic, no producer imports","on_failure":"reduce only to complete modulus blocks; persist completed range and explicit unexecuted rectangle"},
+  "scope":"finite residue rings and bounded existing integer families; no global integer solvability sufficiency or unknown-solution search"
+}

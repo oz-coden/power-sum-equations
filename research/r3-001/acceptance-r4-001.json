@@ -1,0 +1,26 @@
+{
+  "schema_version": "r3-001-r4-acceptance-1",
+  "pr": 7,
+  "head_sha": "bb637bacf7e61760a91ca6f3699fccd3ef93f315",
+  "base_sha": "42aab7e7cfe986f59dc1e32bd7549e53e83c1fda",
+  "merged": true,
+  "merged_at": "2026-12-11T11:33:10Z",
+  "accepted_sha": "a9af8652f05c83cfdb0f2adc6d067745c44ef304",
+  "audited_head_sha": "bb637bacf7e61760a91ca6f3699fccd3ef93f315",
+  "audited_and_accepted_tree": "02753e15abc07a4c25a76518a917acd50bda426a",
+  "independent_report": "https://github.com/oz-coden/power-sum-equations/pull/7#issuecomment-7618618540",
+  "independent_result": "PASS; no required fixes; one non-blocking Low",
+  "ci": [
+    {
+      "run_id": 48764473970,
+      "event": "push",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 48764481741,
+      "event": "pull_request",
+      "conclusion": "success"
+    }
+  ],
+  "verification": "Git tree equality and GitHub PR/CI metadata checked before merge; R3 branch derives from this accepted commit"
+}
