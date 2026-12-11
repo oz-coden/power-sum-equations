@@ -1,0 +1,67 @@
+{
+  "schema_version": "r4-001-registry-1",
+  "research_id": "R4-001",
+  "old_56_propositions_unchanged": true,
+  "imported_ids": [
+    "T204",
+    "T301",
+    "T306"
+  ],
+  "nodes": [
+    {
+      "id": "R4-001-WITNESS",
+      "dependencies": [],
+      "method": "exact integer identity; researcher-provided input",
+      "evidence": "research/r4-001/mathematics.md#r4-001-witness",
+      "assumptions": "nonnegative bases; E(3,1,3,4) or its side exchange; finite heights explicitly 33/34 where used",
+      "review_status": "implementation-owner verified; independent review pending",
+      "novelty": "unconfirmed; not a priority claim"
+    },
+    {
+      "id": "R4-001-COVERAGE",
+      "dependencies": [],
+      "method": "ordinary proof of necessary conditions and permutation representatives",
+      "evidence": "research/r4-001/mathematics.md#r4-001-coverage",
+      "assumptions": "nonnegative bases; E(3,1,3,4) or its side exchange; finite heights explicitly 33/34 where used",
+      "review_status": "implementation-owner verified; independent review pending",
+      "novelty": "unconfirmed; not a priority claim"
+    },
+    {
+      "id": "R4-001-PAIR",
+      "dependencies": [
+        "T301"
+      ],
+      "method": "specialization of finite Cartesian-product split and complete collision joins",
+      "evidence": "research/r4-001/mathematics.md#r4-001-pair",
+      "assumptions": "nonnegative bases; E(3,1,3,4) or its side exchange; finite heights explicitly 33/34 where used",
+      "review_status": "implementation-owner verified; independent review pending",
+      "novelty": "unconfirmed; not a priority claim"
+    },
+    {
+      "id": "R4-001-MINIMUM",
+      "dependencies": [
+        "R4-001-WITNESS",
+        "R4-001-COVERAGE",
+        "R4-001-PAIR",
+        "T306"
+      ],
+      "method": "complete finite arithmetic plus ordinary minimum-height argument",
+      "evidence": "research/r4-001/mathematics.md#r4-001-minimum",
+      "assumptions": "nonnegative bases; E(3,1,3,4) or its side exchange; finite heights explicitly 33/34 where used",
+      "review_status": "implementation-owner verified; independent review pending",
+      "novelty": "unconfirmed; not a priority claim"
+    },
+    {
+      "id": "R4-001-EXCHANGE",
+      "dependencies": [
+        "T204",
+        "R4-001-MINIMUM"
+      ],
+      "method": "height-preserving side-exchange bijection",
+      "evidence": "research/r4-001/mathematics.md#r4-001-exchange",
+      "assumptions": "nonnegative bases; E(3,1,3,4) or its side exchange; finite heights explicitly 33/34 where used",
+      "review_status": "implementation-owner verified; independent review pending",
+      "novelty": "unconfirmed; not a priority claim"
+    }
+  ]
+}

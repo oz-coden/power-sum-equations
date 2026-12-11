@@ -1,0 +1,117 @@
+{
+  "schema_version": "r4-001-execution-evidence-1",
+  "assessment": "implementation-owner self-verification; not independent audit",
+  "execution_date_jst": "2026-12-11",
+  "committed_validation_source": {
+    "sha": "bf48c1f8039f2c6ea740a8a3b1802022065e3d1e",
+    "tree": "55e477a0412a97e93b8dda22467da8da1bbf759c"
+  },
+  "formal_generation_source_sha": "40f954c38db2819a463e9e641f6fb50977543252",
+  "phase5": {
+    "audited_sha": "fa4e51b79da447eb97d8fad71ff698766feed0bb",
+    "accepted_merge_sha": "42aab7e7cfe986f59dc1e32bd7549e53e83c1fda",
+    "audited_and_accepted_tree": "e29d48a7c10ac21a00a21346bf30f14af14a5fe9"
+  },
+  "input_hash": "15b5207279967c041d637ad0324a5061d0e73a749098734cd09b655ffcf51e6b",
+  "data_files": {
+    "datasets/r4-001/boundary-overlay.json": {
+      "bytes": 8926,
+      "sha256": "99c4118aef96999a37536f31e7786f914b3e4703c260643044671e97dc8ab9d7"
+    },
+    "datasets/r4-001/finite-verification.json": {
+      "bytes": 9065,
+      "sha256": "0be3987544664acb46d134f7641947d6caa0f298b0c76952de0931b46d33133c"
+    },
+    "datasets/r4-001/manifest.json": {
+      "bytes": 3428,
+      "sha256": "39177bd1bff72f360da9f088cd2790fc26571116d834a8d85ba59773f8555d34"
+    },
+    "datasets/r4-001/solutions.json": {
+      "bytes": 2045,
+      "sha256": "fbac09a5e6565286f79e62c9a6c1c72181278affd6c8bfe3ecc507238ffc7f7b"
+    }
+  },
+  "results": {
+    "integration_stages": 43,
+    "python_unittests": 107,
+    "javascript_groups": 91,
+    "lean_auxiliary_lemmas": 24,
+    "z3_models": 3,
+    "old_boundary_records": 572,
+    "new_browser_semantic_mutations_rejected": 17,
+    "historical_and_current_versions": 2,
+    "retained_recommended_views": 10,
+    "recommended_views_exported_rows": 3059,
+    "old_paths_retained": 523,
+    "old_paths_byte_unchanged": 514,
+    "scoped_old_path_edits": 9,
+    "protected_math_data_evidence_unchanged": 260
+  },
+  "validation_commands": [
+    "python verification/run_r4_001.py --cff-schema <official-1.2.0-schema> --output <report.json>",
+    "python verification/browser_r4_001.py --browser-executable <pinned-chromium> --output <browser-results>",
+    "python verification/browser_phase5.py --browser-executable <pinned-chromium> --output <tour-results>"
+  ],
+  "candidate_ci": [
+    {
+      "event": "push",
+      "run_id": 48762749819,
+      "conclusion": "success"
+    },
+    {
+      "event": "pull_request",
+      "run_id": 48762922855,
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": {
+    "self-verification.json.gz": {
+      "path": "verification/evidence/r4-001/self-verification.json.gz",
+      "bytes": 64093,
+      "sha256": "086371b439761ebf9e5cd9cb83e735f407dd3442deaabb7e4b2271ebf51dda52",
+      "uncompressed_bytes": 193549,
+      "original_report_sha256": "917f81fcdebf592e5a08d2a08b47f403e304aa17a91b4fdec4ca6cde1430729c",
+      "normalization": "transient scratch and temporary-directory prefixes only"
+    },
+    "boundary-browser.json.gz": {
+      "path": "verification/evidence/r4-001/boundary-browser.json.gz",
+      "bytes": 38746,
+      "sha256": "d045db00b6150bae7a9b8f9de859b54e1bd41429aa785a36df6f649cb45c7ea5",
+      "uncompressed_bytes": 1894359,
+      "original_report_sha256": "54eb626932a5b860d5d0328a13488b0f35abc5ba76bfdd80a526153fe227d8b2",
+      "normalization": "transient scratch and temporary-directory prefixes only"
+    },
+    "research-tours.json.gz": {
+      "path": "verification/evidence/r4-001/research-tours.json.gz",
+      "bytes": 1807,
+      "sha256": "3f5c03fca2b43c53b1203d46ef36e59ea9b9cf2e5298908c01f1d26e462efa05",
+      "uncompressed_bytes": 11242,
+      "original_report_sha256": "336ca06eff47e48bc14b6eab6cf3a61b18a34ab3060f79b3cd16a1595baf6084",
+      "normalization": "transient scratch and temporary-directory prefixes only"
+    },
+    "witness.png": {
+      "path": "verification/evidence/r4-001/witness.png",
+      "bytes": 709510,
+      "sha256": "483aa8b87e2da9aeb27d4845d1f0e68d4641d3a9c1e0876a0d11c359208ebbb0",
+      "source_head": "bf48c1f8039f2c6ea740a8a3b1802022065e3d1e",
+      "kind": "unaltered real-browser screenshot"
+    },
+    "historical.png": {
+      "path": "verification/evidence/r4-001/historical.png",
+      "bytes": 107354,
+      "sha256": "a91b6b8b4603bbd2f8f9f0baaed3d7ab300f23bc83852fb4cc8688e67b112a45",
+      "source_head": "bf48c1f8039f2c6ea740a8a3b1802022065e3d1e",
+      "kind": "unaltered real-browser screenshot"
+    }
+  },
+  "environment": {
+    "python": "Python 3.12.16",
+    "node": "v24.24.0",
+    "lean": "4.19.0",
+    "z3": "4.15.4.0",
+    "playwright": "1.62.0",
+    "chromium": "136.0.7103.25",
+    "precise_scope": "Python proof auxiliaries and finite implementations are distinct; Lean does not certify the complete R4 pipeline"
+  },
+  "final_head_policy": "The evidence source is the committed candidate above. A later documentation/evidence commit retains identical mathematical source and data; push and PR CI re-run at the final head. Final run links are recorded in PR #7 to avoid a self-referential commit SHA."
+}

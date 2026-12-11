@@ -1,0 +1,93 @@
+{
+  "schema_version": "r4-001-manifest-1",
+  "implementation_sha": "40f954c38db2819a463e9e641f6fb50977543252",
+  "input_hash": "15b5207279967c041d637ad0324a5061d0e73a749098734cd09b655ffcf51e6b",
+  "preview": false,
+  "binding": {
+    "specification": {
+      "schema_version": "r4-001-input-1",
+      "research_id": "R4-001",
+      "equation": {
+        "n": 3,
+        "p": 1,
+        "q": 3,
+        "c": "4"
+      },
+      "domain": "nonnegative",
+      "quotient": "ordered",
+      "filters": {
+        "nonzero": false,
+        "primitive": false,
+        "nontrivial": false,
+        "cancellation_reduced": false,
+        "indecomposable": false
+      },
+      "provided_witness": [
+        [
+          "34"
+        ],
+        [
+          "23",
+          "29",
+          "14"
+        ]
+      ],
+      "origin": "researcher-provided input in the R4-001 task, 2026-12-11 JST",
+      "origin_does_not_establish": [
+        "first discovery",
+        "independent discovery",
+        "literature priority"
+      ],
+      "heights": [
+        33,
+        34
+      ],
+      "limits": {
+        "generated_items_per_path": 10000,
+        "seconds_per_path": 10,
+        "serialized_result_bytes": 1048576
+      },
+      "independence": "reduced representative search and existing-engine point replay share proven reductions; the full-box pair oracle uses neither congruence nor order pruning"
+    },
+    "source_hashes": {
+      "experiments/r4_001.py": "0172a57009c5d0d4d20ae60902eea29e9f3c589170bd28dc7edab99cbf10c883",
+      "experiments/r4_001-spec.json": "98005abc09407957539579c9b7159aeffa670cbbb84e3b2f9b0746fde2dad1f9",
+      "verification/r4_001_oracle.py": "07c7cbabd405c1f80b7018812fc6bc0d9c9071990cc64165dbce63071cd33eb6",
+      "verification/r4_001_checker.py": "11037127c5c5fb7d9ec8ce0928a7866e7b19b70a23eda036bceef43950e5be93",
+      "analysis/r4-001-contracts.js": "060e1d11cabd5b22c48799b522eece7915893c74e7a0e91a3bd50000cb601548",
+      "analysis/r4-001-app.js": "32f2d124de03a8c2a8a90e4af0b84b2471b27fda9b3e86cbc0bb845710dbd878",
+      "analysis/r4-001.html": "d9bdbd52b353b5f4187f0ba718e1b10c1c0c7232e473331861c307aec5582d48",
+      "research/r4-001/mathematics.md": "251f2e736043854e2db10652c366f8ae02f9d9feaad0011a5da56cff963d9450",
+      "powersum/model.py": "ce480b5a792eaedc2d6696451ca5934bf722ba53b6508f7a805ee7aa804fe2e6",
+      "powersum/v2.py": "32a9cdd745dc5cd782f282262856cb7a0393a7d635fdbc46cf785938d0fe6206",
+      "powersum/search.py": "6e50ab15dddb3bb8af79530e17571854b84f480a457e33e8904dcc55df779a8c"
+    },
+    "parent": {
+      "path": "datasets/phase-4/boundary-guarantees.json",
+      "bytes": 1087811,
+      "sha256": "96682299fd17f09de1c28a326ed4325bfe9abd91872ba6a0646279c8721b262b"
+    }
+  },
+  "artifacts": {
+    "finite": {
+      "path": "datasets/r4-001/finite-verification.json",
+      "bytes": 9065,
+      "sha256": "0be3987544664acb46d134f7641947d6caa0f298b0c76952de0931b46d33133c"
+    },
+    "solutions": {
+      "path": "datasets/r4-001/solutions.json",
+      "bytes": 2045,
+      "sha256": "fbac09a5e6565286f79e62c9a6c1c72181278affd6c8bfe3ecc507238ffc7f7b"
+    },
+    "layer": {
+      "path": "datasets/r4-001/boundary-overlay.json",
+      "bytes": 8926,
+      "sha256": "99c4118aef96999a37536f31e7786f914b3e4703c260643044671e97dc8ab9d7"
+    }
+  },
+  "limits": {
+    "generated_items_per_path": 10000,
+    "seconds_per_path": 10,
+    "serialized_result_bytes": 1048576
+  }
+}

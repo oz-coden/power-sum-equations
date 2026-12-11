@@ -21,3 +21,7 @@ Version 2 explicitly uses 0^0=1. Historical positive-integer results retain thei
 ## Phase 5 and continuing research
 
 [成果統合](phase-5/README.md)、[研究者向け案内](phase-5/researcher-guide.md)、[全命題一覧](phase-5/proposition-catalogue.csv)、[継続研究R1～R6](phase-5/research-tracks.md)、[独立研究ノート](notes/power-residue-recurrence/README.md)。T412の現在の監査状態は[別台帳](theory/proposition-status.json)で管理し、hash拘束された過去の証明・証拠は保存する。Phase5は研究終了ではなく継続研究への接続であり、独立確認前のmainマージは行わない。
+
+## Continuing research R4-001
+
+[Phase 5正式確定](r4-001/acceptance-phase5.md)後、[R4-001](r4-001/README.md)で初期572セルを252存在・320非存在へ分類した。証人は研究者提供入力、最小高さ34とH34有限全解は別の完全検査による。旧未判定状態は過去の履歴として保持する。R1～R6は継続し、一般的な全方程式分類の完了や大規模探索の許可を意味しない。

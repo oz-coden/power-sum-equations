@@ -20,9 +20,11 @@ The first objective is solvability itself. Three complementary approaches expand
 
 Counting, distribution, primitive solutions, minimality and decomposition are additional research dimensions. General propositions and their special cases are studied with explicit proof dependencies. Software supports mathematics, while resulting computational and verification methods may have independent research value. Solving a particular open problem is not required for project success. The general equation format itself is not claimed to be new.
 
-**Current stage:** Phases 0–4 passed independent AI audits and are merged. Phase 4 was finalized at `77db92199a51b4156f501c6079980a1bf95c5be6`, with tree `c43a476cb0da41b892141b7e93766eb5b1ce6ac6` identical to the audited content. Phase 5 integrates proofs, data and evidence into six continuing research tracks; it does not end the research. Its initial integration work is submitted for separate review. Large unknown-region searches require a separate, currently unmet execution gate.
+**Current stage:** Phases 0–5 passed independent AI audits and are merged. Phase 5 was finalized at `42aab7e7cfe986f59dc1e32bd7549e53e83c1fda`, with the audited tree `e29d48a7c10ac21a00a21346bf30f14af14a5fe9`. Continuing research R4-001 resolves the two previously undetermined cells in the initial 572-cell boundary: 252 existence guarantees and 320 nonexistence guarantees. This completes only that specified parameter region. The R4-001 changes are submitted separately for independent review; large unknown-region searches remain gated.
 
 ## Start here
+
+- [R4-001: cubic witnesses, complete finite boxes and the initial boundary](research/r4-001/README.md), [current versioned boundary viewer](analysis/r4-001.html), and [preserved Phase 4/5 viewer](analysis/boundary.html).
 
 - [Phase 5 integration and continuing research](research/phase-5/README.md), [56 propositions](research/phase-5/proposition-catalogue.csv), [RQ crosswalk](research/phase-5/rq-crosswalk.md) and [six research tracks](research/phase-5/research-tracks.md).
 - [Standalone recurrence correction note, English/Japanese and reproduction](research/notes/power-residue-recurrence/README.md). The ordinary proof of T412 passed independent AI evaluation; mathematical novelty, priority and human expert peer review remain unconfirmed.

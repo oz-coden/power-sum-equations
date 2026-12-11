@@ -1,0 +1,174 @@
+{
+  "schema_version": "r4-001-solutions-1",
+  "subject": {
+    "schema_version": "2",
+    "zero_power": "one",
+    "equation": {
+      "n": 3,
+      "p": 1,
+      "q": 3,
+      "c": "4"
+    },
+    "domain": "nonnegative",
+    "height": "34",
+    "quotient": "ordered",
+    "filters": {
+      "nonzero": false,
+      "primitive": false,
+      "nontrivial": false,
+      "cancellation_reduced": false,
+      "indecomposable": false
+    }
+  },
+  "ordered_solutions": [
+    [
+      [
+        "34"
+      ],
+      [
+        "14",
+        "23",
+        "29"
+      ]
+    ],
+    [
+      [
+        "34"
+      ],
+      [
+        "14",
+        "29",
+        "23"
+      ]
+    ],
+    [
+      [
+        "34"
+      ],
+      [
+        "23",
+        "14",
+        "29"
+      ]
+    ],
+    [
+      [
+        "34"
+      ],
+      [
+        "23",
+        "29",
+        "14"
+      ]
+    ],
+    [
+      [
+        "34"
+      ],
+      [
+        "29",
+        "14",
+        "23"
+      ]
+    ],
+    [
+      [
+        "34"
+      ],
+      [
+        "29",
+        "23",
+        "14"
+      ]
+    ]
+  ],
+  "side_representatives": [
+    [
+      [
+        "34"
+      ],
+      [
+        "14",
+        "23",
+        "29"
+      ]
+    ]
+  ],
+  "storage_representatives": [
+    [
+      [
+        "34"
+      ],
+      [
+        "14",
+        "23",
+        "29"
+      ]
+    ]
+  ],
+  "exchanged_ordered_solutions": [
+    [
+      [
+        "14",
+        "23",
+        "29"
+      ],
+      [
+        "34"
+      ]
+    ],
+    [
+      [
+        "14",
+        "29",
+        "23"
+      ],
+      [
+        "34"
+      ]
+    ],
+    [
+      [
+        "23",
+        "14",
+        "29"
+      ],
+      [
+        "34"
+      ]
+    ],
+    [
+      [
+        "23",
+        "29",
+        "14"
+      ],
+      [
+        "34"
+      ]
+    ],
+    [
+      [
+        "29",
+        "14",
+        "23"
+      ],
+      [
+        "34"
+      ]
+    ],
+    [
+      [
+        "29",
+        "23",
+        "14"
+      ],
+      [
+        "34"
+      ]
+    ]
+  ],
+  "complete": true,
+  "height": "34",
+  "global_total_count": null
+}
