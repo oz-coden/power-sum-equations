@@ -1,0 +1,150 @@
+{
+  "schema_version": "5",
+  "hypotheses": [
+    {
+      "id": "H301",
+      "phase": 3,
+      "description": "非負平方差の可解定数は2 mod4を避ける",
+      "status": "explained_by_known_result",
+      "source": "research/conjectures/phase3-hypotheses.json",
+      "warning": "Not a theorem merely because present in this index; inspect quantifiers, counterexample and history in original ledger."
+    },
+    {
+      "id": "H302",
+      "phase": 3,
+      "description": "局所合同条件を満たす定数は同じ有限箱に原像を持つ",
+      "status": "falsified",
+      "source": "research/conjectures/phase3-hypotheses.json",
+      "warning": "Not a theorem merely because present in this index; inspect quantifiers, counterexample and history in original ledger."
+    },
+    {
+      "id": "H303",
+      "phase": 3,
+      "description": "同次均衡型の個数は次数一致ならH^0程度にとどまる",
+      "status": "falsified",
+      "source": "research/conjectures/phase3-hypotheses.json",
+      "warning": "Not a theorem merely because present in this index; inspect quantifiers, counterexample and history in original ledger."
+    },
+    {
+      "id": "H304",
+      "phase": 3,
+      "description": "次数が高いことだけで、すべての有界逆算問題に困難性が保証される",
+      "status": "falsified_as_universal_rule",
+      "source": "research/conjectures/phase3-hypotheses.json",
+      "warning": "Not a theorem merely because present in this index; inspect quantifiers, counterexample and history in original ledger."
+    },
+    {
+      "id": "H305",
+      "phase": 3,
+      "description": "有限像の中央密度は高さの増加で減少しない",
+      "status": "explained_by_elementary_inclusion",
+      "source": "research/conjectures/phase3-hypotheses.json",
+      "warning": "Not a theorem merely because present in this index; inspect quantifiers, counterexample and history in original ledger."
+    },
+    {
+      "id": "H306",
+      "phase": 3,
+      "description": "合同枝刈りの削減率が高い方式は総費用も必ず小さい",
+      "status": "under_test",
+      "source": "research/conjectures/phase3-hypotheses.json",
+      "warning": "Not a theorem merely because present in this index; inspect quantifiers, counterexample and history in original ledger."
+    },
+    {
+      "id": "H401",
+      "phase": 4,
+      "description": "次数が素数かどうかだけで剰余像の大きさが決まる",
+      "status": "falsified",
+      "source": "research/conjectures/phase4-hypotheses.json",
+      "warning": "Not a theorem merely because present in this index; inspect quantifiers, counterexample and history in original ledger."
+    },
+    {
+      "id": "H402",
+      "phase": 4,
+      "description": "素数法の公式を全合成法へ適用できる",
+      "status": "falsified",
+      "source": "research/conjectures/phase4-hypotheses.json",
+      "warning": "Not a theorem merely because present in this index; inspect quantifiers, counterexample and history in original ledger."
+    },
+    {
+      "id": "H403",
+      "phase": 4,
+      "description": "全剰余の原像数が一様になる",
+      "status": "falsified",
+      "source": "research/conjectures/phase4-hypotheses.json",
+      "warning": "Not a theorem merely because present in this index; inspect quantifiers, counterexample and history in original ledger."
+    },
+    {
+      "id": "H404",
+      "phase": 4,
+      "description": "単元群の指数を周期としてm=1から全写像が周期的",
+      "status": "falsified",
+      "source": "research/conjectures/phase4-hypotheses.json",
+      "warning": "Not a theorem merely because present in this index; inspect quantifiers, counterexample and history in original ledger."
+    },
+    {
+      "id": "H405",
+      "phase": 4,
+      "description": "同じ到達密度なら正負の分割を区別しなくてよい",
+      "status": "falsified",
+      "source": "research/conjectures/phase4-hypotheses.json",
+      "warning": "Not a theorem merely because present in this index; inspect quantifiers, counterexample and history in original ledger."
+    },
+    {
+      "id": "H406",
+      "phase": 4,
+      "description": "奇数次数では総項数を固定すると符号分割によらず局所像が同じ",
+      "status": "explained_by_known_structure",
+      "source": "research/conjectures/phase4-hypotheses.json",
+      "warning": "Not a theorem merely because present in this index; inspect quantifiers, counterexample and history in original ledger."
+    },
+    {
+      "id": "H407",
+      "phase": 4,
+      "description": "公開原稿R060式29は記載範囲全体に成立する",
+      "status": "falsified_as_printed",
+      "source": "research/conjectures/phase4-hypotheses.json",
+      "warning": "Not a theorem merely because present in this index; inspect quantifiers, counterexample and history in original ledger."
+    },
+    {
+      "id": "H408",
+      "phase": 4,
+      "description": "全局所像に到達するためにM-1項必要な例がある",
+      "status": "explained_by_known_structure",
+      "source": "research/conjectures/phase4-hypotheses.json",
+      "warning": "Not a theorem merely because present in this index; inspect quantifiers, counterexample and history in original ledger."
+    },
+    {
+      "id": "H409",
+      "phase": 4,
+      "description": "候補削減率が高い探索器は総費用も必ず小さい",
+      "status": "empirically_not_supported",
+      "source": "research/conjectures/phase4-hypotheses.json",
+      "warning": "Not a theorem merely because present in this index; inspect quantifiers, counterexample and history in original ledger."
+    },
+    {
+      "id": "H410",
+      "phase": 4,
+      "description": "次数が増えるほど逆探索費用が単調に増える",
+      "status": "undetermined",
+      "source": "research/conjectures/phase4-hypotheses.json",
+      "warning": "Not a theorem merely because present in this index; inspect quantifiers, counterexample and history in original ledger."
+    },
+    {
+      "id": "H411",
+      "phase": 4,
+      "description": "小さい単項べき差の非存在条件",
+      "status": "explained_by_known_structure",
+      "source": "research/conjectures/phase4-hypotheses.json",
+      "warning": "Not a theorem merely because present in this index; inspect quantifiers, counterexample and history in original ledger."
+    },
+    {
+      "id": "H412",
+      "phase": 4,
+      "description": "小さい定数の局所可解性は高さ20での解を保証する",
+      "status": "falsified",
+      "source": "research/conjectures/phase4-hypotheses.json",
+      "warning": "Not a theorem merely because present in this index; inspect quantifiers, counterexample and history in original ledger."
+    }
+  ],
+  "new_hypothesis_created": false
+}

@@ -1,0 +1,197 @@
+{
+  "schema_version": "5",
+  "status": "continuing_research_not_project_termination",
+  "tracks": [
+    {
+      "id": "R1",
+      "name": "Mathar–Seraj訂正研究",
+      "questions": [
+        "同じ例外・訂正範囲の既報はあるか",
+        "一般通常証明と原資料の境界条件は一致するか"
+      ],
+      "existing": [
+        "T410",
+        "T412",
+        "C121",
+        "日英研究ノート",
+        "最小反例・544像条件の補助比較"
+      ],
+      "dependencies": [
+        "原資料の版固定",
+        "専門家への照会・投稿には研究者判断"
+      ],
+      "next_experiment": "Ji2001、Korolev2010、Stangl1996、2026関連論文を正規アクセスで全文確認し、境界の扱いを対照表へ追加する。一般Lean形式化は定義と単元群ライブラリの小試作から始める。",
+      "acceptance": [
+        "新しい出典の原文確認範囲が明示される",
+        "訂正命題の仮定と唯一例外を専門家確認資料で追跡できる",
+        "新規性・優先権を未確認のまま断定しない"
+      ],
+      "resource_budget": "文献調査はローカル・無課金。有限検査は法4096、k16の既定格子。一般形式化はまず補助命題1件。",
+      "unknowns": [
+        "関連原著の全文",
+        "公開/非公開の既存訂正",
+        "人間の専門家査読",
+        "新規性・優先権"
+      ],
+      "blocking_other_tracks": false
+    },
+    {
+      "id": "R2",
+      "name": "一般数学理論",
+      "questions": [
+        "像・fiber・付値層を同じ定義で統合できるか",
+        "局所飽和と極小境界にどの仮定が要るか"
+      ],
+      "existing": [
+        "T201–T221",
+        "T401–T409",
+        "16推論規則",
+        "186ノードDAG",
+        "195飽和条件"
+      ],
+      "dependencies": [
+        "追加述語の保存性を個別証明",
+        "CRTは互いに素等の条件を維持"
+      ],
+      "next_experiment": "T402の付値層別式とexact poolから全fiber和=Mを再照合する小法表を作る。primitiveかつcancellation-freeのSubjectを固定し、零追加の保存性の反例を先に調べる。",
+      "acceptance": [
+        "一般証明と有限反例を分離",
+        "合同条件を大域十分条件へ読み替えない",
+        "新命題に依存IDと通常証明を付与"
+      ],
+      "resource_budget": "まずM<=64、k<=8、有限箱H<=5、総候補20万以下。大きくする前に時間・出力を見積る。",
+      "unknowns": [
+        "述語joint条件での単調性",
+        "合成法での最適飽和境界",
+        "無限域の極小点を求める有効性"
+      ],
+      "blocking_other_tracks": false
+    },
+    {
+      "id": "R3",
+      "name": "実験数学",
+      "questions": [
+        "理論で説明されない境界・周期・外れ値は残るか",
+        "仮説は保留familyでも維持されるか"
+      ],
+      "existing": [
+        "44datasets160250行",
+        "image pool10138行",
+        "H301～H306およびPhase4仮説",
+        "復元可能10断面"
+      ],
+      "dependencies": [
+        "発見/保留blockを観察前に固定",
+        "全行集計と描画標本を分離"
+      ],
+      "next_experiment": "既存power-imagesのprime_gcd、付値、function_periodで説明済み層を選択し、残るfiber極値の候補をrecord ID付きで登録する。次の拡張格子は法1001～1500・次数1～100を上限5万条件のpilotとして事前に版固定する。",
+      "acceptance": [
+        "理論値・観測値・差を正確に保存",
+        "仮説にdataset hashと反例・履歴",
+        "関連するCRT/倍率/高さを統計的独立と呼ばない"
+      ],
+      "resource_budget": "pilot時間60秒・RAM512MiB・保存50MiBを上限、初回1000条件で見積り。百万条件は自動許可されない。",
+      "unknowns": [
+        "一般化可能性",
+        "選択バイアス",
+        "未説明構造の数学的新規性"
+      ],
+      "blocking_other_tracks": false
+    },
+    {
+      "id": "R4",
+      "name": "具体的な整数方程式",
+      "questions": [
+        "E(3,1,3,4)の符号条件を満たす構成・文献証人はあるか",
+        "必要条件をどこまで強められるか"
+      ],
+      "existing": [
+        "左右交換の2unknownセル",
+        "H20内不発",
+        "mod9・gcd・相殺の必要条件",
+        "文献証人の変換履歴"
+      ],
+      "dependencies": [
+        "符号付き整数解と非負基数の正1負3を区別",
+        "高費用探索は別ゲート"
+      ],
+      "next_experiment": "既存R008恒等式の符号領域を解析し、mod27のmod3適合6561組だけを直接比較する計画を先に固定する。",
+      "acceptance": [
+        "証人があれば厳密整数で独立検算",
+        "有限不発と大域非存在を分離",
+        "未知領域・既知文献由来を記録"
+      ],
+      "resource_budget": "mod27列挙1万組以下・10秒・1MiB。高さを拡大する大規模未知解探索は行わない。",
+      "unknowns": [
+        "大域可解性",
+        "符号条件付き既存解",
+        "有効な構成式"
+      ],
+      "blocking_other_tracks": false
+    },
+    {
+      "id": "R5",
+      "name": "順逆計算量研究",
+      "questions": [
+        "任意原像・判定・全列挙・計数・最小高さの費用はどう異なるか",
+        "高次数でも容易な族と費用増加をどう分離するか"
+      ],
+      "existing": [
+        "T307の支配条件",
+        "11～64次の保存cost/inverse/easy-controlデータ",
+        "H304/H306の反例と改訂契約"
+      ],
+      "dependencies": [
+        "同じ入力分布・出力要件・前処理再利用を固定",
+        "65～99次の一般Subject/checker拡張は独立検証が先"
+      ],
+      "next_experiment": "11,12,13,15,17,18次を同じ基数bit長・符号分割で比較する小blockを事前登録し、単項厳密根・支配正和・相殺を対照に3反復する。探索と全出力/検査/保存を別測定する。",
+      "acceptance": [
+        "打切りと成功率を保存",
+        "実測・上界・下界・困難性仮説を分離",
+        "同一解集合と独立checker一致"
+      ],
+      "resource_budget": "一般探索m<=64、総候補20万/件以下、1件10秒、全体120秒・出力50MiBをpilot上限。非決定性能は通常CIへ速度閾値を入れない。",
+      "unknowns": [
+        "65～99次の契約",
+        "平均ケース困難性",
+        "未知の高速アルゴリズム",
+        "暗号的一方向性"
+      ],
+      "blocking_other_tracks": false
+    },
+    {
+      "id": "R6",
+      "name": "成果統合・公開",
+      "questions": [
+        "第三者が数学・データ・証拠を独立に利用できるか",
+        "版・引用・仮説訂正を維持できるか"
+      ],
+      "existing": [
+        "56命題一覧",
+        "RQ対応",
+        "日英ノート",
+        "来歴付き表示条件",
+        "MIT/CC BY4.0とCITATION.cff"
+      ],
+      "dependencies": [
+        "公開権限・第三者資料を確認",
+        "デプロイ/投稿/連絡は別途研究者判断"
+      ],
+      "next_experiment": "独立確認者が新規checkoutから最小反例、有限検査、10表示条件、保全checkerを再実行し、差分をrecordする。公開サイトは静的資料設計に留める。",
+      "acceptance": [
+        "全リンク・dataset/field・hash一致",
+        "数学的状態と公開状態を別管理",
+        "第三者PDFや内部認証情報を含めない"
+      ],
+      "resource_budget": "既存ローカルHTTPのみ。無課金・アカウント管理追加なし。",
+      "unknowns": [
+        "公開時の著者表示最終選択",
+        "専門家確認",
+        "外部投稿先・公開時期"
+      ],
+      "blocking_other_tracks": false
+    }
+  ],
+  "global_large_search_gate": "unmet; see publication-and-execution-gates.md"
+}

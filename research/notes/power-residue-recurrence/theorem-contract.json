@@ -1,0 +1,40 @@
+{
+  "schema_version": "5",
+  "project_proposition": "T412",
+  "claim_id": "C121",
+  "p": "prime",
+  "k": "integer >=1",
+  "e": "integer >=k+1",
+  "I0": "1",
+  "unit_exponent_domain": "integer >=1; U0 unused",
+  "difference": "I_e-p*I_(e-1)-I_(e-k)+p*I_(e-k-1)",
+  "unique_exception": {
+    "p": 2,
+    "k": 2,
+    "e": 3,
+    "difference": -1
+  },
+  "otherwise_difference": 0,
+  "uniform_sufficient_range": "e>=k+2",
+  "optimal_pairwise_start_claim": false,
+  "lower_exponent_classification_claim": false,
+  "degree_zero_included": false,
+  "closed_formula_domain": "k>=2,e>=1",
+  "finite_test_domain": {
+    "primes": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13
+    ],
+    "maximum_k": 16,
+    "maximum_modulus": 4096
+  },
+  "notes": [
+    "note.en.md",
+    "note.ja.md"
+  ],
+  "verification_scope": "Ordinary proof and independent AI review; not a machine-checked general formal proof, novelty claim or human peer review."
+}

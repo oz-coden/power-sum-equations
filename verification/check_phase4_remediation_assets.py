@@ -2,7 +2,9 @@
 import hashlib,json,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];AUDITED='4761a76c8533973ee98ad7338d54f18154063d27'
-ALLOWED={'.github/workflows/verify.yml','analysis/boundary.html','research/conjectures/phase4-hypotheses.json','verification/phase4_observations.py','research/references/phase4-propositions.json','research/references/references.csv','research/references/claims.csv','research/references/field-integration.csv','research/phase-4/README.md','research/phase-4/observatory-guide.md','verification/run_phase4.py'}
+# Phase 5 permits only the two additional editorial navigation files; its stricter
+# baseline guard separately checks all audited Phase 4 bytes and metadata changes.
+ALLOWED={'README.md','research/README.md','.github/workflows/verify.yml','analysis/boundary.html','research/conjectures/phase4-hypotheses.json','verification/phase4_observations.py','research/references/phase4-propositions.json','research/references/references.csv','research/references/claims.csv','research/references/field-integration.csv','research/phase-4/README.md','research/phase-4/observatory-guide.md','verification/run_phase4.py'}
 def check():
     paths=subprocess.check_output(['git','ls-tree','-r','--name-only',AUDITED],cwd=ROOT,text=True).splitlines();unchanged=[];modified=[];math_data=[]
     for p in paths:

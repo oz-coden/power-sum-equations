@@ -6,7 +6,7 @@ The first objective is solvability in generalized power-sum equations, approache
 - [Accepted Phase 1](phase-1/acceptance.md): positive-domain structure, modular conditions and verification.
 - [Phase 2](phase-2/README.md): accepted nonnegative-domain theory, propagation and guarantee maps.
 - [Current proofs](theory/phase2-propositions.md), [reference/claim ledgers](references/README.md) and [dependency graph](references/propositions.json).
-- [Current roadmap](phase-2/roadmap.md) and [research policy](../docs/research-policy.md).
+- [Current research tracks](phase-5/research-tracks.md) and [research policy](../docs/research-policy.md).
 
 Version 2 explicitly uses 0^0=1. Historical positive-integer results retain their assumptions and verification evidence. No confirmed novelty is inferred from a change of notation or from automatic rule application alone.
 
@@ -16,4 +16,8 @@ Version 2 explicitly uses 0^0=1. Historical positive-integer results retain thei
 
 ## Phase 4
 
-[局所像・有限定数像・数学的説明](phase-4/README.md)。[通常証明T401–T410](theory/phase4-propositions.md)、[仮説と反例](conjectures/phase4-hypotheses.json)、[現在の研究課題](phase-4/limitations-and-roadmap.md)。Phase 4は自己検証後の独立監査待ち。
+[局所像・有限定数像・数学的説明](phase-4/README.md)。[通常証明T401–T410](theory/phase4-propositions.md)、[仮説と反例](conjectures/phase4-hypotheses.json)、[現在の研究課題](phase-4/limitations-and-roadmap.md)。Phase 4は独立AI最終監査PASS後、監査対象と同じtreeでmainへ確定済み。
+
+## Phase 5 and continuing research
+
+[成果統合](phase-5/README.md)、[研究者向け案内](phase-5/researcher-guide.md)、[全命題一覧](phase-5/proposition-catalogue.csv)、[継続研究R1～R6](phase-5/research-tracks.md)、[独立研究ノート](notes/power-residue-recurrence/README.md)。T412の現在の監査状態は[別台帳](theory/proposition-status.json)で管理し、hash拘束された過去の証明・証拠は保存する。Phase5は研究終了ではなく継続研究への接続であり、独立確認前のmainマージは行わない。

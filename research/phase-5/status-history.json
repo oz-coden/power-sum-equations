@@ -1,0 +1,155 @@
+{
+  "schema_version": "5",
+  "change_kind": "review metadata only; mathematical statement and proof unchanged",
+  "before_nodes": [
+    {
+      "id": "T412",
+      "dependencies": [
+        "T401",
+        "T402",
+        "T410"
+      ],
+      "statement": "For p prime, k>=1 and e>=k+1, I_e-p I_(e-1)-I_(e-k)+p I_(e-k-1) is -1 exactly at (2,2,3), and zero otherwise.",
+      "assumptions": "p prime; k positive; integer e>=k+1; I0=1; U_e only for e>=1",
+      "conclusion": "corrected range and unique boundary exception",
+      "source": [
+        "R060",
+        "R061",
+        "R062"
+      ],
+      "evidence": "research/theory/phase4-recurrence-supplement.md",
+      "proof_method": "ordinary proof via image partition and unit-kernel stabilization",
+      "status": "ordinary_proof_candidate_pending_independent_review",
+      "formal_verification": "not formalized; existing Lean24 unchanged",
+      "computer_verification": "verification.recurrence_supplement4; finite evidence only",
+      "novelty": "not established; no priority claim"
+    },
+    {
+      "id": "C121",
+      "dependencies": [
+        "T412"
+      ],
+      "statement": "Corrected prime-power image recurrence range",
+      "source": [
+        "R060",
+        "R061",
+        "R062"
+      ],
+      "evidence": "research/theory/phase4-recurrence-supplement.md",
+      "status": "candidate_pending_independent_review"
+    }
+  ],
+  "after_nodes": [
+    {
+      "id": "T412",
+      "dependencies": [
+        "T401",
+        "T402",
+        "T410"
+      ],
+      "statement": "For p prime, k>=1 and e>=k+1, I_e-p I_(e-1)-I_(e-k)+p I_(e-k-1) is -1 exactly at (2,2,3), and zero otherwise.",
+      "assumptions": "p prime; k positive; integer e>=k+1; I0=1; U_e only for e>=1",
+      "conclusion": "corrected range and unique boundary exception",
+      "source": [
+        "R060",
+        "R061",
+        "R062"
+      ],
+      "evidence": "research/theory/phase4-recurrence-supplement.md",
+      "proof_method": "ordinary proof via image partition and unit-kernel stabilization",
+      "status": "verified_supplement_independent_AI_evaluation_passed",
+      "formal_verification": "not formalized; existing Lean24 unchanged",
+      "computer_verification": "verification.recurrence_supplement4; finite evidence only",
+      "novelty": "not established; no priority claim",
+      "independent_review": {
+        "assessment": "independent AI mathematical assessment; not human expert peer review",
+        "result": "PASS",
+        "audit_url": "https://github.com/oz-coden/power-sum-equations/pull/5#issuecomment-7591590695",
+        "independent_proof_and_code_url": "https://github.com/oz-coden/power-sum-equations/pull/5#issuecomment-7591566725",
+        "audited_sha": "30ebafa263148de6d1ba7dfdc0aa6a88b6f8aaec",
+        "audited_tree": "c43a476cb0da41b892141b7e93766eb5b1ce6ac6",
+        "updated_date_jst": "2026-12-11",
+        "ordinary_proof": "independent_AI_evaluation_passed",
+        "finite_checks": "verified",
+        "source_correspondence": "confirmed",
+        "general_formal_proof": "not_performed",
+        "human_expert_review": "not_performed",
+        "mathematical_novelty": "unconfirmed",
+        "discovery_priority": "unconfirmed",
+        "author_inquiry": "not_performed"
+      }
+    },
+    {
+      "id": "C121",
+      "dependencies": [
+        "T412"
+      ],
+      "statement": "Corrected prime-power image recurrence range",
+      "source": [
+        "R060",
+        "R061",
+        "R062"
+      ],
+      "evidence": "research/theory/phase4-recurrence-supplement.md",
+      "status": "verified_supplement_independent_AI_evaluation_passed",
+      "independent_review": {
+        "assessment": "independent AI mathematical assessment; not human expert peer review",
+        "result": "PASS",
+        "audit_url": "https://github.com/oz-coden/power-sum-equations/pull/5#issuecomment-7591590695",
+        "independent_proof_and_code_url": "https://github.com/oz-coden/power-sum-equations/pull/5#issuecomment-7591566725",
+        "audited_sha": "30ebafa263148de6d1ba7dfdc0aa6a88b6f8aaec",
+        "audited_tree": "c43a476cb0da41b892141b7e93766eb5b1ce6ac6",
+        "updated_date_jst": "2026-12-11",
+        "ordinary_proof": "independent_AI_evaluation_passed",
+        "finite_checks": "verified",
+        "source_correspondence": "confirmed",
+        "general_formal_proof": "not_performed",
+        "human_expert_review": "not_performed",
+        "mathematical_novelty": "unconfirmed",
+        "discovery_priority": "unconfirmed",
+        "author_inquiry": "not_performed"
+      }
+    }
+  ],
+  "before_claim": {
+    "claim_id": "C121",
+    "statement": "Prime-power image recurrence on e>=k+1 has the sole exception (p,k,e)=(2,2,3)",
+    "classification": "Proposition",
+    "conditions": "p prime; k>=1; e>=k+1; I0=1; degree0 excluded",
+    "reference_ids": "R060;R061;R062",
+    "evidence": "research/theory/phase4-recurrence-supplement.md",
+    "verification": "ordinary proof candidate plus 173 audit conditions and expanded finite checks",
+    "uncertainty": "independent differential audit pending; novelty and priority unconfirmed",
+    "origin": "supplementary derivation separate from M01–M03 remediation",
+    "notes": "T412; original T410 unchanged"
+  },
+  "after_claim": {
+    "claim_id": "C121",
+    "statement": "Prime-power image recurrence on e>=k+1 has the sole exception (p,k,e)=(2,2,3)",
+    "classification": "Proposition",
+    "conditions": "p prime; k>=1; e>=k+1; I0=1; degree0 excluded",
+    "reference_ids": "R060;R061;R062",
+    "evidence": "research/theory/phase4-recurrence-supplement.md",
+    "verification": "ordinary proof passed independent AI evaluation; finite checks and source correspondence verified",
+    "uncertainty": "general formal proof and human expert review not performed; novelty and priority unconfirmed; author inquiry not performed",
+    "origin": "supplementary derivation separate from M01–M03 remediation",
+    "notes": "T412; T410 unchanged; status/history: research/theory/proposition-status.json; audit #7591590695; reproduction #7591566725"
+  },
+  "review": {
+    "assessment": "independent AI mathematical assessment; not human expert peer review",
+    "result": "PASS",
+    "audit_url": "https://github.com/oz-coden/power-sum-equations/pull/5#issuecomment-7591590695",
+    "independent_proof_and_code_url": "https://github.com/oz-coden/power-sum-equations/pull/5#issuecomment-7591566725",
+    "audited_sha": "30ebafa263148de6d1ba7dfdc0aa6a88b6f8aaec",
+    "audited_tree": "c43a476cb0da41b892141b7e93766eb5b1ce6ac6",
+    "updated_date_jst": "2026-12-11",
+    "ordinary_proof": "independent_AI_evaluation_passed",
+    "finite_checks": "verified",
+    "source_correspondence": "confirmed",
+    "general_formal_proof": "not_performed",
+    "human_expert_review": "not_performed",
+    "mathematical_novelty": "unconfirmed",
+    "discovery_priority": "unconfirmed",
+    "author_inquiry": "not_performed"
+  }
+}
