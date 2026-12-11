@@ -1,0 +1,27 @@
+{
+  "schema_version": "r3-001-validator-amendment-1",
+  "audited_head": "10bbcd933c3727a399db7c33afb7e8b8b237914e",
+  "validation_source_sha": "3ba2fdff5e86ce14ee8b8b82f1a957ad0dc9d1ae",
+  "formal_generation_source_sha": "a7fde6b26f062eee208cb0e0a148f018060fe48e",
+  "historical_execution_source_sha": "307f27afacdfb5000366be57564e8b0e3bb688f5",
+  "sources": {
+    "analysis/r3-001-bootstrap.js": {
+      "original_sha256": "50f67b61003021a353bb2d4db773dccf6db58687e2bff74716902aca80c0b63a",
+      "successor_sha256": "3cb659a7575effb9c62ebe13e9b2088a1040499bd5298b11588a81c896e3abe1"
+    },
+    "analysis/r3-001-contracts.js": {
+      "original_sha256": "3883cb897bbf571e64ca5fc3534efdaac4670a7e6acba9db82c2dfa9db1bd77c",
+      "successor_sha256": "6512b61086d00b49222186f0bb2971688ffb37a1bea57cc945d4312504f29243"
+    },
+    "verification/browser_r3_001.py": {
+      "original_sha256": "37e0f3f57dd28e6e6028d1dc6fdece5934732f1f80d9a52afb7b578c14de772c",
+      "successor_sha256": "882e7cce13bfc219fe2dda16d1f21fe4604a1f7291384d44757df4eff330e712"
+    },
+    "research/r3-001/result-registry.json": {
+      "original_sha256": "0a2493048961d7764ab023be8e51cbed0e38ed6befe5bdfc6758df48809df89a",
+      "successor_sha256": "5ce04ba5bb33ebdc77b4742387ca5a326bea925591470b8159d072dc525c97bf"
+    }
+  },
+  "mathematical_data_changed": false,
+  "policy": "The old 24 source hashes remain bindings to their original execution commit. Current amended validators are bound separately; independent corrected-head review remains pending."
+}
