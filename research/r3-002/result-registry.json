@@ -1,0 +1,130 @@
+{
+  "namespace": "R3-002",
+  "status": "ordinary proofs checked by implementer; independent review pending",
+  "novelty": "unconfirmed; established group/CRT/coset facts combined",
+  "imported_ids": [
+    "R3-001-P01",
+    "R3-001-P02",
+    "R3-001-P03",
+    "R3-001-P06",
+    "T401",
+    "T402",
+    "T403"
+  ],
+  "nodes": [
+    {
+      "id": "R3-002-P01",
+      "dependencies": [],
+      "kind": "ordinary_proof",
+      "scope": "positive degree thresholds and full frontier",
+      "proof": "research/r3-002/mathematics.md",
+      "general_formalization": "not performed",
+      "human_specialist_review": "not performed",
+      "novelty": "unconfirmed"
+    },
+    {
+      "id": "R3-002-P02",
+      "dependencies": [
+        "R3-002-P01",
+        "T403",
+        "R3-001-P03"
+      ],
+      "kind": "ordinary_proof",
+      "scope": "fixed sign CRT and quantifier-correct optimization",
+      "proof": "research/r3-002/mathematics.md",
+      "general_formalization": "not performed",
+      "human_specialist_review": "not performed",
+      "novelty": "unconfirmed"
+    },
+    {
+      "id": "R3-002-P03",
+      "dependencies": [
+        "R3-002-P01"
+      ],
+      "kind": "ordinary_proof",
+      "scope": "zero plus single coset; h=1 separately",
+      "proof": "research/r3-002/mathematics.md",
+      "general_formalization": "not performed",
+      "human_specialist_review": "not performed",
+      "novelty": "unconfirmed"
+    },
+    {
+      "id": "R3-002-P04",
+      "dependencies": [
+        "R3-002-P03",
+        "T401",
+        "T402",
+        "R3-001-P02"
+      ],
+      "kind": "ordinary_proof",
+      "scope": "specified 2/3 prime-power families",
+      "proof": "research/r3-002/mathematics.md",
+      "general_formalization": "not performed",
+      "human_specialist_review": "not performed",
+      "novelty": "unconfirmed"
+    },
+    {
+      "id": "R3-002-P05",
+      "dependencies": [
+        "T401",
+        "R3-002-P01",
+        "R3-001-P06"
+      ],
+      "kind": "ordinary_proof",
+      "scope": "even degree not divisible by3; a>=2",
+      "proof": "research/r3-002/mathematics.md",
+      "general_formalization": "not performed",
+      "human_specialist_review": "not performed",
+      "novelty": "unconfirmed"
+    },
+    {
+      "id": "R3-002-P06",
+      "dependencies": [
+        "R3-001-P01"
+      ],
+      "kind": "ordinary_proof",
+      "scope": "only indicators depending on exact R",
+      "proof": "research/r3-002/mathematics.md",
+      "general_formalization": "not performed",
+      "human_specialist_review": "not performed",
+      "novelty": "unconfirmed"
+    },
+    {
+      "id": "R3-002-CE01",
+      "dependencies": [],
+      "kind": "finite_counterexample",
+      "scope": "R3-002-H03 only",
+      "record_ids": [
+        "R32S-main-8-4-1-1",
+        "R32S-main-8-4-2-0"
+      ],
+      "proof": "research/r3-002/mathematics.md",
+      "general_formalization": "not performed",
+      "human_specialist_review": "not performed",
+      "novelty": "unconfirmed"
+    },
+    {
+      "id": "R3-002-P07",
+      "dependencies": [
+        "R3-002-P01",
+        "R3-002-P03",
+        "R3-002-P04",
+        "R3-002-P05"
+      ],
+      "kind": "ordinary_proof_after_confirmation_observation",
+      "scope": "valuation gap; exact thresholds for all positive even degrees over2/3 powers",
+      "proof": "research/r3-002/valuation-gap.md",
+      "general_formalization": "not performed",
+      "human_specialist_review": "not performed",
+      "novelty": "unconfirmed",
+      "known_components": {
+        "two_power_positive_thresholds": "known results of Subocz/Small as confirmed in R3-002-R05 introduction",
+        "references": [
+          "R3-002-R04",
+          "R3-002-R05"
+        ],
+        "mixed_sign_novelty": "unconfirmed"
+      }
+    }
+  ]
+}

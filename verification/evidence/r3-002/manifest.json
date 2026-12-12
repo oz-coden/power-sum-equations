@@ -1,0 +1,86 @@
+{
+  "schema_version": "r3-002-evidence-1",
+  "assessment": "implementation-owner self-verification, not independent audit",
+  "source_head": "bb2e117b407fc7508fbe495e140fd58c436c84ad",
+  "source_tree": "ff63ca310ec797b34bc049d7b72efcf285bd7fc2",
+  "accepted_r3_sha": "5d93bd9f4fa3a280e08a44dbd3dbac0eb9778c1c",
+  "accepted_r3_tree": "991210e8eb87e7548c068f10ac7ac5f3e2375dd1",
+  "pre_generation_freeze_sha": "88676298d0d8e5554ac984783cbe52de0eaeabf2",
+  "generation_source_sha": "aefcb20eb2fa02ee6c779842aa82c5cc7ee329ee",
+  "discovery_before_confirmation_sha": "1a1d6037f0b222db5692e600c7f6dc6e68409ee2",
+  "source_hashes": {
+    "powersum/r3_additive.py": "f431ad4db81a496d52e840b62d598bb4b1d59e7c115919e5c3a42595ffa9113e",
+    "experiments/r3_002.py": "cc21a6178adbef16903693328d085cf78eb4e23b222819dd58467f8722c3aca3",
+    "experiments/analyze_r3_002.py": "db1aaa07a34023103c9626ec9466c7d535887bb1004c560c365b537cd6cb958a",
+    "verification/r3_002_checker.py": "ff9000a35ff1fc74d05e39bc235b68d2bbf4e31aa8466207c9e5d88f5feac1de",
+    "verification/r3_002_research.py": "14ccc4eae79e9f842c1dfbf663e196b0770c95ff7112a6c1d6282f50e075cc8d",
+    "verification/r3_002_fixtures.py": "8ccf66951d6a5e4d50ee9930a0ce2a2ddb20cc2d0b9f3cb74c9624be582ec781",
+    "verification/r3_002_preservation.py": "1533e5fbe471b6c91584008049be8d1915d0cda4daaf64b6172c0bb292264feb",
+    "verification/run_r3_002.py": "e28db95dcc4c82823051745db9522d5116a54de8a718fc5cce95070e57b1cd33",
+    "verification/test_r3_002.py": "a2a8b302306df27c26ef7e44ae3c6026faf51134d747ae6c122e6fbc6b063be0",
+    "verification/test_r3_002.cjs": "7061d547c74c4fd13a6b18b044c1a24ccc8791cb37e301b8a368d365e61112a1",
+    "verification/browser_r3_002.py": "21229d5430cc0039116aef0d15fc02868b843b5cc660e0b02d0d19572a7b6a23",
+    "analysis/r3-002-contracts.js": "ee581ce1f9687fc70054693c56ff83dbf7d0f542d35a8af18064095aebf7ebaf",
+    "analysis/r3-002-bootstrap.js": "fc38d641e2d19e02c4458aac4dc8125effb9d094fd22afe93067fcdb93113f4f",
+    "analysis/r3-002.html": "bcd650ee9bfc2dcdfd296ba2f10deaff59beb8b99dfb076ead2686dab535b631",
+    "analysis/r3-002-tours.html": "0297ecea73f706aab667fdf99cde7aebe2e3911c151c6cb0f3e59e434777f84b",
+    "research/r3-002/plan.json": "2f31367ca0e8621afc0e23566417659e0b8111329f2f6b60b69e83d6be00b735",
+    "research/r3-002/hypothesis-freeze.json": "5338d0c262c9f899637c8a68a725c8036cc517de214dfd54813efdb3e945fa0f",
+    "research/r3-002/mathematics.md": "f05178fbf0950d0bc74727fafc23a0d12b99b0778084cc5aebe6e9a6d556718f",
+    "research/r3-002/valuation-gap.md": "0109fe65011e559f68e6186338254d97aa9b2633a803207f9a5f3c7dccfd2d58",
+    "research/r3-002/result-registry.json": "f5c81cc14231377f60dbf7691eaec54940fe7f55db71056b52a2ecb7e3bf462e",
+    "research/r3-002/findings.json": "f92d2113f6a1da869994101ab0a92683105c9a1899fd5ebaaf7d8c60fb0f5570",
+    "research/r3-002/presets.json": "5b257cc954042386521c9d756f2b03debe11e25b3fae324cbf3e0973fe45b42c"
+  },
+  "data_hashes": {
+    "datasets/r3-002/execution.json": "cdc05e57986f3566115aed9a1e8d2e40df341b30042a9c0ee9f7f71f43f3b4e0",
+    "datasets/r3-002/manifest.json": "161bd3f74cc7cee41ae9fbb9df7083580f3bdaafff1c7f74ffe29fe64b532434",
+    "datasets/r3-002/profiles.csv.gz": "1f93162c86d13365b139bec03edc538f22680e5db4a6c85b3620d22ea7f61d75",
+    "datasets/r3-002/profiles.jsonl.gz": "cbd192dd0d29d37000b4b704edd20305a6fdf791e1487d60a7589d79bac272d8",
+    "datasets/r3-002/saturation-main.csv.gz": "717d0ce3b23f5736e13571ec5f6ae41521fa26f3f96e992d927380f34c0c2d56",
+    "datasets/r3-002/saturation-main.jsonl.gz": "4eb096dd47d0999b2e9ae1411094792ef7b1a3a337822bff1c91e820c3970b10",
+    "datasets/r3-002/signed-main.csv.gz": "1bfd4bae721fd06f924ea62d8dab2f79d36fd0fe3e79edfe3b09e6dfd0b1b135",
+    "datasets/r3-002/signed-main.jsonl.gz": "a46fae0be50b9e04d11b52fccf434f328f207e0fef5c492c9a32174c1dd2463b",
+    "datasets/r3-002/signed-scout.csv.gz": "f0a19381af473d5eb4d2a9a072b9700eb3271554e559117bf3d344d1a486e5fe",
+    "datasets/r3-002/signed-scout.jsonl.gz": "1f3f267caf53f5cc874fee0d1ff700fa3db3ae21ff6d4d4abac6b63c82feaa28",
+    "datasets/r3-002/signed-zero.csv.gz": "dd66ec3b4b01f97493ad3f8966e35c0baaab7b3b630903fed2fb173de051b887",
+    "datasets/r3-002/signed-zero.jsonl.gz": "ac01ed5765a5ed62e6c6fc74aba4d29602af3a2ea0e5a169eb7188884fa14bb7"
+  },
+  "artifacts": {
+    "self-verification.json.gz": {
+      "original_report_sha256": "c081cee5e3f0bedd5ccdeaddcb8b9babfba5e58ffaf1508c33479333ad0f1d73",
+      "normalization": "transient scratch/temporary-directory prefixes only",
+      "bytes": 80520,
+      "sha256": "75724587b66af1af469a94461c8797435e25f0a51367c7bf6e806fd528e17dea"
+    },
+    "browser.json.gz": {
+      "original_report_sha256": "0e9095da913be44458a0421bb5c44635f2f5639048d67026d3fd861018b77030",
+      "normalization": "transient scratch/temporary-directory prefixes only",
+      "bytes": 1093,
+      "sha256": "143febdf12ab84d7f9d246c3523278dd1ba87b234c76434d02f1600cb1565613"
+    },
+    "browser-exports.zip": {
+      "kind": "unaltered 10 CSV,10 JSONL,10 saved observation exports; fixed archive entry timestamps",
+      "bytes": 40283,
+      "sha256": "178597e0eaf1e35abfbcfac21c1ba49bc445be96f6672104a80edde2a45eca9b"
+    },
+    "sign-plane.png": {
+      "kind": "unaltered pinned-Chromium screenshot",
+      "bytes": 323705,
+      "sha256": "42d8c8a7926326a19cc7f0a2d387b80e4f2d4ec6190fc11d15a136baf8561c1f"
+    }
+  },
+  "counts": {
+    "integrated_stages": 55,
+    "python_unittests": 174,
+    "javascript_groups": 166,
+    "lean_auxiliary_lemmas": 24,
+    "z3_models": 3,
+    "new_primary_rows": 35088,
+    "new_profiles": 873,
+    "view_export_rows": 620,
+    "view_presets": 10,
+    "semantic_mutations": 12
+  },
+  "final_CI_policy": "Final documentation/evidence commit keeps these22 mathematical/implementation sources and12 data artifacts unchanged. Both final-head workflow runs and their retained old browser regressions are checked separately and linked in PR #9."
+}

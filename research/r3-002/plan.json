@@ -1,0 +1,175 @@
+{
+  "schema_version": "r3-002-plan-1",
+  "research_id": "R3-002",
+  "accepted_r3_sha": "5d93bd9f4fa3a280e08a44dbd3dbac0eb9778c1c",
+  "accepted_r3_tree": "991210e8eb87e7548c068f10ac7ac5f3e2375dd1",
+  "audited_r3_head": "56cef7a18a9fe0b6b484f05db65d53af417e3a9b",
+  "limits": {
+    "seconds_total_generation_and_independent_check": 60,
+    "memory_bytes_per_worker": 536870912,
+    "saved_bytes": 50000000,
+    "maximum_primary_rows": 50000
+  },
+  "main": {
+    "degrees": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      16,
+      18,
+      24,
+      32
+    ],
+    "moduli": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      16,
+      18,
+      24,
+      25,
+      27,
+      32,
+      36,
+      40,
+      48,
+      49,
+      64,
+      72,
+      80,
+      81,
+      96,
+      125,
+      128,
+      144,
+      240,
+      243,
+      256
+    ],
+    "prime_power_moduli": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      16,
+      25,
+      27,
+      32,
+      49,
+      64,
+      81,
+      125,
+      128,
+      243,
+      256
+    ],
+    "crt_moduli": [
+      6,
+      12,
+      18,
+      24,
+      36,
+      40,
+      48,
+      72,
+      80,
+      96,
+      144,
+      240
+    ],
+    "maximum_terms_saved": 10,
+    "saturation_search_bound": "M-1, positive degrees only",
+    "threshold_method": "complete monotone saturation frontier, not a window estimate",
+    "families": 420,
+    "signed_rows": 27720,
+    "threshold_rows": 420
+  },
+  "scout": {
+    "degrees": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+    ],
+    "modulus_interval": [
+      2,
+      100
+    ],
+    "exclude_main_moduli": true,
+    "maximum_terms_saved": 4,
+    "families": 450,
+    "signed_rows": 6750,
+    "thresholds": "not computed; null, not global non-saturation"
+  },
+  "zero_controls": {
+    "degrees": [
+      0
+    ],
+    "moduli": [
+      2,
+      8,
+      27
+    ],
+    "maximum_terms_saved": 10,
+    "signed_rows": 198,
+    "formula": "S={p-q mod M}; no finite saturation threshold"
+  },
+  "expected_primary_rows": 35088,
+  "auxiliary": "one exact image and, for each positive main family, minimal q frontier for all p=0..tau_plus; auxiliary counts separately",
+  "blocks": {
+    "holdout_moduli": [
+      49,
+      125,
+      144,
+      240,
+      243
+    ],
+    "assignment": "main at these moduli is confirmation; other main/scout/zero are discovery/control",
+    "freeze": "plan and hypotheses committed to GitHub before calibration and new data generation",
+    "known_observations": "all prior Phase3/4 and R3-001 48040 rows observed; no relabelling as blind data",
+    "dependence": "CRT components, period-equivalent degrees, valuation layers and old modulus families are related; no statistical independence claim",
+    "analysis_order": "initial hypotheses fixed here; discovery analysis precedes separate confirmation summary; arithmetic validation may check all blocks without using it as hypothesis discovery"
+  },
+  "calibration": {
+    "families": [
+      {
+        "m": 2,
+        "M": 8
+      },
+      {
+        "m": 6,
+        "M": 81
+      },
+      {
+        "m": 32,
+        "M": 256
+      }
+    ],
+    "new_unobserved_pilot_notice": "pilot belongs to discovery only; m32/M256 is labelled calibration, never blind confirmation",
+    "seconds_limit": 5,
+    "gate": "estimate weighted by frontier/image work, multiplier 1.5; stop if projected formal generation plus independent check exceeds55 seconds; pilot costs included in 60-second budget",
+    "failure": "no automatic larger run; record calibration failure and unexecuted fixed scope"
+  },
+  "completeness": "fixed exact Subject product per dataset, all p,q nonnegative with p+q<=saved maximum, ordered coefficient positions; full threshold frontier separately",
+  "arithmetic": "producer modular pow plus cyclic-bitset Minkowski shifts; checker repeated modular multiplication and independent set DP, no producer imports",
+  "stopping": "hard subprocess deadline across calibration, production and independent checking; RLIMIT_AS per worker; temporary directory published atomically only after success; output byte/row limits checked; failure is incomplete, never nonexistence",
+  "scope": "finite residue rings only; no large unknown integer search, cloud or general exploration-degree contract extension"
+}
