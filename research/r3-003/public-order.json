@@ -1,0 +1,47 @@
+{
+  "schema_version": "r3-003-public-order-1",
+  "repository_visibility": "public; read-only confirmed2026-12-12",
+  "records": [
+    {
+      "sha": "cc4866cd6f935049632d3731a8c87260b9d8ed0f",
+      "tree": "c70096e85c4d51d6b2e9d042bb35f128ef48a72d",
+      "committed_at": "2026-12-12T02:15:10Z",
+      "push_run_id": 48918024034,
+      "push_run_created_at": "2026-12-12T02:15:18Z",
+      "head_sha": "cc4866cd6f935049632d3731a8c87260b9d8ed0f",
+      "conclusion": "success",
+      "url": "https://github.com/oz-coden/power-sum-equations/actions/runs/48918024034"
+    },
+    {
+      "sha": "b8b35b9890398b7ac4cd0e99838741f9d6aeccdb",
+      "tree": "2caec786aff0ef1065cecbca4cf09128e86ac573",
+      "committed_at": "2026-12-12T02:18:24Z",
+      "push_run_id": 48918360576,
+      "push_run_created_at": "2026-12-12T02:18:31Z",
+      "head_sha": "b8b35b9890398b7ac4cd0e99838741f9d6aeccdb",
+      "conclusion": "success",
+      "url": "https://github.com/oz-coden/power-sum-equations/actions/runs/48918360576"
+    },
+    {
+      "sha": "ca17fc02bd92ac74aa0058932ae122556ee9f6ee",
+      "tree": "30aabd647996f7a55dc23def2755d0fb8085e89a",
+      "committed_at": "2026-12-12T02:20:00Z",
+      "push_run_id": 48918520256,
+      "push_run_created_at": "2026-12-12T02:20:07Z",
+      "head_sha": "ca17fc02bd92ac74aa0058932ae122556ee9f6ee",
+      "conclusion": "success",
+      "url": "https://github.com/oz-coden/power-sum-equations/actions/runs/48918520256"
+    },
+    {
+      "sha": "b7e0a301ff65d6825db54fd2485183607cbdbd7f",
+      "tree": "2825e71d8af37e83d35f6935086f0a112e724d2c",
+      "committed_at": "2026-12-12T02:21:46Z",
+      "push_run_id": 48918711566,
+      "push_run_created_at": "2026-12-12T02:21:53Z",
+      "head_sha": "b7e0a301ff65d6825db54fd2485183607cbdbd7f",
+      "conclusion": "success",
+      "url": "https://github.com/oz-coden/power-sum-equations/actions/runs/48918711566"
+    }
+  ],
+  "meaning": "Git content and GitHub external push timestamps establish publication order, not complete nonobservation or statistical independence."
+}

@@ -1,5 +1,5 @@
 """Finite auxiliaries and immutable-source/logic checks for the new ordinary proofs."""
-import gzip,hashlib,json,math,subprocess
+import csv,gzip,hashlib,json,math,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def rows():return [json.loads(x) for x in gzip.decompress((ROOT/'datasets/r3-003/families.jsonl.gz').read_bytes()).splitlines()]
@@ -32,6 +32,10 @@ def check():
  crt=[json.loads(x) for x in gzip.decompress((ROOT/'datasets/r3-003/crt.jsonl.gz').read_bytes()).splitlines()]
  for c in crt:
   if all(x['tau_plus']-x['tau_exists']<=1 for x in c['components']):assert logical[c['modulus'],c['m']]['tau_plus']-c['product_exists']<=1;gapcrt+=1
+ summary=list(csv.DictReader((ROOT/'datasets/r3-003/family-summary.csv').open()));assert len(summary)==len(rs)
+ for r,c in zip(rs,summary):
+  assert c['record_id']==r['record_id'] and int(c['modulus'])==r['modulus'] and int(c['m'])==r['m'] and c['block']==r['block']
+  for k,v in {'equivalent_degree_count':len(r['equivalent_degrees']),'image_count':len(r['image']),'tau_plus':r['tau_plus'],'tau_exists':r['tau_exists'],'tau_all':r['tau_all'],'gap':r['tau_plus']-r['tau_exists'],'balanced_failures':len(r['failures']['balanced']),'nondecrease_failures':len(r['failures']['nondecrease']),'monotonic_failures':len(r['failures']['monotonic'])}.items():assert int(c[k])==v
  registry=json.loads((ROOT/'research/r3-003/result-registry.json').read_text());known=set(registry['imported_ids']);pending={n['id']:set(n['dependencies']) for n in registry['nodes']}
  while pending:
   ready=[k for k,v in pending.items() if v<=known];assert ready,'cyclic or unknown dependency'

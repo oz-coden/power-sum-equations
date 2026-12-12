@@ -13,7 +13,7 @@ class R33Tests(unittest.TestCase):
     for k in range(min(4,a['tau_all'])):
      for p in range(k+1):
       actual={sum(t[:p])-sum(t[p:]) for t in itertools.product(R,repeat=k)};actual={v%M for v in actual};self.assertEqual(sum(1<<r for r in actual),int(a['sets_before_tau_all'][k][p],16))
- def test_frontier_can_exceed_pure_without_assuming_H07(self):
+ def test_arbitrary_set_control(self):
   # Arbitrary set is a control, not an assertion that H07 fails for powers.
   A={0,1,2,5,9,10,12,59};self.assertEqual(profile(sum(1<<r for r in A),61),independent_profile(A,61))
  def test_nonunit_gap_case(self):
