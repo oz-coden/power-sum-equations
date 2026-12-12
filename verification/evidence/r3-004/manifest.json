@@ -1,0 +1,64 @@
+{
+  "schema_version": "r3-004-evidence-1",
+  "source_sha": "81ff9858de7fd99c5baa79609db1fb8985bf7e86",
+  "source_tree": "e44058f04349541e7b85d1f2d47a075188fc1b71",
+  "generation_sha": "1f69708f6406769a4436f4a8737f5c9777807af7",
+  "source_hashes": {
+    "experiments/r3_004.py": "e39427038ec6237338b87960419a083f65c36127601d9afd1894953fae264d1f",
+    "experiments/analyze_r3_004.py": "b4f86f79ecaa4c2404cb0273d2af2a2406ecb0908ae9ead452d57536abe325e1",
+    "verification/r3_004_checker.py": "c8804a3f6bbc599c14af6cc65be9bb56d642b9276d3d2b6f1a1c1781e4ac2484",
+    "verification/r3_004_research.py": "11af051f32f1ca32c3cb404bc05cf9983c92ee83720a2816a31de12689041e1f",
+    "verification/test_r3_004.py": "5bca6bb20285c1cfaced9b6654c547d5b6da2bcc6c3f22eec95a65122573d7c8",
+    "verification/test_r3_004.cjs": "f2e29596e5ea183c7319c225db0b5a0dcebd3243dd5a82895b802317869ba0c7",
+    "verification/r3_004_preservation.py": "97af28bc2b948ce03acda02022f9f8ce9e5b58ff92f73c973460d70df4a3e53d",
+    "verification/r3_004_evidence_consistency.py": "5279c9b5b8bde5e2388f453544837d09507de37db2796c18e2d6f8a97bbb4e1e",
+    "verification/run_r3_004.py": "c12dd99f9110eaae3b836186ad18aae8dce060396d3d42e52f97e23007d77161",
+    "verification/browser_r3_004.py": "1218f98193a51cf3845a33a094006fd17720f913a7896e2ed8d20426f074cc21",
+    "verification/check_r3_004_evidence.py": "9d1394006b35641c073f74ea124630de89dd36b244450fe3e7cbe3684c17e1e1",
+    "research/r3-004/plan.json": "b524c3de5aac0c876d946333e381e8f440add0e9851907f8cc2b723d1dd81b8d",
+    "research/r3-004/mathematics.md": "166c8430af9e65d1e723659b659cc03ed9edb526a564a54ba4d7731141950dfa",
+    "research/r3-004/result-registry.json": "91e6c2eb8c4cc6d5012e574a9b3031408b77876df2c7eea127c9364ff3d5097f",
+    "research/r3-004/hypotheses.json": "50b594faba2d6fe6b39b1fbe7348939369cba96e0b82bf10e104f4f666366021",
+    "research/r3-004/discovery-observations.json": "d9700cbc63ea33d5d7ebb1d6a9bd61679025fcafce37f6d9df7fae20b987e902",
+    "research/r3-004/confirmation-observations.json": "0984ad2b4fb7a1c77199b248e84772c99e2ee187ff82e92b697cb919c639ce67",
+    "research/r3-004/comparison-observations.json": "9792e6fca9cbaa41e468b5bd8a410b773824880181fd136def4d373e3960db27",
+    "research/r3-004/gallery-presets.json": "60fb50f4cccef9eb6dd4ddb7d237e33690be1ecc31fb9f40c0a55ce8b4acbcf1",
+    "research/r3-004/reproduce.py": "c389995bd93e0f12df11320df0dd3bbc802c5ebf5ecf21e1608af9f2042e79a4",
+    "research/r3-004/evaluation-overlay.json": "f0628a58792005ccaee6370dda35459d73c7fc76cde1c1d5067b43c8dffdf44c",
+    "analysis/r3-004.html": "6618efb829b32fd49963e1b4f37119b7f97cf551ca1dd2286835fad804ecfdd0",
+    "analysis/r3-004-math.js": "a7d7d3b7bd24880c4661539f91f657d6fb6669ecb82ed9409cd7c282edf8f3cc",
+    "analysis/r3-004-app.js": "7cc091236dc4d5d834673d5a07e0762d78bc38fdbc9983c139a919278a3a004f"
+  },
+  "data_hashes": {
+    "datasets/r3-004/README.md": "6959550eaf486b2db2cba7dac3405cf5b3e2647414370699a94e48a55bd9bac1",
+    "datasets/r3-004/execution.json": "063efcc8877290203b8a2006903661b7776e30dfd91bbf49336cd68ee86190be",
+    "datasets/r3-004/families.csv.gz": "b3180cc3ec9e460f7c9123a0ad6aab7a3d002ebc59d0703e1fa9553a75d347f3",
+    "datasets/r3-004/families.jsonl.gz": "d119e335fc3f3ff0ad71f9a77e4f91fe308b3e5af63b9e345ab300d3fcffaa7d",
+    "datasets/r3-004/manifest.json": "ab521169c356af7549ac7a25396b52f66f1a5d88619f1031fdcc5f18483df77a",
+    "datasets/r3-004/signed.csv.gz": "528886a85a2421b08d174b8d7ad9604b79ad22ee74e8ae3e39fe36e7f2738645",
+    "datasets/r3-004/signed.jsonl.gz": "71d8895b05ae6bc58678e553ef186e6c9500fda04a9b6bd40c57ab5ac848f081"
+  },
+  "artifacts": {
+    "self-verification.json.gz": {
+      "bytes": 1685,
+      "sha256": "cdee58875ec60620fed6227cae8d47e6f97e86c4761eaa6f9da28fff1ec13893"
+    },
+    "browser.json.gz": {
+      "bytes": 344,
+      "sha256": "d5902d7d95781b9559f505eef91a79ed787ec53ae85820cb2192d0fceb15104f"
+    },
+    "browser-exports.zip": {
+      "bytes": 12942,
+      "sha256": "80301ab5a097c3aaca714cf45979a8d8fe55695a62e24d432b6e0df1f32fe79a"
+    },
+    "P37.png": {
+      "bytes": 157453,
+      "sha256": "2377b370172bfa92fba52e2fa0757f2558153942935d3b31d45ede3f24da2921"
+    },
+    "P127.png": {
+      "bytes": 175957,
+      "sha256": "e1da36e2bf41bd8a30572d01736acb5ba56d89668c840bd61dc0e83d6287a35b"
+    }
+  },
+  "scope": "source-bound owner self-verification; not independent audit or a general formal proof"
+}

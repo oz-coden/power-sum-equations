@@ -1,0 +1,29 @@
+{
+ "schema_version":"r3-004-plan-1",
+ "research_id":"R3-004",
+ "accepted_sha":"e20707b9d04a897006a57633c0c9a6426b507308",
+ "accepted_tree":"565b4f4ad8031c45a55e1ce8fa6718b73e38cb6b",
+ "limits":{"joint_formal_seconds":60,"worker_virtual_memory_bytes":536870912,"saved_bytes":50000000,"primary_rows":50000},
+ "prime_scope":{"interval":[7,1000],"condition":"P prime, P mod3=1; exactly one order-three image per P; representative degree (P-1)/3","order":"ascending P","discovery_interval":[7,499],"confirmation_interval":[500,1000],"prior_observed":"all earlier datasets; in particular all17 qualifying core prime families <=160, recounted in prior-core.json; no blind relabelling"},
+ "prime_powers":[{"ell":7,"a":2,"m":14},{"ell":7,"a":3,"m":98},{"ell":13,"a":2,"m":52},{"ell":11,"a":2,"m":22},{"ell":7,"a":2,"m":2},{"ell":7,"a":3,"m":2},{"ell":13,"a":2,"m":4}],
+ "prime_power_role":"observed/comparison block only; classify actual unit-image order, principal part and nonzero nonunits; never automatically apply prime theorem",
+ "hypotheses":[
+  {"id":"R3-004-H01","claim":"For every prime P=1mod3 with order-three nonzero image, E=ceil(2T/3)","status":"candidate based on previously observed data; ordinary proof approach proposed before new generation"},
+  {"id":"R3-004-H02","claim":"For that prime class, S(p,q) is full iff p+2q>=T and 2p+q>=T, hence f(p)=max(0,T-2p,ceil((T-p)/2))","status":"stronger candidate from all17 previous frontiers, not a new blind observation"},
+  {"id":"R3-004-H03","claim":"For that prime class, balanced-direction monotonicity holds for every k before and after saturation","status":"unresolved candidate; test every split through full frontier; do not infer from saturated optimality"}
+ ],
+ "pre_generation_theory_candidates":[
+  "G={(0,0),(1,0),(0,1),(-1,-1)}; hplus=max(u+v,u-2v,v-2u), hminus=hplus(-u,-v). Exact integer domain pG-qG equals hplus<=p+2q,hminus<=2p+q, with constructive integer coefficient splitting, not convexity alone.",
+  "P=a^2+ab+b^2,a>b>0; z=a/b modP; kernel basis (a,-b),(b,a+b). Nearest representatives for Q=u^2-uv+v^2 lie in the six-neighbor hexagon. Vertex nonintegrality when a-b!=0mod3 suggests every class has |u+v|,|u-2v|,|v-2u|<=a+b-1.",
+  "Known pure T=a+b-1 plus that integer hexagon cover and negative-one conversion would prove H02/H01, U=T, exact optimal splits and unconditional unbounded gap via infinitely many primes1mod3; the proof must be checked, not assumed from examples.",
+  "A collision-free window is expected at 3k<2a+b. Before collisions, integer polygon counting suggests g_k(p)=1+3k(k+1)/2+3p(k-p). Prove or refute the exact window separately from all-k monotonicity."
+ ],
+ "scope_of_complete_data":"all exact S(p,k-p), k=0,...,U inclusive, all p; complete f(p) for p=0,...,T; higher k certified full by persistence; no finite window estimate",
+ "producer":"cyclic bitset arithmetic on group-generated exact R; independent bounded integer-lattice frontier construction for prime class",
+ "independent_check":"no producer imports; direct modular powers over every residue for R and unit/nonunit classification, independent signed set DP, integer geometric membership/decomposition, exact sets/frontiers/known formulas and coverage",
+ "calibration":{"families":[{"P":37},{"P":487},{"M":343,"m":2}],"block":"discovery/observed, never holdout","seconds_cap":5,"model":"separate sparse-large-threshold and dense-small-threshold paths; measured per-operation costs weighted by family image size, known pure threshold and signed grid, with 1.5 multiplier plus serialization allowance","gate":"if projected joint generation and independent check exceeds50 seconds stop; hard remaining-time60-second deadline is the stopping guarantee; prediction is not a guarantee"},
+ "stopping":"joint parent deadline including calibration, RLIMIT_AS per worker, prepublish primary-row/storage checks, publish only after independent PASS; retain incomplete receipt and never declare omitted scope complete; no automatic expansion",
+ "data":"prime/prime-power family rows and flat signed-split rows as separate primary datasets; auxiliary lattice geometry and figures separately counted; exact set bitstrings and arbitrary-size integers stored as strings where needed; CSV and JSONL gzip are duplicate encodings",
+ "analysis_order":"freeze discovery interpretation to GitHub before confirmation interpretation; arithmetic validation may check both; algebraic dependence, old observations and post-theory predictions are disclosed; no statistical independence claim",
+ "scope":"finite residues and ordinary theory only; general Subject/checker degree64 cap unchanged; no cloud, external contact, posting, or unknown global integer search"
+}

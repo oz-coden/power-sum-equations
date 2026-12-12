@@ -1,0 +1,24 @@
+[
+  {
+    "version": "r3-004-gallery-1",
+    "P": 37,
+    "m": 12,
+    "p": 2,
+    "q": 2,
+    "family_id": "R34F-37-12",
+    "generation_sha": "1f69708f6406769a4436f4a8737f5c9777807af7",
+    "input_hash": "fa6bc27d5137cc1bfc08648a64fc0c9c883a4128bc36e81fa42fc820873408c7",
+    "origin": "independent bounded recomputation; full saved dataset checked separately by CLI"
+  },
+  {
+    "version": "r3-004-gallery-1",
+    "P": 127,
+    "m": 42,
+    "p": 4,
+    "q": 4,
+    "family_id": "R34F-127-42",
+    "generation_sha": "1f69708f6406769a4436f4a8737f5c9777807af7",
+    "input_hash": "fa6bc27d5137cc1bfc08648a64fc0c9c883a4128bc36e81fa42fc820873408c7",
+    "origin": "independent bounded recomputation; full saved dataset checked separately by CLI"
+  }
+]

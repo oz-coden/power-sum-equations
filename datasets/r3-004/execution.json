@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "complete": true,
+  "stop_reason": "complete_fixed_scope",
+  "joint_seconds": 9.888780767999833,
+  "limits": {
+    "joint_formal_seconds": 60,
+    "worker_virtual_memory_bytes": 536870912,
+    "saved_bytes": 50000000,
+    "primary_rows": 50000
+  },
+  "measurements": [
+    {
+      "command": [
+        "experiments/r3_004.py",
+        "--worker",
+        "pilot"
+      ],
+      "seconds": 0.1485858549999648,
+      "result": {
+        "status": "PASS",
+        "values": [
+          {
+            "M": 37,
+            "m": 12,
+            "T": 6,
+            "image_count": 4,
+            "joint_seconds": 0.0009346510000796115,
+            "units": 4144
+          },
+          {
+            "M": 487,
+            "m": 162,
+            "T": 22,
+            "image_count": 4,
+            "joint_seconds": 0.06313090300000113,
+            "units": 537648
+          },
+          {
+            "M": 343,
+            "m": 2,
+            "T": 3,
+            "image_count": 151,
+            "joint_seconds": 0.010842565999837461,
+            "units": 517930
+          }
+        ],
+        "projected_formal_seconds": 13.652927273220225,
+        "seconds": 0.07630890499990528,
+        "model": "sparse weighted exact signed cell*modulus*image-size proxy, separate dense pilot, factor1.5 plus3seconds serialization; a prediction, not deadline guarantee"
+      }
+    },
+    {
+      "command": [
+        "experiments/r3_004.py",
+        "--worker",
+        "produce",
+        "--output",
+        "/workspace/scratch/bade10762253/power-sum-equations/datasets/r34-qq_d4ccl/data"
+      ],
+      "seconds": 3.901557410000123,
+      "result": {
+        "status": "PASS",
+        "seconds": 3.8199618129999635,
+        "rss_kib": 87952,
+        "families": 87,
+        "signed_rows": 23738
+      }
+    },
+    {
+      "command": [
+        "verification/r3_004_checker.py",
+        "--data",
+        "/workspace/scratch/bade10762253/power-sum-equations/datasets/r34-qq_d4ccl/data"
+      ],
+      "seconds": 5.837610906999998,
+      "result": {
+        "status": "PASS",
+        "prime_families": 80,
+        "comparison_families": 7,
+        "family_rows": 87,
+        "signed_rows": 23738,
+        "primary_rows": 23825,
+        "adjacent_comparisons": 10514,
+        "geometry_cover_points": 43172,
+        "candidate_counterexamples": [],
+        "seconds": 5.787130961999992,
+        "rss_kib": 165012,
+        "scope": "independent finite arithmetic and geometry auxiliaries, not general proof or independent audit"
+      }
+    }
+  ],
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "assessment": "implementation-owner separate arithmetic paths, not independent audit"
+}

@@ -1,0 +1,96 @@
+{
+  "namespace": "R3-004",
+  "imported_ids": [
+    "R3-003-P06",
+    "R3-004-KR01",
+    "R3-004-KR02",
+    "R3-004-KR03"
+  ],
+  "known_results": {
+    "R3-004-KR01": "Cipra-Cochrane-Pinner Theorem2(a): norm representation, pure and easy formulas",
+    "R3-004-KR02": "Infinitely many primes1mod3; elementary proof reproduced in P04",
+    "R3-004-KR03": "Pick lattice polygon theorem; used only after exact integer-set description"
+  },
+  "nodes": [
+    {
+      "id": "R3-004-P01",
+      "kind": "ordinary_proof",
+      "scope": "exact integer coefficient polygon, constructive no-hole proof",
+      "dependencies": [],
+      "proof": "research/r3-004/mathematics.md",
+      "evaluation": "implementer checked; independent review pending",
+      "finite_auxiliaries": "verification/r3_004_research.py",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    },
+    {
+      "id": "R3-004-P02",
+      "kind": "ordinary_proof",
+      "scope": "kernel basis and integer hexagon cover",
+      "dependencies": [
+        "R3-004-KR01"
+      ],
+      "proof": "research/r3-004/mathematics.md",
+      "evaluation": "implementer checked; independent review pending",
+      "finite_auxiliaries": "verification/r3_004_research.py",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    },
+    {
+      "id": "R3-004-P03",
+      "kind": "ordinary_proof",
+      "scope": "exact full frontier, all three thresholds and optimal splits",
+      "dependencies": [
+        "R3-004-P01",
+        "R3-004-P02",
+        "R3-004-KR01",
+        "R3-003-P06"
+      ],
+      "proof": "research/r3-004/mathematics.md",
+      "evaluation": "implementer checked; independent review pending",
+      "finite_auxiliaries": "verification/r3_004_research.py",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    },
+    {
+      "id": "R3-004-P04",
+      "kind": "ordinary_proof",
+      "scope": "unconditional unbounded variable-degree gap and limits",
+      "dependencies": [
+        "R3-004-P03",
+        "R3-004-KR02"
+      ],
+      "proof": "research/r3-004/mathematics.md",
+      "evaluation": "implementer checked; independent review pending",
+      "finite_auxiliaries": "verification/r3_004_research.py",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    },
+    {
+      "id": "R3-004-P05",
+      "kind": "ordinary_proof",
+      "scope": "exact collision-free window and cardinality polynomial",
+      "dependencies": [
+        "R3-004-P01",
+        "R3-004-P02",
+        "R3-004-KR03"
+      ],
+      "proof": "research/r3-004/mathematics.md",
+      "evaluation": "implementer checked; independent review pending",
+      "finite_auxiliaries": "verification/r3_004_research.py",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    }
+  ],
+  "notice": "Local index only; historical global ledgers and ordinary proofs stay byte-identical."
+}
