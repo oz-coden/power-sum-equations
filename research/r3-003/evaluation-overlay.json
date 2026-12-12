@@ -1,0 +1,83 @@
+{
+  "schema_version": "r3-003-evaluation-overlay-1",
+  "original_registry": "research/r3-002/result-registry.json",
+  "audited_head": "564cff548baea7fcc4d1c8f7483d76414d09ee87",
+  "audited_tree": "706b54300e2ff0400f46a59f95393020702f990b",
+  "audit": "https://github.com/oz-coden/power-sum-equations/pull/9#issuecomment-7641806629",
+  "independent_proofs": [
+    "https://github.com/oz-coden/power-sum-equations/pull/9#issuecomment-7641793981",
+    "https://github.com/oz-coden/power-sum-equations/pull/9#issuecomment-7641795939"
+  ],
+  "entries": [
+    {
+      "id": "R3-002-P01",
+      "previous_status": "ordinary proofs checked by implementer; independent review pending",
+      "ordinary_proof": "independent AI mathematical evaluation PASS",
+      "finite_auxiliaries": "independently reproduced; PASS",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    },
+    {
+      "id": "R3-002-P02",
+      "previous_status": "ordinary proofs checked by implementer; independent review pending",
+      "ordinary_proof": "independent AI mathematical evaluation PASS",
+      "finite_auxiliaries": "independently reproduced; PASS",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    },
+    {
+      "id": "R3-002-P03",
+      "previous_status": "ordinary proofs checked by implementer; independent review pending",
+      "ordinary_proof": "independent AI mathematical evaluation PASS",
+      "finite_auxiliaries": "independently reproduced; PASS",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    },
+    {
+      "id": "R3-002-P04",
+      "previous_status": "ordinary proofs checked by implementer; independent review pending",
+      "ordinary_proof": "independent AI mathematical evaluation PASS",
+      "finite_auxiliaries": "independently reproduced; PASS",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    },
+    {
+      "id": "R3-002-P05",
+      "previous_status": "ordinary proofs checked by implementer; independent review pending",
+      "ordinary_proof": "independent AI mathematical evaluation PASS",
+      "finite_auxiliaries": "independently reproduced; PASS",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    },
+    {
+      "id": "R3-002-P06",
+      "previous_status": "ordinary proofs checked by implementer; independent review pending",
+      "ordinary_proof": "independent AI mathematical evaluation PASS",
+      "finite_auxiliaries": "independently reproduced; PASS",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    },
+    {
+      "id": "R3-002-P07",
+      "previous_status": "ordinary proofs checked by implementer; independent review pending",
+      "ordinary_proof": "independent AI mathematical evaluation PASS",
+      "finite_auxiliaries": "independently reproduced; PASS",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    }
+  ]
+}
