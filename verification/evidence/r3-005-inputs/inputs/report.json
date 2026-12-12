@@ -1,0 +1,1472 @@
+{
+  "status": "PASS",
+  "head_sha": "94d049364f7df0d4f9625f5a2348dab67cb753e8",
+  "source_sha": "94d049364f7df0d4f9625f5a2348dab67cb753e8",
+  "counts": {
+    "audit40": 40,
+    "new": 92
+  },
+  "positive_points": 434,
+  "layers": {
+    "slot": 6,
+    "view": 24,
+    "json": 50,
+    "csv_math": 10,
+    "csv": 20,
+    "zip": 22
+  },
+  "cases": [
+    {
+      "case": "37-3-3_paired_swap",
+      "group": "audit40",
+      "expected": "slot",
+      "rejected_at": "slot",
+      "reason": "saved view does not match the expected observation",
+      "artifact": {
+        "bytes": 4970,
+        "sha256": "21596d2d3d73ada4c4d0d192facbb8116ed13ee98f77158466b573a9498ddeee"
+      }
+    },
+    {
+      "case": "37-3-3_empty_budget_pair",
+      "group": "audit40",
+      "expected": "slot",
+      "rejected_at": "slot",
+      "reason": "saved view does not match the expected observation",
+      "artifact": {
+        "bytes": 2981,
+        "sha256": "1cd7664600bfb994614a24872d6a4691336f02f81e8033f2bf5fd1c6008d3ade"
+      }
+    },
+    {
+      "case": "37-3-3_cross_source",
+      "group": "audit40",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "saved view Subject or live provenance mismatch",
+      "artifact": {
+        "bytes": 3508,
+        "sha256": "5ff3b34e952004a840276434bd583a4e70897da22c08fc4c09242c8026d7727c"
+      }
+    },
+    {
+      "case": "37-3-3_p_float",
+      "group": "audit40",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "saved view field type mismatch",
+      "artifact": {
+        "bytes": 3510,
+        "sha256": "aa42aafa7173916e7a9f0a917dd78474aa29239d0ec890151769d6fe03e89ec8"
+      }
+    },
+    {
+      "case": "37-3-3_m_float",
+      "group": "audit40",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "saved view field type mismatch",
+      "artifact": {
+        "bytes": 3510,
+        "sha256": "454a2e946b44f53214af461a318a49ecf813c60b5ddd730d45cb6f6610e6a820"
+      }
+    },
+    {
+      "case": "37-3-3_over",
+      "group": "audit40",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "view Subject is outside the bounded live examples",
+      "artifact": {
+        "bytes": 3508,
+        "sha256": "b9fb24e6b5e17939cc0bc144d0f5409f8d70d2ae5c3bf63a5e58201b8735876f"
+      }
+    },
+    {
+      "case": "37-3-3_under",
+      "group": "audit40",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "view Subject is outside the bounded live examples",
+      "artifact": {
+        "bytes": 3510,
+        "sha256": "a06440a0f9d46d99d7d93d0073520f17435f9c7f79b2375453ae87e04cc52dfe"
+      }
+    },
+    {
+      "case": "37-3-3_both",
+      "group": "audit40",
+      "expected": "slot",
+      "rejected_at": "slot",
+      "reason": "saved view does not match the expected observation",
+      "artifact": {
+        "bytes": 3509,
+        "sha256": "ef89221bdaf6dc55c75c94dd862a6d21e84cf58e1b8716a694f2b2b90bd9c6be"
+      }
+    },
+    {
+      "case": "37-3-3_origin_space",
+      "group": "audit40",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "saved view Subject or live provenance mismatch",
+      "artifact": {
+        "bytes": 3509,
+        "sha256": "6a54e37e20d1937c30f71158d2dd9ec4831e66a0a459f3d3b0abea876cedf7e7"
+      }
+    },
+    {
+      "case": "37-3-3_case_hash",
+      "group": "audit40",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "saved view Subject or live provenance mismatch",
+      "artifact": {
+        "bytes": 3515,
+        "sha256": "3f50e7b40699ac077291f6dfa44fd84180ca7ceb1355db32d59c7ee798b9313f"
+      }
+    },
+    {
+      "case": "37-3-3_shadow_nan",
+      "group": "audit40",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "non-standard numeric constant: NaN",
+      "artifact": {
+        "bytes": 3522,
+        "sha256": "214cce1e95b48ebe61768403c3a2ffd59324dfd21f7c9d04258ec9349a59aa77"
+      }
+    },
+    {
+      "case": "37-3-3_direct_nan",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "non-standard numeric constant: NaN",
+      "artifact": {
+        "bytes": 3519,
+        "sha256": "b8137b4183dd26673636ab2711f9c7c64562fa14655eb016a43ab7f4d0b999b8"
+      }
+    },
+    {
+      "case": "37-3-3_shadow_infinity",
+      "group": "audit40",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "non-standard numeric constant: Infinity",
+      "artifact": {
+        "bytes": 3525,
+        "sha256": "a138fd070e820c18519f23292e090d2f52e2fbf1eb88f1229ce21c5d3b440de8"
+      }
+    },
+    {
+      "case": "37-3-3_direct_infinity",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "non-standard numeric constant: Infinity",
+      "artifact": {
+        "bytes": 3522,
+        "sha256": "bb0c8f371324e2c56402b51bf15ee0430e14158939f3e321630c594392f8810f"
+      }
+    },
+    {
+      "case": "37-3-3_shadow_negative_infinity",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "non-standard numeric constant: -Infinity",
+      "artifact": {
+        "bytes": 3526,
+        "sha256": "a3895a06271d7c0fd8895f0fb32bbc759b3d25c102f8c59696dd53ec22dbbef2"
+      }
+    },
+    {
+      "case": "37-3-3_direct_negative_infinity",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "non-standard numeric constant: -Infinity",
+      "artifact": {
+        "bytes": 3524,
+        "sha256": "7903a1ddb564109207b24ec2daf3240619cb57725752d5ce340cfc286aeadb45"
+      }
+    },
+    {
+      "case": "37-3-3_same_version",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'version'",
+      "artifact": {
+        "bytes": 3518,
+        "sha256": "3da18a3ec51ef7a0f97b385afb8a346b2e8c8ce000fea035b3d9e02685ef392d"
+      }
+    },
+    {
+      "case": "37-3-3_same_P",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'P'",
+      "artifact": {
+        "bytes": 3519,
+        "sha256": "1a0e13782859283c7b16305e25d0063c8db65d828bddcaed66e4e049ad55ab76"
+      }
+    },
+    {
+      "case": "37-3-3_same_m",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'm'",
+      "artifact": {
+        "bytes": 3519,
+        "sha256": "a5effed22f81658e7a5eb585fbfeb6d5e95e20d8e76781ceb179320b5524559a"
+      }
+    },
+    {
+      "case": "37-3-3_same_p",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'p'",
+      "artifact": {
+        "bytes": 3518,
+        "sha256": "91044b0b51e0647ba8939c2b51b4ec39d0ee4134f94174ca2866c2b039b38862"
+      }
+    },
+    {
+      "case": "37-3-3_same_q",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'q'",
+      "artifact": {
+        "bytes": 3518,
+        "sha256": "98ac1af33cf0cf8e4427103776579ca8bec3407a9237eb47caee45e4bc83a49b"
+      }
+    },
+    {
+      "case": "37-3-3_same_family_id",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'family_id'",
+      "artifact": {
+        "bytes": 3519,
+        "sha256": "7613d577df1597b1a200714604ccf8931c32353a2e007c469847b84e690ff859"
+      }
+    },
+    {
+      "case": "37-3-3_same_generation_sha",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'generation_sha'",
+      "artifact": {
+        "bytes": 3520,
+        "sha256": "d5dc52a7c451b40acdaeffbb114452b7d91769ef5ac199f714d5cc59ae400fc0"
+      }
+    },
+    {
+      "case": "37-3-3_same_input_hash",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'input_hash'",
+      "artifact": {
+        "bytes": 3520,
+        "sha256": "79912a380fdd203a0c03b2b78b9f19e0623ad582bef10a61f54f1cb09dadf16e"
+      }
+    },
+    {
+      "case": "37-3-3_same_origin",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'origin'",
+      "artifact": {
+        "bytes": 3521,
+        "sha256": "06cdbb28ee4990fda85de8f1a2074af5cbe4027e6f7038d4d0ae8cec3eb8b290"
+      }
+    },
+    {
+      "case": "37-3-3_duplicate_key",
+      "group": "audit40",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'version'",
+      "artifact": {
+        "bytes": 3525,
+        "sha256": "158609c9dd818b2cc003e4c70c244e2eb3e89fc91ee826695797dd0c4b374654"
+      }
+    },
+    {
+      "case": "37-3-3_escaped_key",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'p'",
+      "artifact": {
+        "bytes": 3524,
+        "sha256": "ec34afbbba8eadb33cfaccf36bcbb3e133eb37f4ae2d3520996506ba57b52132"
+      }
+    },
+    {
+      "case": "37-3-3_bad_last",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'p'",
+      "artifact": {
+        "bytes": 3519,
+        "sha256": "0ef67903548a13d561319bcc2e985fb98e353496aefb86feed9c4a736fc86c4a"
+      }
+    },
+    {
+      "case": "37-3-3_trailing_value",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "Extra data: line 11 column 2 (char 349)",
+      "artifact": {
+        "bytes": 3518,
+        "sha256": "1afa195ed09226870471667ef5385a9ac6e6e3ed4586ebf30615f536e7e2c521"
+      }
+    },
+    {
+      "case": "37-3-3_trailing_comma",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "Expecting property name enclosed in double quotes: line 11 column 2 (char 349)",
+      "artifact": {
+        "bytes": 3517,
+        "sha256": "07573e77183d8784abd8e29472d194d9bcc98d70758f120d0a52ca74b08126b8"
+      }
+    },
+    {
+      "case": "37-3-3_comment",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "Expecting value: line 1 column 1 (char 0)",
+      "artifact": {
+        "bytes": 3530,
+        "sha256": "c7b443d54bd79507496a25df81df4856058cde6bbad41b6b4acca4e7ca25c2e5"
+      }
+    },
+    {
+      "case": "37-3-3_bad_escape",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "Invalid \\escape: line 2 column 25 (char 26)",
+      "artifact": {
+        "bytes": 3517,
+        "sha256": "7f6b466e2c585e164ce092c614e4b6b209a31546ee6d88303a384eb5c9868d76"
+      }
+    },
+    {
+      "case": "37-3-3_bom",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+      "artifact": {
+        "bytes": 3524,
+        "sha256": "6667515a3daceda3ba914fcf135a74b7f7a903f7b8448ae6100fa16e454f6536"
+      }
+    },
+    {
+      "case": "37-3-3_invalid_utf8",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "'utf-8' codec can't decode byte 0xff in position 26: invalid start byte",
+      "artifact": {
+        "bytes": 3518,
+        "sha256": "5817982389ecf5d33aa486a400070031d3a381029a7324aa0af0b02112c50a10"
+      }
+    },
+    {
+      "case": "37-3-3_utf16",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+      "artifact": {
+        "bytes": 3593,
+        "sha256": "49ad9d20e2014b9ca2273f96b9516aa52d484ce9467d2f0f3b71c06732b47dd0"
+      }
+    },
+    {
+      "case": "37-3-3_top_91",
+      "group": "new",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "saved view requires the complete exact field set",
+      "artifact": {
+        "bytes": 3271,
+        "sha256": "055cec315cb90372d7111e7a442ab804a7a6664446bd4b92b601a4d1bf721c53"
+      }
+    },
+    {
+      "case": "37-3-3_top_110",
+      "group": "new",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "saved view requires the complete exact field set",
+      "artifact": {
+        "bytes": 3273,
+        "sha256": "bf916633459aa6d7662547c656d167e891fe1b5ba9f5bf696bf7904f47bfbe9d"
+      }
+    },
+    {
+      "case": "37-3-3_top_116",
+      "group": "new",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "saved view requires the complete exact field set",
+      "artifact": {
+        "bytes": 3273,
+        "sha256": "256269783d3f8558957fbb8a17c802142cdcbb59e32bbf10c0b756063c506a11"
+      }
+    },
+    {
+      "case": "37-3-3_top_51",
+      "group": "new",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "saved view requires the complete exact field set",
+      "artifact": {
+        "bytes": 3270,
+        "sha256": "df284224f50da294a776557841409250610abdd72cb6ca5b9900894fa9aeb9ec"
+      }
+    },
+    {
+      "case": "37-3-3_top_34",
+      "group": "new",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "saved view requires the complete exact field set",
+      "artifact": {
+        "bytes": 3275,
+        "sha256": "a409e323ec768416de33f7c8c4345c668b137021ab3832b7d9e80f8ff24b671d"
+      }
+    },
+    {
+      "case": "37-3-3_residue",
+      "group": "audit40",
+      "expected": "csv_math",
+      "rejected_at": "csv_math",
+      "reason": "coeff=[x-y for x,y in zip(pc,nc)];assert (coeff[0]-coeff[2],coeff[1]-coeff[2])==(u,v) and 0<=res<P and res==(u+z*v)%P and (u,v) not in seen;seen.add((u,v))",
+      "artifact": {
+        "bytes": 3487,
+        "sha256": "4da234db356f602232f51a6e2e753853e0ea09687041e0c648c0196503ecf192"
+      }
+    },
+    {
+      "case": "37-3-3_coefficient",
+      "group": "audit40",
+      "expected": "csv_math",
+      "rejected_at": "csv_math",
+      "reason": "coeff=[x-y for x,y in zip(pc,nc)];assert (coeff[0]-coeff[2],coeff[1]-coeff[2])==(u,v) and 0<=res<P and res==(u+z*v)%P and (u,v) not in seen;seen.add((u,v))",
+      "artifact": {
+        "bytes": 3490,
+        "sha256": "09abdcb1cece7ceffc5e5324d60f5973bc18064a3ab434d7375ba138e08767a1"
+      }
+    },
+    {
+      "case": "37-3-3_duplicate",
+      "group": "audit40",
+      "expected": "csv_math",
+      "rejected_at": "csv_math",
+      "reason": "coeff=[x-y for x,y in zip(pc,nc)];assert (coeff[0]-coeff[2],coeff[1]-coeff[2])==(u,v) and 0<=res<P and res==(u+z*v)%P and (u,v) not in seen;seen.add((u,v))",
+      "artifact": {
+        "bytes": 3483,
+        "sha256": "529d45cabb788b90bec7c83402e9d1c9fbd1ca6d23c8c851753966a505aa44c0"
+      }
+    },
+    {
+      "case": "37-3-3_missing",
+      "group": "audit40",
+      "expected": "csv_math",
+      "rejected_at": "csv_math",
+      "reason": "expected={(u-x,v-y) for u,v in positive(p) for x,y in positive(q)};assert seen==expected",
+      "artifact": {
+        "bytes": 3482,
+        "sha256": "d8d18494a48a2093419e25464b02c7c9f1f3b706b6a9d351c0eaf2c4f09b7e27"
+      }
+    },
+    {
+      "case": "37-3-3_overbudget",
+      "group": "audit40",
+      "expected": "csv_math",
+      "rejected_at": "csv_math",
+      "reason": "u,v,res=[integer(r[k]) for k in ['u','v','residue']];pc=[integer(s) for s in r['positive_counts'].split(';')];nc=[integer(s) for s in r['negative_counts'].split(';')];assert len(pc)==len(nc)==3 and min(pc+nc)>=0 and sum(pc)<=p and sum(nc)<=q",
+      "artifact": {
+        "bytes": 3491,
+        "sha256": "1bd044d20443b1c4674cf69efa247c5cf5f22b7d2d40efbcdd2b8414ff8a3445"
+      }
+    },
+    {
+      "case": "37-3-3_extra_cell",
+      "group": "audit40",
+      "expected": "csv",
+      "rejected_at": "csv",
+      "reason": "expected five nonempty data fields at line 2",
+      "artifact": {
+        "bytes": 3497,
+        "sha256": "8bdb89cdebbd45344e4f1dfa651c2e48b42c261657df339629108a175cc009bf"
+      }
+    },
+    {
+      "case": "37-3-3_short_row",
+      "group": "new",
+      "expected": "csv",
+      "rejected_at": "csv",
+      "reason": "expected five nonempty data fields at line 2",
+      "artifact": {
+        "bytes": 3487,
+        "sha256": "b11ea31933a591a65121d39e031d57311ef8e91c8216433afa943e10af00fd3b"
+      }
+    },
+    {
+      "case": "37-3-3_empty_cell",
+      "group": "new",
+      "expected": "csv",
+      "rejected_at": "csv",
+      "reason": "expected five nonempty data fields at line 2",
+      "artifact": {
+        "bytes": 3487,
+        "sha256": "e92a66befe49cbc0b716fd685428743407cb7542d27f90ab055783b8301be5ab"
+      }
+    },
+    {
+      "case": "37-3-3_duplicate_header",
+      "group": "new",
+      "expected": "csv",
+      "rejected_at": "csv",
+      "reason": "incorrect or repeated CSV header fields",
+      "artifact": {
+        "bytes": 3487,
+        "sha256": "9f1ff1ff8d2474139e99a4ab087ba8dc18d9ac2e5b954a28e0930ec3a4d5eacc"
+      }
+    },
+    {
+      "case": "37-3-3_short_header",
+      "group": "new",
+      "expected": "csv",
+      "rejected_at": "csv",
+      "reason": "incorrect or repeated CSV header fields",
+      "artifact": {
+        "bytes": 3480,
+        "sha256": "e1da5dfe3ff5b68a257eb5a214f2d40e5eaac58435e05f6c27751911a3a2847c"
+      }
+    },
+    {
+      "case": "37-3-3_extra_header",
+      "group": "new",
+      "expected": "csv",
+      "rejected_at": "csv",
+      "reason": "incorrect or repeated CSV header fields",
+      "artifact": {
+        "bytes": 3494,
+        "sha256": "4579ff2b00ee9c391c9d1129db26da055581c869d3f68464a4625b57eb39ef17"
+      }
+    },
+    {
+      "case": "37-3-3_repeat_header",
+      "group": "new",
+      "expected": "csv",
+      "rejected_at": "csv",
+      "reason": "expected five nonempty data fields at line 93",
+      "artifact": {
+        "bytes": 3494,
+        "sha256": "e1b480b87dd5633b3bf06eb9c0c15ed778f43fe722567fb808578198dbab89d5"
+      }
+    },
+    {
+      "case": "37-3-3_blank_row",
+      "group": "new",
+      "expected": "csv",
+      "rejected_at": "csv",
+      "reason": "expected five nonempty data fields at line 93",
+      "artifact": {
+        "bytes": 3489,
+        "sha256": "c72570cb4be53ae0e47ae60afa067d1e5364d0a0c2994cde1917aa7fe58643d2"
+      }
+    },
+    {
+      "case": "37-3-3_broken_quote",
+      "group": "new",
+      "expected": "csv",
+      "rejected_at": "csv",
+      "reason": "unexpected end of data",
+      "artifact": {
+        "bytes": 3500,
+        "sha256": "6d708e0a8a365270798b12e31a61875ab4545f9cab23fac59263d39c9fcdd664"
+      }
+    },
+    {
+      "case": "37-3-3_invalid_csv_utf8",
+      "group": "new",
+      "expected": "csv",
+      "rejected_at": "csv",
+      "reason": "'utf-8' codec can't decode byte 0xff in position 1922: invalid start byte",
+      "artifact": {
+        "bytes": 3489,
+        "sha256": "4ab085a2c99411ab47e46f5f401ee16dd2ae45792d6559a8b8eafcb7254d2e33"
+      }
+    },
+    {
+      "case": "37-3-3_duplicate_member",
+      "group": "audit40",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 3820,
+        "sha256": "b009bc71ab0545d2150328ab5f343c6ede8f63ba44a21d3127f2eb27c0ce8e36"
+      }
+    },
+    {
+      "case": "37-3-3_bad_last_json",
+      "group": "new",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 3820,
+        "sha256": "dfb818d690f4c51dcdccead90aeae0bee2d80f84fbee4df365b712bdd40eef5b"
+      }
+    },
+    {
+      "case": "37-3-3_same_member_json",
+      "group": "new",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 3861,
+        "sha256": "b62e7884365eb0b0578049a24ff8dc94e2f9732c1e232cbc131d09d0a2c7cfdb"
+      }
+    },
+    {
+      "case": "37-3-3_absent_json",
+      "group": "new",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 3169,
+        "sha256": "8b6e64b6828aaf97a5f18dd18c76afc61e25284e681cc8327f89a5b11378de09"
+      }
+    },
+    {
+      "case": "37-3-3_path_json",
+      "group": "new",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 3519,
+        "sha256": "9632dc65cacbe71dfbda4bb1586f7c3ece9f4fd8a8f94daf10d6be1ef4346a64"
+      }
+    },
+    {
+      "case": "37-3-3_bad_csv_first",
+      "group": "new",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 3621,
+        "sha256": "1387cb573a8e915f2f790a323f465543ec8c41398bdff9ec57d57604317cc9fc"
+      }
+    },
+    {
+      "case": "37-3-3_bad_last_csv",
+      "group": "new",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 3621,
+        "sha256": "453a0837d70022486bb3f1271bacc006473f6de81a239d935255edf24ec52da5"
+      }
+    },
+    {
+      "case": "37-3-3_same_member_csv",
+      "group": "new",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 4186,
+        "sha256": "fbfa364deec9cd7d28425cb5e47e06ac559a874ae197f6c7af9c7ac9fd584477"
+      }
+    },
+    {
+      "case": "37-3-3_absent_csv",
+      "group": "new",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 2844,
+        "sha256": "de8dfca2f6776da78281ed09e52157e01911f0940b4ca2d32b9a9961c8ee151f"
+      }
+    },
+    {
+      "case": "37-3-3_path_csv",
+      "group": "new",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 3519,
+        "sha256": "9619538e0996eb266788eda9dc483dbd35c436397f733bd1a4b33c1702575ac8"
+      }
+    },
+    {
+      "case": "37-3-3_unknown_member",
+      "group": "new",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 3618,
+        "sha256": "e3c8974a08a729d5ae908f96ae8a0f02733ba3b218f428baf6f5a7d66f7e2da7"
+      }
+    },
+    {
+      "case": "127-6-6_paired_swap",
+      "group": "audit40",
+      "expected": "slot",
+      "rejected_at": "slot",
+      "reason": "saved view does not match the expected observation",
+      "artifact": {
+        "bytes": 2060,
+        "sha256": "ee078a20b1f727dfe90ee982622c81cbb52fed966c92306fc490d124861efc38"
+      }
+    },
+    {
+      "case": "127-6-6_empty_budget_pair",
+      "group": "audit40",
+      "expected": "slot",
+      "rejected_at": "slot",
+      "reason": "saved view does not match the expected observation",
+      "artifact": {
+        "bytes": 1527,
+        "sha256": "fb0336dd471dfcdb2282f2495d3ac2a035853135b5b8c72e1abaada0590f3d3d"
+      }
+    },
+    {
+      "case": "127-6-6_cross_source",
+      "group": "audit40",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "saved view Subject or live provenance mismatch",
+      "artifact": {
+        "bytes": 3509,
+        "sha256": "2ddeb1f810eb7e696d2714a192d0f6a00288ba0b4e606f948ba22ac043b25477"
+      }
+    },
+    {
+      "case": "127-6-6_p_float",
+      "group": "audit40",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "saved view field type mismatch",
+      "artifact": {
+        "bytes": 3510,
+        "sha256": "bea0a678e55ef894deb68c3f700973917e4edc7532a646f42c28eaca56ad7806"
+      }
+    },
+    {
+      "case": "127-6-6_m_float",
+      "group": "audit40",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "saved view field type mismatch",
+      "artifact": {
+        "bytes": 3510,
+        "sha256": "c7c3acea690a2a68aa73a8f1695919e53b2e019983d036ace9052a78195c2f8f"
+      }
+    },
+    {
+      "case": "127-6-6_over",
+      "group": "audit40",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "view Subject is outside the bounded live examples",
+      "artifact": {
+        "bytes": 3509,
+        "sha256": "32131d20c8fe53a70c280c157a5d97fb843bacaa20d6ed5a8786c10e810b2082"
+      }
+    },
+    {
+      "case": "127-6-6_under",
+      "group": "audit40",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "view Subject is outside the bounded live examples",
+      "artifact": {
+        "bytes": 3509,
+        "sha256": "a8f28daf6ce60af68f3050d6c1a42dcf81eafb10f9476e09b4e9164787a4d574"
+      }
+    },
+    {
+      "case": "127-6-6_both",
+      "group": "audit40",
+      "expected": "slot",
+      "rejected_at": "slot",
+      "reason": "saved view does not match the expected observation",
+      "artifact": {
+        "bytes": 3509,
+        "sha256": "812dd302ebdf8b0444d780d3db7c833ff8784de36a7525d98d4312b9504f94e4"
+      }
+    },
+    {
+      "case": "127-6-6_origin_space",
+      "group": "audit40",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "saved view Subject or live provenance mismatch",
+      "artifact": {
+        "bytes": 3509,
+        "sha256": "4ac45b9e6660d93bd38067c72dedd1ad10dd1e447f40f09ffcd16d5da4ab80c9"
+      }
+    },
+    {
+      "case": "127-6-6_case_hash",
+      "group": "audit40",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "saved view Subject or live provenance mismatch",
+      "artifact": {
+        "bytes": 3515,
+        "sha256": "6a95ff9e2872408e22fa6eae6df9e3b2241ec1676a076e24bbee9775ed902218"
+      }
+    },
+    {
+      "case": "127-6-6_shadow_nan",
+      "group": "audit40",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "non-standard numeric constant: NaN",
+      "artifact": {
+        "bytes": 3522,
+        "sha256": "8ffb388b7f27b938aec47e9ff309c759f897922bfdf2d8e141141b098c64678e"
+      }
+    },
+    {
+      "case": "127-6-6_direct_nan",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "non-standard numeric constant: NaN",
+      "artifact": {
+        "bytes": 3518,
+        "sha256": "5f49ab15596c70b54f12cd62f3b4757f5a079a96ea3e4ff3aea6d4af8a15d8ab"
+      }
+    },
+    {
+      "case": "127-6-6_shadow_infinity",
+      "group": "audit40",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "non-standard numeric constant: Infinity",
+      "artifact": {
+        "bytes": 3526,
+        "sha256": "2ee10aefdb04a3d435701fbac5d609e7da01312d5307023cfb502e60dbc81184"
+      }
+    },
+    {
+      "case": "127-6-6_direct_infinity",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "non-standard numeric constant: Infinity",
+      "artifact": {
+        "bytes": 3524,
+        "sha256": "a20476c224efb8e4d3d641c3243d0d3a243949f5dafde91c1c72ac8a130d5041"
+      }
+    },
+    {
+      "case": "127-6-6_shadow_negative_infinity",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "non-standard numeric constant: -Infinity",
+      "artifact": {
+        "bytes": 3526,
+        "sha256": "92e2b0660a4d4d2f4b9477bb0c0a02ff339d6c9c4005e8f5daefa2e52b4929de"
+      }
+    },
+    {
+      "case": "127-6-6_direct_negative_infinity",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "non-standard numeric constant: -Infinity",
+      "artifact": {
+        "bytes": 3523,
+        "sha256": "426291230dd1e344957d33b35dfcca844e318c9e799f957eb1136c6728f1f117"
+      }
+    },
+    {
+      "case": "127-6-6_same_version",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'version'",
+      "artifact": {
+        "bytes": 3518,
+        "sha256": "1e42b242b982ac15e633bf2cccd0acfa7ca86a7d486123ad4e08e63760230409"
+      }
+    },
+    {
+      "case": "127-6-6_same_P",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'P'",
+      "artifact": {
+        "bytes": 3518,
+        "sha256": "24e7a1f19272b0e1120344e6b438f28df06bd58da0b5778b21b5200bec5583bb"
+      }
+    },
+    {
+      "case": "127-6-6_same_m",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'm'",
+      "artifact": {
+        "bytes": 3518,
+        "sha256": "af14ace271d455724d3be5031ffab17faed67e15b381da4932daf93c0f74a27e"
+      }
+    },
+    {
+      "case": "127-6-6_same_p",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'p'",
+      "artifact": {
+        "bytes": 3518,
+        "sha256": "860504bb5df99d22bd29d87d1449d35c573b5a72bce2b657c5aabf83de02d34c"
+      }
+    },
+    {
+      "case": "127-6-6_same_q",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'q'",
+      "artifact": {
+        "bytes": 3518,
+        "sha256": "f62e8877446ded2bf71c71aa4142c308eca286471f138f0659f23646b13d1c16"
+      }
+    },
+    {
+      "case": "127-6-6_same_family_id",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'family_id'",
+      "artifact": {
+        "bytes": 3518,
+        "sha256": "4f0657dd0682a11884dedb2269aa14bee2b10187009b86b2efc5248fa0450863"
+      }
+    },
+    {
+      "case": "127-6-6_same_generation_sha",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'generation_sha'",
+      "artifact": {
+        "bytes": 3519,
+        "sha256": "59eaf265b24528b388d703e8d6eeb0e188afe28a885c44d082335f71b674f483"
+      }
+    },
+    {
+      "case": "127-6-6_same_input_hash",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'input_hash'",
+      "artifact": {
+        "bytes": 3520,
+        "sha256": "1da6f99cf73efb0751442a189aef7f9bae71e73593f7d1c78481ee756983b5d2"
+      }
+    },
+    {
+      "case": "127-6-6_same_origin",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'origin'",
+      "artifact": {
+        "bytes": 3521,
+        "sha256": "45f934e2644120145f80fccd04b32356f767245fe7d2c60726002c8c7d30d065"
+      }
+    },
+    {
+      "case": "127-6-6_duplicate_key",
+      "group": "audit40",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'version'",
+      "artifact": {
+        "bytes": 3526,
+        "sha256": "9c23fe086b8b10c1a271a32634e9546ff3ebbaf8e46561fbd831396105b2642c"
+      }
+    },
+    {
+      "case": "127-6-6_escaped_key",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'p'",
+      "artifact": {
+        "bytes": 3525,
+        "sha256": "11d159618de1d39c1b25ea45e9e3fd73c7592bef6e8e68fe81c5fc2f48f07bd2"
+      }
+    },
+    {
+      "case": "127-6-6_bad_last",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "duplicate JSON key: 'p'",
+      "artifact": {
+        "bytes": 3520,
+        "sha256": "37bfb7dea8e6b1bbb4bd3e39e9728d52ddce711f2affcca9e0ac66163dcc24ff"
+      }
+    },
+    {
+      "case": "127-6-6_trailing_value",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "Extra data: line 11 column 2 (char 351)",
+      "artifact": {
+        "bytes": 3518,
+        "sha256": "042dce49bee976fdf62630bad8b55339d7037a5a7d8215815186e8475223c20a"
+      }
+    },
+    {
+      "case": "127-6-6_trailing_comma",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "Expecting property name enclosed in double quotes: line 11 column 2 (char 351)",
+      "artifact": {
+        "bytes": 3517,
+        "sha256": "e7f24ad04f269a4b4ef96d333d2b23fbda70a8d898aeda27ddee4356efd60035"
+      }
+    },
+    {
+      "case": "127-6-6_comment",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "Expecting value: line 1 column 1 (char 0)",
+      "artifact": {
+        "bytes": 3531,
+        "sha256": "5336490327f144ede3e3bab6dc0d882845af27c230a99aa2d0ae1719ac23962c"
+      }
+    },
+    {
+      "case": "127-6-6_bad_escape",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "Invalid \\escape: line 2 column 25 (char 26)",
+      "artifact": {
+        "bytes": 3517,
+        "sha256": "1a9994d9376758b03b91cfeb21c4044d6da08ed562cda53289baf9c1451520f0"
+      }
+    },
+    {
+      "case": "127-6-6_bom",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)",
+      "artifact": {
+        "bytes": 3525,
+        "sha256": "e93aeb16b7ef9d3b3bf93d4c43c917973089b834eabf4bc6dd33fcc559fe2e6d"
+      }
+    },
+    {
+      "case": "127-6-6_invalid_utf8",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "'utf-8' codec can't decode byte 0xff in position 26: invalid start byte",
+      "artifact": {
+        "bytes": 3517,
+        "sha256": "83b0f39837324a34790fb411c235a9a8e040e1b6ad3cda768bb8bb21f376b5ed"
+      }
+    },
+    {
+      "case": "127-6-6_utf16",
+      "group": "new",
+      "expected": "json",
+      "rejected_at": "json",
+      "reason": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+      "artifact": {
+        "bytes": 3594,
+        "sha256": "e836bfd9d238ccb43b231517df2f73a269141fcacdb3531aece64e2d9912fdde"
+      }
+    },
+    {
+      "case": "127-6-6_top_91",
+      "group": "new",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "saved view requires the complete exact field set",
+      "artifact": {
+        "bytes": 3270,
+        "sha256": "f8fda181b1977b93c0fe70c25f72b3301828b0a44da553efdd2ba0b3ee6fa3af"
+      }
+    },
+    {
+      "case": "127-6-6_top_110",
+      "group": "new",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "saved view requires the complete exact field set",
+      "artifact": {
+        "bytes": 3272,
+        "sha256": "fb83a55bd5b9f6613aae09d831bd63c62c065b2ad565cab038d84ee658e5d0ef"
+      }
+    },
+    {
+      "case": "127-6-6_top_116",
+      "group": "new",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "saved view requires the complete exact field set",
+      "artifact": {
+        "bytes": 3272,
+        "sha256": "e338830d35d43e12499c248f4b4ded3e7116fa01718d61b850da4c74d308905e"
+      }
+    },
+    {
+      "case": "127-6-6_top_51",
+      "group": "new",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "saved view requires the complete exact field set",
+      "artifact": {
+        "bytes": 3269,
+        "sha256": "d4e5e82c491ff846f19e880a39aaf3572eb48a72f90e41e0b58a17b6e7a0089f"
+      }
+    },
+    {
+      "case": "127-6-6_top_34",
+      "group": "new",
+      "expected": "view",
+      "rejected_at": "view",
+      "reason": "saved view requires the complete exact field set",
+      "artifact": {
+        "bytes": 3274,
+        "sha256": "6f199faf72f19d726a9c50a5636eab77ab5edda9a6c76b63789b40db6b6787d7"
+      }
+    },
+    {
+      "case": "127-6-6_residue",
+      "group": "audit40",
+      "expected": "csv_math",
+      "rejected_at": "csv_math",
+      "reason": "coeff=[x-y for x,y in zip(pc,nc)];assert (coeff[0]-coeff[2],coeff[1]-coeff[2])==(u,v) and 0<=res<P and res==(u+z*v)%P and (u,v) not in seen;seen.add((u,v))",
+      "artifact": {
+        "bytes": 3449,
+        "sha256": "0d7e3e97a32d27cfd7ccdc578a336a0f9789b44dea59f8d6396ebe564713e61e"
+      }
+    },
+    {
+      "case": "127-6-6_coefficient",
+      "group": "audit40",
+      "expected": "csv_math",
+      "rejected_at": "csv_math",
+      "reason": "coeff=[x-y for x,y in zip(pc,nc)];assert (coeff[0]-coeff[2],coeff[1]-coeff[2])==(u,v) and 0<=res<P and res==(u+z*v)%P and (u,v) not in seen;seen.add((u,v))",
+      "artifact": {
+        "bytes": 3449,
+        "sha256": "87a4ffc9ae6bc3e1cdde36aea680a3048186685dcd803e331293eac1d895db43"
+      }
+    },
+    {
+      "case": "127-6-6_duplicate",
+      "group": "audit40",
+      "expected": "csv_math",
+      "rejected_at": "csv_math",
+      "reason": "coeff=[x-y for x,y in zip(pc,nc)];assert (coeff[0]-coeff[2],coeff[1]-coeff[2])==(u,v) and 0<=res<P and res==(u+z*v)%P and (u,v) not in seen;seen.add((u,v))",
+      "artifact": {
+        "bytes": 3444,
+        "sha256": "c5a7358feba4a84d597d5304aed124bc83a2b903234b9db747a18da143cbf972"
+      }
+    },
+    {
+      "case": "127-6-6_missing",
+      "group": "audit40",
+      "expected": "csv_math",
+      "rejected_at": "csv_math",
+      "reason": "expected={(u-x,v-y) for u,v in positive(p) for x,y in positive(q)};assert seen==expected",
+      "artifact": {
+        "bytes": 3444,
+        "sha256": "ab732a517a6d8f6e91e38c0b6f8c1528770c9ab0dc85063047d0a130ca4c4d76"
+      }
+    },
+    {
+      "case": "127-6-6_overbudget",
+      "group": "audit40",
+      "expected": "csv_math",
+      "rejected_at": "csv_math",
+      "reason": "u,v,res=[integer(r[k]) for k in ['u','v','residue']];pc=[integer(s) for s in r['positive_counts'].split(';')];nc=[integer(s) for s in r['negative_counts'].split(';')];assert len(pc)==len(nc)==3 and min(pc+nc)>=0 and sum(pc)<=p and sum(nc)<=q",
+      "artifact": {
+        "bytes": 3455,
+        "sha256": "6f49c594bf18d246dcd9ba6c1ebcea220a2ae445594f1c365742f86f402f0225"
+      }
+    },
+    {
+      "case": "127-6-6_extra_cell",
+      "group": "audit40",
+      "expected": "csv",
+      "rejected_at": "csv",
+      "reason": "expected five nonempty data fields at line 2",
+      "artifact": {
+        "bytes": 3464,
+        "sha256": "908e5af1fb30ef3ff5367fa6007964367de448ac67e448f3e8608d2abec881d0"
+      }
+    },
+    {
+      "case": "127-6-6_short_row",
+      "group": "new",
+      "expected": "csv",
+      "rejected_at": "csv",
+      "reason": "expected five nonempty data fields at line 2",
+      "artifact": {
+        "bytes": 3449,
+        "sha256": "2686115e7d85cb0c38c17dbdd8b4f2664166148ca5680c0cfd7525895dc0391e"
+      }
+    },
+    {
+      "case": "127-6-6_empty_cell",
+      "group": "new",
+      "expected": "csv",
+      "rejected_at": "csv",
+      "reason": "expected five nonempty data fields at line 2",
+      "artifact": {
+        "bytes": 3449,
+        "sha256": "4c019379d0919af2deded3a6c0cc10132e0bea10f243de6c720d3400d85ce230"
+      }
+    },
+    {
+      "case": "127-6-6_duplicate_header",
+      "group": "new",
+      "expected": "csv",
+      "rejected_at": "csv",
+      "reason": "incorrect or repeated CSV header fields",
+      "artifact": {
+        "bytes": 3451,
+        "sha256": "16145eea46b2bc928cb5111fd5623cb875eeb1b2ad7cf92a4b368cf7d5285f46"
+      }
+    },
+    {
+      "case": "127-6-6_short_header",
+      "group": "new",
+      "expected": "csv",
+      "rejected_at": "csv",
+      "reason": "incorrect or repeated CSV header fields",
+      "artifact": {
+        "bytes": 3443,
+        "sha256": "21561b7c9c8318daf5e70de3b93ea9723c977293ab6bd8c22568837cc99789fd"
+      }
+    },
+    {
+      "case": "127-6-6_extra_header",
+      "group": "new",
+      "expected": "csv",
+      "rejected_at": "csv",
+      "reason": "incorrect or repeated CSV header fields",
+      "artifact": {
+        "bytes": 3459,
+        "sha256": "4d134d5c6ad2708333ed249e05efc3cf82c2bdfe7c5bd94f9c64242bcdaa0f1c"
+      }
+    },
+    {
+      "case": "127-6-6_repeat_header",
+      "group": "new",
+      "expected": "csv",
+      "rejected_at": "csv",
+      "reason": "expected five nonempty data fields at line 345",
+      "artifact": {
+        "bytes": 3458,
+        "sha256": "6a201714405939193dc2fe61d8e66645f31f206cd7d4c10f26c5f3283003fbaa"
+      }
+    },
+    {
+      "case": "127-6-6_blank_row",
+      "group": "new",
+      "expected": "csv",
+      "rejected_at": "csv",
+      "reason": "expected five nonempty data fields at line 345",
+      "artifact": {
+        "bytes": 3455,
+        "sha256": "25bd61693fe8211c9cc41ad6af1bb3aea439efa39400f21002a26d1463834b87"
+      }
+    },
+    {
+      "case": "127-6-6_broken_quote",
+      "group": "new",
+      "expected": "csv",
+      "rejected_at": "csv",
+      "reason": "unexpected end of data",
+      "artifact": {
+        "bytes": 3468,
+        "sha256": "fb546c924f32235f5ad85346d5b844835f88a17ab237c4bca8d4ae3a00ecceb6"
+      }
+    },
+    {
+      "case": "127-6-6_invalid_csv_utf8",
+      "group": "new",
+      "expected": "csv",
+      "rejected_at": "csv",
+      "reason": "'utf-8' codec can't decode byte 0xff in position 7324: invalid start byte",
+      "artifact": {
+        "bytes": 3453,
+        "sha256": "5219c7ec3e5172bc2088b621914f4669644d64ab90293f82d2a5a3e9f5d83142"
+      }
+    },
+    {
+      "case": "127-6-6_duplicate_member",
+      "group": "audit40",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 3823,
+        "sha256": "3775058e4d5178c20639891a0e4ca7a681855dbc51883a50ebcfdbae67ebcb76"
+      }
+    },
+    {
+      "case": "127-6-6_bad_last_json",
+      "group": "new",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 3823,
+        "sha256": "c410b19e7bf006880d6e62569ef651a3fe27b53e86f5902441536ce495f1abfc"
+      }
+    },
+    {
+      "case": "127-6-6_same_member_json",
+      "group": "new",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 3864,
+        "sha256": "345a107cc553f74c09835fb6c8faa3b3d27bc3d687c5d65e93e93df3134f8a7e"
+      }
+    },
+    {
+      "case": "127-6-6_absent_json",
+      "group": "new",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 3166,
+        "sha256": "50b119fcc0a2f50b407aa23dcd1b3ffcfeffce42e30cb1ae0ef11286694d2b42"
+      }
+    },
+    {
+      "case": "127-6-6_path_json",
+      "group": "new",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 3519,
+        "sha256": "2d61c86d5b5e2ecf62a5d8bea17e9158e2664e798e2b3e2674bbdaaf1e2e6af8"
+      }
+    },
+    {
+      "case": "127-6-6_bad_csv_first",
+      "group": "new",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 3623,
+        "sha256": "4591efc0d7728dec0fed04b797c8876f30cf9bbaf7f9bade3adb6d4b715b41ec"
+      }
+    },
+    {
+      "case": "127-6-6_bad_last_csv",
+      "group": "new",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 3623,
+        "sha256": "ca47ba1b2b9516899240aeadf3837f3069a20d03e73c019eab6148719007464c"
+      }
+    },
+    {
+      "case": "127-6-6_same_member_csv",
+      "group": "new",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 5642,
+        "sha256": "e620b67809f9ed65fba3550599459aa9fb393285e4daadf07a407df8228a6754"
+      }
+    },
+    {
+      "case": "127-6-6_absent_csv",
+      "group": "new",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 1388,
+        "sha256": "d88b5f2a9c760fda95e8523d2cb75c235f44f970b91bb72e72c745aa6e1a6ba1"
+      }
+    },
+    {
+      "case": "127-6-6_path_csv",
+      "group": "new",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 3519,
+        "sha256": "222f126935210c30fd4e8ecaca038a9125abc5350d1085e56a292d9b57a82a71"
+      }
+    },
+    {
+      "case": "127-6-6_unknown_member",
+      "group": "new",
+      "expected": "zip",
+      "rejected_at": "zip",
+      "reason": "expected exactly one of each of the four export members",
+      "artifact": {
+        "bytes": 3620,
+        "sha256": "55ebcf17e2dd0d15919b5ec5761afa860a5d9da0d519a0abb5e410e5370469b5"
+      }
+    }
+  ]
+}

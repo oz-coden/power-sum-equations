@@ -1,0 +1,821 @@
+{
+  "status": "PASS",
+  "source_sha": "94d049364f7df0d4f9625f5a2348dab67cb753e8",
+  "positive_points": 434,
+  "rebound_rejections": 58,
+  "cases": [
+    {
+      "P": 37,
+      "kind": "input_hash",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "65ba3aee855e08893c5e91bdca8939a4b1005f357d90733e81c8abe180989e1d",
+        "bytes": 3481
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view Subject or live provenance mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "version",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "82f60144107fd1eef7f3a16c7548c62b78fe1abaf6364a7f65e24ce745f8a25d",
+        "bytes": 3514
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view Subject or live provenance mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "origin",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "2cbd5ebdc31c0b13fbcb672599c8917369361b20bc8d640387e26c808b835942",
+        "bytes": 3469
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view Subject or live provenance mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "generation_sha",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "e6782aa562cf85839a06d38f358fda2b6ac63b19088471ca2e395c912f327787",
+        "bytes": 3494
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view Subject or live provenance mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "string_modulus",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "f667f025459b277d24b7584df3dbc18a4106257604a4a170db6526a9d7cd5b1f",
+        "bytes": 3516
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view field type mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "string_degree",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "b8d913acab8a450f5aa48b8ca154ec95e6f0b445e73d42bb85a300a886debe4e",
+        "bytes": 3516
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view field type mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "boolean_positive",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "57b094a047ae6fa0255bfd48fbe206b60bde3603c6e54edf70e58e5380c47566",
+        "bytes": 3519
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view field type mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "boolean_negative",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "52ecb0606bface303493ba6b8de1a46294d7fd7bd66fccafbf3b34d41f154718",
+        "bytes": 3519
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view field type mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "fraction_positive",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "c34518116c0d759a34cef8f68e6000ecfc939a1ddde27e5db151d491bfcf0eb4",
+        "bytes": 3519
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view field type mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "null_family",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "410fbdee903e843851bac03a55575a59684ed4c1e7b6b30ff576798ba93004f6",
+        "bytes": 3509
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view field type mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "wrong_modulus",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "6a908430f0b690f9288d99504b713da90648ebf1234cf639b29e8b03f8222e5f",
+        "bytes": 3515
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view Subject or live provenance mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "wrong_degree",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "d96a55aa8201fc834d426a06579519a707084a9be022008850a47cdea7725476",
+        "bytes": 3516
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view Subject or live provenance mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "wrong_family",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "1e0351155682fb79be4c2fec443d0f0a6f8e5b4e1dea458e8299796b1b576056",
+        "bytes": 3516
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view Subject or live provenance mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "negative_positive",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "927110b54ed71a082611eb23ccc9cd449475dd9872ec9ec78a9debc78e021de2",
+        "bytes": 3518
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "view Subject is outside the bounded live examples",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "out_of_bounds_negative",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "178fdbdd1943cb812c2fdbdd2fdd5f91b89e2d4646dae99a857b4f490154d380",
+        "bytes": 3516
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "view Subject is outside the bounded live examples",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "missing_version",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "cbb8165f03aafb28694958eee212673acca55d8a2de0796b20ea119324daf208",
+        "bytes": 3497
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view requires the complete exact field set",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "missing_P",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "39068838360430a83d1d899cbb1da15ad0e54ce4358f479d4ccc2f7df48e39da",
+        "bytes": 3511
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view requires the complete exact field set",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "missing_m",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "a114fd385e45964643daaa16c65182a1cca2d3394c85aef956f2f73d41d18e7e",
+        "bytes": 3511
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view requires the complete exact field set",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "missing_p",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "e0d1c30116e71fec18b88d241e370f23e321646a7fe0b698ffc719f8b111fcfc",
+        "bytes": 3513
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view requires the complete exact field set",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "missing_q",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "1731ae7751dfb98f24972ae87833055046246365d6f036c5f42c31b46fbd763e",
+        "bytes": 3512
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view requires the complete exact field set",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "missing_family_id",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "b87f996b11c4b4f4795afb48fbbb600368a2acbfd6d74120f264d93e06f34188",
+        "bytes": 3497
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view requires the complete exact field set",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "missing_generation_sha",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "cc93d2e89ce8a2aa944ad3884f3dff1c5c1f6dba281a6be9768af781af9444b9",
+        "bytes": 3479
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view requires the complete exact field set",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "missing_input_hash",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "99ea729f96a21f17133e9c130b79592d9b818860f66519c61545be3782d02f40",
+        "bytes": 3466
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view requires the complete exact field set",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "missing_origin",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "26f68493f2205ef72a4ed96135ada04637da3e696d37d7a0a104090ed56dff9f",
+        "bytes": 3453
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view requires the complete exact field set",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "unknown_field",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "014d592f306c70c91d8411a12d2ce682f653f4a4ac4cbeb959a11ac982393540",
+        "bytes": 3526
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view requires the complete exact field set",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 37,
+      "kind": "other_valid_observation",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "1ec8f0d1e7dda0f8aba37c85b2f7a6a9652fa2abdae7a824407d1814c1a61001",
+        "bytes": 3516
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view does not match the expected observation",
+      "standalone_UI_view_valid": true
+    },
+    {
+      "P": 37,
+      "kind": "different_positive_budget",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "8e820f190111010108639ae272509a06a4fdd5448cea7d4c831b6174f8d3cf5f",
+        "bytes": 3516
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view does not match the expected observation",
+      "standalone_UI_view_valid": true
+    },
+    {
+      "P": 37,
+      "kind": "different_negative_budget",
+      "filename": "37-3-3.json",
+      "artifact_hash_rebound": {
+        "sha256": "11e991f9f387bdba95a862c3332c81877784ae28b7a34247dd77b7f4cf2a282d",
+        "bytes": 3517
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view does not match the expected observation",
+      "standalone_UI_view_valid": true
+    },
+    {
+      "P": 37,
+      "kind": "csv_from_other_observation",
+      "filename": "37-3-3.csv",
+      "artifact_hash_rebound": {
+        "sha256": "513e774e36361401372ce6c9eee2f4c308201cf2bbea23ae182482a5c7504c73",
+        "bytes": 4969
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "AssertionError",
+      "message": "",
+      "standalone_UI_view_valid": true
+    },
+    {
+      "P": 127,
+      "kind": "input_hash",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "b25f27a1fd9e2465ac89c227cf8cf96a1634895019ca77941cf85daabe054bdc",
+        "bytes": 3481
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view Subject or live provenance mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "version",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "cb3b16e9cf05e3ed247fc3e45aee2a3547abe4bd7d38b1176b7b6801f6d2fc0e",
+        "bytes": 3514
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view Subject or live provenance mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "origin",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "0896d81de9e59a4c77f69fa016ae754af8b73165c3d5de43a5310d98ffff78ad",
+        "bytes": 3468
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view Subject or live provenance mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "generation_sha",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "1ba90c4b25c05d89d13d09c1b3a5ead484077878a08d37e77d366f699befcae1",
+        "bytes": 3494
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view Subject or live provenance mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "string_modulus",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "103190d04958359a6ff5ac34f4c52e69b0921fc478c11bb672346b78ee6c41c6",
+        "bytes": 3516
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view field type mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "string_degree",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "7518d1e29658d837735b0f90e940541883aa628b2babf58f006da070c2aea635",
+        "bytes": 3516
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view field type mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "boolean_positive",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "acb7203872710c234f2aa29625c7a03e31f911b2011ee92800c22758760ffc8b",
+        "bytes": 3519
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view field type mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "boolean_negative",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "a8852c06e85ad882f71f1873f93d082f2d041d769763616117ac4eb9cf7c03eb",
+        "bytes": 3520
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view field type mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "fraction_positive",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "dd9e21d510b8ee376401d8a50d54decd97eb2b2fe7e49fb9bc13c324ebbf74ca",
+        "bytes": 3518
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view field type mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "null_family",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "835c8cb4bc6da92f3052d5d754a39c51f1525a68df91b48fbda61f9fdad56b15",
+        "bytes": 3508
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view field type mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "wrong_modulus",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "7a7e7b4a501bb248282b627d919dc1bcfc11afb44ba3a4242fc9fbc41e50069e",
+        "bytes": 3515
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view Subject or live provenance mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "wrong_degree",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "3627b3d2dbf9adabe2999be20fbf9186346592986e01a5821c5ec16346ac06e8",
+        "bytes": 3515
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view Subject or live provenance mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "wrong_family",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "7dd9b7769333506b3c9df928cfd5704800c3511187bd3f9104587b271687162d",
+        "bytes": 3516
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view Subject or live provenance mismatch",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "negative_positive",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "5f54eab110015b2b610b9723ccfa30b800b7b9fa510763152d29bdb4e3bf4f56",
+        "bytes": 3517
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "view Subject is outside the bounded live examples",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "out_of_bounds_negative",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "fbc9b96cfb0bbc4bc1e0621d9548233dcc1a549d07cccb26519f29af89c7d23a",
+        "bytes": 3516
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "view Subject is outside the bounded live examples",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "missing_version",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "6115aea1e5ef0629bb576e128057153dfdce92c6dcd0a812bda329e41599ca89",
+        "bytes": 3497
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view requires the complete exact field set",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "missing_P",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "6d933d9ffdd24a66673d3deec93ccf8d44c9ca13b3b1f3e10e1072f30e6bf62f",
+        "bytes": 3511
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view requires the complete exact field set",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "missing_m",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "7d7a64822de297c91ed99a5891c121b02796557304a107f43c61d0d5d5a3b9d8",
+        "bytes": 3512
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view requires the complete exact field set",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "missing_p",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "e488e77002ad1e04c5eff3e62cd136d86e11475e054fa7249cea7d1ffb20d7bc",
+        "bytes": 3512
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view requires the complete exact field set",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "missing_q",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "dc5a293d7528bc2a962ee0cd0be448e0a45e500969c1e6e636af654cf05dae25",
+        "bytes": 3512
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view requires the complete exact field set",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "missing_family_id",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "9751ec459fcab1bb35f6c04b0516a828a1ff8996eca486589396303e367500a6",
+        "bytes": 3497
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view requires the complete exact field set",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "missing_generation_sha",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "b1848bb9c056c3efed64b775fd31cde33516c67d6efc3a98c4a79056fdc50c85",
+        "bytes": 3479
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view requires the complete exact field set",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "missing_input_hash",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "46019dbc078f6ba09eb473dcd4955377a1ae34add054e429a98712438309c090",
+        "bytes": 3465
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view requires the complete exact field set",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "missing_origin",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "0c01bd3ffe62f48843df4cb6bdbfc656d6eb2a7eb902923746e96c72fa512b6a",
+        "bytes": 3452
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view requires the complete exact field set",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "unknown_field",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "80183c02e1de788c5948d959040b5d3cf35ecf67d09932a89943cababc86dc15",
+        "bytes": 3526
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view requires the complete exact field set",
+      "standalone_UI_view_valid": false
+    },
+    {
+      "P": 127,
+      "kind": "other_valid_observation",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "dae1de530b4fd8cd9595fbda515016eb0c362b8f58a761b0a0cafec7dee1e492",
+        "bytes": 3514
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view does not match the expected observation",
+      "standalone_UI_view_valid": true
+    },
+    {
+      "P": 127,
+      "kind": "different_positive_budget",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "136059d3c190668f9f45d5c48aef272dd412e54e0a8173c940addcd7e3686dbf",
+        "bytes": 3516
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view does not match the expected observation",
+      "standalone_UI_view_valid": true
+    },
+    {
+      "P": 127,
+      "kind": "different_negative_budget",
+      "filename": "127-6-6.json",
+      "artifact_hash_rebound": {
+        "sha256": "a5bc2a8a6c9758b9ec1c158b3f919a0eb64481f271f6b75cd67107f5e3bfc51c",
+        "bytes": 3516
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "ValueError",
+      "message": "saved view does not match the expected observation",
+      "standalone_UI_view_valid": true
+    },
+    {
+      "P": 127,
+      "kind": "csv_from_other_observation",
+      "filename": "127-6-6.csv",
+      "artifact_hash_rebound": {
+        "sha256": "723710d852af6a05bb0114081a291f5249a3e0d8f470f59fa43e7dfc9fee9366",
+        "bytes": 2061
+      },
+      "accepted": false,
+      "semantic_rejection": true,
+      "exception": "AssertionError",
+      "message": "",
+      "standalone_UI_view_valid": true
+    }
+  ],
+  "scope": "All source/data/report checks precede semantic rejection; source and mathematical data unchanged."
+}

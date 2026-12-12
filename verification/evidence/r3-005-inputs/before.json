@@ -1,0 +1,117 @@
+{
+  "head": "3253118641bc80baf3dad53bad45c0844a640299",
+  "browser": "136.0.7103.25",
+  "playwright": "1.62.0",
+  "browser_zip_sha256": "e70d60ab9cacc43a4120b3a5bd08afd764631ecb2ff9d4bb9c62fed0a2c46f4e",
+  "cases": [
+    {
+      "case": "37-3-3_shadow_nan",
+      "artifact": {
+        "bytes": 3522,
+        "sha256": "214cce1e95b48ebe61768403c3a2ffd59324dfd21f7c9d04258ec9349a59aa77"
+      },
+      "exit": 0,
+      "checker": "PASS",
+      "UI": {
+        "error": "Unexpected token 'N', \"{\"p\":NaN,\n  \"ve\"... is not valid JSON",
+        "ready": false,
+        "save": false,
+        "csv": false,
+        "n": 0,
+        "children": 0,
+        "details": false
+      }
+    },
+    {
+      "case": "37-3-3_shadow_infinity",
+      "artifact": {
+        "bytes": 3525,
+        "sha256": "a138fd070e820c18519f23292e090d2f52e2fbf1eb88f1229ce21c5d3b440de8"
+      },
+      "exit": 0,
+      "checker": "PASS",
+      "UI": {
+        "error": "Unexpected token 'I', \"{\"q\":Infinity,\n\"... is not valid JSON",
+        "ready": false,
+        "save": false,
+        "csv": false,
+        "n": 0,
+        "children": 0,
+        "details": false
+      }
+    },
+    {
+      "case": "37-3-3_duplicate_member",
+      "artifact": {
+        "bytes": 3820,
+        "sha256": "b009bc71ab0545d2150328ab5f343c6ede8f63ba44a21d3127f2eb27c0ce8e36"
+      },
+      "exit": 0,
+      "checker": "PASS",
+      "UI": {
+        "error": "Subject\u30fb\u6765\u6b74\u30fb\u578b\u304c\u4e00\u81f4\u3057\u306a\u3044",
+        "ready": false,
+        "save": false,
+        "csv": false,
+        "n": 0,
+        "children": 0,
+        "details": false
+      }
+    },
+    {
+      "case": "127-6-6_shadow_nan",
+      "artifact": {
+        "bytes": 3522,
+        "sha256": "8ffb388b7f27b938aec47e9ff309c759f897922bfdf2d8e141141b098c64678e"
+      },
+      "exit": 0,
+      "checker": "PASS",
+      "UI": {
+        "error": "Unexpected token 'N', \"{\"p\":NaN,\n  \"ve\"... is not valid JSON",
+        "ready": false,
+        "save": false,
+        "csv": false,
+        "n": 0,
+        "children": 0,
+        "details": false
+      }
+    },
+    {
+      "case": "127-6-6_shadow_infinity",
+      "artifact": {
+        "bytes": 3526,
+        "sha256": "2ee10aefdb04a3d435701fbac5d609e7da01312d5307023cfb502e60dbc81184"
+      },
+      "exit": 0,
+      "checker": "PASS",
+      "UI": {
+        "error": "Unexpected token 'I', \"{\"q\":Infinity,\n\"... is not valid JSON",
+        "ready": false,
+        "save": false,
+        "csv": false,
+        "n": 0,
+        "children": 0,
+        "details": false
+      }
+    },
+    {
+      "case": "127-6-6_duplicate_member",
+      "artifact": {
+        "bytes": 3823,
+        "sha256": "3775058e4d5178c20639891a0e4ca7a681855dbc51883a50ebcfdbae67ebcb76"
+      },
+      "exit": 0,
+      "checker": "PASS",
+      "UI": {
+        "error": "Subject\u30fb\u6765\u6b74\u30fb\u578b\u304c\u4e00\u81f4\u3057\u306a\u3044",
+        "ready": false,
+        "save": false,
+        "csv": false,
+        "n": 0,
+        "children": 0,
+        "details": false
+      }
+    }
+  ],
+  "scope": "raw text in restore field, first member text for duplicate_member, isolated checkout CLI with rebound artifact"
+}

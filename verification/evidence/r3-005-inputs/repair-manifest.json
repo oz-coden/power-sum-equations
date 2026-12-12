@@ -1,0 +1,38 @@
+{
+  "source_sha": "94d049364f7df0d4f9625f5a2348dab67cb753e8",
+  "source_tree": "f9512d060b945566a25b3447d515ee30da7afc88",
+  "files": {
+    "manifest.json": {
+      "bytes": 9007,
+      "sha256": "1304e2b40649dfd0f6a3f0dcc6c97992afd693464995b1309f25c41e7b8d4e61"
+    },
+    "before.json": {
+      "bytes": 3198,
+      "sha256": "a9ad7fc39adce87e9c8a7af1369ef4038bec0336ae2da18b9664b6fee53e4422"
+    },
+    "preservation.json.gz": {
+      "bytes": 70827,
+      "sha256": "e09e0e7e41dfd0fbb04bfa47959409bdcb19a6b32f3afe41bbb155df013ca1e5"
+    },
+    "unittest.log": {
+      "bytes": 930,
+      "sha256": "bbb49d44e4e416e4aa91da5d53573b4d42cf9cbaf8b4ca3829aac2c405a7e146"
+    },
+    "m01/report.json": {
+      "bytes": 25806,
+      "sha256": "ec75116ec0ec376895bf888e6a11ff2e0c23bf887f65460a9050a3a17fa6a79a"
+    },
+    "m01/fixture-payloads.zip": {
+      "bytes": 23991,
+      "sha256": "99633b9e8eb2b265502d1edd6a4a8f8cd6d363b4772090627acbe7b14493a2a1"
+    },
+    "inputs/report.json": {
+      "bytes": 44741,
+      "sha256": "77bfc4d5601f61e05b9c85e44040a1215a2b51077049796fb306322df783e71d"
+    },
+    "inputs/rebound.zip": {
+      "bytes": 439795,
+      "sha256": "b991a74b96dea08c1846ebd69c6319dd8fa2ddb33f7d55b9a400b54e26994e35"
+    }
+  }
+}
