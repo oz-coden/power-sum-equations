@@ -1,0 +1,92 @@
+{
+  "schema_version": "r3-003-findings-1",
+  "assessment": "implementation-owner checked; new independent review pending",
+  "hypotheses": [
+    {
+      "id": "R3-002-H01",
+      "origin": "previous hypothesis; H02 clauses retain original quantifiers",
+      "status": "no counterexample within complete stated finite local scope; universal form unresolved",
+      "evidence": [
+        "discovery-observations.json",
+        "confirmation-observations.json"
+      ],
+      "limitations": "core all positive degrees via exact period, selected targeted exponents; not all moduli"
+    },
+    {
+      "id": "R3-002-H02a",
+      "origin": "previous hypothesis; H02 clauses retain original quantifiers",
+      "status": "no counterexample within complete stated finite local scope; universal form unresolved",
+      "evidence": [
+        "discovery-observations.json",
+        "confirmation-observations.json"
+      ],
+      "limitations": "core all positive degrees via exact period, selected targeted exponents; not all moduli"
+    },
+    {
+      "id": "R3-002-H02b",
+      "origin": "previous hypothesis; H02 clauses retain original quantifiers",
+      "status": "no counterexample within complete stated finite local scope; universal form unresolved",
+      "evidence": [
+        "discovery-observations.json",
+        "confirmation-observations.json"
+      ],
+      "limitations": "core all positive degrees via exact period, selected targeted exponents; not all moduli"
+    },
+    {
+      "id": "R3-002-H07",
+      "origin": "previous hypothesis; H02 clauses retain original quantifiers",
+      "status": "no counterexample within complete stated finite local scope; universal form unresolved",
+      "evidence": [
+        "discovery-observations.json",
+        "confirmation-observations.json"
+      ],
+      "limitations": "core all positive degrees via exact period, selected targeted exponents; not all moduli"
+    },
+    {
+      "id": "R3-003-H01",
+      "origin": "new stronger candidate",
+      "status": "no counterexample within complete stated finite local scope; universal form unresolved",
+      "evidence": [
+        "discovery-observations.json",
+        "confirmation-observations.json"
+      ],
+      "limitations": "core all positive degrees via exact period, selected targeted exponents; not all moduli"
+    },
+    {
+      "id": "R3-002-H08",
+      "status": "refuted",
+      "counterexample": "R3-003-CE01",
+      "record_id": "R33F-37-12",
+      "m": 12,
+      "modulus": 37,
+      "thresholds": [
+        6,
+        4,
+        6
+      ],
+      "gap": 2,
+      "other_refuting_representatives": 28,
+      "conditional_results": [
+        "R3-003-P03",
+        "R3-003-P04"
+      ],
+      "history": "420 earlier main families had no counterexample; previous finite observations remain true and unchanged"
+    }
+  ],
+  "novelty": "unconfirmed",
+  "priority": "unconfirmed",
+  "human_specialist_review": "not performed",
+  "general_formalization": "not performed",
+  "open_questions": [
+    {
+      "id": "R3-003-O01",
+      "statement": "Do gaps in order-three prime-field power images grow without bound?",
+      "status": "post-observation question; largest observed gap4, not proof of unboundedness"
+    },
+    {
+      "id": "R3-003-O02",
+      "statement": "Which multiplicative-image structure ensures balanced-direction monotonicity?",
+      "status": "unresolved; general finite sets need not have it"
+    }
+  ]
+}

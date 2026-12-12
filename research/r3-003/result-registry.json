@@ -1,0 +1,118 @@
+{
+  "namespace": "R3-003",
+  "imported_ids": [
+    "R3-001-P01",
+    "R3-002-P01",
+    "R3-002-P02",
+    "R3-002-P06",
+    "R3-002-P07",
+    "T401"
+  ],
+  "nodes": [
+    {
+      "id": "R3-003-P01",
+      "kind": "ordinary_proof",
+      "dependencies": [
+        "R3-002-P01",
+        "R3-002-P02"
+      ],
+      "scope": "hypothesis implications",
+      "proof": "research/r3-003/mathematics.md",
+      "evaluation": "implementer checked; independent review pending",
+      "finite_auxiliaries": "verification/r3_003_research.py",
+      "formalization": "not performed",
+      "human_specialist_review": "not performed",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed"
+    },
+    {
+      "id": "R3-003-P02",
+      "kind": "ordinary_proof",
+      "dependencies": [
+        "R3-001-P01",
+        "R3-002-P06"
+      ],
+      "scope": "exact-image and exponent reduction",
+      "proof": "research/r3-003/mathematics.md",
+      "evaluation": "implementer checked; independent review pending",
+      "finite_auxiliaries": "verification/r3_003_research.py",
+      "formalization": "not performed",
+      "human_specialist_review": "not performed",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed"
+    },
+    {
+      "id": "R3-003-P03",
+      "kind": "ordinary_proof",
+      "dependencies": [
+        "T401",
+        "R3-002-P07"
+      ],
+      "scope": "odd prime single-coset threshold formula",
+      "proof": "research/r3-003/mathematics.md",
+      "evaluation": "implementer checked; independent review pending",
+      "finite_auxiliaries": "verification/r3_003_research.py",
+      "formalization": "not performed",
+      "human_specialist_review": "not performed",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed"
+    },
+    {
+      "id": "R3-003-P04",
+      "kind": "ordinary_proof",
+      "dependencies": [
+        "R3-002-P02",
+        "R3-003-P03"
+      ],
+      "scope": "conditional CRT gap closure",
+      "proof": "research/r3-003/mathematics.md",
+      "evaluation": "implementer checked; independent review pending",
+      "finite_auxiliaries": "verification/r3_003_research.py",
+      "formalization": "not performed",
+      "human_specialist_review": "not performed",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed"
+    },
+    {
+      "id": "R3-003-P05",
+      "kind": "ordinary_proof",
+      "dependencies": [],
+      "scope": "sign symmetry and unrestricted-set control",
+      "proof": "research/r3-003/mathematics.md",
+      "evaluation": "implementer checked; independent review pending",
+      "finite_auxiliaries": "verification/r3_003_research.py",
+      "formalization": "not performed",
+      "human_specialist_review": "not performed",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed"
+    },
+    {
+      "id": "R3-003-P06",
+      "kind": "ordinary_proof",
+      "dependencies": [],
+      "scope": "post-observation sign conversion bound",
+      "proof": "research/r3-003/mathematics.md",
+      "evaluation": "implementer checked; independent review pending",
+      "finite_auxiliaries": "verification/r3_003_research.py",
+      "formalization": "not performed",
+      "human_specialist_review": "not performed",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed"
+    },
+    {
+      "id": "R3-003-CE01",
+      "kind": "finite_counterexample",
+      "dependencies": [
+        "R3-003-P02"
+      ],
+      "refutes": "R3-002-H08",
+      "proof": "research/r3-003/counterexample.md",
+      "record": "R33F-37-12",
+      "arithmetic": "independent convolution and standalone set DP",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed"
+    }
+  ],
+  "logical_implications": "research/r3-003/logic.json",
+  "notice": "Local index; historical global56-proposition/121-claim ledger and prior research indices remain unchanged."
+}

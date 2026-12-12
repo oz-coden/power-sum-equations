@@ -59,3 +59,25 @@ Indeed T=max_i T_i by pure CRT and E≥max_i E_i by projection. For an index wit
 If R=−R then S(p,q)=(p+q)R, so g is constant in p, all three thresholds coincide and B holds. Odd degrees always satisfy this; even degrees can also satisfy it depending on the unit and valuation layers. The condition must be checked on the exact full image.
 
 For unrestricted finite subsets containing0 and1, B and H02b are false: the previously observed translated MSTD set modulo61 in the fixed plan has |A+A|=26 and |A−A|=25. Hence its g_2 decreases toward balance. It is not a power image: its seven nonzero elements would have to form a subgroup of the group of60 units modulo the prime61, impossible since7 does not divide60. This control prevents a proof relying only on 0,1∈R. It is not new evidence against the power-image hypotheses and does not decide H08 for arbitrary sets.
+
+## R3-003-P06 — a post-observation sign-conversion bound
+
+This proposition was formulated **after** the discovery counterexample was observed. It is not a preregistered prediction.
+
+Let R be a multiplicatively closed subset of Z/MZ containing0 and1, with finite pure threshold T. If −1∈dR for an integer d≥1, multiplying that representation by any r∈R gives −r∈dR. Hence
+
+$$pR-qR\subseteq(p+dq)R.$$
+
+If a split with k=p+q saturates, its reflected split also saturates. Choose the orientation with q≤floor(k/2). The inclusion then gives
+
+$$T\le k+(d-1)\lfloor k/2\rfloor.$$
+
+In particular put k=τ∃. If R contains an element z with z²+z+1=0, then −1=z+z²∈2R, and
+
+$$T\le\lfloor3\tau_\exists/2\rfloor,\qquad
+\tau_\exists\ge\lceil2T/3\rceil,\qquad
+T-\tau_\exists\le\lfloor T/3\rfloor.$$
+
+Power images are multiplicatively closed: x^m y^m=(xy)^m. At (m,M)=(12,37), z=10, z²=26; at(42,127), z=19, z²=107. Both attain the bound, with (T,τ∃)=(6,4) and(12,8). More generally at a prime modulus, if the unit image has order divisible by3 then its nontrivial cube roots supply such z. Existence of a bound permitting a growing gap does not prove that growing gaps occur without bound. This derivation is based on elementary multiplicative closure; its novelty is unconfirmed. □
+
+The negative-one conversion ingredient in P06 is explicitly related to Cochrane–Pinner Theorem4.1(d), which uses a subgroup sum to represent−1. Their easy Waring number has a different quantifier order; see the [source comparison](literature.md). This prior argument prevents a novelty claim for the conversion idea.
