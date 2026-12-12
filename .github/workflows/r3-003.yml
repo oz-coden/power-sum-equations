@@ -17,6 +17,8 @@ jobs:
           python-version: '3.12'
       - name: Run exact data, proof auxiliaries and preserved assets
         run: python verification/run_r3_003.py --output "$RUNNER_TEMP/r3-003-report.json"
+      - name: Check committed source-bound validation evidence
+        run: python -m verification.check_r3_003_evidence
       - name: Install pinned browser validation runtime
         run: |
           python -m pip install playwright==1.62.0

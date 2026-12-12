@@ -10,7 +10,7 @@
 - [事前固定plan](plan.json)、[発見段階の固定](discovery-freeze.md)、[発見用集計](discovery-observations.json)、[確認用集計](confirmation-observations.json)。
 - [結果と限界](results.md)、[文献照合](literature.md)、[局所文献台帳](references.csv)。
 - [データ辞書・観察案内](data-guide.md)、[新規データ](../../datasets/r3-003/README.md)、[4観察設定](presets.json)。
-- [検証報告](verification-report.md)、[受入状態の追加記録](evaluation-overlay.json)。
+- [検証報告](verification-report.md)、[保存証拠](../../verification/evidence/r3-003/README.md)、[受入状態の追加記録](evaluation-overlay.json)。
 
 ## 研究結果の範囲
 
