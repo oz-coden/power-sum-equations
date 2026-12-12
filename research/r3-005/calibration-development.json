@@ -1,0 +1,21 @@
+{
+  "role": "development calibration on predeclared previously observed families only; no new formal dataset produced",
+  "attempts": [
+    {
+      "model": "unmeasured per-operation proxy",
+      "status": "gate rejected before formal generation"
+    },
+    {
+      "model": "maximum cost ratio over small observed pilots",
+      "status": "gate rejected",
+      "projected_seconds": 72.29957491944758,
+      "reason": "fixed family overhead dominated small pilot ratio"
+    },
+    {
+      "model": "largest observed pilot slope plus maximum nonnegative residual per family,1.25safety+3sec serialization",
+      "status": "pilot gate passed",
+      "projected_seconds": 45.47813369926695,
+      "note": "prediction only; actual formal pilot and parent60sec deadline remain separate"
+    }
+  ]
+}
