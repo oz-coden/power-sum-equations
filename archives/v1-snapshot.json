@@ -1,0 +1,11 @@
+{
+  "audit_reference": "https://github.com/oz-coden/power-sum-equations/pull/12#issuecomment-7655342225",
+  "baseline_commit": "7e71cd513602f7ad62f08b4097acfd601d88c39f",
+  "baseline_tree": "0c41ab98e2c42d5dbe231594c34689240341f963",
+  "format": "powersum-historical-snapshot",
+  "format_version": 1,
+  "ledger_path": "docs/v2-migration-ledger.csv",
+  "ledger_sha256": "4850a8b8fb5bcc93d3255de54a9b05a846b5145fe951c2c711fb7bb1a0fd0668",
+  "tracked_bytes": 39307668,
+  "tracked_file_count": 921
+}
