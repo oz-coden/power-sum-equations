@@ -1,0 +1,79 @@
+{
+  "schema_version": "r3-005-data-1",
+  "source_sha": "01f2fd0499f8019965b5ae1948378abe61e5d1eb",
+  "source_hashes": {
+    "experiments/r3_005.py": "46d59581a104a28251b8f66fbf1f146f9b6f1eb7cf544a2e499f3a89b548921b",
+    "verification/r3_005_checker.py": "b98b9e7a49f492a58e90ec603ccadd9fd49d6f553d2e8b75e326f20ca2332ab7",
+    "research/r3-005/plan.json": "92bab17ca4fff99c76c746df580d5be83260646f6f7f19b2fee1cdde381b25ea",
+    "research/r3-005/mathematics.md": "868dcaab71d6504cf6f1c9925335af38f4d8fdda5ba3bfbfc51eb479a533c0c7"
+  },
+  "input_hash": "902c93417926d3db10111f66fccb0e220bcbdaaad0a0cef64bda34c4a11b83d7",
+  "plan_sha256": "92bab17ca4fff99c76c746df580d5be83260646f6f7f19b2fee1cdde381b25ea",
+  "datasets": [
+    {
+      "id": "families",
+      "path": "families.jsonl.gz",
+      "csv": "families.csv.gz",
+      "rows": 42,
+      "fields": [
+        "record_id",
+        "M",
+        "m",
+        "a",
+        "b",
+        "z",
+        "R",
+        "block",
+        "T",
+        "E",
+        "U",
+        "norm_T",
+        "first_collision",
+        "ks",
+        "signed_rows",
+        "prime_class",
+        "complete",
+        "implementation_sha",
+        "input_hash"
+      ],
+      "sha256": "d20931ac548d5a3b982c55449892bbe154c7c2c8af9eca20e0f075629eaaad8a",
+      "csv_sha256": "8c6963860b85bc9810eee45bee8b4f95bf4a862a16c3ad3bc4dec8a69afff239"
+    },
+    {
+      "id": "collisions",
+      "path": "collisions.jsonl.gz",
+      "csv": "collisions.csv.gz",
+      "rows": 9804,
+      "fields": [
+        "record_id",
+        "family_id",
+        "M",
+        "m",
+        "k",
+        "p",
+        "q",
+        "points",
+        "image_count",
+        "excess",
+        "pair_count",
+        "triple_count",
+        "histogram",
+        "fibers_0123",
+        "residues_hex",
+        "edge_overlaps",
+        "triangle_overlaps",
+        "full",
+        "block",
+        "complete",
+        "implementation_sha",
+        "input_hash"
+      ],
+      "sha256": "c9f21044483e0dc39d5ab251851611ffd2fd6a104585ca785ec21fca8182ca5f",
+      "csv_sha256": "96deab609697f98b1b479493046a09c15be11d5fb066145922b40e4f358b6cf0"
+    }
+  ],
+  "primary_rows": 9846,
+  "families": 42,
+  "complete": true,
+  "coverage": "predeclared critical k, every half split; reflection exact; omitted k already proved and boundary checked; no global integer-solvability assertion"
+}

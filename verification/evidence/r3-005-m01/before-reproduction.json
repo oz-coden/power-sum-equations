@@ -1,0 +1,52 @@
+{
+  "status": "REPRODUCED",
+  "audited_head": "d918a07db4c0d24b21af5171935c895a95fb6c33",
+  "old_evidence_source": "80d7d9ec01b8e18ae0023ccc2da2ec0f5896f137",
+  "cases": [
+    {
+      "observation": "37-3-3",
+      "field": "input_hash",
+      "incorrect_value": "0000000000000000000000000000000000000000000000000000000000000000",
+      "before_checker": "PASS",
+      "artifact_rebound": {
+        "sha256": "ca4c2f00999d7ee819da8debc59f9a99ec3393a790c213d2fd1d3a2e5d5a92c2",
+        "bytes": 3481
+      },
+      "source_and_math_unchanged": true
+    },
+    {
+      "observation": "37-3-3",
+      "field": "version",
+      "incorrect_value": "invalid-gallery",
+      "before_checker": "PASS",
+      "artifact_rebound": {
+        "sha256": "159a11817013b19745f4f6d5a309d61ff22a506a3423bc7c4fe115d7d62b0439",
+        "bytes": 3514
+      },
+      "source_and_math_unchanged": true
+    },
+    {
+      "observation": "127-6-6",
+      "field": "input_hash",
+      "incorrect_value": "0000000000000000000000000000000000000000000000000000000000000000",
+      "before_checker": "PASS",
+      "artifact_rebound": {
+        "sha256": "a28ae2935ad7e9f4c8b91474be89933e1105837a013fd939376407a2da211f6a",
+        "bytes": 3481
+      },
+      "source_and_math_unchanged": true
+    },
+    {
+      "observation": "127-6-6",
+      "field": "version",
+      "incorrect_value": "invalid-gallery",
+      "before_checker": "PASS",
+      "artifact_rebound": {
+        "sha256": "0e0ea9f73eac73e0c788710ab2165b36f741864c6b7664a077eb47322ddb8fa0",
+        "bytes": 3514
+      },
+      "source_and_math_unchanged": true
+    }
+  ],
+  "scope": "Temporary copied evidence only; original saved evidence and source unchanged."
+}

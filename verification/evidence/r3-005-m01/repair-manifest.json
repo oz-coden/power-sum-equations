@@ -1,0 +1,52 @@
+{
+  "schema_version": "r3-005-m01-repair-record-1",
+  "verification_source": "339012e43babd9bd44dae908103b48c10d318212",
+  "verification_tree": "3e8542657cd49ed7822abf2466b0734838033b1f",
+  "before_head": "d918a07db4c0d24b21af5171935c895a95fb6c33",
+  "prior_evidence_source": "80d7d9ec01b8e18ae0023ccc2da2ec0f5896f137",
+  "mathematical_generation_source": "01f2fd0499f8019965b5ae1948378abe61e5d1eb",
+  "files": {
+    "before-reproduction.json": {
+      "bytes": 1699,
+      "sha256": "7408c70b1e6098625d68389548cc25342ecae510f90b3948ceadc63917bf55f3"
+    },
+    "before-fixtures.zip": {
+      "bytes": 1418,
+      "sha256": "04c5bf9fd3584392221b40f2555e7701dc3b31e894ef8e28d2d7f6c8be159868"
+    },
+    "rebinding-report.json": {
+      "bytes": 25806,
+      "sha256": "c127d539ffc518634fd5c2f78d4bc4c49c41a0973ee62dd4cfc8fefe929a4d0a"
+    },
+    "fixture-payloads.zip": {
+      "bytes": 23991,
+      "sha256": "7fc16bae78d75404e0ca91e91f15591cff99067eac911cc63f108b950d56ccd8"
+    },
+    "all-valid-view-contracts.json": {
+      "bytes": 141,
+      "sha256": "d175b3ac55e81d06dc49ae6b8528a43a9184fa817180e860459d083fdb0e8f06"
+    },
+    "preservation.json.gz": {
+      "bytes": 69427,
+      "sha256": "cb76f8acae7ae7b2e139c95785a020bf086f3d8603432221015d513e937f7b79"
+    },
+    "manifest.json": {
+      "bytes": 6238,
+      "sha256": "05f894de967acd59bb2f6f2acc76f6a4786f698c05db3905ae0ff870d7f8692a"
+    }
+  },
+  "assessment": "limited-repair owner verification; independent differential confirmation pending",
+  "counting": {
+    "baseline_integrated_stages": 74,
+    "additional_CI_semantic_stage": 1,
+    "baseline_python_tests": 204,
+    "additional_python_tests": 7,
+    "total_python_tests": 211,
+    "JS_groups": 190,
+    "Lean_auxiliary_lemmas": 24,
+    "old_Z3_models": 3,
+    "rebound_semantic_rejections": 58,
+    "browser_JSON_cases": 56,
+    "normal_points": 434
+  }
+}

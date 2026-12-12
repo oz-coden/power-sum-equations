@@ -1,0 +1,27 @@
+{
+  "status": "UNRESOLVED",
+  "results": [
+    {
+      "kind": "monotonic",
+      "answer": "unknown",
+      "seconds": 5.017165604999946,
+      "version": "4.15.4",
+      "reason": "timeout",
+      "model_file": "monotonic.smt2",
+      "model_sha256": "032c9cea6765b00c831cc8bb77e38f5b7e470e9978f46a0f2389f1f410c71c91"
+    },
+    {
+      "kind": "concave",
+      "answer": "unknown",
+      "seconds": 5.003459830000111,
+      "version": "4.15.4",
+      "reason": "timeout",
+      "model_file": "concave.smt2",
+      "model_sha256": "abb9a7dd27fc7d2f2714ca98071b8a2e3317c52c49913e69ee5ed8151b3a5f69"
+    }
+  ],
+  "timeout_ms_per_model": 5000,
+  "virtual_limit_bytes": 536870912,
+  "solver_memory_MB": 384,
+  "scope": "unbounded integer encoding of P06 differences; unknown timeout is neither proof nor counterexample; exploratory post-plan verification cost separate from34.95sec numeric experiment"
+}

@@ -1,0 +1,18 @@
+{
+  "version": "r3-005-residue-contract-1",
+  "parameters": "M,m,p,q integer; m>0, M>=2, k=p+q",
+  "domain": "all residues of nonnegative bases moduloM; repeated residues and zero allowed",
+  "subject_identity": [
+    "M",
+    "m",
+    "p",
+    "q"
+  ],
+  "quantities": "image of the sum map, and fibers of coefficient-lattice projection pi; neither is ordered base-tuple multiplicity",
+  "storage": "p<=floor(k/2); other splits by exact sign reflection; CSV and JSONL duplicate encodings",
+  "complete": "only fixed-plan critical range plus listed boundaries; mathematical persistence handles other proved regions",
+  "cap": "dedicated residue experiment, not general Subject/checker degree64 extension",
+  "integers": "arbitrary precision in Python; residues_hex and fibers_0123 are strings; never infer numeric dtype",
+  "missing": "absent/uninvestigated is not zero; comparison field prime_class tests primality including observed37/127",
+  "proof_status": "new ordinary proofs owner-checked, independent review pending; finite data does not imply global integer solvability"
+}

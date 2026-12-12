@@ -1,0 +1,12 @@
+test_all_rejection_layers (verification.test_r3_005_inputs.InputTests.test_all_rejection_layers) ... ok
+test_csv_width_and_headers (verification.test_r3_005_inputs.InputTests.test_csv_width_and_headers) ... ok
+test_duplicate_keys_even_nested_and_escaped (verification.test_r3_005_inputs.InputTests.test_duplicate_keys_even_nested_and_escaped) ... ok
+test_encoding_and_termination (verification.test_r3_005_inputs.InputTests.test_encoding_and_termination) ... ok
+test_hidden_constants_fail_during_parse (verification.test_r3_005_inputs.InputTests.test_hidden_constants_fail_during_parse) ... ok
+test_permuted_members_and_quoted_crlf (verification.test_r3_005_inputs.InputTests.test_permuted_members_and_quoted_crlf) ... ok
+test_structure_before_lookup (verification.test_r3_005_inputs.InputTests.test_structure_before_lookup) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.114s
+
+OK

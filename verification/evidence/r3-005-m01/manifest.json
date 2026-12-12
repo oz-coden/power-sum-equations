@@ -1,0 +1,81 @@
+{
+  "schema_version": "r3-005-evidence-1",
+  "source_sha": "339012e43babd9bd44dae908103b48c10d318212",
+  "source_tree": "3e8542657cd49ed7822abf2466b0734838033b1f",
+  "source_hashes": {
+    "experiments/r3_005.py": "46d59581a104a28251b8f66fbf1f146f9b6f1eb7cf544a2e499f3a89b548921b",
+    "experiments/analyze_r3_005.py": "74106a2025792e6bf20c34317935312f4d266025825d96c461b4e1aad51bbafa",
+    "verification/r3_005_checker.py": "b98b9e7a49f492a58e90ec603ccadd9fd49d6f553d2e8b75e326f20ca2332ab7",
+    "verification/r3_005_exports.py": "5f092c643093ff6626f31fe43dd4adf44ea353ffd87eaf1dd603429c61efa69f",
+    "verification/r3_005_preservation.py": "3231f9d00ff9fc2b58dbf2fb733c66a67629a08469090a00121148473f23fbbf",
+    "verification/r3_005_research.py": "869ae316f4aadf7273e00c1b357020a9436a47c81248ad5d689b9c4b9ce86013",
+    "verification/test_r3_005.py": "63d8db343bf4cf4bb68c1c940dacf235e8032bbc9f830aee68109a1e5f4a9e21",
+    "verification/run_r3_005.py": "55328499315169fcc1d9e1c65616e88f3164e5954c47b7aa671a7ec150cf63ce",
+    "verification/browser_r3_005.py": "3a0e444db0cd77132a23f4fb35257e74b406b5ed24350f723a18be41af88e734",
+    "verification/check_r3_005_evidence.py": "6c69d5cf86694f9dd747a7d841bfb93eebb88351b3289e8b29c6d9ad38fb2514",
+    "research/r3-005/plan.json": "92bab17ca4fff99c76c746df580d5be83260646f6f7f19b2fee1cdde381b25ea",
+    "research/r3-005/mathematics.md": "868dcaab71d6504cf6f1c9925335af38f4d8fdda5ba3bfbfc51eb479a533c0c7",
+    "research/r3-005/result-registry.json": "ee94278656d569a1cb094a0fa63dba6edf3de98c1adc010dc18ebc6afb24c063",
+    "research/r3-005/hypotheses.json": "6ac320512fd81f2257dbad8aed46925d34e52de2437e1a1bb000dfd079ccf490",
+    "research/r3-005/prime-power-frontiers.json": "9cc2ec251881201d7f50a911f200df5590d2ae73ac530b0e955754b13f390c04",
+    "research/r3-005/scope-counterexample.json": "b07e30733cdd57950b20248c62fd5f33ca94c40150607a29edfa30b23229ee43",
+    "research/r3-005/symbolic-study.json": "ad16dc40e43f3ea5bce06d49aeb7126c2709b3b61af9fa02881fecd860f64c5e",
+    "research/r3-005/monotonic.smt2": "032c9cea6765b00c831cc8bb77e38f5b7e470e9978f46a0f2389f1f410c71c91",
+    "research/r3-005/concave.smt2": "abb9a7dd27fc7d2f2714ca98071b8a2e3317c52c49913e69ee5ed8151b3a5f69",
+    "research/r3-005/discovery-freeze.md": "bb241f750f612c402eb811c9809ca8953d8da5a4f1b2d855f1a56eac6d090444",
+    "research/r3-005/discovery-observations.json": "cd1b83d9b72065215cefcf5be7715d0743869f704abf90fba9c34786de0246c1",
+    "research/r3-005/confirmation-observations.json": "2e9c254e13a6ab3ac674f2d01f9008795b367ae29a6d8cb25640ba10dc590e47",
+    "research/r3-005/comparison-observations.json": "6196ec40056d36b0c57cd24d76bb164d7c4550b4d3935b83bc8a9be2924b481c",
+    "research/r3-005/gallery-observations.json": "6beceb45e8be97132164e7aa51535e46b52287be67d997f3741a59c55b28ce15",
+    "research/r3-005/reproduce.py": "2b846cbc065866ab5a0a614a492f7a3e8f1268e7733175a2ec3da7803d07d5e9",
+    "research/r3-005/evaluation-overlay.json": "8d7860355996f3f51904cb0ec3f9fd7062569e0a0240fb89aa837d29a5855f86",
+    "research/r3-005/correction-L01.md": "9b37acca7aa64d00a14f38778d9dcda84301a8c3c392eb71cf461078a40dad32",
+    "analysis/r3-004.html": "6618efb829b32fd49963e1b4f37119b7f97cf551ca1dd2286835fad804ecfdd0",
+    "analysis/r3-004-math.js": "a7d7d3b7bd24880c4661539f91f657d6fb6669ecb82ed9409cd7c282edf8f3cc",
+    "analysis/r3-004-app.js": "7cc091236dc4d5d834673d5a07e0762d78bc38fdbc9983c139a919278a3a004f",
+    "verification/r3_005_view.py": "b83de878596a5a6bbbcf9975b20000c3b7e0e032c7ce965679034e545958e877",
+    "verification/r3_005_m01_fixtures.py": "c74876c7d2f353f77b4a0c725e72b8602a0040fd8d0a39c8cd299218dac6d0fc",
+    "verification/test_r3_005_m01.py": "2635723d8f62bea0b2fcb5ae89aceecc88afcdd7cd54d1cc5b2caacd51e93bd2",
+    "verification/r3_005_m01_preservation.py": "ada57eba84ce7913b1361346e4c6dcdee8b99c73a88c52e12dba819a4af38a07",
+    "verification/r3_005_m01_rebinding.py": "3e4389d889239dbf3a6bc5c48a17280c61459f8b8406879ace78d77badfdc2c2",
+    "verification/build_r3_005_m01_evidence.py": "8821ab0743f98c286bd9676030cc05e33ac5f8b811f7781e61be93cbe0cdc3dc",
+    ".github/workflows/r3-005.yml": "fea7b4afbb477f0673100e1a0d28cb9906961c9f1065c0590e9c158b48e99376"
+  },
+  "data_hashes": {
+    "datasets/r3-005/README.md": "3882f12896b67d0d207a23c6b884acde43fb7ffe02555871e9f0d3765b61da3f",
+    "datasets/r3-005/collisions.csv.gz": "c5d6c89c268f2cbe728af935874ebdf13283b722dbb8055a25af6e2ab9c9775e",
+    "datasets/r3-005/collisions.jsonl.gz": "4d7675b94fc45f8ae3ff13fcd09331bdd53881efe9189654feb6cfa347febc4f",
+    "datasets/r3-005/contract.json": "1ec2dfa6ff565fff1d105c3d5fdc57d28d64e95aed352c103a434ede838f1b0a",
+    "datasets/r3-005/execution.json": "45d76b3c0c91903318626513e3114dd4a28014e661b5e8e034bbfc21f10b091a",
+    "datasets/r3-005/families.csv.gz": "a61341912c291c562ffd68e86cc831b14819c6019d9bee82ab077892526fed62",
+    "datasets/r3-005/families.jsonl.gz": "e68a3ee8a099e5ad39880318b7cd121d7428177e371388bb1a6fcafbf6660f5d",
+    "datasets/r3-005/manifest.json": "b9627b0da3f8b890023945f99f0d3fdd4b6b50a2134962fb101fab233f117013"
+  },
+  "artifacts": {
+    "self-verification.json.gz": {
+      "sha256": "74707dfc65c061291ae18dd850be38fc4e49e21b977cd8eb0d079a105f369eda",
+      "bytes": 1783
+    },
+    "browser.json.gz": {
+      "sha256": "3c50ce01cc0d1af6868cda1aae8a8a203a6fb59e4555d387d2f7d7fb68bedc26",
+      "bytes": 856
+    },
+    "browser-exports.zip": {
+      "sha256": "4a7b90c1826b160dda95fde59c6df1537dee05579600ad61f8e280935ebee479",
+      "bytes": 3515
+    },
+    "P37.png": {
+      "sha256": "e5c8c43644184a1185da07cf4fc51a1aab979653f755f8c0271532d02fec82c4",
+      "bytes": 164181
+    },
+    "P127.png": {
+      "sha256": "11288ff55629d365fa8958bd603b799cee035969fe1f9ea9f8b794674063194c",
+      "bytes": 201008
+    }
+  },
+  "assessment": "owner self-verification of M01 repair, not independent differential audit",
+  "numeric_source": "01f2fd0499f8019965b5ae1948378abe61e5d1eb",
+  "prior_evidence_source": "80d7d9ec01b8e18ae0023ccc2da2ec0f5896f137",
+  "prior_audited_head": "d918a07db4c0d24b21af5171935c895a95fb6c33",
+  "browser_contract": "strict complete live view plus expected observation slot and exact CSV; R3-004 live provenance differs from R3-005 data provenance"
+}

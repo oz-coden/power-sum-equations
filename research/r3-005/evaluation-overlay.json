@@ -1,0 +1,59 @@
+{
+  "schema_version": "r3-005-evaluation-overlay-1",
+  "audited_head": "d257b6e62668d8a0bbc757baf698711b899ddfff",
+  "audited_tree": "e33b45e8fb9a558205e1b6925539055b1aea4f5b",
+  "audit": "https://github.com/oz-coden/power-sum-equations/pull/11#issuecomment-7647924745",
+  "entries": [
+    {
+      "id": "R3-004-P01",
+      "ordinary_proof": "independent AI mathematical evaluation PASS",
+      "finite_auxiliaries": "independently reproduced PASS",
+      "correction": null,
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    },
+    {
+      "id": "R3-004-P02",
+      "ordinary_proof": "independent AI mathematical evaluation PASS",
+      "finite_auxiliaries": "independently reproduced PASS",
+      "correction": "correction-L01.md",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    },
+    {
+      "id": "R3-004-P03",
+      "ordinary_proof": "independent AI mathematical evaluation PASS",
+      "finite_auxiliaries": "independently reproduced PASS",
+      "correction": null,
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    },
+    {
+      "id": "R3-004-P04",
+      "ordinary_proof": "independent AI mathematical evaluation PASS",
+      "finite_auxiliaries": "independently reproduced PASS",
+      "correction": null,
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    },
+    {
+      "id": "R3-004-P05",
+      "ordinary_proof": "independent AI mathematical evaluation PASS",
+      "finite_auxiliaries": "independently reproduced PASS",
+      "correction": null,
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    }
+  ],
+  "preservation": "original registry and proof/evidence bytes unchanged"
+}
