@@ -100,6 +100,23 @@
       "priority": "unconfirmed"
     },
     {
+      "id": "R3-003-P07",
+      "kind": "ordinary_proof",
+      "dependencies": [
+        "R3-002-P02",
+        "R3-003-P04"
+      ],
+      "scope": "prime-power reduction of universal sign-cardinality and gap properties",
+      "proof": "research/r3-003/mathematics.md",
+      "evaluation": "implementer checked; independent review pending",
+      "finite_auxiliaries": "verification/r3_003_research.py",
+      "formalization": "not performed",
+      "human_specialist_review": "not performed",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "origin": "post-observation structural consequence"
+    },
+    {
       "id": "R3-003-CE01",
       "kind": "finite_counterexample",
       "dependencies": [

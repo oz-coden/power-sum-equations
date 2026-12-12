@@ -81,3 +81,15 @@ T-\tau_\exists\le\lfloor T/3\rfloor.$$
 Power images are multiplicatively closed: x^m y^m=(xy)^m. At (m,M)=(12,37), z=10, z²=26; at(42,127), z=19, z²=107. Both attain the bound, with (T,τ∃)=(6,4) and(12,8). More generally at a prime modulus, if the unit image has order divisible by3 then its nontrivial cube roots supply such z. Existence of a bound permitting a growing gap does not prove that growing gaps occur without bound. This derivation is based on elementary multiplicative closure; its novelty is unconfirmed. □
 
 The negative-one conversion ingredient in P06 is explicitly related to Cochrane–Pinner Theorem4.1(d), which uses a subgroup sum to represent−1. Their easy Waring number has a different quantifier order; see the [source comparison](literature.md). This prior argument prevents a novelty claim for the conversion idea.
+
+## R3-003-P07 — prime-power reduction of the remaining universal properties
+
+This structural consequence was recorded after the numerical observations. For a fixed degree m, pairwise coprime M_i and every fixed k,p, the fixed-split CRT bijection gives
+
+$$g_{\prod M_i,k}(p)=\prod_i g_{M_i,k}(p).$$
+
+If all factors are nondecreasing toward balance at this k, their product is too. If the balanced value is at least every other value in each factor, the same inequalities survive multiplication. Likewise, if each factor's split count is at least its pure count, their product's split count is at least its pure count. The factors are nonnegative exact cardinalities. No independence approximation is involved.
+
+Consequently, each universal claim B, H02a and H02b for all moduli is equivalent to its restriction to prime-power moduli. The forward directions are restrictions; the reverse directions apply the product inequalities to the prime-power decomposition. A composite counterexample forces a component counterexample to the corresponding property at the same m,k (and, for B/H02b, at the offending p). A component counterexample need not remain a counterexample after multiplication, because another component can mask its inequality.
+
+H07 has the same reduction, since τ∀ and τ₊ each equal the maximum of their component values. H08 also reduces to prime powers by the gap closure P04 with d=1; this does not assume H01. Thus all five universal sign properties B/H02a/H02b/H07/H08 can be investigated at prime powers without losing possible counterexamples. H08 is already false at the prime37, while the other universal claims remain unresolved. H01 is a synchronization question at products; P01(iii) is a sufficient condition for it, not the same reduction theorem. □

@@ -26,7 +26,7 @@
 |complete, guarantee_kind|boolean/string|明示した有限profileの完全性。大域整数可解性とは別|
 |implementation_sha, input_hash|string|正式生成sourceと入力束縛|
 
-k≥τ∀の全分割は全剰余集合となるため、同じ満杯集合を無限に保存しない。完全frontierと飽和持続証明から復元する。巨大な集合bit整数は文字列で保存し、JavaScript Numberに変換しない。
+k≥τ∀の全分割は全剰余集合となるため、同じ満杯集合を無限に保存しない。完全frontierと飽和持続証明から復元する。巨大な集合bit整数は文字列で保存し、JavaScript Numberに変換しない。同じ正確像による次数の集約は原像数の一致を主張しない。このprofileは基数から剰余へのfiber数を保存・共有するものではない。
 
 ```python
 import gzip, json

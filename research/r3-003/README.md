@@ -6,7 +6,7 @@
 
 - [初学者向け日本語解説](beginner-guide.md)：余り、集合和、飽和から読む。
 - [反例・最小性・短い再現](counterexample.md)：`python research/r3-003/reproduce_counterexample.py`。
-- [通常証明P01～P06](mathematics.md)、[局所結果索引](result-registry.json)、[仮説間の含意](logic.json)。
+- [通常証明P01～P07](mathematics.md)、[局所結果索引](result-registry.json)、[仮説間の含意](logic.json)。
 - [事前固定plan](plan.json)、[発見段階の固定](discovery-freeze.md)、[発見用集計](discovery-observations.json)、[確認用集計](confirmation-observations.json)。
 - [結果と限界](results.md)、[文献照合](literature.md)、[局所文献台帳](references.csv)。
 - [データ辞書・観察案内](data-guide.md)、[新規データ](../../datasets/r3-003/README.md)、[4観察設定](presets.json)。
