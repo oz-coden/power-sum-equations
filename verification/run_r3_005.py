@@ -3,7 +3,7 @@ import argparse,json,pathlib,subprocess,sys,time
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 if __name__=='__main__':
  ap=argparse.ArgumentParser();ap.add_argument('--output',type=pathlib.Path,required=True);a=ap.parse_args();checks=[]
- commands=[[sys.executable,'verification/r3_005_checker.py','--data','datasets/r3-005'],[sys.executable,'-m','verification.r3_005_research'],[sys.executable,'-m','unittest','verification.test_r3_005','-v'],[sys.executable,'-m','verification.r3_005_preservation'],[sys.executable,'-m','verification.r3_005_exports'],[sys.executable,'research/r3-005/reproduce.py']]
+ commands=[[sys.executable,'verification/r3_005_checker.py','--data','datasets/r3-005'],[sys.executable,'-m','verification.r3_005_research'],[sys.executable,'-m','unittest','verification.test_r3_005','verification.test_r3_005_m01','-v'],[sys.executable,'-m','verification.r3_005_preservation'],[sys.executable,'-m','verification.r3_005_exports'],[sys.executable,'research/r3-005/reproduce.py']]
  for cmd in commands:
   t=time.monotonic();r=subprocess.run(cmd,cwd=ROOT,text=True,capture_output=True,timeout=240)
   if r.returncode:print(r.stdout,file=sys.stderr);print(r.stderr,file=sys.stderr);r.check_returncode()

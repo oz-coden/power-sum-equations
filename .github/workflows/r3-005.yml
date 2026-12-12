@@ -19,6 +19,8 @@ jobs:
         run: python verification/run_r3_005.py --output "$RUNNER_TEMP/r3-005-report.json"
       - name: Check source-bound saved evidence
         run: python -m verification.check_r3_005_evidence
+      - name: Reject rebound saved-view and paired-CSV semantic mutations
+        run: python -m verification.r3_005_m01_rebinding --output "$RUNNER_TEMP/r3-005-m01"
       - name: Install pinned browser runtime
         run: |
           python -m pip install playwright==1.62.0
@@ -36,3 +38,4 @@ jobs:
           path: |
             ${{ runner.temp }}/r3-005-report.json
             ${{ runner.temp }}/r3-005-browser
+            ${{ runner.temp }}/r3-005-m01
