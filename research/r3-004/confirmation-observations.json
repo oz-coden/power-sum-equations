@@ -1,0 +1,17 @@
+{
+  "block": "confirmation",
+  "manifest_sha256": "ab521169c356af7549ac7a25396b52f66f1a5d88619f1031fdcc5f18483df77a",
+  "family_rows": 35,
+  "signed_rows": 16552,
+  "H01_counterexamples": [],
+  "H02_counterexamples": [],
+  "U_ne_T": [],
+  "cardinality_failures": {
+    "balanced": [],
+    "nondecrease": [],
+    "monotonic": []
+  },
+  "maximum_gap": 11,
+  "easy_less_than_fixed": 33,
+  "notice": "block is predeclared analysis order, not statistical independence; all earlier datasets observed; arithmetic checker checked both blocks before interpretation"
+}

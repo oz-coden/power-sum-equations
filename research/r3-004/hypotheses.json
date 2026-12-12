@@ -1,0 +1,33 @@
+{
+  "namespace": "R3-004",
+  "history_preserved_in": "plan.json at672a44fa3e1b2406d13fe167c42e4e15fdfee8f0",
+  "states": [
+    {
+      "id": "R3-004-H01",
+      "claim": "E=ceil(2T/3) for every prime order-three nonzero image",
+      "status": "ordinary_proof_supplied_independent_review_pending",
+      "proof_id": "R3-004-P03",
+      "counterexamples": []
+    },
+    {
+      "id": "R3-004-H02",
+      "claim": "full iff p+2q>=T and2p+q>=T in that prime class",
+      "status": "ordinary_proof_supplied_independent_review_pending",
+      "proof_id": "R3-004-P03",
+      "counterexamples": []
+    },
+    {
+      "id": "R3-004-H03",
+      "claim": "g_k(p)<=g_k(p+1) whenever0<=p<floor(k/2), for everyk in that prime class",
+      "status": "open_general_intermediate_range",
+      "proved_subranges": [
+        "3k<2a+b viaP05",
+        "k>=T viaP03"
+      ],
+      "unresolved_range": "ceil((2a+b)/3)<=k<T",
+      "finite_support": "all80 prime familiesP<=1000; every splitk<=U, largerk byfull persistence",
+      "counterexamples": []
+    }
+  ],
+  "limits": "novelty and priority unconfirmed; no human specialist review or general formalization"
+}
