@@ -4,7 +4,7 @@ The source-bound gallery supplies the exact live provenance. Numeric research
 data retain their separate R3-005 generation source. This module does not prove
 the mathematics or validate arbitrary observation schemas.
 """
-import json
+from verification.r3_005_inputs import parse_json, csv_rows
 from pathlib import Path
 
 from verification.r3_005_exports import validate_csv
@@ -23,7 +23,7 @@ def expected_view(P, p, q):
         raise ValueError('view Subject requires strict integers')
     if P not in LIMITS or not 0 <= p <= LIMITS[P] or not 0 <= q <= LIMITS[P]:
         raise ValueError('view Subject is outside the bounded live examples')
-    gallery = json.loads((ROOT / 'research/r3-005/gallery-observations.json').read_text())
+    gallery = parse_json((ROOT / 'research/r3-005/gallery-observations.json').read_bytes())
     templates = [view for view in gallery if type(view.get('P')) is int and view['P'] == P]
     if len(templates) != 1:
         raise ValueError('one source-bound live template is required')
@@ -49,4 +49,5 @@ def validate_pair(raw_csv, view, subject):
     validate_view(view)
     if tuple(view[key] for key in ('P', 'p', 'q')) != subject:
         raise ValueError('saved view does not match the expected observation')
+    csv_rows(raw_csv)
     return validate_csv(raw_csv, view)
