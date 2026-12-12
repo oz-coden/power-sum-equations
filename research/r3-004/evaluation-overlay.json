@@ -1,0 +1,90 @@
+{
+  "schema_version": "r3-004-evaluation-overlay-1",
+  "original_registry": "research/r3-003/result-registry.json",
+  "audited_head": "ae7491d197c9ada55c335507a40b9bf5c2871866",
+  "audited_tree": "565b4f4ad8031c45a55e1ce8fa6718b73e38cb6b",
+  "audit": "https://github.com/oz-coden/power-sum-equations/pull/10#issuecomment-7644640322",
+  "appendices": [
+    "https://github.com/oz-coden/power-sum-equations/pull/10#issuecomment-7644630460",
+    "https://github.com/oz-coden/power-sum-equations/pull/10#issuecomment-7644635753"
+  ],
+  "entries": [
+    {
+      "id": "R3-003-P01",
+      "ordinary_proof": "independent AI mathematical evaluation PASS",
+      "finite_auxiliaries": "independently reproduced PASS",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    },
+    {
+      "id": "R3-003-P02",
+      "ordinary_proof": "independent AI mathematical evaluation PASS",
+      "finite_auxiliaries": "independently reproduced PASS",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    },
+    {
+      "id": "R3-003-P03",
+      "ordinary_proof": "independent AI mathematical evaluation PASS",
+      "finite_auxiliaries": "independently reproduced PASS",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    },
+    {
+      "id": "R3-003-P04",
+      "ordinary_proof": "independent AI mathematical evaluation PASS",
+      "finite_auxiliaries": "independently reproduced PASS",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    },
+    {
+      "id": "R3-003-P05",
+      "ordinary_proof": "independent AI mathematical evaluation PASS",
+      "finite_auxiliaries": "independently reproduced PASS",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    },
+    {
+      "id": "R3-003-P06",
+      "ordinary_proof": "independent AI mathematical evaluation PASS",
+      "finite_auxiliaries": "independently reproduced PASS",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    },
+    {
+      "id": "R3-003-P07",
+      "ordinary_proof": "independent AI mathematical evaluation PASS",
+      "finite_auxiliaries": "independently reproduced PASS",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    },
+    {
+      "id": "R3-003-CE01",
+      "finite_counterexample": "independent AI evaluation and direct arithmetic PASS",
+      "minimum_pair_modulus_first": [
+        37,
+        12
+      ],
+      "refutes": "R3-002-H08",
+      "novelty": "unconfirmed",
+      "priority": "unconfirmed",
+      "human_specialist_review": "not performed",
+      "general_formalization": "not performed"
+    }
+  ],
+  "history": "Original owner-checked/pending states and all source-bound assets are retained."
+}
