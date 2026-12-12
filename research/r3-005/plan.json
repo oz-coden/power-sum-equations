@@ -1,0 +1,103 @@
+{
+  "schema_version": "r3-005-plan-1",
+  "research_id": "R3-005",
+  "accepted_sha": "083e50b9e0e658050adb135a097ec929fa3cdcbd",
+  "accepted_tree": "e33b45e8fb9a558205e1b6925539055b1aea4f5b",
+  "limits": {
+    "formal_joint_seconds": 60,
+    "worker_virtual_memory_bytes": 536870912,
+    "saved_bytes": 50000000,
+    "primary_rows": 50000
+  },
+  "prime_scope": {
+    "condition": "1000<P<=1500, prime P=1mod3, one exact order-three image per P",
+    "order": "increasing P",
+    "discovery_interval": [
+      1001,
+      1249
+    ],
+    "confirmation_interval": [
+      1250,
+      1500
+    ]
+  },
+  "comparisons": [
+    {
+      "M": 37,
+      "m": 12,
+      "role": "observed calibration and teaching"
+    },
+    {
+      "M": 127,
+      "m": 42,
+      "role": "observed teaching"
+    },
+    {
+      "M": 49,
+      "m": 14,
+      "role": "observed prime-power"
+    },
+    {
+      "M": 343,
+      "m": 98,
+      "role": "observed prime-power"
+    },
+    {
+      "M": 169,
+      "m": 52,
+      "role": "observed prime-power"
+    },
+    {
+      "M": 361,
+      "m": 114,
+      "role": "new prime-power comparison"
+    },
+    {
+      "M": 961,
+      "m": 310,
+      "role": "new prime-power comparison"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "R3-005-H01",
+      "claim": "balanced-direction monotonicity for the prime order-three class at every k",
+      "status": "inherited open; inspect collision-to-saturation range only"
+    },
+    {
+      "id": "R3-005-H02",
+      "claim": "balanced maximum in the same class",
+      "status": "inherited open only for ceil((2a+b)/3)<=k<E"
+    },
+    {
+      "id": "R3-005-H03",
+      "claim": "mixed signs never reduce cardinality below pure sums in that class",
+      "status": "inherited open for ceil((2a+b)/3)<=k<T"
+    },
+    {
+      "id": "R3-005-H04",
+      "claim": "six-neighbor lattice-fiber graphs are connected and hole-free in the unsaturated range",
+      "status": "new mechanism candidate; may fail; do not assume Euler counting without checking or proof"
+    }
+  ],
+  "mathematics": "Investigate canonical representatives and exact interval/fiber formula, pair overlap versus excess, multiple intersections, and shape-dependent monotonicity. Any later theoretical hypothesis is labelled post-observation, not retroactively frozen.",
+  "new_data_scope": "For each prime and selected PP, all k from first collision ceil((2a+b)/3) through T-1 and all p<=floor(k/2), plus boundary k=0, firstcollision-1, E, T; duplicates removed. Reflected splits reconstructed exactly. All larger k covered by previous saturation persistence. Prime powers have measured T/frontier, not assumed prime formulas.",
+  "producer": "direct exact integer polygons, residue fibers, canonical lattice representatives and overlap graph counts; bounded per-family arithmetic",
+  "independent": "different modular sum DP for exact images, plus inverse-basis enumeration of each residue fiber; no producer imports. Check histogram, pair counts and excess separately, all parameter coverage, CSV/JSONL and source hash.",
+  "calibration": {
+    "observed": [
+      37,
+      127,
+      343
+    ],
+    "seconds_cap": 5,
+    "guard": "projected generation plus checker >50sec stops before formal expansion; separate hard joint60 deadline and RLIMIT_AS"
+  },
+  "data": "family summary and split collision rows; exact reachable bitstrings and fiber histograms; auxiliary exact examples/overlap profiles distinguished from primary rows; primary<=50000 and all saved<=50MB",
+  "prior_observed": "all R3-001..004 datasets including80 primes<=1000 and7controls; mathematical dependencies and existing theory mean blocks are not statistical independence; new comparisons are not blind prime confirmation",
+  "analysis_order": "freeze discovery interpretation before interpreting confirmation; arithmetic may validate both before interpretation; external GitHub commit records availability, not full unobserved knowledge",
+  "stopping": "finite fixed scope, deadline/row/storage gates, atomic publish only after independent PASS; failure receipt retains completed stages and never labels incomplete scope complete; no automatic expansion",
+  "preservation": "all accepted822 files byte-identical, including past proof wording and evidence; L01 corrected in an additive record; E01 improved in a new semantic layer only",
+  "non_goals": "general Subject degree64 cap unchanged; dedicated residue calculations may use higher m; no cloud, unknown integer search, external posting/contact, or novelty/priority claim",
+  "topology_diagnostics": "Per split compute oriented short-neighbor edges and elementary triangles. Connectivity/hole diagnostics only for k=firstcollision or T-1 with p=0 or floor(k/2); all other Euler equalities are identities tested without assuming connectedness."
+}

@@ -1,0 +1,102 @@
+{
+  "status": "PASS",
+  "complete": true,
+  "stop_reason": "complete_fixed_scope",
+  "joint_seconds": 34.95106914300004,
+  "limits": {
+    "formal_joint_seconds": 60,
+    "worker_virtual_memory_bytes": 536870912,
+    "saved_bytes": 50000000,
+    "primary_rows": 50000
+  },
+  "steps": [
+    {
+      "command": [
+        "experiments/r3_005.py",
+        "--worker",
+        "pilot"
+      ],
+      "seconds": 0.16414174200008347,
+      "result": {
+        "status": "PASS",
+        "calibration": [
+          {
+            "M": 37,
+            "rows": 13,
+            "generation_seconds": 0.0012028950000058103,
+            "independent_seconds": 0.004987469000070632,
+            "units": 11485,
+            "T": 6
+          },
+          {
+            "M": 127,
+            "rows": 38,
+            "generation_seconds": 0.004124671999989005,
+            "independent_seconds": 0.026297467999938817,
+            "units": 93710,
+            "T": 12
+          },
+          {
+            "M": 343,
+            "rows": 59,
+            "generation_seconds": 0.0077361420001125225,
+            "independent_seconds": 0.058055476999925304,
+            "units": 375989,
+            "T": 18
+          }
+        ],
+        "projected_joint_seconds": 44.46234414695323,
+        "prediction_only": true,
+        "seconds": 0.1045829690001483,
+        "model": "largest observed class slope plus maximum nonnegative residual per family across all3pilots;1.25factor+3sec serialization; prediction only; parent deadline separate"
+      }
+    },
+    {
+      "command": [
+        "experiments/r3_005.py",
+        "--worker",
+        "produce",
+        "--output",
+        "/workspace/scratch/bade10762253/power-sum-equations/datasets/r35-ym2mo849/data"
+      ],
+      "seconds": 11.792095104000055,
+      "result": {
+        "status": "PASS",
+        "primary_rows": 9846,
+        "families": 42,
+        "split_rows": 9804,
+        "seconds": 11.703795474000117,
+        "rss_kib": 133468
+      }
+    },
+    {
+      "command": [
+        "verification/r3_005_checker.py",
+        "--data",
+        "/workspace/scratch/bade10762253/power-sum-equations/datasets/r35-ym2mo849/data"
+      ],
+      "seconds": 22.993038786999932,
+      "result": {
+        "status": "PASS",
+        "families": 42,
+        "prime_families": 35,
+        "split_rows": 9804,
+        "primary_rows": 9846,
+        "integer_points_in_rows": 19039107,
+        "residue_classes_in_rows": 11480604,
+        "collision_pairs": 9569760,
+        "collision_excess": 7558503,
+        "adjacent_comparisons": 9117,
+        "failures": [],
+        "nonconcave_cells": [],
+        "topology_checks": 168,
+        "seconds": 22.824786973000073,
+        "rss_kib": 196892,
+        "scope": "separate finite arithmetic paths; ordinary proof and independent review separate"
+      }
+    }
+  ],
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "assessment": "owner separate arithmetic, not independent audit"
+}
