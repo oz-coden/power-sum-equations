@@ -6,7 +6,8 @@
     "R3-004-P02-L01",
     "KR-cyclic-units",
     "KR-prime-norm",
-    "KR-Euclidean-UFD"
+    "KR-Euclidean-UFD",
+    "R3-004-P03"
   ],
   "nodes": [
     {
@@ -57,7 +58,8 @@
       "scope": "pure threshold and saturation for cyclic norm quotients",
       "dependencies": [
         "R3-005-P03",
-        "R3-004-P02-L01"
+        "R3-004-P02-L01",
+        "R3-004-P03"
       ],
       "proof": "research/r3-005/mathematics.md",
       "evaluation": "owner checked; independent review pending",
@@ -95,7 +97,8 @@
       "novelty": "unconfirmed",
       "priority": "unconfirmed",
       "human_specialist_review": "not performed",
-      "general_formalization": "not performed"
+      "general_formalization": "not performed",
+      "assumptions": "setting a>b>0, M=a^2+ab+b^2, gcd(b,M)=1, 3 does not divide a-b; 0<=k<=a+b-1; p=0..floor(k/2)-1"
     }
   ],
   "counterexample": {

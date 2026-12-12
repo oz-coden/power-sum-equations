@@ -32,3 +32,7 @@ Flahive–Bose原著全文、Subocz/Small、Alnaser–Cochraneの版固有の照
 ## 任意のSMT試行の再実行
 
 Z3 4.15.4で`monotonic.smt2`または`concave.smt2`を読み込み、timeout=5000ms、memory_max_size=384MB、processの仮想メモリ512MiBで検査した。保存SMT-LIBは制約とcheck-satを含み、例として`z3 -T:6 -memory:384 research/r3-005/monotonic.smt2`で限定的に再実行できる。保存した二つの結果はunknown/timeoutであり、再実行の時間変動を証明へ読み替えない。通常CIでは未知判定そのものの再現を成功条件とせず、モデルhashと保存状態を検査する。
+
+## 適用範囲の明示
+
+P06のI=V−C₂+Fを用いる折点証明書は、P03を継承し**0≤k≤a+b−1**に限定される。これを越えるkへ三重衝突式を外挿しない。k≥TではP04の全分割飽和によって別に単調性を保証する。生成器の内部補助関数は固定計画内から呼び出し、任意の外部入力向けの汎用証明checkerとはしない。局所DAGにはP04の固定符号境界で再利用するR3-004-P03も明記した。生成時の通常証明・データは変更していない。
