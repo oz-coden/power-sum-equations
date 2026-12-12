@@ -1,0 +1,46 @@
+{
+  "id": "R3-005-CE01",
+  "M": 127,
+  "m": 42,
+  "p": 12,
+  "q": 12,
+  "k": 24,
+  "norm_threshold": 12,
+  "source": "verification/evidence/r3-004/browser-exports.zip:127-12-12.csv",
+  "evidence_status": "historically observed data; no minimum claim",
+  "points": 1333,
+  "image_count": 127,
+  "maximum_fiber": 12,
+  "zero_fiber": [
+    [
+      -13,
+      -7
+    ],
+    [
+      -7,
+      6
+    ],
+    [
+      -6,
+      -13
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      6,
+      13
+    ],
+    [
+      7,
+      -6
+    ],
+    [
+      13,
+      7
+    ]
+  ],
+  "refutes": "maximum3 without k<=a+b-1 restriction",
+  "does_not_refute": "P02/H04 in their specified range"
+}

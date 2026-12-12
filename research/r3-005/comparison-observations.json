@@ -1,0 +1,12 @@
+{
+  "block": "comparison",
+  "manifest_sha256": "b9627b0da3f8b890023945f99f0d3fdd4b6b50a2134962fb101fab233f117013",
+  "families": 7,
+  "split_rows": 479,
+  "failures": [],
+  "nonconcave_cells": [],
+  "triple_positive_rows": 353,
+  "pair_excess_unequal_rows": 353,
+  "all_norm_thresholds_hold": true,
+  "notice": "predeclared interpretation blocks; arithmetic already inspected both blocks; no statistical-independence or full blindness claim"
+}
