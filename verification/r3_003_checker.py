@@ -2,6 +2,7 @@
 import argparse,csv,gzip,hashlib,io,json,math,resource,subprocess,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+csv.field_size_limit(50000000)
 FREEZE='cc4866cd6f935049632d3731a8c87260b9d8ed0f'
 def canonical(x):return json.dumps(x,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()
 def sha(x):return hashlib.sha256(x).hexdigest()
