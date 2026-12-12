@@ -1,0 +1,63 @@
+{
+  "status": "INCOMPLETE",
+  "stop_reason": "RuntimeError",
+  "detail": "Traceback (most recent call last):\n  File \"/workspace/scratch/bade10762253/power-sum-equations/verification/r3_003_checker.py\", line 128, in <module>\n    ap=argparse.ArgumentParser();ap.add_argument('--data',type=Path,default=ROOT/'datasets/r3-003');a=ap.parse_args();resource.setrlimit(resource.RLIMIT_AS,(536870912,536870912));print(json.dumps(check(a.data)))\n                                                                                                                                                                                                    ^^^^^^^^^^^^^\n  File \"/workspace/scratch/bade10762253/power-sum-equations/verification/r3_003_checker.py\", line 93, in check\n    tables=load_tables(data,m);actual={(r['modulus'],r['m']):r for r in tables['families']};sc={M:list(range(1,core_end(M)+1)) for M in range(2,161)}\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/bade10762253/power-sum-equations/verification/r3_003_checker.py\", line 79, in load_tables\n    cs=list(csv.DictReader(io.StringIO(cr.decode())));assert len(cs)==len(rows)\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/csv.py\", line 116, in __next__\n    row = next(self.reader)\n          ^^^^^^^^^^^^^^^^^\n_csv.Error: field larger than field limit (131072)\n",
+  "measurements": [
+    {
+      "command": [
+        "experiments/r3_003.py",
+        "--worker",
+        "pilot"
+      ],
+      "seconds": 0.07915698599992993,
+      "result": {
+        "status": "PASS",
+        "values": [
+          {
+            "m": 4,
+            "M": 25,
+            "seconds": 0.00036135000004833273,
+            "cells": 15
+          },
+          {
+            "m": 6,
+            "M": 49,
+            "seconds": 0.0006584860000202752,
+            "cells": 28
+          },
+          {
+            "m": 4,
+            "M": 81,
+            "seconds": 0.00033267799994973757,
+            "cells": 6
+          }
+        ],
+        "wall_seconds": 0.0016976110000541667,
+        "coarse_one_image_per_modulus_cell_scan_upper": 15565876771,
+        "seconds_at_slowest_pilot_rate_for_that_proxy": 14999.278858541844,
+        "estimate_notice": "pilot calibrates paths; hard total deadline remains authoritative; no scope adaptation"
+      }
+    },
+    {
+      "command": [
+        "experiments/r3_003.py",
+        "--worker",
+        "produce",
+        "--output",
+        "/workspace/scratch/bade10762253/power-sum-equations/datasets/r33-gzhhempl/data"
+      ],
+      "seconds": 8.13184194500002,
+      "result": {
+        "status": "PASS",
+        "wall_seconds": 7.982110253000087,
+        "max_rss_kib": 98664,
+        "primary_rows": 3677,
+        "logical_exponent_conditions": 5596,
+        "exact_image_representatives": 1134,
+        "exact_signed_cells_stored": 269135,
+        "crt_conditions": 2543
+      }
+    }
+  ],
+  "seconds": 8.535371701000031
+}

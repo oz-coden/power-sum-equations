@@ -1,0 +1,46 @@
+{
+  "block": "discovery",
+  "manifest_sha256": "50557c8cf6f977f52f2bfbd2407560932e9ec8466fda12fbc0f8590b9ed03b4a",
+  "representatives": 851,
+  "logical_degrees": 3752,
+  "signed_cells": 161308,
+  "adjacent_comparisons": 74772,
+  "failures": {
+    "balanced": [],
+    "nondecrease": [],
+    "monotonic": []
+  },
+  "h07_failures": [],
+  "h08_failures": [
+    "R33F-37-12",
+    "R33F-43-14",
+    "R33F-49-14",
+    "R33F-61-20",
+    "R33F-67-22",
+    "R33F-73-24",
+    "R33F-74-12",
+    "R33F-79-26",
+    "R33F-86-14",
+    "R33F-97-32",
+    "R33F-98-14",
+    "R33F-103-34",
+    "R33F-109-36",
+    "R33F-111-12",
+    "R33F-121-22",
+    "R33F-122-20",
+    "R33F-127-18",
+    "R33F-127-42"
+  ],
+  "crt_conditions": 1577,
+  "h01_failures": [],
+  "gap_histogram": {
+    "0": 715,
+    "1": 118,
+    "2": 13,
+    "3": 4,
+    "4": 1
+  },
+  "different_sets_same_cardinality": 120456,
+  "largest_pure_threshold": 127,
+  "notice": "finite local complete profiles; no universal hypothesis proven; not statistical independence"
+}

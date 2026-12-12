@@ -1,0 +1,27 @@
+{
+  "schema_version": "r3-003-plan-1",
+  "research_id": "R3-003",
+  "accepted_sha": "1a491b6670e018bc2d704bd2d9c70ee73b5738af",
+  "accepted_tree": "706b54300e2ff0400f46a59f95393020702f990b",
+  "limits": {"seconds_including_calibration_generation_and_independent_check": 60, "worker_address_space_bytes": 536870912, "saved_bytes": 50000000, "primary_rows": 50000},
+  "core": {"moduli": [2,160], "degrees": "all positive m=1,...,A(M)+lambda(M)-1; transient and one complete eventual period", "order": "ascending M then ascending representative m; exact image deduplication within each M only", "discovery_moduli": [2,128], "confirmation_moduli": [129,160]},
+  "targeted": {"moduli": [169,175,243,245,256,343,350,375,625,3125], "degrees": [2,4,6,8,10,12,20,24,42,60], "confirmation_moduli": [343,350,375,3125], "notice": "finite selected degrees, not all positive exponents at these additional moduli"},
+  "signed_scope": "for every exact image representative compute complete saturation frontier and all exact S(p,k-p) for k=0,...,tau_all-1; k>=tau_all is certified full by frontier and upward closure; compare every split, including endpoints",
+  "crt_scope": "every non-prime-power modulus in core and targeted, every logical degree; use identical degree at all prime-power factors, calculate component frontiers from exact component images; no independent component-optimum assumption",
+  "hypotheses": [
+    {"id":"R3-002-H01","quantifiers":"all positive m and all pairwise coprime factors >=2","claim":"tau_exists(product)=max component tau_exists"},
+    {"id":"R3-002-H02a","origin":"balanced clause of R3-002-H02; original ID retained","claim":"for every m>=1,M>=2,k>=0 balanced split maximizes g_k"},
+    {"id":"R3-002-H02b","origin":"nondecrease clause of R3-002-H02; original ID retained","claim":"for every m>=1,M>=2,p,q>=0, |S(p,q)|>=|(p+q)R|"},
+    {"id":"R3-002-H07","claim":"for every m>=1,M>=2 tau_all=tau_plus"},
+    {"id":"R3-002-H08","claim":"for every m>=1,M>=2 tau_plus-tau_exists<=1"},
+    {"id":"R3-003-H01","claim":"for every m>=1,M>=2,k>=0 and 0<=p<floor(k/2), g_k(p)<=g_k(p+1)","status":"stronger new candidate, not an alias for H02a"}
+  ],
+  "predictions_before_data": ["balanced monotonicity implies H02a and H02b; H02b implies H07", "component H02a implies H01 via common balanced split", "for odd prime ell and (ell-1)|m, put s=v_ell(m)+1: a<=s gives all thresholds ell^a-1; a>s gives (ell^s,ell^s-1,ell^s); prove independently from unit groups and valuation gap"],
+  "general_set_control": {"M":61,"A":[0,1,2,5,9,10,12,59],"purpose":"previously observed MSTD control, not new or power-image counterexample"},
+  "calibration": {"families":[[4,25],[6,49],[4,81]],"seconds_max":3,"gate":"bounded pilot; project work conservatively using integer operation counters plus measured times; if formal deadline reached stop without certifying omitted families"},
+  "verification": "producer uses modular pow and cyclic bitsets; separate checker uses repeated multiplication for every logical core exponent (no period reduction), independent set DP for pure sums and integer polynomial convolution for mixed support; exact sets, minimality and coverage are compared",
+  "data": "primary rows are exact-image family profiles and CRT comparison profiles, not individual p,q cells; cells/comparisons separately counted; exact images and reachable-set bit encodings are retained; CSV summaries plus JSONL gzip; deterministic gzip timestamps",
+  "blocks": "all earlier datasets observed; no blind relabelling. New block assignment fixed before new generation; blocks share algebraic dependencies and are not statistically independent. Confirmation analysis after discovery summary freeze.",
+  "failure": "hard 60-second parent deadline, 512MiB RLIMIT_AS per worker, atomic directory publication only after independent success; failures retain incomplete receipt; no automatic scope expansion",
+  "scope": "finite local residues only; general Subject/checker degree cap64 unchanged; dedicated residue experiment may use larger representative exponents"
+}

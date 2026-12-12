@@ -1,0 +1,73 @@
+{
+  "schema_version": "r3-003-data-1",
+  "plan_sha256": "e311ce7ee1bd70a18492bab4e27449d92d8c10535db446faf56a67a8db7a3dba",
+  "source_sha": "ca17fc02bd92ac74aa0058932ae122556ee9f6ee",
+  "source_hashes": {
+    "experiments/r3_003.py": "be8d8e4aa75c72efb91c67fb807a5a5a8a0afff8a154be8c513e47efd9f0c7a9",
+    "verification/r3_003_checker.py": "8faa83a1eb8b61a1cd144a6555e7c9fa281ff19a10b00b7ba528e5def2781813",
+    "powersum/r3_additive.py": "f431ad4db81a496d52e840b62d598bb4b1d59e7c115919e5c3a42595ffa9113e",
+    "research/r3-003/plan.json": "e311ce7ee1bd70a18492bab4e27449d92d8c10535db446faf56a67a8db7a3dba"
+  },
+  "input_hash": "a5c1c9e26ddd8aabab265a86bbd9505e14e0c13c8c6ba2d9b86de9853114c82f",
+  "datasets": [
+    {
+      "id": "families",
+      "path": "families.jsonl.gz",
+      "csv": "families.csv.gz",
+      "rows": 1134,
+      "fields": [
+        "record_id",
+        "modulus",
+        "m",
+        "equivalent_degrees",
+        "block",
+        "domain",
+        "quotient",
+        "complete",
+        "guarantee_kind",
+        "implementation_sha",
+        "input_hash",
+        "image",
+        "tau_plus",
+        "tau_exists",
+        "tau_all",
+        "frontier",
+        "sets_before_tau_all",
+        "failures"
+      ],
+      "sha256": "7d732c8b2e79cd234253a845fafb4b26cf16b1f4ae11d60b9cb1e002d82ac31f",
+      "csv_sha256": "f0552ac17ce30f91155de6845ca83d207dfbe01f95bdfaf919987bd040ced9e6",
+      "uncompressed_bytes": 10018773,
+      "compressed_bytes": 828358
+    },
+    {
+      "id": "crt",
+      "path": "crt.jsonl.gz",
+      "csv": "crt.csv.gz",
+      "rows": 2543,
+      "fields": [
+        "record_id",
+        "modulus",
+        "m",
+        "family_id",
+        "components",
+        "component_max_exists",
+        "product_exists",
+        "intersection_frontier",
+        "h01_holds"
+      ],
+      "sha256": "aae9b850ed529937b384ab246304a4c535d40c3c21743547bab64830f5489f1b",
+      "csv_sha256": "06b57bafa002095b141b78a3a4f687006bf2f2fecb32f413c8c4ce52e21b2667",
+      "uncompressed_bytes": 1068050,
+      "compressed_bytes": 37485
+    }
+  ],
+  "primary_rows": 3677,
+  "logical_exponent_conditions": 5596,
+  "exact_image_representatives": 1134,
+  "exact_signed_cells_stored": 269135,
+  "crt_conditions": 2543,
+  "complete": true,
+  "scope": "core all exponents via proved period; targeted selected degrees; all k via full frontier, never integer global solvability",
+  "discovery_and_confirmation": "separate predeclared family labels, algebraically dependent, not statistical independence"
+}

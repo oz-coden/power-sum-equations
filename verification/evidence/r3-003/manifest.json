@@ -1,0 +1,65 @@
+{
+  "schema_version": "r3-003-evidence-1",
+  "assessment": "implementation-owner self-verification, not independent audit",
+  "source_sha": "8d0a2b591bb6c521b068eeb30cade1826cb1d0ba",
+  "source_tree": "ff869a62a6c784712cab6bda32d04d7c64e71d4f",
+  "source_hashes": {
+    "experiments/r3_003.py": "be8d8e4aa75c72efb91c67fb807a5a5a8a0afff8a154be8c513e47efd9f0c7a9",
+    "experiments/analyze_r3_003.py": "b6f6d924788693962b7d3b36c672a21719cc1423506e439c6befca694f5b99cd",
+    "verification/r3_003_checker.py": "8faa83a1eb8b61a1cd144a6555e7c9fa281ff19a10b00b7ba528e5def2781813",
+    "verification/r3_003_research.py": "69770e12b2eb59ce8374e80e9f41dd4fa4bd9df3380e1e96b55b4006baf51ea9",
+    "verification/test_r3_003.py": "9ccdea8b8b95ba3822fb200f5e37116dc2b533c985aca2d9eb02aa7025c190d0",
+    "verification/r3_003_preservation.py": "e340ac4a9f0b1ef7017d3919f6faff2e494ac65d808c6f676a7cfc22d7379515",
+    "verification/r3_002_evidence_consistency.py": "b7a96ca4eba92099ac0a466657ef84f581c9d774a92348606e716ccb69cfbc5f",
+    "verification/run_r3_003.py": "47b7fd637e994ab6c6e49c4f09fc48d51cabe116fcb028c3fd0f78ef39e881a3",
+    "verification/browser_r3_003.py": "01a567c4dc1f1ab55d0dd593aad18dd5a3235591920ff0ad63a56ba0132dae45",
+    "verification/check_r3_003_evidence.py": "e5b6d34d95ffcc20207402d8f643b10f7fdaa21c65354ee9d0b0e6265e54af9a",
+    "research/r3-003/plan.json": "e311ce7ee1bd70a18492bab4e27449d92d8c10535db446faf56a67a8db7a3dba",
+    "research/r3-003/mathematics.md": "e5772edba859586a851fe9af4243cf01d220c3e7fe258d06f271bd7ac40c00e8",
+    "research/r3-003/logic.json": "3dcf1c637d23e5c12928495bb41c1019ecc22d8bfa5037f0a6a0c9b80a2a39b5",
+    "research/r3-003/result-registry.json": "a159b20be17bd5d5b397d34585958d4058c19cd6d11b11aa5d80c60237475894",
+    "research/r3-003/findings.json": "308e623c37a8f7eb4fd2cd8b64f8596e2044c3a591c93d3fde21bc69054268dd",
+    "research/r3-003/discovery-observations.json": "9c92ba5fdec0021ab5369fba24407a5560e3c22f07c8201fe1446e9879a8f4b7",
+    "research/r3-003/confirmation-observations.json": "4a3b3dbffd481fd6d18af3acc3e636d15024003a2cde1971fa7b22236e233fb2",
+    "research/r3-003/presets.json": "0025caf5fcd67c80e8733da13fcd412f581357ff35a70af109f79000911d3f0d",
+    "research/r3-003/reproduce_counterexample.py": "dec24ddc7fc2ffd862bb53af927b2444c6294cac9a5e48b233b9c732d9de1c5e",
+    "research/r3-003/evaluation-overlay.json": "ef4a36b1dfe9b2fbc257f22d9940d8ddc396f031ed7f67116833628601441f46",
+    "analysis/r3-003-tours.html": "f25d80b2b496d041613702d0145cc4a5b6de4b8439a5d015d7092f33515f38c4"
+  },
+  "data_hashes": {
+    "datasets/r3-003/README.md": "feaeddd9865921b1c461c34626452989951d0f68de0e86b7d83a7c5057925397",
+    "datasets/r3-003/crt.csv.gz": "de157c21aba9ab29ca31f3c794f696a3198aaab5fda3943cbfba9663e0124124",
+    "datasets/r3-003/crt.jsonl.gz": "863e5b593030f01550319ad3ea4bd097da334df8ae6596b873a8fe4a7c91acf4",
+    "datasets/r3-003/execution.json": "83e74accbb03ae0baf61b899c40d0e037a97aac50cb2e69d87bba349873217f1",
+    "datasets/r3-003/families.csv.gz": "b424ce7ffd8209d641a3696d760f37914fbf1604bacb84a11f3b53305e19a48a",
+    "datasets/r3-003/families.jsonl.gz": "49ae564bb68bd7318ffda929c7367e0fb503dbb442a7cbc3be8b01fac24a4dea",
+    "datasets/r3-003/family-summary.csv": "e60066f5e6110a4df16d33b52739cc0493d11715af36b5aff765c1c659d70de6",
+    "datasets/r3-003/manifest.json": "50557c8cf6f977f52f2bfbd2407560932e9ec8466fda12fbc0f8590b9ed03b4a"
+  },
+  "artifacts": {
+    "browser-exports.zip": {
+      "bytes": 12434,
+      "sha256": "a530da63982c29658181d9faf3bdfe75b8ac6c7a2639f4f3c50726df1ff7e1c0"
+    },
+    "browser.json.gz": {
+      "bytes": 573,
+      "sha256": "f509a8253bd8572170105bbdf28e33782269c0057b064d29fa160175aea003a4"
+    },
+    "counterexample-window.png": {
+      "bytes": 319558,
+      "sha256": "424f3855e4b91b3ec0c5c31bfe7d638f36a91ddd9884e0dabb0c983bddf05dc1"
+    },
+    "self-verification.json.gz": {
+      "bytes": 2123,
+      "sha256": "f77ae0f2e4f155e9ebd1bd242081fdbabac46ad9e477f693d78436b5e398986f"
+    }
+  },
+  "legacy_CI_artifact": {
+    "source_sha": "fa946256bdc3deab3f46a4411f4a40630a6a0390",
+    "run_id": 48920113518,
+    "artifact_id": 16592609685,
+    "downloaded_zip_sha256": "ab7d074497cc3d6dfce05aada365d808ea5b5c651105f1b7d610714593f689c9",
+    "checked": "actual55-stage report PASS, exact head/tree; R3-002 ten views and twelve semantic mutations PASS",
+    "role": "legacy byte-identical assets; final HEAD CI remains a separate acceptance check"
+  }
+}

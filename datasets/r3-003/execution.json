@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "complete": true,
+  "stop_reason": "complete_fixed_plan",
+  "joint_wall_seconds": 21.37235338200003,
+  "limits": {
+    "seconds_including_calibration_generation_and_independent_check": 60,
+    "worker_address_space_bytes": 536870912,
+    "saved_bytes": 50000000,
+    "primary_rows": 50000
+  },
+  "measurements": [
+    {
+      "command": [
+        "experiments/r3_003.py",
+        "--worker",
+        "pilot"
+      ],
+      "seconds": 0.09085704300002817,
+      "result": {
+        "status": "PASS",
+        "values": [
+          {
+            "m": 4,
+            "M": 25,
+            "seconds": 0.0003033649999224508,
+            "cells": 15
+          },
+          {
+            "m": 6,
+            "M": 49,
+            "seconds": 0.0006525569999666914,
+            "cells": 28
+          },
+          {
+            "m": 4,
+            "M": 81,
+            "seconds": 0.00033164699993903923,
+            "cells": 6
+          }
+        ],
+        "wall_seconds": 0.0015932590000602431,
+        "coarse_one_image_per_modulus_cell_scan_upper": 15565876771,
+        "seconds_at_slowest_pilot_rate_for_that_proxy": 12592.379214472783,
+        "estimate_notice": "pilot calibrates paths; hard total deadline remains authoritative; no scope adaptation"
+      }
+    },
+    {
+      "command": [
+        "experiments/r3_003.py",
+        "--worker",
+        "produce",
+        "--output",
+        "/workspace/scratch/bade10762253/power-sum-equations/datasets/r33-w65_3t_6/data"
+      ],
+      "seconds": 8.228864885000007,
+      "result": {
+        "status": "PASS",
+        "wall_seconds": 8.160792262999962,
+        "max_rss_kib": 98796,
+        "primary_rows": 3677,
+        "logical_exponent_conditions": 5596,
+        "exact_image_representatives": 1134,
+        "exact_signed_cells_stored": 269135,
+        "crt_conditions": 2543
+      }
+    },
+    {
+      "command": [
+        "verification/r3_003_checker.py",
+        "--data",
+        "/workspace/scratch/bade10762253/power-sum-equations/datasets/r33-w65_3t_6/data"
+      ],
+      "seconds": 13.050864120000028,
+      "result": {
+        "status": "PASS",
+        "arithmetic": "repeated multiplication for all logical degrees; set DP and carry-free integer convolution; complete exact set/frontier comparison",
+        "counts": {
+          "primary_rows": 3677,
+          "logical_exponent_conditions": 5596,
+          "exact_image_representatives": 1134,
+          "exact_signed_cells_stored": 269135,
+          "crt_conditions": 2543
+        },
+        "logical_signed_cells_represented": 294336,
+        "representative_adjacent_comparisons": 126053,
+        "max_rss_kib": 120464,
+        "wall_seconds": 12.934409618000018
+      }
+    }
+  ],
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "assessment": "implementation-owner separate arithmetic paths, not independent audit"
+}
