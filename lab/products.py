@@ -214,6 +214,8 @@ def execution(r, sid, folder, projection, names):
             y = b[k]
             if k in OBSERVATIONS:
                 a[k] = measured(y)
+                if k.endswith("rss_kib"):
+                    require(type(y) is int and y * 1024 <= 536870912, "worker RSS")
             elif k == "saved_data_bytes":
                 require(type(y) is int and 0 < y <= 50000000, k)
                 a[k] = y

@@ -7,7 +7,7 @@ import re
 import zipfile
 from pathlib import Path
 
-from . import calibration
+from . import calibration, observations
 from .archive import BASE, ROOT, SERIES, TREE, digest, require
 from .registry import read, sha
 from .strict import load_json, load_jsonl, read_zip_members
@@ -73,7 +73,7 @@ def structured_log(path, schema, node):
     if isinstance(schema, dict) and "examples" in schema:
         rows = load_jsonl(raw)
         equal([sorted(row) for row in rows], schema["examples"], "example log")
-        return {}
+        return {"examples": rows}
     if node:
         raw = re.sub(
             rb"(?m)^\(node:\d+\) \[UNDICI-EHPA\] Warning: [^\n]*\n\(Use .node --trace-warnings [^\n]*\n?",
@@ -156,10 +156,11 @@ def compare_report(report, log):
         equal(value, target, "log/report " + key)
 
 
-def observe(folder, definition, group, sid, index, params, projection):
+def observe(folder, definition, group, sid, index, params, projection, seconds):
     key = definition.role if group == "historical" else f"{group}/{sid}/{index}"
     known = group == "historical" or sid in SERIES
     records = {}
+    docs = {}
     log = {}
     if known:
         schema = read(ROOT / "lab/baseline.json")[key]
@@ -168,12 +169,33 @@ def observe(folder, definition, group, sid, index, params, projection):
             schema["log"] if group == "historical" else schema,
             definition.command[0] == "node",
         )
+        observations.clocks(log, seconds)
+        for field in ("checked_sha", "head_sha", "implementation_commit", "implementation_sha"):
+            if field in log:
+                equal(log[field], projection, "log projection " + field)
+        if key == "check/phase-2/3":
+            from .registry import Registry
+
+            registry = Registry()
+            selected = log["selected_input_sha256"]
+            equal(selected, {k: digest(registry.get(sid, k)) for k in selected}, "selected inputs")
     for name in sorted(definition.evidence):
         path = folder / name
         doc = auxiliary(path, known)
+        if known and path.suffix in {".csv", ".jsonl", ".gz"}:
+            docs[name] = digest(
+                gzip.decompress(path.read_bytes()) if path.suffix == ".gz" else path.read_bytes()
+            )
         if known and doc is not None:
+            docs[name] = doc
+            if name.endswith(("inputs/report.json", "m01/report.json")):
+                bundle = (
+                    "rebound.zip" if name.endswith("inputs/report.json") else "fixture-payloads.zip"
+                )
+                docs[name] = observations.fixtures(doc, path.with_name(bundle))
             if group == "historical" and "checks" in schema:
                 historical_report(doc, schema, log, params)
+                observations.historical_clocks(doc, seconds)
                 prior = {
                     "r4-001-report.json": "phase5-report.json",
                     "r3-001-report.json": "r4-001-report.json",
@@ -183,6 +205,11 @@ def observe(folder, definition, group, sid, index, params, projection):
                     equal(doc["legacy"], read(folder / prior[name]), "legacy report chain")
             elif path.name in {"browser-report.json", "report.json"}:
                 compare_report(doc, log)
+                observations.clocks(doc, seconds)
+                if "normal_loads" in doc:
+                    calibration.contains(seconds, *(x["seconds"] for x in doc["normal_loads"]))
+                if key in {"browser/r3-002/0", "historical/verify/13"}:
+                    require(doc["wall_seconds"] < 180, "browser budget")
                 if "head_sha" in doc:
                     require(doc["head_sha"] == projection, "report projection")
             elif name == "restart.json":
@@ -192,6 +219,7 @@ def observe(folder, definition, group, sid, index, params, projection):
                     and doc["implementation_sha"] == projection,
                     "restart",
                 )
+                calibration.contains(seconds, *(x["elapsed_seconds"] for x in doc["observations"]))
                 equal(
                     log,
                     dict(
@@ -202,6 +230,29 @@ def observe(folder, definition, group, sid, index, params, projection):
                     "restart summary",
                 )
         records[name] = digest(path.read_bytes())
+    if known and not (group == "experiment" and sid in calibration.GATES):
+        # R3 execution logs are compared in full against the validated products.
+        if key == "experiment/r4-001/0":
+            finite = read(folder / "product/finite-verification.json")
+            equal(log["measurements"], finite["measurements"], "R4 measurements")
+            equal(
+                log.pop("bytes"),
+                sum(f.stat().st_size for f in (folder / "product").iterdir()),
+                "R4 bytes",
+            )
+        if key == "experiment/phase-4/0":
+            initial = read(folder / "handoff/manifest.json")
+            equal(log, {k: initial[k] for k in log}, "initial tables")
+            log.pop("output_bytes")
+        if key == "experiment/phase-3/0":
+            manifest = read(folder / "product/manifest.json")
+            equal(
+                log["datasets"],
+                [[row["id"], row["rows"]] for row in manifest["datasets"]],
+                "datasets",
+            )
+        expected = read(ROOT / "lab/observations.json")[key]
+        equal(observations.signature(log, docs, params), expected, "fixed observations " + key)
     return records
 
 
@@ -228,7 +279,7 @@ def validate_steps(folder, receipt, definitions, group, sid, limit):
         transfer.update(emitted)
         equal(
             step["evidence"],
-            observe(folder, d, group, sid, i, receipt["params"], projection),
+            observe(folder, d, group, sid, i, receipt["params"], projection, step["seconds"]),
             "step evidence",
         )
         if group == "experiment" and sid in calibration.GATES:
@@ -256,6 +307,9 @@ def validate_run(folder, z, defs, group, sid, budget, plan=None):
     from .contract import required_files
     from .runner import artifacts, sidecar
 
+    if group != "historical":
+        for field in ("python", "platform"):
+            observations.runtime(field, z[field])
     need = required_files(defs, plan if group == "experiment" else None)
     if group == "check" and plan["method"] == "oracle":
         need.update("check-product/" + k for k in plan["files"])
@@ -278,6 +332,20 @@ def validate_run(folder, z, defs, group, sid, budget, plan=None):
             {plan["root"] + "/" + k: v for k, v in z["validation"]["files"].items()},
             "product transfer",
         )
+        if sid in SERIES:
+            for name in (
+                "execution.json",
+                "manifest.json",
+                "finite-verification.json",
+                "metadata.json",
+            ):
+                file = folder / "product" / name
+                if file.is_file():
+                    doc = read(file)
+                    env = doc.get("environment", doc)
+                    for field in ("python", "platform"):
+                        if field in env:
+                            equal(env[field], z[field], "runtime " + field)
         if sid == "phase-4":
             first = read(folder / "handoff/manifest.json")
             final = read(folder / "product/manifest.json")
