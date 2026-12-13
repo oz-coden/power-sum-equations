@@ -181,20 +181,21 @@ class Boundary(unittest.TestCase):
         r = Registry()
         self.assertEqual(sum(len(r.units[s]["browser"]) for s in SERIES), 9)
         self.assertEqual(sum(len(r.units[s]["check"]) for s in SERIES), 70)
+        all_studies = sorted(r.index.keys() - {"shared"})
         for f in ["lab/registry.py", "registry/lock.json", "new", "src/powersum/model.py"]:
-            self.assertTrue(set(SERIES) <= set(r.route([f])))
+            self.assertEqual(r.route([f]), all_studies)
         file = str(r.files["datasets/r3-005/manifest.json"].relative_to(r.root))
         self.assertEqual(r.route([file]), ["r3-005"])
         previous = dict(r.pins)
         previous["r3-005"] = dict(previous["r3-005"], files={})
         self.assertEqual(r.route([file, "registry/lock.json"], (previous, r.index)), ["r3-005"])
         self.assertEqual(
-            r.route(["registry/lock.json", "unknown"], (previous, r.index)), sorted(SERIES)
+            r.route(["registry/lock.json", "unknown"], (previous, r.index)), all_studies
         )
         self.assertEqual(r.route([r.index["r3-004"]]), ["r3-004", "r3-005"])
-        batches = r.batches(sorted(SERIES))
+        batches = r.batches(all_studies)
         self.assertLessEqual(len(batches), 4)
-        self.assertEqual(sorted(" ".join(batches).split()), sorted(SERIES))
+        self.assertEqual(sorted(" ".join(batches).split()), all_studies)
 
 
 class Location(unittest.TestCase):
