@@ -8,7 +8,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .archive import digest, require
-from .calibration import contains
+from .calibration import contains, worker_rss
 from .registry import sha
 from .strict import read_zip_members
 from .tables import equal, measured
@@ -118,6 +118,40 @@ def signature(log, docs, params):
     return sha(stable({"log": log, "evidence": docs}, params))
 
 
+def restart_clocks(doc, seconds):
+    durations = []
+    for row in doc["observations"]:
+        contains(row["elapsed_seconds"], row["checkpoint_seconds"])
+        durations.append(row["elapsed_seconds"])
+    contains(seconds, *durations)
+
+
+def test_duration(text, seconds):
+    # unittest reports a decimal duration rounded for display.
+    matches = re.findall(r"(?m)^Ran \d+ tests? in (\d+\.\d+)s$", text)
+    require(len(matches) == 1, "test duration")
+    precision = len(matches[0].split(".")[1])
+    contains(seconds + 0.5 * 10**-precision, float(matches[0]))
+
+
+def checker_limits(command, result):
+    # Apply bounds only to the timed checker, never to its surrounding launcher.
+    for k in ("maximum_rss_kib", "max_rss_kib", "rss_kib"):
+        if k in result:
+            worker_rss(result[k])
+    if "wall_seconds" in result:
+        limits = {
+            "r3_001_checker": 60,
+            "r3_002_checker": 60,
+            "phase4_residue_checker": 180,
+            "phase4_research_checker": 180,
+            "recurrence_supplement4": 90,
+        }
+        for name, cap in limits.items():
+            if any(word.removesuffix(".py").endswith(name) for word in command):
+                require(measured(result["wall_seconds"]) <= cap, "checker time limit")
+
+
 def clocks(log, seconds):
     for key in ("wall_seconds", "seconds", "joint_seconds", "joint_wall_seconds"):
         if key in log:
@@ -132,27 +166,70 @@ def clocks(log, seconds):
         contains(seconds, *(entry["wall_seconds"] for entry in log["measurements"].values()))
 
 
-def historical_clocks(doc, seconds):
+def historical_clocks(doc, seconds, environment=None):
     """A replay either launches its predecessor or reads an earlier saved report."""
     parts = doc["checks"] if isinstance(doc, dict) else doc
+    if isinstance(doc, dict):
+        env = doc.get("environment", doc)
+        if "python" in env:
+            current = {k: env[k] for k in ("python", "platform")}
+            if environment is not None:
+                equal(current, environment, "nested runtime")
+            environment = current
     durations = []
     for part in parts:
         duration = measured(part.get("seconds", part.get("wall_seconds")))
         durations.append(duration)
         if isinstance(part["result"], dict):
-            clocks(part["result"], duration)
+            result = part["result"]
+            clocks(result, duration)
+            checker_limits(part["command"], result)
+            if "unittest_output" in result:
+                test_duration(result["unittest_output"], duration)
+            if "experiments/phase3_restart_demo.py" in part["command"]:
+                restart_clocks(doc["restart_demo"], duration)
     contains(seconds, *durations)
     if isinstance(doc, dict) and ("legacy_results" in doc or "legacy" in doc):
         # Only these launchers actually time the predecessor in their first check.
         if parts[0]["command"][-1].endswith(
             ("phase4.json", "phase3.json", "old.json", "--cff-schema")
         ):
-            historical_clocks(doc.get("legacy", doc.get("legacy_results")), durations[0])
+            historical_clocks(
+                doc.get("legacy", doc.get("legacy_results")), durations[0], environment
+            )
 
 
-def comparison_clocks(doc, seconds):
+def cpu_times(step, *intervals):
+    # wait4 exposes user and system CPU independently at microsecond precision.
+    # Allow rounding on their sum only. The absolute CPU cap stays exact.
+    contains(measured(step["cpu"]) + 2e-6, *intervals)
+
+
+def peak_rss(step, value):
+    require(type(value) is int and 0 <= value <= step["rss_bytes"], "process RSS")
+
+
+def process_metrics(log, step):
+    """Compare Linux process peaks and CPU with the supervising process record."""
+    for key in ("maximum_rss_kib", "max_rss_kib", "rss_kib"):
+        if key in log:
+            value = log[key]
+            require(type(value) is int, "RSS unit")
+            peak_rss(step, value * 1024)
+    if "cpu_seconds" in log:
+        cpu_times(step, log["cpu_seconds"])
+    if "stage" in log and isinstance(log["stage"], dict):
+        process_metrics(log["stage"], step)
+    if isinstance(log.get("measurements"), dict):
+        cpu_times(step, *(x["cpu_seconds"] for x in log["measurements"].values()))
+
+
+def comparison_clocks(doc, seconds, step=None):
     # Phase 1 times each case serially. cpu_ns overlaps the wall intervals.
     require(type(doc["logical_cpus"]) is int and doc["logical_cpus"] > 0, "logical CPUs")
+    if step is not None:
+        peak_rss(step, int(doc["peak_process_rss_bytes"]))
+        cpu_times(step, sum(int(row["cpu_ns"]) for row in doc["rows"]) / 1e9)
     ns = sum(int(r["nanoseconds"]) for r in doc["application_order"])
     for row in doc["rows"]:
         ns += sum(
@@ -167,7 +244,7 @@ def comparison_clocks(doc, seconds):
     contains(seconds, ns / 1e9)
 
 
-def table_clocks(folder, sid, seconds):
+def table_clocks(folder, sid, seconds, step=None):
     """Reconcile only the timing-bearing tables, using fixed file names."""
     import csv
     import math
@@ -176,6 +253,7 @@ def table_clocks(folder, sid, seconds):
     from .strict import load_json, load_jsonl
 
     elapsed = []
+    cpu = []
     conditions = {}
     names = {
         "phase-3": ("search-results", "algorithm-performance", "forward-inverse", "forward-cost"),
@@ -190,6 +268,8 @@ def table_clocks(folder, sid, seconds):
             for k in fields:
                 if k in row:
                     equal(load_json(line[k]), row[k], "CSV clock " + k)
+            if "cpu_seconds" in row:
+                cpu.append(measured(row["cpu_seconds"]) * (100 if name == "forward-cost" else 1))
             if "phases_seconds" in row:
                 contains(
                     row.get("search_seconds", row["total_seconds"]), *row["phases_seconds"].values()
@@ -217,6 +297,7 @@ def table_clocks(folder, sid, seconds):
                 elapsed.extend(parts.values())
             elif "result" in row:
                 inner = row["result"]
+                cpu.append(measured(inner["cpu_seconds"]))
                 equal(row["inverse_seconds"], inner["total_seconds"], "inverse clock")
                 contains(inner["total_seconds"], *inner["phases_seconds"].values())
                 elapsed.append(row["inverse_seconds"])
@@ -231,3 +312,5 @@ def table_clocks(folder, sid, seconds):
     for pair in conditions.values():
         elapsed.extend(pair)
     contains(seconds, math.fsum(elapsed))
+    if step is not None:
+        cpu_times(step, math.fsum(cpu))

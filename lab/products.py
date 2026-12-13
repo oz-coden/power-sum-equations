@@ -192,6 +192,10 @@ independent_seconds projected_joint_seconds""".split()
 )
 
 
+def pilot_size(size):
+    return type(size) is int and 4 * (10 + 3 + 8) <= size <= 50000000
+
+
 def execution(r, sid, folder, projection, names):
     import re
 
@@ -215,7 +219,7 @@ def execution(r, sid, folder, projection, names):
             if k in OBSERVATIONS:
                 a[k] = measured(y)
                 if k.endswith("rss_kib"):
-                    require(type(y) is int and y * 1024 <= 536870912, "worker RSS")
+                    calibration.worker_rss(y)
             elif k == "saved_data_bytes":
                 require(type(y) is int and 0 < y <= 50000000, k)
                 a[k] = y
@@ -239,10 +243,13 @@ def execution(r, sid, folder, projection, names):
         a[3]["command"][4] = remaining
         equal(actual["calibration"], read(folder / "calibration.json"), "calibration")
         equal(b[3]["result"], read(folder / "independent-verification.json"), "verification")
-        equal(
-            b[2]["result"]["generation"], read(folder / "manifest.json")["generation"], "generation"
-        )
-    elif sid != "r3-002":
+        # The pilot writes a nonempty table and pool, each in JSONL and CSV.
+        # At least the gzip headers, deflate blocks and trailers must fit.
+        require(pilot_size(b[0]["result"]["generation"]["saved_data_bytes"]), "pilot gzip size")
+        calibration.generation(read(folder / "manifest.json"), b[2]["result"]["generation"])
+    elif sid == "r3-002":
+        calibration.generation(read(folder / "manifest.json"), b[1]["result"])
+    else:
         data = b[1]["command"][-1]
         require(
             Path(data).is_absolute()

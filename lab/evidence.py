@@ -156,7 +156,8 @@ def compare_report(report, log):
         equal(value, target, "log/report " + key)
 
 
-def observe(folder, definition, group, sid, index, params, projection, seconds):
+def observe(folder, definition, group, sid, index, params, projection, step):
+    seconds = step["seconds"]
     key = definition.role if group == "historical" else f"{group}/{sid}/{index}"
     known = group == "historical" or sid in SERIES
     records = {}
@@ -170,6 +171,12 @@ def observe(folder, definition, group, sid, index, params, projection, seconds):
             definition.command[0] == "node",
         )
         observations.clocks(log, seconds)
+        observations.process_metrics(log, step)
+        if group == "check":
+            observations.checker_limits(definition.command, log)
+        shape = schema["log"] if group == "historical" else schema
+        if isinstance(shape, dict) and "tests" in shape:
+            observations.test_duration((folder / definition.log).read_text(), seconds)
         for field in ("checked_sha", "head_sha", "implementation_commit", "implementation_sha"):
             if field in log:
                 equal(log[field], projection, "log projection " + field)
@@ -219,7 +226,7 @@ def observe(folder, definition, group, sid, index, params, projection, seconds):
                     and doc["implementation_sha"] == projection,
                     "restart",
                 )
-                calibration.contains(seconds, *(x["elapsed_seconds"] for x in doc["observations"]))
+                observations.restart_clocks(doc, seconds)
                 equal(
                     log,
                     dict(
@@ -281,11 +288,15 @@ def validate_steps(folder, receipt, definitions, group, sid, limit):
         transfer.update(emitted)
         equal(
             step["evidence"],
-            observe(folder, d, group, sid, i, receipt["params"], projection, step["seconds"]),
+            observe(folder, d, group, sid, i, receipt["params"], projection, step),
             "step evidence",
         )
         if group == "experiment" and sid in calibration.GATES:
-            calibration.check(sid, read(folder / "product/execution.json"), step["seconds"])
+            report = read(folder / "product/execution.json")
+            calibration.check(sid, report, step["seconds"])
+            for worker in report.get("measurements", report.get("steps")):
+                result = worker["result"]
+                observations.process_metrics(result.get("generation", result), step)
         for key, bound in (
             ("cpu", limit.cpu),
             ("seconds", limit.seconds),
@@ -351,16 +362,18 @@ def validate_run(folder, z, defs, group, sid, budget, plan=None):
                             equal(env[field], z[field], "runtime " + field)
         if sid == "phase-1":
             observations.comparison_clocks(
-                read(folder / "product/comparison.json"), z["steps"][0]["seconds"]
+                read(folder / "product/comparison.json"), z["steps"][0]["seconds"], z["steps"][0]
             )
         if sid == "phase-3":
-            observations.table_clocks(folder / "product", sid, z["steps"][0]["seconds"])
+            observations.table_clocks(
+                folder / "product", sid, z["steps"][0]["seconds"], z["steps"][0]
+            )
         if sid == "phase-4":
             first = read(folder / "handoff/manifest.json")
             final = read(folder / "product/manifest.json")
             extension = final["research_stage"]["wall_seconds"]
             require(first["wall_seconds"] <= 180 and extension <= 180, "Phase 4 deadline")
-            observations.table_clocks(folder / "product", sid, extension)
+            observations.table_clocks(folder / "product", sid, extension, z["steps"][1])
             require(
                 digest((folder / "handoff/manifest.json").read_bytes())
                 == z["steps"][0]["emitted"]["generated/manifest.json"],

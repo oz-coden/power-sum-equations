@@ -29,6 +29,18 @@ def contains(parent, *children):
     require(sum(measured(v) for v in children) <= measured(parent) + 1e-9, "clock containment")
 
 
+def worker_rss(value):
+    require(type(value) is int and 0 <= value * 1024 <= 536870912, "worker RSS")
+
+
+def generation(manifest, worker):
+    """Both generation workers return the very same mapping written to disk."""
+    entry = manifest["generation"]
+    equal(entry, {k: worker[k] for k in entry}, "generation copy")
+    require(measured(entry["wall_seconds"]) <= 55, "generation deadline")
+    worker_rss(entry["max_rss_kib"])
+
+
 def check(sid, report, outer_seconds=None):
     # The fixed weights below are sums over the *registered* V1 worklists.
     # They validate the timing model, never determine any mathematical value.
