@@ -64,8 +64,8 @@ jobs:
           STUDY: ${{ matrix.study }}
         run: |
           export POWERSUM_LEAN="$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
-          python pslab.py check "$STUDY" --cff "$RUNNER_TEMP/cff.json" --out "$RUNNER_TEMP/evidence/check"
-          python pslab.py browser "$STUDY" --browser "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --out "$RUNNER_TEMP/evidence/browser"
+          python pslab.py check "$STUDY" --cff "$RUNNER_TEMP/cff.json" --browser "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --out "$RUNNER_TEMP/evidence/check"
+          python pslab.py browser "$STUDY" --cff "$RUNNER_TEMP/cff.json" --browser "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --out "$RUNNER_TEMP/evidence/browser"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -124,10 +124,11 @@ jobs:
           if [[ -n "$CANDIDATE" ]]; then
             python pslab.py candidate "$CANDIDATE" --cff "$RUNNER_TEMP/cff.json" --browser "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --out "$RUNNER_TEMP/formal"
           else
-            python pslab.py experiment all --out "$RUNNER_TEMP/formal"
+            python pslab.py experiment all --cff "$RUNNER_TEMP/cff.json" --browser "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --out "$RUNNER_TEMP/formal"
           fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
+          if-no-files-found: error
           name: formal
           path: ${{ runner.temp }}/formal
