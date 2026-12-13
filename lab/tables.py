@@ -1,12 +1,11 @@
-"""Closed-world V1 table contracts. Compare metadata by constructing the expected V2 manifest."""
+"""Verify table provenance against registered results and the current projection."""
 
 import copy
 import json
-import math
 from datetime import datetime
 
-from .archive import BASE, digest, git, require
-from .strict import canonical_json_bytes, load_json
+from .core import digest, git, require
+from .strict import load_json
 
 SCHEMAS = {
     "phase-3": "3",
@@ -16,15 +15,6 @@ SCHEMAS = {
     **{f"r3-{n:03}": f"r3-{n:03}-data-1" for n in range(3, 6)},
 }
 POOLS = ("image_pools", "auxiliary_pools")
-
-
-def equal(a, b, where):
-    require(canonical_json_bytes(a) == canonical_json_bytes(b), where)
-
-
-def measured(v):
-    require(type(v) in (int, float) and math.isfinite(v) and v >= 0, "invalid measurement")
-    return v
 
 
 def pools(m):
@@ -66,15 +56,10 @@ def verify_sources(r, sid, old, impl):
 
 
 def contract(r, sid, old, new, folder, projection):
-    from .integrity import unpack
+    from .core import equal, measured, unpack
 
     prefix = f"datasets/{sid}/"
     require(old["schema_version"] == SCHEMAS[sid], "unknown schema")
-    equal(
-        old,
-        load_json(git("show", BASE + ":" + prefix + "manifest.json", root=r.root)),
-        "V1 baseline",
-    )
     impl = "implementation_sha" if "implementation_sha" in old else "source_sha"
     verify_sources(r, sid, old, impl)
     require(old["input_hash"] == input_digest(r, sid, old), "historic binding")

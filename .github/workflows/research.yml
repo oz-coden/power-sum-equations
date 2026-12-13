@@ -1,6 +1,7 @@
 name: Research
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -37,7 +38,7 @@ jobs:
       - id: route
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
-        run: echo "studies=$(python pslab.py route --base "$BASE")" >> "$GITHUB_OUTPUT"
+        run: echo "studies=$(python pslab.py route --batches --base "$BASE")" >> "$GITHUB_OUTPUT"
   regression:
     needs: platform
     runs-on: ubuntu-latest
@@ -45,7 +46,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        study: ${{ fromJSON(needs.platform.outputs.studies) }}
+        batch: ${{ fromJSON(needs.platform.outputs.studies) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,48 +62,22 @@ jobs:
       - run: bash ci/toolchain.sh
       - name: Verify mathematics, adversarial fixtures and browser observations
         env:
-          STUDY: ${{ matrix.study }}
+          BATCH: ${{ matrix.batch }}
         run: |
           export POWERSUM_LEAN="$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
-          python pslab.py check "$STUDY" --cff "$RUNNER_TEMP/cff.json" --browser "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --out "$RUNNER_TEMP/evidence/check"
-          python pslab.py browser "$STUDY" --cff "$RUNNER_TEMP/cff.json" --browser "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --out "$RUNNER_TEMP/evidence/browser"
+          read -ra studies <<< "$BATCH"
+          for study in "${studies[@]}"; do
+            python pslab.py check "$study" --cff "$RUNNER_TEMP/cff.json" --browser "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --out "$RUNNER_TEMP/evidence/check"
+            python pslab.py browser "$study" --cff "$RUNNER_TEMP/cff.json" --browser "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --out "$RUNNER_TEMP/evidence/browser"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: live-${{ matrix.study }}
+          name: live-${{ strategy.job-index }}
           path: ${{ runner.temp }}/evidence
-  historical:
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        group: [verify, r3-003, r3-004, r3-005]
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: bash ci/toolchain.sh
-      - env:
-          GROUP: ${{ matrix.group }}
-        run: |
-          export POWERSUM_LEAN="$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
-          python pslab.py history --group "$GROUP" --out "$RUNNER_TEMP/history" --cff "$RUNNER_TEMP/cff.json" --browser "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: history-${{ matrix.group }}
-          path: ${{ runner.temp }}/history
   acceptance:
     if: github.event_name == 'workflow_dispatch'
-    needs: [platform, regression, historical]
+    needs: [platform, regression]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

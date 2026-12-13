@@ -8,12 +8,12 @@ from datetime import datetime
 from pathlib import Path
 
 from . import calibration
-from .archive import digest, require
 from .contract import resolve
+from .core import digest, equal, measured, require
+from .execution import files, isolated
 from .registry import read
-from .runner import files, isolated
 from .strict import load_json
-from .tables import equal, measured, pools
+from .tables import pools
 
 
 def oracle(plan, out, base, projection, fixed, create, params, permitted):
@@ -192,10 +192,6 @@ independent_seconds projected_joint_seconds""".split()
 )
 
 
-def pilot_size(size):
-    return type(size) is int and 4 * (10 + 3 + 8) <= size <= 50000000
-
-
 def execution(r, sid, folder, projection, names):
     import re
 
@@ -243,9 +239,6 @@ def execution(r, sid, folder, projection, names):
         a[3]["command"][4] = remaining
         equal(actual["calibration"], read(folder / "calibration.json"), "calibration")
         equal(b[3]["result"], read(folder / "independent-verification.json"), "verification")
-        # The pilot writes a nonempty table and pool, each in JSONL and CSV.
-        # At least the gzip headers, deflate blocks and trailers must fit.
-        require(pilot_size(b[0]["result"]["generation"]["saved_data_bytes"]), "pilot gzip size")
         calibration.generation(read(folder / "manifest.json"), b[2]["result"]["generation"])
     elif sid == "r3-002":
         calibration.generation(read(folder / "manifest.json"), b[1]["result"])

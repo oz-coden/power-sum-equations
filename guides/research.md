@@ -21,6 +21,7 @@ python pslab.py check example-square --out build/checks
 git add studies/example-square registry
 git commit -m "Register square fixture and independent multiplication check"
 python pslab.py candidate example-square --out build/candidate
+python -m lab.measure build/candidate --formal example-square --out build/summary.json
 python pslab.py package example-square --out build/example.zip
 ```
 
@@ -30,9 +31,9 @@ python pslab.py package example-square --out build/example.zip
 
 `study.json` の `results.files` に `generated/` からの相対名と型を列挙する。型はJSON整数の `integer`、整数配列の `integers`、JSON辞書の `object` を利用できる。空配列は期待値が空配列のときだけ有効。複合データの必須キー、適用範囲、完了状態は検証器が独自に計算して辞書全体に含める。新しい型は共通契約と異常系試験の追加を要する。
 
-`experiment` に生成コマンドを1件、`results.verify` に検証コマンドを登録する。いずれもPythonスクリプトまたは `python -m` で起動し、宣言した役割のエントリーと一致させる。`check` はこの順の2件。検証器は `--expected` で計画だけからファイル名をキーとする期待値辞書をJSON出力し、通常実行では受け取った実ファイルを検査して同じキーのSHA-256辞書をJSON出力する。標準出力と標準エラーは同一ログに入るため診断を成功時のJSONに混ぜない。補助的なブラウザ証拠の名前も `results.browser` に登録する。例の `scope`、平方の定義、検査の独立性は研究ごとのレビューで確認する。
+`experiment` に生成コマンドを1件、`results.verify` に検証コマンドを登録する。いずれもPythonスクリプトまたは `python -m` で起動し、入口と推移依存を役割別に審査する。`check` はこの順の2件を自動で組み立てる。検証器は `--expected` で計画だけからファイル名をキーとする期待値辞書をJSON出力し、通常実行では受け取った実ファイルを検査して同じキーのSHA-256辞書をJSON出力する。標準出力と標準エラーは同一ログに入るため診断を成功時のJSONに混ぜない。補助的なブラウザ証拠の名前も `results.browser` に登録する。例の `scope`、平方の定義、検査の独立性は研究ごとのレビューで確認する。
 
-`requires` は既存研究のID、`producer` と `oracle` は数学コードの入力名、`package` は読者向け配布対象。版を更新し `python pslab.py lock` を実行後、lockの差分をレビューする。保存先だけの変更はlocationsまたはresourcesの値を編集する。入力名、版、digest、利用コードは保つ。
+`requires` は必要な直接依存先のIDだけを列挙する。`all` は一括指定の予約語。新規研究には `producer`、`oracle`、`check` を手入力しない。`package` は読者向け配布対象で、含めたPythonファイルを記載順に各ファイルのディレクトリから実行する手順が付く。版を更新し `python pslab.py lock` を実行後、lockの差分をレビューする。保存先だけの変更はlocationsまたはresourcesの値を編集する。入力名、版、digest、利用コードは保つ。
 
 `candidate` はクリーンなGitで実験、検査、登録済みのブラウザ試験を実行し、全成功時に結果のSHA-256を含む `candidate.json` を発行する。研究で使う場合は証明・仮説・実験計画の追加と適用範囲の確認が必要。判定は常に独立監査待ち。
 

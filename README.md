@@ -10,7 +10,7 @@ $$
 
 ## 現在の成果
 
-[大域56件と局所31件](archive/math.json)の命題・説明、主データ64組、280,726行を収録。R4の証拠ノード、反例、画像プール、同じ表のCSV版は別に管理する。一般単調性と離散凹性は未解決。数学的新規性と優先権は未確定で、人間専門家の査読は受けていない。V1の独立監査は[各確定tree](archive/index.json)が対象で、V2の評価は[自己検証報告](guides/validation.md)に分けた。
+[大域56件と局所31件](archive/math.json)の命題・説明、主データ64組、280,726行を収録。R4の証拠ノード、反例、画像プール、同じ表のCSV版は別に管理する。一般単調性と離散凹性は未解決。数学的新規性と優先権は未確定で、人間専門家の査読は受けていない。V1の独立監査は[各確定tree](archive/index.json)が対象で、V2の評価は[検証手順と判定](guides/validation.md)に分けた。
 
 | 研究 | 読み始める資料 | 主行 |
 | --- | --- | ---: |
@@ -41,18 +41,18 @@ python pslab.py experiment r3-005 --out build/experiment
 python pslab.py serve
 ```
 
-例の計数は非負整数で順序付き13解、左右それぞれの置換を除くと7軌道になる。`integrity` は台帳、入力、依存方向、資料参照を調べる。`compare` はV1との内容比較、`check` は保存結果の検証、`experiment` は隔離再生成を行う。R3の事前校正が時間枠超過を予測した場合、その実行は未完了で終了する。
+例の計数は非負整数で順序付き13解、左右それぞれの置換を除くと7軌道になる。`integrity` は台帳、入力、依存方向、資料参照を調べる。`compare` は保存データ・命題索引と固定した参照値の照合、`check` は保存結果の検証、`experiment` は隔離再生成を行う。R3の事前校正が時間枠超過を予測した場合、その実行は未完了で終了する。
 
 分析画面は [主画面](http://127.0.0.1:8765/analysis/)・[観察例](http://127.0.0.1:8765/analysis/tours.html)・[境界履歴](http://127.0.0.1:8765/analysis/r4-001.html)・[位数3の格子](http://127.0.0.1:8765/analysis/r3-004.html) から開く。Ctrl+Cで終了する。
 
 ## ガイド
 
 - [構成と依存契約](guides/architecture.md) · [研究の追加、検証、配布](guides/research.md)
-- [全回帰、旧版再現、バックアップ](guides/reproduction.md) · [旧CIの保証との対応](guides/guarantees.md)
-- [全資産の移行台帳](archive/migration.jsonl) · [保存証拠](archive/evidence) · [来歴付き文献](foundation/papers/references/references.csv)
+- [再現と統合後の転送確認](guides/reproduction.md) · [品質方針](guides/guarantees.md)
+- [確定研究と訂正の来歴](archive/index.json) · [保存証拠](archive/evidence) · [来歴付き文献](foundation/papers/references/references.csv)
 - [ライセンス](LICENSE.md) · [引用情報](CITATION.cff)
 
-保存論文の相対参照・旧コマンドは執筆時の論理名を含む。資料を横断する際は `python pslab.py stage r3-005 --out build/reading` で論理配置を取り出す。V1当時の入口と実行手順は `python pslab.py snapshot --out build/v1` で取得できる。
+保存論文の相対参照・旧コマンドは執筆時の論理名を含む。資料を横断する際は `python pslab.py stage r3-005 --out build/reading` で論理配置を取り出す。実行には現行のCLIを使う。移行時の台帳と旧実装はGit履歴から参照できる。
 
 
 ## 正式候補と再現の区別

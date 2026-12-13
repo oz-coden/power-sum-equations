@@ -7,12 +7,13 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from lab.archive import ROOT, digest, git
+from lab.core import ROOT, digest, git
+from lab.execution import execute, seal
 from lab.integrity import replay_rows
 from lab.lifecycle import candidate, new
 from lab.measure import collect
 from lab.registry import Registry, read, write
-from lab.runner import execute, run, seal
+from lab.runner import run
 
 
 class Studies(unittest.TestCase):
@@ -105,7 +106,7 @@ class Studies(unittest.TestCase):
                 run(Registry(self.repo, refresh=True), "square", "experiment", self.base / str(i))
 
     def test_recomputed_step(self):
-        from lab.runner import Budget, sidecar, tally
+        from lab.execution import Budget, sidecar, tally
 
         r = self.commit()
         out = self.base / "result"
@@ -144,8 +145,7 @@ class Studies(unittest.TestCase):
             "import sys,pathlib\nassert pathlib.Path(sys.argv.pop(1)).is_absolute()\n"
             + oracle.read_text()
         )
-        for cmd in (u["check"][1], u["results"]["verify"]):
-            cmd.append("{out}")
+        u["results"]["verify"].append("{out}")
         u["resources"]["kits/square/observe.py"] = "observe.py"
         u["browser"] = [["python", "kits/square/observe.py", "{out}"]]
         u["results"]["browser"] = ["observation.json"]

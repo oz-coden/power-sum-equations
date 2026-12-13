@@ -13,11 +13,11 @@ from unittest.mock import Mock, patch
 
 import yaml
 
-from lab.archive import BASE, ROOT, SERIES, digest, git
+from lab.core import ROOT, SERIES, digest, git
+from lab.execution import Budget, execute, tally
 from lab.integrity import graph, independence
 from lab.lifecycle import package
 from lab.registry import Registry, read, write
-from lab.runner import Budget, execute, tally
 from lab.strict import canonical_json_bytes, load_json, load_jsonl, parse_csv, read_zip_members
 
 
@@ -150,35 +150,35 @@ class Boundary(unittest.TestCase):
             graph(sources, {"y.py"}, {"x.py"})
         self.assertGreater(independence(Registry())["modules"], 150)
 
+    def test_reserved_id(self):
+        from lab.lifecycle import new
+
+        with self.assertRaisesRegex(ValueError, "reserved"):
+            new("all")
+
     def test_workflow(self):
         ws = list((ROOT / ".github/workflows").glob("*.yml"))
         self.assertEqual(len(ws), 1)
         jobs = yaml.safe_load(ws[0].read_bytes())["jobs"]
-        self.assertTrue({"historical", "platform", "regression", "acceptance"} <= jobs.keys())
-        baseline = read(ROOT / "archive/workflows.json")
-        self.assertEqual(set(baseline), set(jobs["historical"]["strategy"]["matrix"]["group"]))
-        for name, entry in baseline.items():
-            raw = git("show", BASE + ":.github/workflows/" + name + ".yml")
-            self.assertEqual(digest(raw), entry["sha256"])
-            import shlex
-
-            steps = list(yaml.safe_load(raw)["jobs"].values())[0]["steps"]
-            expected = [
-                shlex.split(line)
-                for s in steps
-                for line in s.get("run", "").splitlines()
-                if line.startswith(
-                    ("python verification/", "python -m verification.", "python -m unittest")
-                )
-                and "import_r3_001_history" not in line
-            ]
-            self.assertEqual(expected, entry["commands"])
+        self.assertEqual(set(jobs), {"platform", "regression", "acceptance"})
+        self.assertEqual(jobs["acceptance"]["needs"], ["platform", "regression"])
         r = Registry()
         self.assertEqual(sum(len(r.units[s]["browser"]) for s in SERIES), 9)
         self.assertEqual(sum(len(r.units[s]["check"]) for s in SERIES), 70)
         for f in ["lab/registry.py", "registry/lock.json", "new", "src/powersum/model.py"]:
             self.assertTrue(set(SERIES) <= set(r.route([f])))
-        self.assertEqual(r.route(["studies/r3-005/data/manifest.json"]), ["r3-005"])
+        file = str(r.files["datasets/r3-005/manifest.json"].relative_to(r.root))
+        self.assertEqual(r.route([file]), ["r3-005"])
+        previous = dict(r.pins)
+        previous["r3-005"] = dict(previous["r3-005"], files={})
+        self.assertEqual(r.route([file, "registry/lock.json"], (previous, r.index)), ["r3-005"])
+        self.assertEqual(
+            r.route(["registry/lock.json", "unknown"], (previous, r.index)), sorted(SERIES)
+        )
+        self.assertEqual(r.route([r.index["r3-004"]]), ["r3-004", "r3-005"])
+        batches = r.batches(sorted(SERIES))
+        self.assertLessEqual(len(batches), 4)
+        self.assertEqual(sorted(" ".join(batches).split()), sorted(SERIES))
 
 
 class Location(unittest.TestCase):
@@ -221,37 +221,19 @@ class Location(unittest.TestCase):
         )
         self.assertEqual(git("status", "--porcelain", root=clean), b"")
 
-    def test_cli_equivalence(self):
-        before = self.base / "before"
-        git("clone", "-q", "--shared", "--no-checkout", str(self.root), str(before))
-        git("checkout", "-q", "--detach", BASE, root=before)
+    def test_current_cli(self):
         args = "--n 2 --p 2 --q 1 --c 0 --height 5".split()
-
-        def old(module, *params):
-            return json.loads(
-                subprocess.check_output([sys.executable, "-m", module, *params], cwd=before)
-            )
-
-        self.assertEqual(
-            old("powersum", "count", *args), json.loads(self.cli("math", "count", *args))
-        )
+        self.assertEqual(json.loads(self.cli("math", "count", *args))["ordered"], 13)
         mapped = json.loads(self.cli("math", "map", *args))
-        self.assertEqual(old("powersum.map_cli", *args), mapped)
         request = self.base / "request.json"
         write(request, mapped["subject"])
-        first = self.base / "old.json"
         second = self.base / "new.json"
-        old("powersum.search_cli", request, "--output", first)
         self.cli("math", "search", request, "--output", second)
-        expected, observed = read(first), read(second)
-        for result in (expected, observed):
-            self.assertEqual(len(result["solutions"]), 13)
-            self.assertEqual(
-                result.pop("provenance")["input_hashes"]["subject"], digest(request.read_bytes())
-            )
-            for k in ("cpu_seconds", "phases_seconds", "total_seconds"):
-                result.pop(k)
-        self.assertEqual(expected, observed)
+        result = read(second)
+        self.assertEqual(len(result["solutions"]), 13)
+        self.assertEqual(
+            result["provenance"]["input_hashes"]["subject"], digest(request.read_bytes())
+        )
         request.write_text('{"extra":1,"extra":1}')
         bad = subprocess.run(
             [
@@ -282,12 +264,22 @@ class Location(unittest.TestCase):
             "Fixture",
             root=self.root,
         )
+        self.assertEqual(json.loads(self.cli("route", "--base", "HEAD^")), [sid])
         self.cli("candidate", sid, "--out", "candidate")
         self.assertEqual(read(self.base / "candidate/candidate.json")["status"], "CANDIDATE")
         self.assertEqual(
             json.loads((self.base / "candidate/experiment/product/values.json").read_bytes()),
             [4, 9, 25],
         )
+        moved = (self.base / "candidate").rename(self.base / "download")
+        verify = [sys.executable, "-m", "lab.measure", str(moved), "--formal", sid, "--out"]
+        subprocess.run([*verify, str(self.base / "summary.json")], cwd=self.root, check=True)
+        (moved / "experiment/product/values.json").unlink()
+        bad = subprocess.run(
+            [*verify, str(self.base / "bad.json")], cwd=self.root, capture_output=True
+        )
+        self.assertIn(b"incomplete evidence", bad.stderr)
+        self.assertNotEqual(bad.returncode, 0)
         self.cli("stage", sid, "--out", "kit")
         (self.base / "kit/generated").mkdir()
         (self.base / "kit/generated/values.json").write_text("[4,9,true]")

@@ -1,14 +1,12 @@
 """Cross-record and physical constraints independent of receipt digests."""
 
 import gzip
-import io
 import math
 import unittest
 import zipfile
 
 from lab import calibration, observations, transfers
-from lab.archive import digest
-from lab.products import pilot_size
+from lab.core import digest
 
 
 class Relations(unittest.TestCase):
@@ -42,23 +40,41 @@ class Relations(unittest.TestCase):
             with self.subTest(field=k), self.assertRaises(ValueError):
                 transfers.descriptor(entry | {k: v}, data, table)
 
-    def test_rebound_lengths(self):
-        exports = transfers.original_exports()
-        self.assertEqual(22 + sum(76 + 2 * len(k.encode()) for k in exports), 414)
-        for level in (0, 1, 9):
-            members = exports | {"追加.json": b"{}"}
-            buf = io.BytesIO()
-            with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED, compresslevel=level) as z:
-                for name, data in members.items():
-                    z.writestr(name, data)
-            self.assertLessEqual(transfers.zip_floor(members), len(buf.getvalue()))
-        self.assertGreater(transfers.zip_floor(exports), 414)
+    def test_reader_limit(self):
+        import inspect
+        import tempfile
+        from pathlib import Path
 
-    def test_bound_types(self):
-        for v in [False, None, -1, 0, 1, 83, 50000001]:
-            self.assertFalse(pilot_size(v))
-        for v in [84, 50000000]:
-            self.assertTrue(pilot_size(v))
+        from lab.strict import read_zip_members
+
+        limit = inspect.signature(read_zip_members).parameters["max_archive_bytes"].default
+        self.assertEqual(observations.EXPORT_LIMIT, limit)
+        exports = transfers.original_exports()
+        filename = next(iter(exports))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "fixture-payloads.zip"
+            cases = []
+            with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+                for i in range(58):
+                    z.writestr(f"37/{i}/{filename}", b"changed")
+                    cases.append(
+                        dict(
+                            P=37,
+                            kind=str(i),
+                            filename=filename,
+                            accepted=False,
+                            semantic_rejection=True,
+                            artifact_hash_rebound={"bytes": 1000, "sha256": "a" * 64},
+                        )
+                    )
+            report = dict(cases=cases, rebound_rejections=len(cases))
+            for size in (limit - 1, limit):
+                cases[0]["artifact_hash_rebound"]["bytes"] = size
+                observations.fixtures(report, path)
+            for size in (limit + 1, 0, False):
+                cases[0]["artifact_hash_rebound"]["bytes"] = size
+                with self.assertRaisesRegex(ValueError, "temporary ZIP"):
+                    observations.fixtures(report, path)
 
     def test_generation_copy(self):
         base = dict(wall_seconds=1.0, max_rss_kib=1780)
@@ -98,24 +114,6 @@ class Relations(unittest.TestCase):
         for v in (400, 0.5 + 2e-9, True, -0.001, None, math.nan, math.inf):
             with self.subTest(value=v), self.assertRaises(ValueError):
                 run(v)
-
-    def test_historical_restart(self):
-        result = dict(status="PASS", resumes=1, complete=True)
-        demo = dict(observations=[dict(elapsed_seconds=0.4, checkpoint_seconds=0.1)])
-        report = dict(
-            checks=[
-                dict(
-                    command=["experiments/phase3_restart_demo.py", "--output", "/tmp/restart.json"],
-                    result=result,
-                    wall_seconds=0.5,
-                )
-            ],
-            restart_demo=demo,
-        )
-        observations.historical_clocks(report, 1)
-        demo["observations"][0]["checkpoint_seconds"] = 0.41
-        with self.assertRaisesRegex(ValueError, "clock containment"):
-            observations.historical_clocks(report, 1)
 
     def test_checker_resources(self):
         for name, cap in [

@@ -6,25 +6,9 @@ import io
 import zipfile
 from pathlib import Path
 
-from .archive import digest, require
+from .core import digest, equal, require
 from .registry import Registry
 from .strict import load_json, read_zip_members
-from .tables import equal
-
-
-def zip_floor(members):
-    """Necessary byte bound, independent of timestamps and compression level.
-
-    The four nonempty exports are written with DEFLATE. Each local header and
-    central entry carries its filename. A nonempty deflate stream takes at
-    least 3 bytes, and even a maximal backreference (258 bytes) needs two
-    code bits. Extra fields, descriptors and ZIP64 can only raise the bound.
-    """
-    require(members and all(members.values()), "empty ZIP member")
-    return 22 + sum(
-        30 + 46 + 2 * len(name.encode("utf-8")) + max(3, (len(raw) + 1031) // 1032)
-        for name, raw in members.items()
-    )
 
 
 def original_exports():

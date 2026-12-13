@@ -1,7 +1,6 @@
 """Publication gates for the immutable R3 plans. Invoked on launch and replay."""
 
-from .archive import require
-from .tables import equal, measured
+from .core import equal, measured, require
 
 # Pilot elapsed cap, estimate cap, inclusive comparison. R3-003's proxy
 # extrapolation is descriptive only and has no prediction veto.

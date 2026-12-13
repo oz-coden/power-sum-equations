@@ -8,8 +8,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .archive import ROOT, SERIES, checkout, git, require
-from .history import replay
+from .core import ROOT, SERIES, require
 from .integrity import compare, independence
 from .lifecycle import candidate, new, package
 from .registry import Registry, read
@@ -25,7 +24,6 @@ def main():
         "integrity",
         "compare",
         "route",
-        "snapshot",
         "new",
         "package",
         "candidate",
@@ -33,7 +31,6 @@ def main():
         "browser",
         "experiment",
         "serve",
-        "history",
         "stage",
         "math",
     ]:
@@ -44,35 +41,25 @@ def main():
             "check",
             "experiment",
             "browser",
-            "history",
             "package",
             "candidate",
-            "snapshot",
             "stage",
         ):
             p.add_argument("--out", type=Path, required=True)
-        if name in ("check", "experiment", "browser", "history", "candidate"):
+        if name in ("check", "experiment", "browser", "candidate"):
             p.add_argument("--cff", type=Path)
             p.add_argument("--browser", type=Path)
-        if name == "history":
-            p.add_argument(
-                "--group", default="all", choices=["verify", "r3-003", "r3-004", "r3-005", "all"]
-            )
         if name == "serve":
             p.add_argument("--port", type=int, default=8765)
         if name == "route":
             p.add_argument("--base")
+            p.add_argument("--batches", action="store_true")
         if name == "math":
             p.add_argument("args", nargs=argparse.REMAINDER)
     a = ap.parse_args()
     name = a.action
-    if name == "snapshot":
-        return checkout(a.out.resolve())
     cff = a.cff.resolve() if getattr(a, "cff", None) else None
     browser = a.browser.resolve() if getattr(a, "browser", None) else None
-    if name == "history":
-        require(browser and cff, "--browser and --cff required")
-        return replay(a.out.resolve(), cff, browser, a.group)
     if name == "new":
         return new(a.study)
     r = Registry(refresh=name == "lock")
@@ -82,25 +69,13 @@ def main():
         for sid in sorted(r.units):
             print(sid, r.pins[sid]["identity"])
     if name == "route":
-        changed = []
-        if a.base and git("rev-parse", "--is-shallow-repository").strip() == b"false":
-            try:
-                changed = (
-                    git("diff", "--name-only", "-z", "--no-renames", a.base + "...HEAD")
-                    .decode()
-                    .split("\0")[:-1]
-                )
-            except subprocess.CalledProcessError:
-                pass
-        print(json.dumps(r.route(changed)))
+        selected = r.affected(a.base)
+        print(json.dumps(r.batches(selected) if a.batches else selected))
     if name == "integrity":
         for key, owner in r.owners.items():
             r.get(owner, key)
         require(set(SERIES) <= r.units.keys(), "missing study")
         print(independence(r))
-        from .migration import ledger
-
-        print(ledger(r))
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "workspace"
             r.stage(path, SERIES, history=False)

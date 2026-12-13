@@ -1,6 +1,6 @@
 import unittest
 
-from lab.archive import ROOT
+from lab.core import ROOT
 from lab.integrity import graph
 
 

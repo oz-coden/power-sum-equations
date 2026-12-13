@@ -7,7 +7,8 @@ import re
 import subprocess
 from pathlib import Path
 
-from .archive import BASE, ROOT, SERIES, digest, git, require, restore_sources
+from .core import BASE, ROOT, SERIES, digest, git, require
+from .sources import restore_sources
 from .strict import canonical_json_bytes, load_json
 
 
@@ -59,7 +60,16 @@ class Registry:
         for sid, file in index.items():
             require(re.fullmatch("[a-z][a-z0-9-]{0,62}", sid), sid)
             path = local(self.root, file)
+            require(sid != "all", "reserved study ID")
             unit = read(path)
+            if sid != "shared" and sid not in SERIES:
+                # Authors declare each executable once. All roles use the same pair.
+                require(not {"producer", "oracle", "check"} & unit.keys(), "derived command fields")
+                (command,) = unit["experiment"]
+                verify = unit["results"]["verify"]
+                unit.update(
+                    check=[command, verify], producer=[entry(command)], oracle=[entry(verify)]
+                )
             require(
                 set(unit)
                 == {
@@ -167,16 +177,75 @@ class Registry:
     def get(self, sid, key):
         return self.resolve(sid, key, self.pins[self.owners[key]]["identity"])
 
-    def route(self, changed):
-        all_ids = set(self.units) - {"shared"}
+    def route(self, changed, previous=None):
+        """Select affected owners and consumers. Unclassified edits require a full run."""
+        all_ids = sorted(self.units.keys() - {"shared"})
         owners = {str(k.relative_to(self.root)): self.owners[v] for k, v in self.paths.items()}
-        if not changed or any(owners.get(p, "shared") == "shared" for p in changed):
-            return sorted(all_ids)
-        return sorted(s for s in all_ids if self.closure([s]) & {owners[p] for p in changed})
+        owners.update({path: sid for sid, path in self.index.items()})
+        paths = set(changed)
+        touched = set()
+        if "registry/lock.json" in paths or "registry/locations.json" in paths:
+            if previous is None:
+                return all_ids
+            pins, locations = previous
+            if (
+                set(pins) != set(locations)
+                or pins.keys() - self.pins.keys()
+                or any(
+                    pins[s].get("dependencies", {}).keys() != self.pins[s]["dependencies"].keys()
+                    for s in pins
+                )
+            ):
+                return all_ids
+            touched.update(
+                s
+                for s in self.units
+                if pins.get(s) != self.pins[s] or locations.get(s) != self.index[s]
+            )
+            paths.difference_update({"registry/lock.json", "registry/locations.json"})
+        touched.update(owners.get(path, "shared") for path in paths)
+        if not touched or "shared" in touched:
+            return all_ids
+        return [s for s in all_ids if self.closure([s]) & touched]
+
+    def affected(self, base):
+        if not base:
+            return self.route([])
+        try:
+            start = git("merge-base", base, "HEAD", root=self.root).decode().strip()
+            changed = (
+                git("diff", "--name-only", "-z", "--no-renames", start, "HEAD", root=self.root)
+                .decode()
+                .split("\0")[:-1]
+            )
+            if not git("ls-tree", "--name-only", start, "registry", root=self.root):
+                return self.route([])
+            previous = [
+                load_json(
+                    git("show", start + ":registry/" + key + ".json", root=self.root),
+                    require_object=True,
+                )
+                for key in ("lock", "locations")
+            ]
+            return self.route(changed, previous)
+        except (subprocess.CalledProcessError, ValueError, KeyError, AttributeError, TypeError):
+            return self.route([])
+
+    def batches(self, ids):
+        """Bound CI setup work and balance jobs by the number of registered commands."""
+
+        def cost(s):
+            return len(self.units[s]["check"]) + len(self.units[s]["browser"])
+
+        groups = [[] for _ in range(min(len(ids), 4))]
+        for sid in sorted(ids, key=cost, reverse=True):
+            min(groups, key=lambda g: sum(map(cost, g))).append(sid)
+        return [" ".join(g) for g in groups]
 
     def stage(self, dest: Path, ids, *, history=True):
         dest.mkdir(exist_ok=False, parents=True)
-        for sid in sorted(self.closure(ids)):
+        selected = self.closure(ids)
+        for sid in sorted(selected):
             for key in self.units[sid]["resources"]:
                 path = dest / key
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -201,8 +270,10 @@ class Registry:
                         f"GIT_{role}_DATE": "2000-01-01T00:00:00Z",
                     }
                 )
+            # Only the established studies cite earlier Git objects in their results.
+            parent = ["-p", BASE] if selected.intersection(SERIES) else []
             head = subprocess.check_output(
-                ["git", "commit-tree", tree, "-p", BASE, "-m", "Reproducible V2 inputs"],
+                ["git", "commit-tree", tree, *parent, "-m", "Reproducible V2 inputs"],
                 env=env,
                 cwd=dest,
                 text=True,
@@ -262,13 +333,6 @@ def validate_plan(u):
     )
     require(
         all(t in ("integers", "integer", "object") for t in files.values()), "unknown output type"
-    )
-    require(
-        len(u["experiment"]) == 1
-        and u["producer"] == [entry(u["experiment"][0])]
-        and u["oracle"] == [entry(plan["verify"])]
-        and u["check"] == [u["experiment"][0], plan["verify"]],
-        "role/command mismatch",
     )
     require(
         not any(k.startswith("generated/") for k in u["resources"]), "reserved results directory"

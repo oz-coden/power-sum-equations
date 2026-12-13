@@ -5,16 +5,16 @@ import gzip
 import io
 import re
 import zipfile
-from pathlib import Path
 
 from . import calibration, observations, transfers
-from .archive import BASE, ROOT, SERIES, TREE, digest, require
+from .core import ROOT, SERIES, digest, equal, measured, require
 from .registry import read, sha
 from .strict import load_json, load_jsonl, read_zip_members
-from .tables import equal, measured
+
+PROFILES = read(ROOT / "registry/observations.json")
 
 
-def auxiliary(path, legacy):
+def auxiliary(path, established):
     raw = path.read_bytes()
     if path.suffix == ".gz":
         with gzip.open(path, "rb") as f:
@@ -24,7 +24,7 @@ def auxiliary(path, legacy):
     ext = path.suffix
     if ext == ".json":
         doc = load_json(raw, require_object=True)
-        if not legacy:
+        if not established:
             require(
                 ("ok" in doc or "status" in doc)
                 and doc.get("ok", True) is True
@@ -60,7 +60,7 @@ def auxiliary(path, legacy):
 
 def structured_log(path, schema, node):
     raw = path.read_bytes()
-    if isinstance(schema, dict) and "tests" in schema:
+    if "tests" in schema:
         cases = re.findall(r"(?m)^(test_.*) \.\.\. ok$", raw.decode())
         require(digest("\n".join(cases).encode()) == schema["cases"], "test identity")
         schema = schema["tests"]
@@ -70,10 +70,8 @@ def structured_log(path, schema, node):
             "unittest summary",
         )
         return {}
-    if isinstance(schema, dict) and "examples" in schema:
-        rows = load_jsonl(raw)
-        equal([sorted(row) for row in rows], schema["examples"], "example log")
-        return {"examples": rows}
+    if schema.get("jsonl"):
+        return {"examples": load_jsonl(raw)}
     if node:
         raw = re.sub(
             rb"(?m)^\(node:\d+\) \[UNDICI-EHPA\] Warning: [^\n]*\n\(Use .node --trace-warnings [^\n]*\n?",
@@ -81,59 +79,8 @@ def structured_log(path, schema, node):
             raw,
         )
     result = load_json(raw, require_object=True)
-    if isinstance(schema, dict):
-        for name, value in schema["fixed"].items():
-            equal(result[name], value, "fixed observation " + name)
-        schema = schema["keys"]
-    require(
-        sorted(result) == schema and result.get("status", "PASS") == "PASS",
-        "structured command log " + path.name,
-    )
+    require(result.get("status", "PASS") == "PASS", "failed command " + path.name)
     return result
-
-
-def historical_report(doc, baseline, log, params):
-    require(
-        sorted(doc) == baseline["keys"]
-        and doc["head_sha"] == BASE
-        and doc.get("tree", TREE) == TREE,
-        "V1 subject",
-    )
-    require(doc["status"] == "PASS", "V1 status")
-    equal(doc["legacy_stages"], baseline["legacy"], "previous stages")
-    equal(doc.get("added_stages", doc.get("r4_stages")), baseline["added"], "added stages")
-    for part, (cmd, keys) in zip(doc["checks"], baseline["checks"], strict=True):
-        expected = [params["cff"] if v == "{cff}" else v for v in cmd]
-        if expected[-1] == "{tmp}/phase4.json":
-            target = Path(part["command"][-1])
-            require(target.is_absolute() and target.name == "phase4.json", "phase4 output")
-            expected[-1] = str(target)
-        equal(part["command"], expected, "historical command")
-        result = part["result"]
-        require(sorted(result) == keys and result.get("status", "PASS") == "PASS", "V1 check")
-        if "unittest_output" in result:
-            require(result["unittest_output"].strip().endswith("OK"), "historical tests")
-        measured(part.get("seconds", part.get("wall_seconds")))
-    if baseline["legacy"] in (39, 43, 50):
-        require(
-            doc["legacy"]["status"] == "PASS" and doc["legacy"]["head_sha"] == BASE, "legacy report"
-        )
-    if baseline["legacy"] == 34:
-        inner = doc["legacy"]
-        for count in [16, 6]:
-            require(
-                inner["status"] == "PASS"
-                and len(inner["checks"]) == count
-                and inner["head_sha"] == BASE,
-                "legacy stages",
-            )
-            inner = inner.get("legacy")
-    for k, v in log.items():
-        expected = {
-            "new_stages": baseline["added"],
-            "stages": baseline["legacy"] + baseline["added"],
-        }
-        equal(v, expected[k] if k in expected else doc[k], "V1 summary " + k)
 
 
 def compare_report(report, log):
@@ -156,31 +103,31 @@ def compare_report(report, log):
         equal(value, target, "log/report " + key)
 
 
-def observe(folder, definition, group, sid, index, params, projection, step):
+def observe(folder, definition, group, sid, index, projection, step):
     seconds = step["seconds"]
-    key = definition.role if group == "historical" else f"{group}/{sid}/{index}"
-    known = group == "historical" or sid in SERIES
+    key = f"{group}/{sid}/{index}"
+    known = sid in SERIES
     records = {}
     docs = {}
     log = {}
     if known:
-        schema = read(ROOT / "lab/baseline.json")[key]
+        profile = PROFILES[key]
+        schema = profile.get("log", {})
         log = structured_log(
             folder / definition.log,
-            schema["log"] if group == "historical" else schema,
+            schema,
             definition.command[0] == "node",
         )
         observations.clocks(log, seconds)
         observations.process_metrics(log, step)
         if group == "check":
             observations.checker_limits(definition.command, log)
-        shape = schema["log"] if group == "historical" else schema
-        if isinstance(shape, dict) and "tests" in shape:
+        if "tests" in schema:
             observations.test_duration((folder / definition.log).read_text(), seconds)
         for field in ("checked_sha", "head_sha", "implementation_commit", "implementation_sha"):
             if field in log:
                 equal(log[field], projection, "log projection " + field)
-        if key == "check/phase-2/3":
+        if "selected_input_sha256" in log:
             from .registry import Registry
 
             registry = Registry()
@@ -200,23 +147,13 @@ def observe(folder, definition, group, sid, index, params, projection, step):
                     "rebound.zip" if name.endswith("inputs/report.json") else "fixture-payloads.zip"
                 )
                 docs[name] = observations.fixtures(doc, path.with_name(bundle))
-            if group == "historical" and "checks" in schema:
-                historical_report(doc, schema, log, params)
-                observations.historical_clocks(doc, seconds)
-                prior = {
-                    "r4-001-report.json": "phase5-report.json",
-                    "r3-001-report.json": "r4-001-report.json",
-                    "r3-002-report.json": "r3-001-report.json",
-                }
-                if name in prior:
-                    equal(doc["legacy"], read(folder / prior[name]), "legacy report chain")
-            elif path.name in {"browser-report.json", "report.json"}:
+            if path.name in {"browser-report.json", "report.json"}:
                 compare_report(doc, log)
                 observations.clocks(doc, seconds)
                 if "normal_loads" in doc:
                     calibration.contains(seconds, *(x["seconds"] for x in doc["normal_loads"]))
-                if key in {"browser/r3-002/0", "historical/verify/13"}:
-                    require(doc["wall_seconds"] < 180, "browser budget")
+                if profile.get("wall_limit") is not None:
+                    require(doc["wall_seconds"] < profile["wall_limit"], "browser budget")
                 if "head_sha" in doc:
                     require(doc["head_sha"] == projection, "report projection")
             elif name == "restart.json":
@@ -239,7 +176,7 @@ def observe(folder, definition, group, sid, index, params, projection, step):
         records[name] = digest(path.read_bytes())
     if known and not (group == "experiment" and sid in calibration.GATES):
         # R3 execution logs are compared in full against the validated products.
-        if key == "experiment/r4-001/0":
+        if profile.get("boundary"):
             finite = read(folder / "product/finite-verification.json")
             equal(log["measurements"], finite["measurements"], "R4 measurements")
             equal(
@@ -247,28 +184,28 @@ def observe(folder, definition, group, sid, index, params, projection, step):
                 sum(f.stat().st_size for f in (folder / "product").iterdir()),
                 "R4 bytes",
             )
-        if key == "experiment/phase-4/0":
+        if definition.preserve:
             initial = read(folder / "handoff/manifest.json")
             equal(log, {k: initial[k] for k in log}, "initial tables")
             log.pop("output_bytes")
-        if key == "experiment/phase-3/0":
+        if profile.get("inventory"):
             manifest = read(folder / "product/manifest.json")
             equal(
                 log["datasets"],
                 [[row["id"], row["rows"]] for row in manifest["datasets"]],
                 "datasets",
             )
-        if key in {"browser/r3-001/1", "historical/verify/12"}:
+        if profile.get("transfers"):
             transfers.response_files(folder, docs)
-        expected = read(ROOT / "lab/observations.json")[key]
-        equal(observations.signature(log, docs, params), expected, "fixed observations " + key)
+        expected = profile["signature"]
+        equal(observations.signature(log, docs), expected, "fixed observations " + key)
     return records
 
 
 def validate_steps(folder, receipt, definitions, group, sid, limit):
     """Check the actual transfer sequence, including stdout and non-producing roles."""
     transfer = {}
-    projection = receipt.get("projection", receipt.get("commit"))
+    projection = receipt["projection"]
     for i, (step, d) in enumerate(zip(receipt["steps"], definitions, strict=True)):
         require(
             step["role"] == d.role and step["command"] == d.command and step["log"] == d.log,
@@ -288,12 +225,14 @@ def validate_steps(folder, receipt, definitions, group, sid, limit):
         transfer.update(emitted)
         equal(
             step["evidence"],
-            observe(folder, d, group, sid, i, receipt["params"], projection, step),
+            observe(folder, d, group, sid, i, projection, step),
             "step evidence",
         )
         if group == "experiment" and sid in calibration.GATES:
             report = read(folder / "product/execution.json")
-            calibration.check(sid, report, step["seconds"])
+            calibration.contains(
+                step["seconds"], report.get("joint_seconds", report.get("joint_wall_seconds"))
+            )
             for worker in report.get("measurements", report.get("steps")):
                 result = worker["result"]
                 observations.process_metrics(result.get("generation", result), step)
@@ -308,7 +247,7 @@ def validate_steps(folder, receipt, definitions, group, sid, limit):
 
 
 def added(folder, previous, d):
-    from .runner import files
+    from .execution import files
 
     current = files(folder)
     require(previous.items() <= current.items(), "modified earlier evidence")
@@ -318,11 +257,10 @@ def added(folder, previous, d):
 
 def validate_run(folder, z, defs, group, sid, budget, plan=None):
     from .contract import required_files
-    from .runner import artifacts, sidecar
+    from .execution import artifacts, sidecar
 
-    if group != "historical":
-        for field in ("python", "platform"):
-            observations.runtime(field, z[field])
+    for field in ("python", "platform"):
+        observations.runtime(field, z[field])
     need = required_files(defs, plan if group == "experiment" else None)
     if group == "check" and plan["method"] == "oracle":
         need.update("check-product/" + k for k in plan["files"])

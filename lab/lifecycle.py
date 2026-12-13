@@ -4,15 +4,17 @@ import re
 import zipfile
 from pathlib import Path
 
-from .archive import ROOT, digest, git, require
+from .core import ROOT, digest, git, require
+from .execution import files
 from .integrity import independence
 from .registry import Registry, write
-from .runner import artifacts, run
+from .runner import run
 from .strict import canonical_json_bytes
 
 
 def new(sid, root=ROOT):
     require(re.fullmatch("[a-z][a-z0-9-]{0,62}", sid), "study id")
+    require(sid != "all", "reserved study ID")
     r = Registry(root)
     require(sid not in r.units, "already registered")
     base = root / "studies" / sid
@@ -67,12 +69,9 @@ else:
             browser=[],
             handoff=[],
         ),
-        check=[entry("produce.py"), entry("oracle.py")],
         experiment=[entry("produce.py")],
         browser=[],
         package=list(keys),
-        producer=[entry("produce.py")[1]],
-        oracle=[entry("oracle.py")[1]],
     )
     write(base / "study.json", manifest)
     write(root / "registry/locations.json", r.index | {sid: f"studies/{sid}/study.json"})
@@ -91,19 +90,9 @@ def package(r, sid, target):
     ):
         if k in r.files:
             contents[k] = r.get(r.owners[k], k)
-    scripts = [
-        p
-        for p in contents
-        if Path(p).name
-        in (
-            "reproduce.py",
-            "minimal_counterexample.py",
-            "verify_finite.py",
-            "reproduce_counterexample.py",
-            "produce.py",
-            "oracle.py",
-        )
-    ]
+    # The published kits declare self-contained Python examples. Keep the
+    # manifest order so a generated kit runs its producer before its verifier.
+    scripts = [k for k in r.units[sid]["package"] if k.endswith(".py")]
     require(scripts, "standalone script required")
     instructions = [
         "# " + sid,
@@ -114,7 +103,7 @@ def package(r, sid, target):
         "No novelty claim or human review is implied.",
         "",
     ]
-    for s in sorted(scripts, key=lambda x: x.endswith("oracle.py")):
+    for s in scripts:
         instructions.append(f"- `(cd {Path(s).parent} && python {Path(s).name})`")
     contents["RUN.md"] = ("\n".join(instructions) + "\n").encode()
     contents["provenance.json"] = canonical_json_bytes(
@@ -136,32 +125,14 @@ def candidate(r, sid, out, cff, browser):
     )
     independence(r)
     out.mkdir(parents=True, exist_ok=False)
-    from .measure import collect
+    from .measure import candidate_manifest
 
     recorded = {}
     for action in ("experiment", "check", "browser"):
         if action == "browser" and not r.units[sid][action]:
             continue
         run(r, sid, action, out / action, cff=cff, browser=browser)
-        recorded.update({action + "/" + k: v for k, v in artifacts(out / action).items()})
-        recorded[action + "/receipt.json"] = digest((out / action / "receipt.json").read_bytes())
-    seen = set()
-    proof = {
-        a: collect(out / a, r, a, sid, seen)
-        for a in ("experiment", "check", "browser")
-        if r.units[sid][a]
-    }
-    require(artifacts(out) == recorded, "candidate evidence changed")
+        recorded.update({action + "/" + k: v for k, v in files(out / action).items()})
+    document = candidate_manifest(out, r, sid, recorded)
     require(not git("status", "--porcelain", root=r.root), "working tree changed")
-    write(
-        out / "candidate.json",
-        dict(
-            study=sid,
-            identity=r.pins[sid]["identity"],
-            status="CANDIDATE",
-            review="independent audit pending",
-            files=recorded,
-            validation=proof,
-            revision=git("rev-parse", "HEAD", root=r.root).decode().strip(),
-        ),
-    )
+    write(out / "candidate.json", document)

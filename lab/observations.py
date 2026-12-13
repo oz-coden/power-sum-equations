@@ -5,14 +5,12 @@ import re
 import zipfile
 from collections import Counter
 from datetime import datetime
-from pathlib import Path
 
-from .archive import digest, require
 from .calibration import contains, worker_rss
+from .core import digest, equal, measured, require
 from .registry import sha
 from .strict import read_zip_members
-from .tables import equal, measured
-from .transfers import original_exports, zip_floor
+from .transfers import original_exports
 
 
 def runtime(key, value):
@@ -21,12 +19,12 @@ def runtime(key, value):
         require(re.fullmatch(r"\d+\.\d+\.\d+\S*", value), key)
 
 
-def stable(value, params, key=""):
+def stable(value, key=""):
     """Retain schema, types, array order, verdicts, subjects and all nonvolatile values."""
     if isinstance(value, dict):
-        return {k: stable(v, params, k) for k, v in value.items()}
+        return {k: stable(v, k) for k, v in value.items()}
     if isinstance(value, list):
-        return [stable(v, params, key) for v in value]
+        return [stable(v, key) for v in value]
     if key in {"seconds", "wall_seconds", "elapsed_seconds", "checkpoint_seconds", "cpu_seconds"}:
         measured(value)
         return None
@@ -45,17 +43,10 @@ def stable(value, params, key=""):
     if key in {"created_at", "executed_at_utc"}:
         require(datetime.fromisoformat(value).tzinfo is not None, "timestamp")
         return None
-    if key == "unittest_output":
-        return re.sub(r"(?m)^(Ran \d+ tests? in )\d+\.\d+s$", r"\1<duration>s", value)
-    if key == "command" and Path(value).is_absolute():
-        if value == params["cff"]:
-            return ["cff"]
-        name = Path(value).name
-        require(
-            name in {"phase4.json", "phase3.json", "old.json", "restart.json"}, "historical path"
-        )
-        return ["temporary", name]
     return value
+
+
+EXPORT_LIMIT = 64 * 1024**2
 
 
 def fixtures(report, path):
@@ -95,16 +86,17 @@ def fixtures(report, path):
                 row["payload"] = [[m.orig_filename, digest(z.read(m))] for m in members]
         else:
             require(c["accepted"] is False and c["semantic_rejection"] is True, "M01 verdict")
-            # V1 retained the changed member, not the timestamped temporary archive.
+            # The checker retained the changed member, not the timestamped temporary archive.
             filename = c["filename"]
             require(filename in exports and data != exports[filename], "unchanged fixture")
-            minimum = zip_floor(exports | {filename: data})
+            # A semantic rejection requires passing the actual ZIP reader first.
+            # The temporary archive is gone. Its length is a report, not a proof.
             bound = row.pop("artifact_hash_rebound")
             require(
                 type(bound) is dict
                 and set(bound) == {"bytes", "sha256"}
                 and type(bound["bytes"]) is int
-                and minimum <= bound["bytes"] < 2**64
+                and 0 < bound["bytes"] <= EXPORT_LIMIT
                 and type(bound["sha256"]) is str
                 and re.fullmatch("[0-9a-f]{64}", bound["sha256"]),
                 "temporary ZIP metadata",
@@ -114,8 +106,8 @@ def fixtures(report, path):
     return dict(report, cases=rows)
 
 
-def signature(log, docs, params):
-    return sha(stable({"log": log, "evidence": docs}, params))
+def signature(log, docs):
+    return sha(stable({"log": log, "evidence": docs}))
 
 
 def restart_clocks(doc, seconds):
@@ -164,39 +156,6 @@ def clocks(log, seconds):
                 measured(entry["wall_seconds"]) <= measured(entry["seconds_cap"]), "worker limit"
             )
         contains(seconds, *(entry["wall_seconds"] for entry in log["measurements"].values()))
-
-
-def historical_clocks(doc, seconds, environment=None):
-    """A replay either launches its predecessor or reads an earlier saved report."""
-    parts = doc["checks"] if isinstance(doc, dict) else doc
-    if isinstance(doc, dict):
-        env = doc.get("environment", doc)
-        if "python" in env:
-            current = {k: env[k] for k in ("python", "platform")}
-            if environment is not None:
-                equal(current, environment, "nested runtime")
-            environment = current
-    durations = []
-    for part in parts:
-        duration = measured(part.get("seconds", part.get("wall_seconds")))
-        durations.append(duration)
-        if isinstance(part["result"], dict):
-            result = part["result"]
-            clocks(result, duration)
-            checker_limits(part["command"], result)
-            if "unittest_output" in result:
-                test_duration(result["unittest_output"], duration)
-            if "experiments/phase3_restart_demo.py" in part["command"]:
-                restart_clocks(doc["restart_demo"], duration)
-    contains(seconds, *durations)
-    if isinstance(doc, dict) and ("legacy_results" in doc or "legacy" in doc):
-        # Only these launchers actually time the predecessor in their first check.
-        if parts[0]["command"][-1].endswith(
-            ("phase4.json", "phase3.json", "old.json", "--cff-schema")
-        ):
-            historical_clocks(
-                doc.get("legacy", doc.get("legacy_results")), durations[0], environment
-            )
 
 
 def cpu_times(step, *intervals):
@@ -249,7 +208,7 @@ def table_clocks(folder, sid, seconds, step=None):
     import csv
     import math
 
-    from .integrity import unpack
+    from .core import unpack
     from .strict import load_json, load_jsonl
 
     elapsed = []

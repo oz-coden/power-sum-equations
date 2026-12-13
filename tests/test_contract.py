@@ -4,12 +4,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from lab.archive import ROOT, digest
 from lab.calibration import gate
 from lab.contract import check_plan, resolve
+from lab.core import ROOT, digest
 from lab.evidence import auxiliary, structured_log
+from lab.execution import execute
 from lab.integrity import graph
-from lab.runner import execute
 
 
 class Formal(unittest.TestCase):
@@ -135,7 +135,8 @@ class Formal(unittest.TestCase):
             f.write_text('{"ok":true}')
             auxiliary(f, False)
             with self.assertRaises(ValueError):
-                structured_log(f, ["status"], False)
+                f.write_text('{"status":"FAIL"}')
+                structured_log(f, {}, False)
             f = f.with_suffix(".jsonl")
             f.write_bytes(b"")
             auxiliary(f, False)

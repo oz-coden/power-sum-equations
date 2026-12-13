@@ -5,7 +5,7 @@ import string
 from dataclasses import dataclass
 from pathlib import Path
 
-from .archive import require
+from .core import require
 
 FIELDS = {"out", "cff", "browser"}
 RESERVED = {
@@ -115,6 +115,7 @@ class Step:
     outputs: frozenset
     evidence: frozenset
     stdout: str = ""
+    preserve: frozenset = frozenset()
 
 
 def steps_for(unit, group, params):
@@ -129,12 +130,20 @@ def steps_for(unit, group, params):
         role = group
         outputs = set()
         stdout = ""
+        preserve = set()
         if group == "experiment":
             role = "producer"
             if plan["method"] == "stdout":
                 stdout = f"{root}{i:02}.json"
-            elif unit["id"] == "phase-4":
-                outputs = handoff if i == 0 else (products - handoff) | {root + "manifest.json"}
+            elif handoff and handoff != products:
+                # A second producer extends the first manifest in place.
+                require(
+                    len(commands) == 2 and root + "manifest.json" in handoff, "invalid extension"
+                )
+                replaced = {root + "manifest.json"}
+                outputs = handoff if i == 0 else (products - handoff) | replaced
+                if i == 0:
+                    preserve = replaced
             elif i == 0:
                 outputs = products
             else:
@@ -151,6 +160,7 @@ def steps_for(unit, group, params):
                 frozenset(outputs),
                 frozenset(slots[i]),
                 stdout,
+                frozenset(preserve),
             )
         )
     return result
@@ -161,39 +171,11 @@ def required_files(steps, plan=None):
     for step in steps:
         result.update(step.evidence)
     if plan:
-        if len(steps) > 1 and steps[0].outputs & steps[1].outputs:
-            result.add("handoff/manifest.json")
+        for step in steps:
+            result.update(
+                "handoff/" + str(Path(k).relative_to(plan["root"])) for k in step.preserve
+            )
         result.update("product/" + k for k in plan["files"])
         if plan["method"] == "oracle":
             result.update(("expected.log", "verify.log"))
     return result
-
-
-def historical_steps(group, params):
-    from .archive import ROOT
-    from .registry import read
-
-    plans = read(ROOT / "archive/workflows.json")
-    baseline = read(ROOT / "lab/baseline.json")
-    steps = []
-    for sid in plans if group == "all" else [group]:
-        for i, cmd in enumerate(plans[sid]["commands"]):
-            role = f"historical/{sid}/{i}"
-            template = [
-                v.replace("$RUNNER_TEMP/cff-schema.json", "{cff}")
-                .replace(
-                    "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell", "{browser}"
-                )
-                .replace("$RUNNER_TEMP", "{out}")
-                for v in cmd
-            ]
-            steps.append(
-                Step(
-                    f"{sid}-{i}.log",
-                    resolve(template, params),
-                    role,
-                    frozenset(),
-                    frozenset(baseline[role]["files"]),
-                )
-            )
-    return steps

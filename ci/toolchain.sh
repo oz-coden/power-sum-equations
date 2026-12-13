@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Prepare the V1 and V2 validation tools in the same isolated job.
+# Prepare pinned formal and browser tools once per batch.
 set -euo pipefail
 : "${RUNNER_TEMP:?set RUNNER_TEMP to an empty cache directory}"
 root=$(cd "$(dirname "$0")/.." && pwd)
-python -m pip install -r "$root/requirements-validation.txt" playwright==1.62.0 ruff==0.17.7
+python -m pip install -r "$root/requirements-validation.txt" playwright==1.62.0
 cd "$RUNNER_TEMP"
 fetch() {
   local source="$1" target="$2" sha="$3"

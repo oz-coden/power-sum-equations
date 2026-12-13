@@ -1,14 +1,13 @@
-"""Independent migration comparisons and static dependency checks."""
+"""Registered mathematics and independent arithmetic dependencies."""
 
 import ast
 import csv
-import gzip
 import io
 import json
 import re
 from importlib.util import resolve_name
 
-from .archive import SERIES, digest, require, validate
+from .core import SERIES, digest, require, unpack
 from .registry import Registry
 from .strict import load_json, load_jsonl, parse_csv
 
@@ -256,44 +255,41 @@ def roles_for(r, sid):
 
 
 def independence(r):
-    values = {p: r.get(owner, p) for p, owner in r.owners.items() if p.endswith(".py")}
-    roles = {
-        name: {p for study in r.units.values() for p in study[name]}
-        for name in ["producer", "oracle"]
+    """Resolve module names within actual projections, never unrelated directories."""
+    fixed = r.closure(SERIES)
+    sources = {
+        k: r.get(owner, k) for k, owner in r.owners.items() if owner in fixed and k.endswith(".py")
     }
-    for sid in r.units:
-        if sid in SERIES or sid == "shared":
-            continue
+    roles = {
+        name: {p for sid in fixed for p in r.units[sid][name]} for name in ("producer", "oracle")
+    }
+    info = graph(sources, **roles)
+    for sid in r.units.keys() - fixed:
         roles_for(r, sid)
-    return graph(values, **roles)
-
-
-def unpack(raw):
-    with gzip.open(io.BytesIO(raw), "rb") as f:
-        data = f.read(128 * 1024**2 + 1)
-    require(len(data) <= 128 * 1024**2, "gzip budget")
-    return data
+    return dict(info, additional_studies=len(r.units.keys() - fixed))
 
 
 def compare(r: Registry):
-    original = validate()
     results = {}
-
-    def equal(sid, key):
-        raw = r.get(sid, key)
-        require(raw == original[key][2], key)
-        return raw
-
+    # One static reference for the established data, proofs and correction records.
+    fixed = r.closure(SERIES)
+    assets = {
+        key: digest(r.get(owner, key))
+        for key, owner in r.owners.items()
+        if owner in fixed
+        and key.startswith(("datasets/", "research/", "formal/", "verification/evidence/"))
+        and not key.endswith(".py")
+    }
     for sid in SERIES:
         prefix = f"datasets/{sid}/"
         if prefix + "manifest.json" not in r.files:
             continue
-        manifest = load_json(equal(sid, prefix + "manifest.json"))
+        manifest = load_json(r.get(sid, prefix + "manifest.json"))
         for item in manifest.get("datasets", []):
             key = sid + "/" + item["id"]
             require(key not in results, key)
-            body = unpack(equal(sid, prefix + item["path"]))
-            alternate = unpack(equal(sid, prefix + item["csv"]))
+            body = unpack(r.get(sid, prefix + item["path"]))
+            alternate = unpack(r.get(sid, prefix + item["csv"]))
             require(digest(body) == item["sha256"], key)
             if "csv_sha256" in item:
                 require(digest(alternate) == item["csv_sha256"], key)
@@ -315,21 +311,20 @@ def compare(r: Registry):
     )
     claims = list(
         csv.DictReader(
-            io.StringIO(equal("phase-5", "research/phase-5/proposition-catalogue.csv").decode())
+            io.StringIO(r.get("phase-5", "research/phase-5/proposition-catalogue.csv").decode())
         )
     )
     ids = [c["proposition_id"] for c in claims]
     require(len(set(ids)) == len(ids) == 56, "global propositions")
     for sid in SERIES[6:]:
-        local = load_json(equal(sid, f"research/{sid}/result-registry.json"))
+        local = load_json(r.get(sid, f"research/{sid}/result-registry.json"))
         ids.extend(n["id"] for n in local["nodes"] if re.fullmatch("R3-00[1-5]-P[0-9]{2}", n["id"]))
     require(len(set(ids)) == len(ids) == 87, "proposition inventory")
-    for key in r.files.keys() & original.keys():
-        if key.startswith(
-            ("datasets/", "research/", "formal/", "verification/evidence/")
-        ) and not key.endswith(".py"):
-            equal(r.owners[key], key)
-    return dict(datasets=results, primary_rows=280726, propositions=ids)
+    from .registry import sha
+
+    return dict(
+        reference_sha256=sha(assets), datasets=results, primary_rows=280726, propositions=ids
+    )
 
 
 def replay_rows(r, sid, folder, projection):

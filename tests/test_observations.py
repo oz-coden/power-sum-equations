@@ -5,31 +5,43 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from lab.archive import ROOT, digest
+from lab.core import ROOT, digest
 from lab.observations import fixtures, runtime, signature
 from lab.registry import read
 
 
 class Observations(unittest.TestCase):
     def test_fixed_subjects(self):
-        pins = read(ROOT / "lab/observations.json")
-        baseline = read(ROOT / "lab/baseline.json")
-        self.assertEqual(set(baseline) - set(pins), {f"experiment/r3-00{i}/0" for i in range(1, 6)})
-        self.assertFalse(set(pins) - set(baseline))
+        profiles = read(ROOT / "registry/observations.json")
+        from lab.core import SERIES
+        from lab.registry import Registry
+
+        r = Registry()
+        expected = {
+            f"{group}/{sid}/{i}"
+            for sid in SERIES
+            for group in ("experiment", "check", "browser")
+            for i in range(len(r.units[sid][group]))
+        }
+        self.assertEqual(set(profiles), expected)
+        self.assertEqual(
+            {k for k, v in profiles.items() if "signature" not in v},
+            {f"experiment/r3-00{i}/0" for i in range(1, 6)},
+        )
         sample = dict(
             checked_sha="a" * 40,
             selected_input_sha256={"file": "0" * 64},
             failures=[],
             wall_seconds=1,
         )
-        expected = signature(sample, {}, {})
-        self.assertEqual(signature(dict(sample, wall_seconds=0.01), {}, {}), expected)
+        expected = signature(sample, {})
+        self.assertEqual(signature(dict(sample, wall_seconds=0.01), {}), expected)
         for update in [
             dict(checked_sha="b" * 40),
             dict(selected_input_sha256={}),
             dict(failures=["bad"]),
         ]:
-            self.assertNotEqual(signature(dict(sample, **update), {}, {}), expected)
+            self.assertNotEqual(signature(dict(sample, **update), {}), expected)
 
     def test_environment(self):
         for key in ("python", "platform"):
