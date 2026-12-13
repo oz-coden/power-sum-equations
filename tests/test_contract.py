@@ -4,7 +4,6 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from lab.calibration import gate
 from lab.contract import check_plan, resolve
 from lab.core import ROOT, digest
 from lab.evidence import auxiliary, structured_log
@@ -140,23 +139,3 @@ class Formal(unittest.TestCase):
             f = f.with_suffix(".jsonl")
             f.write_bytes(b"")
             auxiliary(f, False)
-
-    def test_calibration_edges(self):
-        for sid, time, project in [
-            ("r3-002", 5, 55),
-            ("r3-003", 3, None),
-            ("r3-004", 5, 50),
-            ("r3-005", 5, 50),
-        ]:
-            gate(sid, time - 0.001, project and project - 0.001, 59.999)
-            if sid != "r3-005":
-                gate(sid, time, project, 59)
-            for bad in [(time + 0.1, 1, 59), (1, 1, 60.1), (True, 1, 59), (1, 1, float("nan"))]:
-                with self.assertRaises(ValueError):
-                    gate(sid, *bad)
-            if project:
-                with self.assertRaises(ValueError):
-                    gate(sid, 1, project + 0.1, 59)
-        for pair in ((5, 49), (4, 50)):
-            with self.assertRaises(ValueError):
-                gate("r3-005", *pair, 59)

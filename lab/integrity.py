@@ -342,30 +342,10 @@ def replay_rows(r, sid, folder, projection):
 
 
 def compare_records(r, sid, folder, old, new, impl):
-    import math
-
+    from .observations import BENCHMARK_FIELDS
     from .tables import pools
 
     prefix = f"datasets/{sid}/"
-    timings = {
-        "cpu_seconds",
-        "phases_seconds",
-        "total_seconds",
-        "checkpoint_seconds",
-        "condition_certificate_check_seconds",
-        "condition_certificate_generation_seconds",
-        "independent_replay_seconds",
-        "save_seconds",
-        "search_seconds",
-        "serialization_seconds",
-        "forward_seconds",
-        "inverse_seconds",
-        "condition_check_seconds",
-        "condition_generation_seconds",
-        "verification_seconds",
-        "greedy_seconds",
-        "root_seconds",
-    }
 
     def normalize(row, manifest):
         for k in ("implementation_sha", "input_hash"):
@@ -375,18 +355,8 @@ def compare_records(r, sid, folder, old, new, impl):
         for block in [row, row.get("result")]:
             if type(block) is not dict:
                 continue
-            for k in timings & block.keys():
-
-                def clock(value, k=k):
-                    require(type(value) in [float, int] and math.isfinite(value) and value >= 0, k)
-                    return "<measured>"
-
-                value = block[k]
-                block[k] = (
-                    {n: clock(v) for n, v in value.items()}
-                    if isinstance(value, dict)
-                    else clock(value)
-                )
+            for k in BENCHMARK_FIELDS & block.keys():
+                block[k] = None
         return row
 
     def csv_rows(payload, spec):
@@ -402,13 +372,8 @@ def compare_records(r, sid, folder, old, new, impl):
         return records
 
     def csv_values(row, manifest):
-        # Preserve text exactly except for measured columns and the structured
-        # inverse-validation result, which carries its own nested clocks.
-        for k in timings & row.keys():
-            if row[k] == "":
-                del row[k]  # Sparse timing column, distinct from a measured zero.
-            else:
-                row[k] = load_json(row[k])
+        # Decode structured mathematical results. Plain benchmark cells
+        # are projected out in exactly the same way as their JSONL peers.
         if "result" in row:
             row["result"] = load_json(row["result"], require_object=True)
         return normalize(row, manifest)

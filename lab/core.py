@@ -1,7 +1,6 @@
 """Inputs shared by study registration, execution and verification."""
 
 import hashlib
-import math
 import subprocess
 from pathlib import Path
 
@@ -32,11 +31,6 @@ def require(condition, message):
 
 def equal(a, b, where):
     require(canonical_json_bytes(a) == canonical_json_bytes(b), where)
-
-
-def measured(v):
-    require(type(v) in (int, float) and math.isfinite(v) and v >= 0, "invalid measurement")
-    return v
 
 
 def unpack(raw):

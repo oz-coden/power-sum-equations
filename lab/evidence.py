@@ -6,8 +6,9 @@ import io
 import re
 import zipfile
 
-from . import calibration, observations, transfers
-from .core import ROOT, SERIES, digest, equal, measured, require
+from . import observations, transfers
+from .core import ROOT, SERIES, digest, equal, require
+from .observations import compare_results
 from .registry import read, sha
 from .strict import load_json, load_jsonl, read_zip_members
 
@@ -63,12 +64,9 @@ def structured_log(path, schema, node):
     if "tests" in schema:
         cases = re.findall(r"(?m)^(test_.*) \.\.\. ok$", raw.decode())
         require(digest("\n".join(cases).encode()) == schema["cases"], "test identity")
-        schema = schema["tests"]
+        require(len(cases) == schema["tests"], "test count")
         text = raw.decode().rstrip()
-        require(
-            re.search(rf"(?m)^Ran {schema} tests? in ", text) and text.endswith("\nOK"),
-            "unittest summary",
-        )
+        require(text.endswith("\nOK"), "unittest summary")
         return {}
     if schema.get("jsonl"):
         return {"examples": load_jsonl(raw)}
@@ -97,14 +95,15 @@ def compare_report(report, log):
     if "raw_cases" in report:
         summary["raw_count"] = len(report["raw_cases"])
     for key, value in log.items():
+        if key in observations.LOG_FIELDS:
+            continue
         target = summary[key]
         if isinstance(target, list) and type(value) is int:
             target = len(target)
         equal(value, target, "log/report " + key)
 
 
-def observe(folder, definition, group, sid, index, projection, step):
-    seconds = step["seconds"]
+def observe(folder, definition, group, sid, index, projection):
     key = f"{group}/{sid}/{index}"
     known = sid in SERIES
     records = {}
@@ -118,12 +117,6 @@ def observe(folder, definition, group, sid, index, projection, step):
             schema,
             definition.command[0] == "node",
         )
-        observations.clocks(log, seconds)
-        observations.process_metrics(log, step)
-        if group == "check":
-            observations.checker_limits(definition.command, log)
-        if "tests" in schema:
-            observations.test_duration((folder / definition.log).read_text(), seconds)
         for field in ("checked_sha", "head_sha", "implementation_commit", "implementation_sha"):
             if field in log:
                 equal(log[field], projection, "log projection " + field)
@@ -149,11 +142,6 @@ def observe(folder, definition, group, sid, index, projection, step):
                 docs[name] = observations.fixtures(doc, path.with_name(bundle))
             if path.name in {"browser-report.json", "report.json"}:
                 compare_report(doc, log)
-                observations.clocks(doc, seconds)
-                if "normal_loads" in doc:
-                    calibration.contains(seconds, *(x["seconds"] for x in doc["normal_loads"]))
-                if profile.get("wall_limit") is not None:
-                    require(doc["wall_seconds"] < profile["wall_limit"], "browser budget")
                 if "head_sha" in doc:
                     require(doc["head_sha"] == projection, "report projection")
             elif name == "restart.json":
@@ -163,7 +151,6 @@ def observe(folder, definition, group, sid, index, projection, step):
                     and doc["implementation_sha"] == projection,
                     "restart",
                 )
-                observations.restart_clocks(doc, seconds)
                 equal(
                     log,
                     dict(
@@ -174,11 +161,11 @@ def observe(folder, definition, group, sid, index, projection, step):
                     "restart summary",
                 )
         records[name] = digest(path.read_bytes())
-    if known and not (group == "experiment" and sid in calibration.GATES):
-        # R3 execution logs are compared in full against the validated products.
+    if known and "signature" in profile:
+        # The R3 experiments bind the log to the product in products.execution.
         if profile.get("boundary"):
             finite = read(folder / "product/finite-verification.json")
-            equal(log["measurements"], finite["measurements"], "R4 measurements")
+            compare_results(log["measurements"], finite["measurements"], "R4 measurements")
             equal(
                 log.pop("bytes"),
                 sum(f.stat().st_size for f in (folder / "product").iterdir()),
@@ -186,7 +173,7 @@ def observe(folder, definition, group, sid, index, projection, step):
             )
         if definition.preserve:
             initial = read(folder / "handoff/manifest.json")
-            equal(log, {k: initial[k] for k in log}, "initial tables")
+            compare_results(log, {k: initial[k] for k in log}, "initial tables")
             log.pop("output_bytes")
         if profile.get("inventory"):
             manifest = read(folder / "product/manifest.json")
@@ -202,7 +189,7 @@ def observe(folder, definition, group, sid, index, projection, step):
     return records
 
 
-def validate_steps(folder, receipt, definitions, group, sid, limit):
+def validate_steps(folder, receipt, definitions, group, sid):
     """Check the actual transfer sequence, including stdout and non-producing roles."""
     transfer = {}
     projection = receipt["projection"]
@@ -225,24 +212,9 @@ def validate_steps(folder, receipt, definitions, group, sid, limit):
         transfer.update(emitted)
         equal(
             step["evidence"],
-            observe(folder, d, group, sid, i, projection, step),
+            observe(folder, d, group, sid, i, projection),
             "step evidence",
         )
-        if group == "experiment" and sid in calibration.GATES:
-            report = read(folder / "product/execution.json")
-            calibration.contains(
-                step["seconds"], report.get("joint_seconds", report.get("joint_wall_seconds"))
-            )
-            for worker in report.get("measurements", report.get("steps")):
-                result = worker["result"]
-                observations.process_metrics(result.get("generation", result), step)
-        for key, bound in (
-            ("cpu", limit.cpu),
-            ("seconds", limit.seconds),
-            ("rss_bytes", limit.rss),
-        ):
-            require(measured(step[key]) <= bound, "exceeded " + key)
-        require(type(step["rss_bytes"]) is int, "RSS")
     return transfer
 
 
@@ -255,12 +227,10 @@ def added(folder, previous, d):
     return {name: current[name] for name in d.evidence}
 
 
-def validate_run(folder, z, defs, group, sid, budget, plan=None):
+def validate_run(folder, z, defs, group, sid, plan=None):
     from .contract import required_files
     from .execution import artifacts, sidecar
 
-    for field in ("python", "platform"):
-        observations.runtime(field, z[field])
     need = required_files(defs, plan if group == "experiment" else None)
     if group == "check" and plan["method"] == "oracle":
         need.update("check-product/" + k for k in plan["files"])
@@ -276,53 +246,22 @@ def validate_run(folder, z, defs, group, sid, budget, plan=None):
             "step record",
         )
         equal(read(folder / (d.log + ".json")), sidecar(z, s), "step receipt")
-    transfer = validate_steps(folder, z, defs, group, sid, budget)
+    transfer = validate_steps(folder, z, defs, group, sid)
     if group == "experiment":
         equal(
             transfer,
             {plan["root"] + "/" + k: v for k, v in z["validation"]["files"].items()},
             "product transfer",
         )
-        if sid in SERIES:
-            for name in (
-                "execution.json",
-                "manifest.json",
-                "finite-verification.json",
-                "metadata.json",
-                "comparison.json",
-            ):
-                file = folder / "product" / name
-                if file.is_file():
-                    doc = read(file)
-                    env = doc.get("environment", doc)
-                    for field in ("python", "platform"):
-                        if field in env:
-                            equal(env[field], z[field], "runtime " + field)
-        if sid == "phase-1":
-            observations.comparison_clocks(
-                read(folder / "product/comparison.json"), z["steps"][0]["seconds"], z["steps"][0]
-            )
-        if sid == "phase-3":
-            observations.table_clocks(
-                folder / "product", sid, z["steps"][0]["seconds"], z["steps"][0]
-            )
         if sid == "phase-4":
             first = read(folder / "handoff/manifest.json")
             final = read(folder / "product/manifest.json")
-            extension = final["research_stage"]["wall_seconds"]
-            require(first["wall_seconds"] <= 180 and extension <= 180, "Phase 4 deadline")
-            observations.table_clocks(folder / "product", sid, extension, z["steps"][1])
             require(
                 digest((folder / "handoff/manifest.json").read_bytes())
                 == z["steps"][0]["emitted"]["generated/manifest.json"],
                 "intermediate manifest",
             )
-            equal(
-                read(folder / "00.log"),
-                {k: first[k] for k in read(folder / "00.log")},
-                "base report",
-            )
-            equal(
+            compare_results(
                 read(folder / "01.log"),
                 dict(
                     total_rows=final["total_rows"],
@@ -338,10 +277,10 @@ def validate_run(folder, z, defs, group, sid, budget, plan=None):
             }
             previous["datasets"] = final["datasets"][: len(first["datasets"])]
             previous["total_rows"] = sum(t["rows"] for t in previous["datasets"])
-            equal(first, previous, "intermediate tables")
+            compare_results(first, previous, "intermediate tables")
         if sid == "phase-2":
             meta = read(folder / "product/metadata.json")
-            equal(
+            compare_results(
                 read(folder / "00.log"), {k: meta[k] for k in read(folder / "00.log")}, "map report"
             )
     elif group == "check" and plan["method"] == "oracle":

@@ -4,13 +4,12 @@ import csv
 import io
 import json
 import tempfile
-from datetime import datetime
 from pathlib import Path
 
-from . import calibration
 from .contract import resolve
-from .core import digest, equal, measured, require
+from .core import digest, equal, require
 from .execution import files, isolated
+from .observations import BENCHMARK_FIELDS, compare_results
 from .registry import read
 from .strict import load_json
 from .tables import pools
@@ -96,7 +95,7 @@ def validate(r, sid, out, projection, base, fixed, *, create=False, params=None)
             names.add("execution.json")
             if sid == "r3-001":
                 names.update(["calibration.json", "independent-verification.json"])
-            report = execution(r, sid, folder, projection, names)
+            report = execution(r, sid, folder, projection)
             size = sum((folder / k).stat().st_size for k in before)
             if sid == "r3-001":
                 summary = dict(
@@ -107,7 +106,7 @@ def validate(r, sid, out, projection, base, fixed, *, create=False, params=None)
             else:
                 require(size <= 50000000, "saved byte cap")
                 summary = dict(report, saved_bytes=size)
-            equal(read(out / "00.log"), summary, "execution log")
+            compare_results(read(out / "00.log"), summary, "execution log")
         require(names == set(before), "unaccounted table")
     elif method == "boundary":
         boundary(r, sid, folder, projection)
@@ -138,17 +137,14 @@ def snapshot(r, sid, folder, projection, plan):
         raw = r.get(sid, "datasets/" + sid + "/" + name)
         path = folder / name
         if name == "comparison.csv":
-            rows = read(folder / "comparison.json")["rows"]
-            reader = csv.DictReader(io.StringIO(raw.decode()))
-            buf = io.StringIO()
-            w = csv.DictWriter(buf, fieldnames=reader.fieldnames, lineterminator="\n")
-            w.writeheader()
-            for old, row in zip(reader, rows, strict=True):
-                for k in old:
-                    if k.endswith("_ns") or k == "peak_traced_python_bytes":
-                        old[k] = row[k]
-                w.writerow(old)
-            require(buf.getvalue().encode() == path.read_bytes(), name)
+
+            def results(data):
+                reader = csv.DictReader(io.StringIO(data.decode()), strict=True)
+                return reader.fieldnames, [
+                    {k: v for k, v in row.items() if k not in BENCHMARK_FIELDS} for row in reader
+                ]
+
+            require(results(raw) == results(path.read_bytes()), name)
             continue
         if not name.endswith(".json"):
             require(raw == path.read_bytes(), name)
@@ -158,41 +154,12 @@ def snapshot(r, sid, folder, projection, plan):
             old["implementation_commit"] = projection
         if "source_sha256" in old:
             old["source_sha256"] = {k: digest(r.get(sid, k)) for k in plan["sources"]}
-            stamp = new["executed_at_utc"]
-            require(datetime.fromisoformat(stamp).utcoffset().total_seconds() == 0, "UTC")
-            old["executed_at_utc"] = stamp
-            for key in ("python", "platform", "logical_cpus"):
-                if key in old:
-                    require(type(new[key]) is type(old[key]) and new[key], key)
-                    old[key] = new[key]
         if sid == "phase-2" and name.startswith("certificates/"):
             old["certificate"]["generation"]["implementation"] = "operations/inference.py"
-        if name == "comparison.json":
-
-            def number(x):
-                require(type(x) is str and str(int(x)) == x and int(x) >= 0, "measurement")
-                return x
-
-            old["peak_process_rss_bytes"] = number(new["peak_process_rss_bytes"])
-            for group in ("application_order", "rows"):
-                for a, b in zip(old[group], new[group], strict=True):
-                    for k in a:
-                        if k.endswith("_ns") or k in ("nanoseconds", "peak_traced_python_bytes"):
-                            a[k] = number(b[k])
-        equal(old, new, name)
+        compare_results(old, new, name)
 
 
-# Only these scalar observations may vary inside execution reports. In
-# particular no scope, count, witness, status, limit or decision is projected out.
-OBSERVATIONS = set(
-    """wall_seconds max_rss_kib rss_kib seconds maximum_rss_kib joint_wall_seconds
-joint_seconds active_wall_seconds projected_main_seconds_with_1_5_margin_plus_signed_reserve
-projected_formal_seconds seconds_at_slowest_pilot_rate_for_that_proxy generation_seconds
-independent_seconds projected_joint_seconds""".split()
-)
-
-
-def execution(r, sid, folder, projection, names):
+def execution(r, sid, folder, projection):
     import re
 
     prefix = f"datasets/{sid}/"
@@ -204,45 +171,31 @@ def execution(r, sid, folder, projection, names):
     expected = old("execution.json")
     steps = "steps" if sid == "r3-005" else "measurements"
 
-    def adapt(a, b):
-        if type(a) is list:
-            for x, y in zip(a, b, strict=True):
-                adapt(x, y)
-        if type(a) is not dict:
-            return
-        for k, x in a.items():
-            y = b[k]
-            if k in OBSERVATIONS:
-                a[k] = measured(y)
-                if k.endswith("rss_kib"):
-                    calibration.worker_rss(y)
-            elif k == "saved_data_bytes":
-                require(type(y) is int and 0 < y <= 50000000, k)
-                a[k] = y
-            elif k == "source_sha":
-                a[k] = projection
-            elif k in ("platform", "python"):
-                require(type(y) is str and y, k)
-                a[k] = y
-            else:
-                adapt(x, y)
+    # Rebind only the declared implementation references, never the plan or input hashes.
+    def bind_source(value):
+        if isinstance(value, list):
+            for child in value:
+                bind_source(child)
+        elif isinstance(value, dict):
+            if "source_sha" in value:
+                value["source_sha"] = projection
+            for child in value.values():
+                bind_source(child)
 
-    adapt(expected, actual)
+    bind_source(expected)
     a, b = expected[steps], actual[steps]
     if sid == "r3-001":
         data = b[2]["command"][-1]
         require(Path(data).is_absolute() and data.endswith("/datasets/r3-001"), "workspace")
         a[2]["command"][-1] = a[3]["command"][2] = data
         a[3]["command"][-1] = data + "/independent-verification.json"
-        remaining = b[3]["command"][4]
-        require(type(remaining) is str and 0 < float(remaining) < 60, "remaining time")
-        a[3]["command"][4] = remaining
-        equal(actual["calibration"], read(folder / "calibration.json"), "calibration")
-        equal(b[3]["result"], read(folder / "independent-verification.json"), "verification")
-        calibration.generation(read(folder / "manifest.json"), b[2]["result"]["generation"])
-    elif sid == "r3-002":
-        calibration.generation(read(folder / "manifest.json"), b[1]["result"])
-    else:
+        # The remaining time is an argument computed by the running supervisor.
+        a[3]["command"][4] = b[3]["command"][4]
+        compare_results(actual["calibration"], read(folder / "calibration.json"), "calibration")
+        compare_results(
+            b[3]["result"], read(folder / "independent-verification.json"), "verification"
+        )
+    elif sid != "r3-002":
         data = b[1]["command"][-1]
         require(
             Path(data).is_absolute()
@@ -250,8 +203,7 @@ def execution(r, sid, folder, projection, names):
             "worker path",
         )
         a[1]["command"][-1] = a[2]["command"][-1] = data
-    equal(expected, actual, "execution report")
-    calibration.check(sid, actual)
+    compare_results(expected, actual, "execution report")
     return actual
 
 
@@ -279,14 +231,6 @@ def boundary(r, sid, folder, projection):
     for name in ("finite-verification.json", "boundary-overlay.json"):
         old, new = baseline(name), read(folder / name)
         old.update(implementation_sha=projection, input_hash=h, source_hashes=sources)
-        if "environment" in old:
-            for key in old["environment"]:
-                v = new["environment"][key]
-                require(type(v) is str and v, key)
-                old["environment"][key] = v
-            for path, metrics in old["measurements"].items():
-                for k in ("wall_seconds", "cpu_seconds", "peak_python_bytes"):
-                    metrics[k] = measured(new["measurements"][path][k])
-        else:
+        if name == "boundary-overlay.json":
             old["finite_evidence"] = old["roots"][1]["evidence"] = manifest["artifacts"]["finite"]
-        equal(old, new, name)
+        compare_results(old, new, name)

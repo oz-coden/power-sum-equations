@@ -64,7 +64,7 @@ def collect(folder, registry, group, sid, seen=None):
         | set("run_id revision params schema status steps physical_lines bytes budget".split()),
         "receipt fields",
     )
-    validate_run(folder, z, defs, group, sid, budget, plan)
+    validate_run(folder, z, defs, group, sid, plan)
     measured_files = tally(folder, budget)
     equal(z["physical_lines"], measured_files["physical_lines"], "rows")
     equal(
