@@ -19,14 +19,17 @@ def enumerate_rows(zero, step, last):
 
 def quotient(a, b):
     # adj(B) x mod det(B) labels a coset, even for a noncyclic quotient.
-    n = a*a + a*b + b*b
-    steps = [(0, 0), (a+b, b), (-b, a), (-a, -a-b)]
+    n = a * a + a * b + b * b
+    steps = [(0, 0), (a + b, b), (-b, a), (-a, -a - b)]
 
     def step(points, sign):
-        return {((x+sign*u) % n, (y+sign*v) % n)
-                for x, y in points for u, v in steps}
+        return {
+            ((x + sign * u) % n, (y + sign * v) % n)
+            for x, y in points
+            for u, v in steps
+        }
 
-    return enumerate_rows({(0, 0)}, step, a+b+1)
+    return enumerate_rows({(0, 0)}, step, a + b + 1)
 
 
 def modular(n, m, limit, order):
@@ -52,11 +55,11 @@ def modular(n, m, limit, order):
 
 def check_shape(key, rows):
     for k, row in enumerate(rows):
-        if row != row[::-1] or max(row) != row[k//2] or min(row) != row[0]:
+        if row != row[::-1] or max(row) != row[k // 2] or min(row) != row[0]:
             raise ValueError(("extrema", key, k))
-        if any(row[i] > row[i+1] for i in range(k//2)):
+        if any(row[i] > row[i + 1] for i in range(k // 2)):
             raise ValueError(("monotonicity", key, k))
-        if any(x+z > 2*y for x, y, z in zip(row, row[1:], row[2:])):
+        if any(x + z > 2 * y for x, y, z in zip(row, row[1:], row[2:])):
             raise ValueError(("curvature", key, k))
 
 
@@ -72,7 +75,7 @@ def expected(plan):
     n, m, limit, _ = plan["outside_case"]
     rows = modular(n, m, limit, 9)
     x, y, z = rows[17][:3]
-    if x + z - 2*y != 75:
+    if x + z - 2 * y != 75:
         raise ValueError("outside witness")
     data[f"R/{n}/{m}"] = rows
     return data

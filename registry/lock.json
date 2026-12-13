@@ -782,14 +782,17 @@
   "r3-006": {
     "dependencies": {},
     "files": {
-      "kits/r3-006/README.md": "4dd0637899bdd8130f37ba5715319e96d26651552a34b4b82c8d89e9c1743a97",
-      "kits/r3-006/oracle.py": "af3b842252584b76cd3b8d655aa16b53e88b6c478ae04730c6be52baacbc0439",
+      "kits/r3-006/README.md": "fd67b62306a1934897a381f39407fd72266c15fdfa3a5b2cbafb71d305e1dd07",
+      "kits/r3-006/literature.md": "7621e2d65db6fba3ce92de04dab957825f46d5cd1b3fbc0ecec8f2a6ff3ec487",
+      "kits/r3-006/mathematics.md": "118c2309a699b7b1853e93eb8eeecf0477ba584a760d952959efed6a457b6d2e",
+      "kits/r3-006/oracle.py": "fbb3d0562ada1fa3d017cd79ee4e75e534bd86cd365c44783624313e58e6a860",
       "kits/r3-006/plan.json": "9ab284ac7ee54d989b238a3fc7a8018066fbfd25268284a083e6470fffa97b7f",
-      "kits/r3-006/produce.py": "a94514d460f5c98574ddd87cd45ff372ea30fad2d7367ec33c3267d7f873d3b7"
+      "kits/r3-006/produce.py": "596e955faf560c5fab386c9a895ff9665b7805e953b3ae7358ad1937e499d53a",
+      "kits/r3-006/results.md": "af34c97e4cb6024613ca53b16aefc1fa4db9e5e922af15ef8f6219cf759e706f"
     },
     "identity": {
-      "sha256": "578dfd44fb03d588332cb35c997aac441db58e31af44af9d77027302a1bf0a6c",
-      "version": "1.0.0"
+      "sha256": "56cf2d743bd2ba9dffb27abd15198dd3a4bb689e0f6f4279aed7e706a5588042",
+      "version": "1.0.1"
     }
   },
   "r4-001": {
