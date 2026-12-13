@@ -7,6 +7,7 @@ import tempfile
 from datetime import datetime
 from pathlib import Path
 
+from . import calibration
 from .archive import digest, require
 from .contract import resolve
 from .registry import read
@@ -92,7 +93,18 @@ def validate(r, sid, out, projection, base, fixed, *, create=False, params=None)
             names.add("execution.json")
             if sid == "r3-001":
                 names.update(["calibration.json", "independent-verification.json"])
-            execution(r, sid, folder, projection, names)
+            report = execution(r, sid, folder, projection, names)
+            size = sum((folder / k).stat().st_size for k in before)
+            if sid == "r3-001":
+                summary = dict(
+                    status="PASS",
+                    rows=report["total_rows"],
+                    joint_wall_seconds=report["joint_wall_seconds"],
+                )
+            else:
+                require(size <= 50000000, "saved byte cap")
+                summary = dict(report, saved_bytes=size)
+            equal(read(out / "00.log"), summary, "execution log")
         require(names == set(before), "unaccounted table")
     elif method == "boundary":
         boundary(r, sid, folder, projection)
@@ -225,11 +237,6 @@ def execution(r, sid, folder, projection, names):
         equal(
             b[2]["result"]["generation"], read(folder / "manifest.json")["generation"], "generation"
         )
-        require(
-            actual["calibration"]["projected_main_seconds_with_1_5_margin_plus_signed_reserve"]
-            <= 55,
-            "pilot only",
-        )
     elif sid != "r3-002":
         data = b[1]["command"][-1]
         require(
@@ -239,7 +246,8 @@ def execution(r, sid, folder, projection, names):
         )
         a[1]["command"][-1] = a[2]["command"][-1] = data
     equal(expected, actual, "execution report")
-    require(actual.get("joint_seconds", actual.get("joint_wall_seconds")) <= 60, "execution budget")
+    calibration.check(sid, actual)
+    return actual
 
 
 def boundary(r, sid, folder, projection):
