@@ -32,7 +32,7 @@ def subjects():
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--output-dir',type=Path,default=ROOT/'datasets/phase-2');args=ap.parse_args();out=args.output_dir;out.mkdir(parents=True,exist_ok=True)
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
-    previous_dir=out if (out/'map.json').exists() else ROOT/'datasets/phase-2'
+    previous_dir=ROOT/'datasets/phase-2'
     previous=json.loads((previous_dir/'map.json').read_text())['cells'] if (previous_dir/'map.json').exists() else []
     previous_by={cell['cell_id']:cell for cell in previous}
     audited='15909dcffbc8fdacf714c252369e6d70493896c5'
@@ -55,9 +55,10 @@ def main():
     for index,s in enumerate(subjects(),1):
         r=query(s);check_map(r)
         identifier=f'MAP{index:03d}';old=previous_by.get(identifier)
-        history=[] if old is None else list(old['history'])
-        if not history or history[-1]['implementation_commit']!=commit or old['record']!=r:
-            history.append({'date':'2026-12-08','event':'audit corrections and regeneration' if old else 'initial v2 catalogue','implementation_commit':commit})
+        # The archived chain belongs to this record. Replays get their own receipt.
+        if old is None or json.dumps(old['record'],sort_keys=True)!=json.dumps(r,sort_keys=True):
+            raise ValueError('Catalogue changes require an explicit reviewed revision')
+        history=old['history']
         records.append({'cell_id':identifier,'record':r,'history':history})
     (out/'map.json').write_text(json.dumps({'schema_version':'2','cells':records},ensure_ascii=False,indent=2)+'\n')
     views=[('degree-variables',slice_map('n','k',[0,1,2,3,4,6],[0,1,2,3,4],fixed={'q':1,'c':0})),
