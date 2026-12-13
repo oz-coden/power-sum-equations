@@ -5,10 +5,9 @@ from __future__ import annotations
 import os
 import re
 import subprocess
-import sys
 from pathlib import Path
 
-from .archive import BASE, ROOT, digest, git, require
+from .archive import BASE, ROOT, digest, git, require, restore_sources
 from .strict import canonical_json_bytes, load_json
 
 
@@ -203,11 +202,7 @@ class Registry:
                 text=True,
             ).strip()
             git("update-ref", "HEAD", head, root=dest)
-            if (dest / "verification/import_r3_001_history.py").exists():
-                subprocess.run(
-                    [sys.executable, "verification/import_r3_001_history.py"],
-                    cwd=dest,
-                    check=True,
-                    stdout=subprocess.DEVNULL,
-                )
+            packed = dest / "verification/evidence/r3-001/source-objects.json.gz"
+            if packed.is_file():
+                restore_sources(dest, packed.read_bytes())
             return head

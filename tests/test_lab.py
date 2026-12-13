@@ -132,6 +132,24 @@ class Location(unittest.TestCase):
             [sys.executable, str(self.root / "pslab.py"), *args], cwd=self.base, text=True
         )
 
+    def test_r4_without_shared_objects(self):
+        clean = self.base / "isolated clone"
+        git("clone", "-q", "--no-local", "--no-checkout", str(ROOT), str(clean))
+        git("checkout", "-q", "--detach", git("rev-parse", "HEAD").decode().strip(), root=clean)
+        self.assertFalse((clean / ".git/objects/info/alternates").exists())
+        subprocess.check_call(
+            [
+                sys.executable,
+                str(clean / "pslab.py"),
+                "check",
+                "r4-001",
+                "--out",
+                str(self.base / "r4-evidence"),
+            ],
+            cwd=self.base,
+        )
+        self.assertEqual(git("status", "--porcelain", root=clean), b"")
+
     def test_cli_equivalence(self):
         before = self.base / "before"
         git("clone", "-q", "--shared", "--no-checkout", str(self.root), str(before))
