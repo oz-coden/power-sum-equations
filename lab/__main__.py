@@ -120,7 +120,10 @@ def main():
     if name in ("serve", "math"):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "data"
-            r.stage(path, SERIES, history=False)
+            module = "operations"
+            if name == "math" and a.args and a.args[0] in ("map", "search"):
+                module = "operations." + a.args.pop(0) + "_cli"
+            r.stage(path, SERIES, history=module == "operations.search_cli")
             if name == "serve":
                 subprocess.run(
                     [sys.executable, "analysis/serve.py", "--port", str(a.port)],
@@ -129,7 +132,7 @@ def main():
                 )
             else:
                 subprocess.run(
-                    [sys.executable, "-m", "operations", *a.args],
+                    [sys.executable, "-P", "-m", module, *a.args],
                     env=dict(os.environ, PYTHONPATH=str(path)),
                     check=True,
                 )

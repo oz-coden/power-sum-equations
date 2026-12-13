@@ -2,7 +2,7 @@
 
 import argparse, json
 from powersum.v2 import Equation, Subject, FILTERS
-from .maps import query
+from powersum.maps import query
 
 
 def main():

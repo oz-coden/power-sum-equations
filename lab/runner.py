@@ -158,6 +158,11 @@ def run(r: Registry, sid, action, out: Path, *, cff=None, browser=None):
                     "r3-001",
                 ):
                     generated = dest / "datasets" / sid
+                if sid == "r3-001":
+                    require(
+                        read(generated / "calibration.json")["decision"].startswith("execute_"),
+                        "pilot only",
+                    )
                 if sid in ("phase-3", "phase-4") or sid in (
                     "r3-001",
                     "r3-002",
@@ -185,12 +190,10 @@ def run(r: Registry, sid, action, out: Path, *, cff=None, browser=None):
                         q = target / p.relative_to(generated)
                         q.parent.mkdir(parents=True, exist_ok=True)
                         shutil.copyfile(p, q)
-                if sid == "r3-001":
-                    require(
-                        read(generated / "calibration.json")["decision"].startswith("execute_"),
-                        "pilot only",
-                    )
             receipt.update(tally(out, limits), status="PASS")
+    except Exception as error:
+        receipt["failure"] = str(error)[:2000]
+        raise
     finally:
         receipt["artifacts"] = artifacts(out)
         write(out / "receipt.json", receipt)

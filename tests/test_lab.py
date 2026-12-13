@@ -132,6 +132,53 @@ class Location(unittest.TestCase):
             [sys.executable, str(self.root / "pslab.py"), *args], cwd=self.base, text=True
         )
 
+    def test_cli_equivalence(self):
+        before = self.base / "before"
+        git("clone", "-q", "--shared", "--no-checkout", str(self.root), str(before))
+        git("checkout", "-q", "--detach", BASE, root=before)
+        args = "--n 2 --p 2 --q 1 --c 0 --height 5".split()
+
+        def old(module, *params):
+            return json.loads(
+                subprocess.check_output([sys.executable, "-m", module, *params], cwd=before)
+            )
+
+        self.assertEqual(
+            old("powersum", "count", *args), json.loads(self.cli("math", "count", *args))
+        )
+        mapped = json.loads(self.cli("math", "map", *args))
+        self.assertEqual(old("powersum.map_cli", *args), mapped)
+        request = self.base / "request.json"
+        write(request, mapped["subject"])
+        first = self.base / "old.json"
+        second = self.base / "new.json"
+        old("powersum.search_cli", request, "--output", first)
+        self.cli("math", "search", request, "--output", second)
+        expected, observed = read(first), read(second)
+        for result in (expected, observed):
+            self.assertEqual(len(result["solutions"]), 13)
+            self.assertEqual(
+                result.pop("provenance")["input_hashes"]["subject"], digest(request.read_bytes())
+            )
+            for k in ("cpu_seconds", "phases_seconds", "total_seconds"):
+                result.pop(k)
+        self.assertEqual(expected, observed)
+        request.write_text('{"extra":1,"extra":1}')
+        bad = subprocess.run(
+            [
+                sys.executable,
+                str(self.root / "pslab.py"),
+                "math",
+                "search",
+                request,
+                "--output",
+                second,
+            ],
+            capture_output=True,
+        )
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn(b"duplicate JSON key", bad.stderr)
+
     def test_lifecycle(self):
         sid = "example-square"
         self.cli("new", sid)

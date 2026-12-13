@@ -2,6 +2,7 @@
 
 import argparse, json, hashlib, subprocess
 from pathlib import Path
+from lab.strict import load_json
 from powersum.v2 import Subject
 from powersum.search import solve, Limits, ALGORITHMS
 from .search_runs import run, atomic_write
@@ -19,7 +20,8 @@ def main():
     ap.add_argument("--seconds", type=float, default=30)
     ap.add_argument("--entries", type=int, default=200_000)
     a = ap.parse_args()
-    s = Subject.from_dict(json.loads(a.subject.read_text()))
+    raw = a.subject.read_bytes()
+    s = Subject.from_dict(load_json(raw, require_object=True))
     limits = Limits(a.work, a.seconds, a.entries)
     root = Path(__file__).resolve().parents[1]
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
@@ -34,7 +36,7 @@ def main():
             "verification/subject_contract.py",
         ]
     }
-    hashes["subject"] = hashlib.sha256(a.subject.read_bytes()).hexdigest()
+    hashes["subject"] = hashlib.sha256(raw).hexdigest()
     if a.checkpoint:
         if a.mode != "all":
             raise ValueError("Checkpoint prototype supports full enumeration only")
