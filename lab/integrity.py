@@ -20,7 +20,7 @@ COMMON = {
 }
 
 
-def graph(sources, producer, oracle):
+def graph(sources, producer, oracle, *, formal=False):
     import sys
     from pathlib import PurePosixPath
 
@@ -37,7 +37,7 @@ def graph(sources, producer, oracle):
         package = name if key.endswith("/__init__.py") else name.rpartition(".")[0]
         if package:
             imports[key].append((package, False, True))
-        if re.fullmatch("experiments/r3_00[2-5].py", key):
+        if not formal and re.fullmatch("experiments/r3_00[2-5].py", key):
             integration = {"pilot", "calibration", "execute"}
             tree.body = [
                 n
@@ -61,6 +61,32 @@ def graph(sources, producer, oracle):
                 for a in n.names:
                     aliases[a.asname or a.name] = a.name
         for n in ast.walk(tree):
+            # Only reviewed legacy launchers may configure the import system.
+            if (
+                isinstance(n, ast.ImportFrom)
+                and n.module == "sys"
+                and any(
+                    a.name in {"path", "meta_path", "path_hooks", "path_importer_cache", "*"}
+                    for a in n.names
+                )
+            ):
+                errors[key].append("import configuration alias")
+            if formal:
+                if isinstance(n, ast.Attribute) and n.attr in {
+                    "path",
+                    "meta_path",
+                    "path_hooks",
+                    "path_importer_cache",
+                }:
+                    if (
+                        isinstance(n.value, ast.Name)
+                        and aliases.get(n.value.id, n.value.id) == "sys"
+                    ):
+                        errors[key].append("import configuration")
+                if isinstance(n, ast.Name) and n.id in {"__import__", "exec", "eval"}:
+                    errors[key].append("dynamic code")
+                if isinstance(n, ast.ImportFrom) and any(a.name == "*" for a in n.names):
+                    errors[key].append("wildcard import")
             if isinstance(n, (ast.Assign, ast.AnnAssign)) and n.value is not None:
                 expr = ast.unparse(n.value)
                 first, sep, rest = expr.partition(".")
@@ -107,7 +133,8 @@ def graph(sources, producer, oracle):
             if fn.startswith("sys.path."):
                 # Only the legacy workspace and verification roots are modelled.
                 if not (
-                    key.startswith(("experiments/", "verification/"))
+                    not formal
+                    and key.startswith(("experiments/", "verification/"))
                     and ast.unparse(node).replace(" ", "")
                     in (
                         "sys.path.insert(0,str(ROOT))",
@@ -116,6 +143,8 @@ def graph(sources, producer, oracle):
                 ):
                     errors[key].append("unresolved sys.path")
             if fn.split(".")[-1] in ("import_module", "__import__"):
+                if formal:
+                    errors[key].append("dynamic import")
                 arg = node.args[0] if node.args else None
                 if (
                     isinstance(arg, ast.Constant)
@@ -160,12 +189,18 @@ def graph(sources, producer, oracle):
                 hits = {
                     p for p in paths if p in modules or any(n.startswith(p + ".") for n in modules)
                 }
-                external = mod.split(".")[0] in sys.stdlib_module_names | {
-                    "jsonschema",
-                    "z3",
-                    "playwright",
-                    "yaml",
-                }
+                if formal and mod.split(".")[0] in {"importlib", "runpy", "zipimport", "pkgutil"}:
+                    raise ValueError("unsupported loader: " + mod)
+                external = mod.split(".")[0] in sys.stdlib_module_names | (
+                    set()
+                    if formal
+                    else {
+                        "jsonschema",
+                        "z3",
+                        "playwright",
+                        "yaml",
+                    }
+                )
                 require(
                     len(hits) <= 1 and not (hits and external), ("ambiguous import", key, mod, hits)
                 )
@@ -193,12 +228,28 @@ def graph(sources, producer, oracle):
         ),
         "reverse dependency",
     )
+    if formal:
+        return {
+            key: {k: digest(sources[k]) for k in sorted(paths)}
+            for key, paths in (("producer", left), ("oracle", right))
+        }
     return dict(
         modules=len(sources),
         producer=len(left),
         oracle=len(right),
         edges=sum(map(len, edges.values())),
     )
+
+
+def roles_for(r, sid):
+    if sid in SERIES:
+        return {}
+    unit = r.units[sid]
+    allowed = r.closure([sid])
+    values = {
+        k: r.get(sid, k) for k, owner in r.owners.items() if owner in allowed and k.endswith(".py")
+    }
+    return graph(values, set(unit["producer"]), set(unit["oracle"]), formal=True)
 
 
 def independence(r):
@@ -210,12 +261,7 @@ def independence(r):
     for sid, unit in r.units.items():
         if sid in SERIES or sid == "shared":
             continue
-        allowed = r.closure([sid])
-        graph(
-            {p: raw for p, raw in values.items() if r.owners[p] in allowed},
-            set(unit["producer"]),
-            set(unit["oracle"]),
-        )
+        roles_for(r, sid)
     return graph(values, **roles)
 
 
