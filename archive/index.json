@@ -122,5 +122,30 @@
       "verification/evidence/r3-005-m01/repair-manifest.json",
       "verification/evidence/r3-005/manifest.json"
     ]
+  },
+  {
+    "study": "r3-006",
+    "commit": "4d1d76eeafbf3be812a6482cb4e0ad491bd8d6c0",
+    "tree": "2d0a9e0da4fdd3b1d5c9d15728705c89e1a937ea",
+    "reviewed": "ad3d8198870c02d04b4968970de2078786bf7f24",
+    "audit": "https://github.com/oz-coden/power-sum-equations/pull/16#pullrequestreview-6320575315",
+    "manifests": [
+      "studies/r3-006/study.json"
+    ],
+    "status": "accepted",
+    "review_scope": "Independent AI review of ordinary proofs P01-P04 and finite checks. Novelty, priority and human peer review unconfirmed.",
+    "proofs": "studies/r3-006/mathematics.md",
+    "scope": "P01-P02 concern norm lattice quotients. P03 proves discrete concavity for full power images with unit image of order three. P04 refutes unrestricted concavity while preserving monotonicity in the example.",
+    "reproduce": "python pslab.py check r3-006 --out build/r3-006-check",
+    "profiles_sha256": "0a28c35dfe4ca0ce6c6239be070f243e0fd6bff706db408d3a3f1f2ca8149e67",
+    "pr_ci": "https://github.com/oz-coden/power-sum-equations/actions/runs/49125427336",
+    "merge_ci": "https://github.com/oz-coden/power-sum-equations/actions/runs/49127351989",
+    "resolved_hypotheses": {
+      "R3-004-H03": "R3-006-P02",
+      "R3-005-H01": "R3-006-P02",
+      "R3-005-H02": "R3-006-P02",
+      "R3-005-H03": "R3-006-P02",
+      "R3-005-H05": "R3-006-P02"
+    }
   }
 ]

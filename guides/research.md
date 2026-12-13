@@ -43,9 +43,10 @@ python pslab.py package example-square --out build/example.zip
 mkdir -p build
 python pslab.py package phase-5 --out build/note.zip
 python pslab.py package r3-005 --out build/collisions.zip
+python pslab.py package r3-006 --out build/r3-006.zip
 ```
 
-Phase 5は日英の訂正ノート、参考資料、反例・有限検査を含む。R3-003〜005は個別の通常証明、必要データ、標準ライブラリのみの最小例を含む。展開してRUN.mdを参照する。provenance.jsonにファイルごとのSHA-256を記録する。最小例の主張範囲は全データの再計算より狭い。その他の研究は配布セット未指定。配布前に引用・権利と訂正履歴を確認する。CLIは投稿や外部送信を行わない。
+Phase 5は日英の訂正ノート、参考資料、反例・有限検査を含む。R3-003〜005は個別の通常証明、必要データ、標準ライブラリのみの最小例を含む。[R3-006](../studies/r3-006/README.md)は通常証明、研究報告、先行研究との比較、検証計画と6,985分割の生成器・検証器を含む。展開してRUN.mdを参照する。provenance.jsonにファイルごとのSHA-256を記録する。R3-003〜005の最小例の主張範囲は全データの再計算より狭い。その他の研究は配布セット未指定。配布前に引用・権利と訂正履歴を確認する。CLIは投稿や外部送信を行わない。
 
 ## 正式な引数と補助証拠
 
