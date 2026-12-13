@@ -92,6 +92,7 @@
     "browser": [
       "browser-r4_001/exchange.png",
       "browser-r4_001/historical.png",
+      "browser-r4_001/http.log",
       "browser-r4_001/report.json",
       "browser-r4_001/witness.png"
     ],
