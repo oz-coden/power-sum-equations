@@ -14,7 +14,7 @@ from unittest.mock import Mock, patch
 import yaml
 
 from lab.archive import BASE, ROOT, SERIES, digest, git
-from lab.integrity import graph, independence, replay_rows
+from lab.integrity import graph, independence
 from lab.lifecycle import package
 from lab.registry import Registry, read, write
 from lab.runner import Budget, execute, tally
@@ -78,7 +78,16 @@ class Boundary(unittest.TestCase):
             def replay(*args):
                 for key, value in encode(*args).items():
                     (folder / Path(key).name).write_bytes(value)
-                return replay_rows(registry, "fixture", folder, "input")
+                from lab.integrity import compare_records
+
+                return compare_records(
+                    registry,
+                    "fixture",
+                    folder,
+                    load_json(before["datasets/fixture/manifest.json"]),
+                    read(folder / "manifest.json"),
+                    "implementation_sha",
+                )
 
             self.assertEqual(replay(1, True, 0.25), 1)
             for values in [(2, True, 0), (1, 1, 0), (1, True, -1), (1, False, 1)]:

@@ -761,7 +761,7 @@
       "research/r3-005/verification-report.md": "9e98aa53614c3a491e13df8b22c2bf3d458c5aef1a411a3feab1b5b65cb23a12",
       "verification/browser_r3_005.py": "336eb26f47115893061ba507ece3c113fd6add723b6375ee5fb12f4c059122b9",
       "verification/check_r3_005_evidence.py": "9ce087b0ca36e22e1c1aac10010cd3380e1cf15eb7093aef97bac7656c6d82b4",
-      "verification/r3_005_checker.py": "b98b9e7a49f492a58e90ec603ccadd9fd49d6f553d2e8b75e326f20ca2332ab7",
+      "verification/r3_005_checker.py": "ac988bcb28ce22d7954dfab23a8dbe39091d5d6450ac98fc20239b04208156ba",
       "verification/r3_005_exports.py": "5f092c643093ff6626f31fe43dd4adf44ea353ffd87eaf1dd603429c61efa69f",
       "verification/r3_005_input_regression.py": "f2ac8a10a2697ae1656dbc207ddbe72dcdea9e22f388191403d3538c428e1714",
       "verification/r3_005_inputs.py": "de4236eec97c9313d3530980848dc2c622a351777f6c257828a4ffdfb0a3241b",
@@ -775,7 +775,7 @@
       "verification/test_r3_005_m01.py": "da509881aa09aaacbededc188cd15ee37282533697b635a9dfb0fe5740a3f792"
     },
     "identity": {
-      "sha256": "df78a326df18fc6f9fa9ce1662ae4a12352ef94d5a8aa43ff7d537a648e0c6f9",
+      "sha256": "299c1eeca8172cd9977cbf26882b909e180871a92a4022837b2d4adfaa50ec8f",
       "version": "2.0.0"
     }
   },

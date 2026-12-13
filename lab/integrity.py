@@ -251,13 +251,24 @@ def compare(r: Registry):
 
 def replay_rows(r, sid, folder, projection):
     """Ordered, typed record equality. Keep work counts, limits, statuses and all witnesses."""
-    import math
 
     prefix = f"datasets/{sid}/"
     old = load_json(r.get(sid, prefix + "manifest.json"))
     new = load_json((folder / "manifest.json").read_bytes())
     impl = next(k for k in ["implementation_sha", "source_sha"] if k in old)
     require(new[impl] == projection, "wrong generation revision")
+    from .tables import contract
+
+    contract(r, sid, old, new, folder, projection)
+    return compare_records(r, sid, folder, old, new, impl)
+
+
+def compare_records(r, sid, folder, old, new, impl):
+    import math
+
+    from .tables import pools
+
+    prefix = f"datasets/{sid}/"
     timings = {
         "cpu_seconds",
         "phases_seconds",
@@ -338,7 +349,7 @@ def replay_rows(r, sid, folder, projection):
                 )
 
     total = 0
-    for a, b in zip(old["datasets"], new["datasets"], strict=True):
+    for a, b in zip(old["datasets"] + pools(old), new["datasets"] + pools(new), strict=True):
         for k in ("id", "rows", "fields", "path", "csv"):
             require(a[k] == b[k], k)
         check_csv(a, b)
@@ -350,7 +361,7 @@ def replay_rows(r, sid, folder, projection):
             if not x and not y:
                 continue
             n += 1
-            if x == y and b"implementation_sha" not in x:
+            if x == y and b"implementation_sha" not in x and b"input_hash" not in x:
                 continue
             left, right = normalize(load_json(x), old), normalize(load_json(y), new)
             if left != right or any(type(v) is not type(right[k]) for k, v in left.items()):
@@ -360,5 +371,6 @@ def replay_rows(r, sid, folder, projection):
                 json.dumps(left, sort_keys=True) == json.dumps(right, sort_keys=True), (a["id"], n)
             )
         require(n == a["rows"], a["id"])
-        total += n
+        if a in old["datasets"]:
+            total += n
     return total

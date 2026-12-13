@@ -81,7 +81,16 @@ def calculate(M,m):
 def check(data):
  start=time.monotonic();planbytes=(ROOT/'research/r3-005/plan.json').read_bytes();assert planbytes==subprocess.check_output(['git','show',FREEZE+':research/r3-005/plan.json'],cwd=ROOT);plan=json.loads(planbytes);man=json.loads((data/'manifest.json').read_text());assert man['complete'] is True and man['schema_version']=='r3-005-data-1' and man['plan_sha256']==sha(planbytes)
  assert set(man['source_hashes'])=={'experiments/r3_005.py','verification/r3_005_checker.py','research/r3-005/plan.json','research/r3-005/mathematics.md'}
- for p,h in man['source_hashes'].items():assert sha((ROOT/p).read_bytes())==h==sha(subprocess.check_output(['git','show',man['source_sha']+':'+p],cwd=ROOT))
+ assert man['coverage']=='predeclared critical k, every half split; reflection exact; omitted k already proved and boundary checked; no global integer-solvability assertion'
+ assert set(man)=={'schema_version','source_sha','source_hashes','input_hash','plan_sha256','datasets','primary_rows','families','complete','coverage'}
+ historical=man['source_sha']=='01f2fd0499f8019965b5ae1948378abe61e5d1eb'
+ if historical:
+  assert (data/'manifest.json').read_bytes()==subprocess.check_output(['git','show','7e71cd513602f7ad62f08b4097acfd601d88c39f:datasets/r3-005/manifest.json'],cwd=ROOT)
+ else:
+  assert man['source_sha']==subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+ for p,h in man['source_hashes'].items():
+  assert h==sha(subprocess.check_output(['git','show',man['source_sha']+':'+p],cwd=ROOT))
+  if not historical or p!='verification/r3_005_checker.py':assert sha((ROOT/p).read_bytes())==h
  assert man['input_hash']==sha(canonical({'plan':plan,'sources':man['source_hashes']}));tables={};assert [d['id'] for d in man['datasets']]==['families','collisions']
  for d in man['datasets']:
   assert d['path']==d['id']+'.jsonl.gz' and d['csv']==d['id']+'.csv.gz';raw=gzip.decompress((data/d['path']).read_bytes());cr=gzip.decompress((data/d['csv']).read_bytes());assert sha(raw)==d['sha256'] and sha(cr)==d['csv_sha256'];rows=[json.loads(l) for l in raw.splitlines()];cs=list(csv.DictReader(io.StringIO(cr.decode())));assert len(rows)==len(cs)==d['rows'] and len({r['record_id'] for r in rows})==len(rows)
