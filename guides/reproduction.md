@@ -61,4 +61,6 @@ git -C build/restored fsck --full
 
 `python -m lab.measure build/runs --out build/summary.json` で、`build/runs/{check,browser,experiment}/<研究ID>/` と `build/runs/historical/<群名>/` に集めたreceiptと成果物を照合する。historicalは4群を個別に再現した出力を使う。成功したコマンド列、出力hash、現行研究のlock、主行数を検査する。署名された第三者証明ではない。
 
-集計には生成時と同じcommitを使用し、追跡ファイルを変更しない。`receipt-3` と `historical-3` は `binding.json`、各ログと同名の `.log.json`、宣言した全証拠と一緒に保存する。実験の `product/` は空の出力先から作った一式を含む。旧receiptを新版として集計することはできない。現行の集計では研究の再展開と独立検査器の再実行を伴うため、検査器と依存を事前にレビューする。
+集計には生成時と同じcommitを使用し、追跡ファイルを変更しない。`receipt-4` と `historical-4` は `binding.json`、各ログと同名の `.log.json`、宣言した全証拠と一緒に保存する。実験の `product/` は空の出力先から作った一式を含む。旧receiptを新版として集計することはできない。現行の集計では研究の再展開と独立検査器の再実行を伴うため、検査器と依存を事前にレビューする。
+
+第4版では Phase 4 の `handoff/manifest.json` と新規研究の check の `check-product/` も保存する。実行 ID の重複、工程単位の欠落、上限超過がある場合は一式を成功として公開しない。失敗ディレクトリは診断用に分離し、新しい出力先へ最初から実行する。集計時の再実行にも必要な外部ツールのパスを利用可能にしておく。履歴の複合実行を一括集計するには、4群をそれぞれの群名で個別に保存する。GitHub の手動 acceptance と formal 転送は標準ブランチへの統合後に別途確認する。
