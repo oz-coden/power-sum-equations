@@ -1,6 +1,7 @@
 """Linux process supervision for trusted research programs, not a security sandbox."""
 
 import gzip
+import json
 import os
 import platform
 import resource
@@ -14,7 +15,9 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from .archive import digest, git, require
-from .registry import Registry, read, write
+from .contract import params_for, steps_for
+from .evidence import added, validate_run
+from .registry import Registry, write
 
 
 @dataclass(frozen=True)
@@ -55,9 +58,21 @@ def tally(folder, budget):
     return {"bytes": size, "physical_lines": rows}
 
 
-def execute(cmd, cwd, log, budget=Budget()):
+def execute(cmd, cwd, log, budget=Budget(), *, permitted=None):
     require(not sys.flags.optimize and not os.environ.get("PYTHONOPTIMIZE"), "assertions required")
     argv = [sys.executable if a == "python" and i == 0 else a for i, a in enumerate(cmd)]
+
+    if permitted is not None:
+        require(cmd[0] == "python", "formal role requires Python")
+        argv = [
+            sys.executable,
+            "-I",
+            "-S",
+            "-B",
+            str(Path(__file__).with_name("launch.py")),
+            json.dumps(permitted),
+            *cmd[1:],
+        ]
 
     def limits():
         resource.setrlimit(resource.RLIMIT_CPU, (budget.cpu, budget.cpu + 1))
@@ -107,7 +122,14 @@ def execute(cmd, cwd, log, budget=Budget()):
     require(
         cpu <= budget.cpu and peak <= budget.rss and elapsed <= budget.seconds, "process budget"
     )
-    return dict(command=cmd, seconds=elapsed, cpu=cpu, rss_bytes=peak, log_sha256=digest(raw))
+    return dict(
+        command=cmd,
+        exit_code=proc.returncode,
+        seconds=elapsed,
+        cpu=cpu,
+        rss_bytes=peak,
+        log_sha256=digest(raw),
+    )
 
 
 def files(folder, *, workspace=False):
@@ -129,20 +151,22 @@ def artifacts(folder):
     return {k: v for k, v in files(folder).items() if k != "receipt.json"}
 
 
-def record_step(out, z, step):
+def sidecar(z, step):
     """Keep a per-command record independent of the aggregate receipt."""
     from .registry import sha
 
-    write(
-        out / (step["log"] + ".json"),
-        {
-            "run_id": z["run_id"],
-            "revision": z["revision"],
-            "subject": z.get("study", z.get("group")),
-            "projection": z.get("projection", z.get("commit")),
-            "step_sha256": sha(step),
-        },
-    )
+    return {
+        "action": z.get("action", "historical"),
+        "run_id": z["run_id"],
+        "revision": z["revision"],
+        "subject": z.get("study", z.get("group")),
+        "projection": z.get("projection", z.get("commit")),
+        "step_sha256": sha(step),
+    }
+
+
+def record_step(out, z, step):
+    write(out / (step["log"] + ".json"), sidecar(z, step))
     z["steps"].append(step)
 
 
@@ -176,7 +200,7 @@ def identity(r, sid):
     )
 
 
-def isolated(base, projection, fixed, cmd, log, *, outputs=(), handoff=None):
+def isolated(base, projection, fixed, cmd, log, *, outputs=(), handoff=None, permitted=None):
     """Never launch a program in the reference tree. Only explicit outputs may change."""
     with tempfile.TemporaryDirectory() as td:
         dest = Path(td) / "workspace"
@@ -198,7 +222,7 @@ def isolated(base, projection, fixed, cmd, log, *, outputs=(), handoff=None):
             )
 
         head()
-        info = execute(cmd, dest, log)
+        info = execute(cmd, dest, log, permitted=permitted)
         head()
         after = files(dest, workspace=True)
         require(
@@ -222,10 +246,14 @@ def run(r: Registry, sid, action, out: Path, *, cff=None, browser=None):
     spec = r.units[sid]
     plan = spec["results"]
     require(spec[action], "no " + action + " registered for " + sid)
-    params = dict(out=str(out), cff=str(cff or ""), browser=str(browser or ""))
+    from .integrity import roles_for
+
+    roles = roles_for(r, sid)
+    params = params_for(out, cff, browser)
+    steps = steps_for(spec, action, params)
     limits = Budget()
     z = dict(
-        schema="receipt-3",
+        schema="receipt-4",
         run_id=uuid4().hex,
         action=action,
         status="INCOMPLETE",
@@ -246,36 +274,35 @@ def run(r: Registry, sid, action, out: Path, *, cff=None, browser=None):
             if plan["root"] == "generated":
                 require(not any(k.startswith("generated/") for k in fixed), "output collision")
             transfer = {}
-            for i, cmd in enumerate(spec[action]):
-                args = [v.format(**params) for v in cmd]
-                require(all(args), "missing --cff or --browser")
-                allowed = set()
-                if action == "experiment" and plan["method"] != "stdout":
-                    if sid == "phase-4":
-                        allowed = (
-                            {plan["root"] + "/" + p for p in plan["handoff"]}
-                            if not i
-                            else (outputs - transfer.keys()) | {"generated/manifest.json"}
-                        )
-                    elif i == 0:
-                        allowed = outputs
-                if action == "check" and plan["method"] == "oracle" and not i:
-                    allowed = outputs
+            for i, definition in enumerate(steps):
+                args = definition.command
+                allowed = definition.outputs
                 prev = files(out)
-                name = f"{i:02}.log"
+                name = definition.log
                 step, produced = isolated(
-                    base, proj, fixed, args, out / name, outputs=allowed, handoff=transfer
+                    base,
+                    proj,
+                    fixed,
+                    args,
+                    out / name,
+                    outputs=allowed,
+                    handoff=transfer,
+                    permitted=roles.get(definition.role),
                 )
-                require(prev.items() <= files(out).items(), "modified earlier evidence")
+                step["evidence"] = added(out, prev, definition)
+                if sid == "phase-4" and action == "experiment" and i == 0:
+                    (out / "handoff").mkdir()
+                    (out / "handoff/manifest.json").write_bytes(produced["generated/manifest.json"])
+                if definition.stdout:
+                    produced = {definition.stdout: (out / name).read_bytes()}
                 step.update(
                     log=name,
+                    role=definition.role,
                     run_id=z["run_id"],
                     received=sha({k: digest(v) for k, v in transfer.items()}),
                     emitted={k: digest(v) for k, v in produced.items()},
                 )
                 record_step(out, z, step)
-                if plan["method"] == "stdout" and action == "experiment":
-                    produced = {f"generated/{i:02}.json": (out / name).read_bytes()}
                 transfer.update(produced)
                 if (
                     action == "experiment"
@@ -295,22 +322,12 @@ def run(r: Registry, sid, action, out: Path, *, cff=None, browser=None):
                     with p.open("xb") as f:
                         f.write(raw)
                 tally(out, limits)
-                z["validation"] = validate(r, sid, out, proj, base, fixed, create=True)
-                z["matched_primary_rows"] = z["validation"]["primary"]
-            elif action == "check" and plan["method"] == "oracle":
-                require(
-                    read(out / name)
-                    == {k: digest(transfer["generated/" + k]) for k in plan["files"]},
-                    "oracle target",
+                z["validation"] = validate(
+                    r, sid, out, proj, base, fixed, create=True, params=params
                 )
-            required = {x["log"] + suffix for x in z["steps"] for suffix in ("", ".json")}
-            if action == "experiment":
-                required.update("product/" + k for k in plan["files"])
-                if plan["method"] == "oracle":
-                    required.update(["expected.log", "verify.log"])
-            else:
-                required.update(plan[action])
-            require(set(files(out)) == required, ("evidence set", set(files(out)) ^ required))
+                z["matched_primary_rows"] = z["validation"]["primary"]
+            validate_run(out, z, steps, action, sid, limits, plan)
+            require("binding.json" not in files(out), "reserved evidence")
             z.update(tally(out, limits), status="PASS")
     except Exception as error:
         z["failure"] = str(error)[:2000]

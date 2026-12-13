@@ -8,13 +8,14 @@ from datetime import datetime
 from pathlib import Path
 
 from .archive import digest, require
+from .contract import resolve
 from .registry import read
 from .runner import files, isolated
 from .strict import load_json
 from .tables import equal, measured, pools
 
 
-def oracle(plan, out, base, projection, fixed, create):
+def oracle(plan, out, base, projection, fixed, create, params, permitted):
     folder = out / "product"
     raw = {k: (folder / k).read_bytes() for k in plan["files"]}
     actual = {k: load_json(v) for k, v in raw.items()}
@@ -30,14 +31,26 @@ def oracle(plan, out, base, projection, fixed, create):
         )
     with tempfile.TemporaryDirectory() as td:
         logs = out if create else Path(td)
-        isolated(base, projection, fixed, plan["verify"] + ["--expected"], logs / "expected.log")
+        # Never expose a product directory to the blind recomputation.
+        scratch = Path(td) / "work"
+        scratch.mkdir()
+        cmd = resolve(plan["verify"], dict(params or {}, out=str(scratch)))
+        isolated(
+            base,
+            projection,
+            fixed,
+            cmd + ["--expected"],
+            logs / "expected.log",
+            permitted=permitted,
+        )
         equal(read(logs / "expected.log"), actual, "independent recomputation")
         isolated(
             base,
             projection,
             fixed,
-            plan["verify"],
+            cmd,
             logs / "verify.log",
+            permitted=permitted,
             handoff={"generated/" + k: v for k, v in raw.items()},
         )
         equal(read(logs / "verify.log"), {k: digest(v) for k, v in raw.items()}, "wrong target")
@@ -45,7 +58,7 @@ def oracle(plan, out, base, projection, fixed, create):
             equal(read(logs / f), read(out / f), f)
 
 
-def validate(r, sid, out, projection, base, fixed, *, create=False):
+def validate(r, sid, out, projection, base, fixed, *, create=False, params=None):
     from .integrity import replay_rows
 
     plan = r.units[sid]["results"]
@@ -58,7 +71,9 @@ def validate(r, sid, out, projection, base, fixed, *, create=False):
     primary = aux = 0
     method = plan["method"]
     if method == "oracle":
-        oracle(plan, out, base, projection, fixed, create)
+        from .integrity import roles_for
+
+        oracle(plan, out, base, projection, fixed, create, params, roles_for(r, sid)["oracle"])
     elif method == "stdout":
         equal(plan["expected"], before, "stdout")
         for k in before:

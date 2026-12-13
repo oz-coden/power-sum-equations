@@ -145,8 +145,9 @@ def candidate(r, sid, out, cff, browser):
         run(r, sid, action, out / action, cff=cff, browser=browser)
         recorded.update({action + "/" + k: v for k, v in artifacts(out / action).items()})
         recorded[action + "/receipt.json"] = digest((out / action / "receipt.json").read_bytes())
+    seen = set()
     proof = {
-        a: collect(out / a, r, a, sid)
+        a: collect(out / a, r, a, sid, seen)
         for a in ("experiment", "check", "browser")
         if r.units[sid][a]
     }

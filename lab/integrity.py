@@ -258,7 +258,7 @@ def independence(r):
         name: {p for study in r.units.values() for p in study[name]}
         for name in ["producer", "oracle"]
     }
-    for sid, unit in r.units.items():
+    for sid in r.units:
         if sid in SERIES or sid == "shared":
             continue
         roles_for(r, sid)

@@ -106,6 +106,9 @@ class Registry:
                 self.owners[key] = sid
             if sid != "shared":
                 validate_plan(unit)
+                from .contract import check_plan
+
+                check_plan(unit)
             self.units[sid] = unit
         self.files = {v: k for k, v in self.paths.items()}
         lock = {} if refresh else read(self.root / "registry/lock.json")
@@ -213,7 +216,9 @@ class Registry:
 
 def entry(cmd):
     require(cmd[0] == "python", "Python entry point required")
+    require(len(cmd) >= 2, "missing entry")
     if cmd[1] == "-m":
+        require(len(cmd) >= 3, "missing module")
         require(re.fullmatch(r"\w+(\.\w+)*", cmd[2]), "module")
         return cmd[2].replace(".", "/") + ".py"
     require(not cmd[1].startswith("-") and cmd[1].endswith(".py"), "script")

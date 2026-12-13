@@ -1,21 +1,27 @@
 """Replay the V1 CI entry points only inside the archived tree."""
 
 import tempfile
+from dataclasses import asdict
 from pathlib import Path
 from uuid import uuid4
 
-from .archive import BASE, ROOT, checkout, git, require
-from .registry import read
-from .runner import Budget, execute, record_step, seal
+from .archive import BASE, checkout, git, require
+from .contract import historical_steps, params_for
+from .evidence import added, validate_run
+from .registry import sha
+from .runner import Budget, execute, files, record_step, seal, tally
+
+LIMIT = Budget(cpu=600, seconds=720, output=256 * 1024**2)
 
 
 def replay(out, cff, browser, group):
     out.mkdir(parents=True, exist_ok=False)
-    contract = read(ROOT / "archive/workflows.json")
+
     receipt = dict(
-        schema="historical-3",
+        schema="historical-4",
         run_id=uuid4().hex,
-        params=dict(out=str(out), cff=str(cff), browser=str(browser)),
+        params=params_for(out, cff, browser),
+        budget=asdict(LIMIT),
         revision=git("rev-parse", "HEAD").decode().strip(),
         commit=BASE,
         group=group,
@@ -26,32 +32,29 @@ def replay(out, cff, browser, group):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp) / "v1"
             checkout(work)
-            for name, entry in contract.items():
-                if group != "all" and group != name:
-                    continue
-                for i, args in enumerate(entry["commands"]):
-                    cmd = [
-                        s.replace("$RUNNER_TEMP/cff-schema.json", str(cff))
-                        .replace(
-                            "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell",
-                            str(browser),
-                        )
-                        .replace("$RUNNER_TEMP", str(out))
-                        for s in args
-                    ]
-                    info = execute(
-                        cmd,
-                        work,
-                        out / f"{name}-{i}.log",
-                        Budget(cpu=600, seconds=720, output=256 * 1024**2),
-                    )
-                    info.update(run_id=receipt["run_id"], log=f"{name}-{i}.log")
-                    record_step(out, receipt, info)
+            defs = historical_steps(group, receipt["params"])
+            for d in defs:
+                previous = files(out)
+                info = execute(d.command, work, out / d.log, LIMIT)
+                info.update(
+                    run_id=receipt["run_id"],
+                    role=d.role,
+                    log=d.log,
+                    received=sha({}),
+                    emitted={},
+                    evidence=added(out, previous, d),
+                )
+                record_step(out, receipt, info)
+                tally(out, LIMIT)
+            validate_run(out, receipt, defs, "historical", group, LIMIT)
             require(
                 receipt["steps"]
                 and not git("status", "--porcelain", "--untracked-files=no", root=work),
                 "historical worktree",
             )
-        receipt["status"] = "PASS"
+        receipt.update(tally(out, LIMIT), status="PASS")
+    except Exception as error:
+        receipt["failure"] = str(error)[:2000]
+        raise
     finally:
         seal(out, receipt)

@@ -8,16 +8,19 @@ from .registry import Registry, read, write
 from .runner import artifacts
 
 
-def collect(folder, registry, group, sid):
+def collect(folder, registry, group, sid, seen=None):
     z = read(folder / "receipt.json")
     import re
     import tempfile
     from dataclasses import asdict
 
+    from .contract import historical_steps, steps_for
+    from .evidence import validate_run
+    from .history import LIMIT
     from .products import validate
     from .registry import sha
     from .runner import Budget, identity, revision, tally
-    from .tables import equal, measured
+    from .tables import equal
 
     require(
         not git("status", "--porcelain", "--untracked-files=no", root=registry.root),
@@ -34,40 +37,51 @@ def collect(folder, registry, group, sid):
     )
     params = z["params"]
     require(set(params) == {"out", "cff", "browser"} and Path(params["out"]).is_absolute(), "paths")
+    require(
+        all(type(v) is str and (not v or Path(v).is_absolute()) for v in params.values()),
+        "absolute paths",
+    )
+    if seen is not None:
+        require(z["run_id"] not in seen, "duplicate run id")
+        seen.add(z["run_id"])
     steps = z["steps"]
+    plan = None
+    budget = LIMIT if group == "historical" else Budget()
+    equal(z["budget"], asdict(budget), "resource contract")
     if group == "historical":
-        require(z["schema"] == "historical-3" and z["commit"] == BASE and z["group"] == sid, sid)
-        cmds = read(ROOT / "archive/workflows.json")[sid]["commands"]
-        expected = [
-            [
-                v.replace("$RUNNER_TEMP/cff-schema.json", params["cff"])
-                .replace(
-                    "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell",
-                    params["browser"],
-                )
-                .replace("$RUNNER_TEMP", params["out"])
-                for v in cmd
-            ]
-            for cmd in cmds
-        ]
+        require(z["schema"] == "historical-4" and z["commit"] == BASE and z["group"] == sid, sid)
+        defs = historical_steps(sid, params)
+        fields = set("commit group".split())
     else:
         require(
-            z["schema"] == "receipt-3" and z["action"] == group and z["budget"] == asdict(Budget()),
+            z["schema"] == "receipt-4" and z["action"] == group and z["assessment"] == "self-check",
             sid,
         )
-        for k, v in identity(registry, sid).items():
+        info = identity(registry, sid)
+        for k, v in info.items():
             equal(z[k], v, k)
+        fields = set(info) | set("action assessment python platform projection".split())
+        if group == "experiment":
+            fields.update(["validation", "matched_primary_rows"])
         spec = registry.units[sid]
         plan = spec["results"]
-        expected = [[v.format(**params) for v in cmd] for cmd in spec[group]]
-        needed = {f"{i:02}.log" + suffix for i in range(len(expected)) for suffix in ("", ".json")}
-        if group == "experiment":
-            needed.update("product/" + k for k in plan["files"])
-            if plan["method"] == "oracle":
-                needed.update(["verify.log", "expected.log"])
-        else:
-            needed.update(plan[group])
-        require(needed == set(actual), "unexpected evidence files")
+        defs = steps_for(spec, group, params)
+    require(
+        set(z)
+        == fields
+        | set("run_id revision params schema status steps physical_lines bytes budget".split()),
+        "receipt fields",
+    )
+    validate_run(folder, z, defs, group, sid, budget, plan)
+    measured_files = tally(folder, budget)
+    equal(z["physical_lines"], measured_files["physical_lines"], "rows")
+    equal(
+        z["bytes"],
+        measured_files["bytes"]
+        - sum((folder / k).stat().st_size for k in ("receipt.json", "binding.json")),
+        "bytes",
+    )
+    if group != "historical":
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp) / "projection"
             projection = registry.stage(base, [sid])
@@ -76,51 +90,16 @@ def collect(folder, registry, group, sid):
                 from .runner import files
 
                 result = validate(
-                    registry, sid, folder, projection, base, files(base, workspace=True)
+                    registry,
+                    sid,
+                    folder,
+                    projection,
+                    base,
+                    files(base, workspace=True),
+                    params=params,
                 )
                 equal(z["validation"], result, "product validation")
                 equal(z["matched_primary_rows"], result["primary"], "coverage")
-                if plan["method"] != "stdout":
-                    emitted = {}
-                    for step in steps:
-                        require(step["received"] == sha(emitted), "handoff")
-                        emitted.update(step["emitted"])
-                    equal(
-                        emitted,
-                        {plan["root"] + "/" + k: h for k, h in result["files"].items()},
-                        "emitted product",
-                    )
-        measured_files = tally(folder, Budget())
-        equal(z["physical_lines"], measured_files["physical_lines"], "rows")
-        equal(
-            z["bytes"],
-            measured_files["bytes"]
-            - sum((folder / k).stat().st_size for k in ("receipt.json", "binding.json")),
-            "bytes",
-        )
-    require(len(steps) == len(expected) and steps, sid)
-    for i, (cmd, step) in enumerate(zip(expected, steps, strict=True)):
-        log = f"{sid}-{i}.log" if group == "historical" else f"{i:02}.log"
-        require(
-            step["run_id"] == z["run_id"]
-            and step["log"] == log
-            and step["log_sha256"] == actual[log],
-            "log binding",
-        )
-        equal(
-            read(folder / (log + ".json")),
-            {
-                "run_id": z["run_id"],
-                "revision": revision(registry),
-                "subject": sid,
-                "projection": BASE if group == "historical" else z["projection"],
-                "step_sha256": sha(step),
-            },
-            "step receipt",
-        )
-        require(cmd == step["command"] and all(cmd), "unexpected command")
-        for metric in ("seconds", "cpu", "rss_bytes"):
-            measured(step[metric])
     require(
         artifacts(folder) == claimed
         and read(folder / "receipt.json") == dict(z, artifacts=claimed),
@@ -128,6 +107,8 @@ def collect(folder, registry, group, sid):
     )
     return dict(
         steps=len(steps),
+        run_id=z["run_id"],
+        auxiliary=z.get("validation", {}).get("auxiliary", 0),
         cpu=round(sum(a["cpu"] for a in steps), 3),
         wall=round(sum(a["seconds"] for a in steps), 3),
         peak_MiB=round(max(a["rss_bytes"] for a in steps) / 1048576, 1),
@@ -143,13 +124,17 @@ def main():
     args = parser.parse_args()
     r = Registry()
     results = {}
+    seen = set()
     for group in ["historical", "check", "browser", "experiment"]:
         subjects = (
             list(read(ROOT / "archive/workflows.json"))
             if group == "historical"
             else [s for s in r.units if s != "shared" and r.units[s][group]]
         )
-        g = results[group] = {s: collect(args.root / group / s, r, group, s) for s in subjects}
+        require({p.name for p in (args.root / group).iterdir()} == set(subjects), "subject set")
+        g = results[group] = {
+            s: collect(args.root / group / s, r, group, s, seen) for s in subjects
+        }
         print(
             group,
             sum(i["steps"] for i in g.values()),
@@ -160,6 +145,9 @@ def main():
     require(
         sum(i.get("matched_primary_rows", 0) for i in results["experiment"].values()) == 280726,
         "reproduction coverage",
+    )
+    require(
+        sum(i["auxiliary"] for i in results["experiment"].values()) == 11066, "auxiliary coverage"
     )
     require(not args.out.exists(), "refuse overwrite")
     write(args.out, results)
