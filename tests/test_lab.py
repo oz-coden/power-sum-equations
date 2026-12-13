@@ -1,3 +1,5 @@
+import csv
+import gzip
 import io
 import json
 import subprocess
@@ -7,12 +9,12 @@ import unittest
 import warnings
 import zipfile
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import yaml
 
 from lab.archive import BASE, ROOT, SERIES, digest, git
-from lab.integrity import graph, independence
+from lab.integrity import graph, independence, replay_rows
 from lab.lifecycle import package
 from lab.registry import Registry, read, write
 from lab.runner import Budget, execute, tally
@@ -38,6 +40,50 @@ class Boundary(unittest.TestCase):
             load_jsonl(b"{}\n{}", max_records=1)
         raw = b"9" * 6000
         self.assertEqual(canonical_json_bytes(load_json(raw)), raw + b"\n")
+
+    def test_replay_csv_is_independent_of_jsonl(self):
+        # Rebind the CSV digest after each mutation, leaving valid JSONL untouched.
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            raw = b'{"work":1,"result":{"complete":true,"cpu_seconds":1}}\n'
+            spec = dict(
+                id="inverse",
+                fields=["work", "result"],
+                rows=1,
+                path="x.jsonl.gz",
+                csv="x.csv.gz",
+                sha256=digest(raw),
+            )
+            (folder / spec["path"]).write_bytes(gzip.compress(raw))
+
+            def encode(work, complete, clock):
+                data = io.StringIO()
+                writer = csv.writer(data)
+                writer.writerow(spec["fields"])
+                writer.writerow([work, json.dumps(dict(complete=complete, cpu_seconds=clock))])
+                payload = data.getvalue().encode()
+                table = spec | dict(csv_sha256=digest(payload))
+                return {
+                    "datasets/fixture/manifest.json": canonical_json_bytes(
+                        dict(implementation_sha="input", datasets=[table])
+                    ),
+                    "datasets/fixture/x.jsonl.gz": gzip.compress(raw),
+                    "datasets/fixture/x.csv.gz": gzip.compress(payload),
+                }
+
+            before = encode(1, True, 1)
+            registry = Mock()
+            registry.get.side_effect = lambda sid, k: before[k]
+
+            def replay(*args):
+                for key, value in encode(*args).items():
+                    (folder / Path(key).name).write_bytes(value)
+                return replay_rows(registry, "fixture", folder, "input")
+
+            self.assertEqual(replay(1, True, 0.25), 1)
+            for values in [(2, True, 0), (1, 1, 0), (1, True, -1), (1, False, 1)]:
+                with self.subTest(values=values), self.assertRaises(ValueError):
+                    replay(*values)
 
     def test_csv(self):
         for row in [

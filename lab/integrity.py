@@ -4,6 +4,7 @@ import ast
 import csv
 import gzip
 import io
+import json
 import re
 from importlib.util import resolve_name
 
@@ -225,10 +226,48 @@ def replay_rows(r, sid, folder, projection):
                 )
         return row
 
+    def csv_rows(payload, spec):
+        raw = unpack(payload)
+        if "csv_sha256" in spec:
+            require(digest(raw) == spec["csv_sha256"], spec["csv"])
+        previous = csv.field_size_limit(16 * 1024 * 1024)
+        try:
+            _, records = parse_csv(raw, expected_header=spec["fields"], max_rows=200000)
+        finally:
+            csv.field_size_limit(previous)
+        require(len(records) == spec["rows"], spec["csv"])
+        return records
+
+    def csv_values(row, manifest):
+        # Preserve text exactly except for measured columns and the structured
+        # inverse-validation result, which carries its own nested clocks.
+        for k in timings & row.keys():
+            if row[k] == "":
+                del row[k]  # Sparse timing column, distinct from a measured zero.
+            else:
+                row[k] = load_json(row[k])
+        if "result" in row:
+            row["result"] = load_json(row["result"], require_object=True)
+        return normalize(row, manifest)
+
+    def check_csv(a, b):
+        before = csv_rows(r.get(sid, prefix + a["csv"]), a)
+        after = csv_rows((folder / b["csv"]).read_bytes(), b)
+        structured = "result" in a["fields"]
+        for pos, (x, y) in enumerate(zip(before, after, strict=True), 1):
+            left, right = csv_values(x, old), csv_values(y, new)
+            require(left == right, (a["csv"], pos))
+            if structured:
+                require(
+                    json.dumps(left, sort_keys=True) == json.dumps(right, sort_keys=True),
+                    (a["csv"], pos),
+                )
+
     total = 0
     for a, b in zip(old["datasets"], new["datasets"], strict=True):
         for k in ("id", "rows", "fields", "path", "csv"):
             require(a[k] == b[k], k)
+        check_csv(a, b)
         before = unpack(r.get(sid, prefix + a["path"]))
         after = unpack((folder / a["path"]).read_bytes())
         require(digest(after) == b["sha256"], a["path"])
@@ -243,8 +282,6 @@ def replay_rows(r, sid, folder, projection):
             if left != right or any(type(v) is not type(right[k]) for k, v in left.items()):
                 raise ValueError((a["id"], n, [k for k in left if left[k] != right.get(k)]))
             # JSON distinguishes booleans from numbers, even in nested values.
-            import json
-
             require(
                 json.dumps(left, sort_keys=True) == json.dumps(right, sort_keys=True), (a["id"], n)
             )
