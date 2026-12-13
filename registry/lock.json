@@ -779,6 +779,19 @@
       "version": "2.0.0"
     }
   },
+  "r3-006": {
+    "dependencies": {},
+    "files": {
+      "kits/r3-006/README.md": "4dd0637899bdd8130f37ba5715319e96d26651552a34b4b82c8d89e9c1743a97",
+      "kits/r3-006/oracle.py": "af3b842252584b76cd3b8d655aa16b53e88b6c478ae04730c6be52baacbc0439",
+      "kits/r3-006/plan.json": "9ab284ac7ee54d989b238a3fc7a8018066fbfd25268284a083e6470fffa97b7f",
+      "kits/r3-006/produce.py": "a94514d460f5c98574ddd87cd45ff372ea30fad2d7367ec33c3267d7f873d3b7"
+    },
+    "identity": {
+      "sha256": "578dfd44fb03d588332cb35c997aac441db58e31af44af9d77027302a1bf0a6c",
+      "version": "1.0.0"
+    }
+  },
   "r4-001": {
     "dependencies": {
       "phase-5": {
