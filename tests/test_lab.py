@@ -1,0 +1,241 @@
+import io
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+import warnings
+import zipfile
+from pathlib import Path
+from unittest.mock import patch
+
+import yaml
+
+from lab.archive import BASE, ROOT, SERIES, digest, git
+from lab.integrity import graph, independence
+from lab.lifecycle import package
+from lab.registry import Registry, read, write
+from lab.runner import Budget, execute, tally
+from lab.strict import canonical_json_bytes, load_json, load_jsonl, parse_csv, read_zip_members
+
+
+class Boundary(unittest.TestCase):
+    def test_ambiguous_json(self):
+        for v in [
+            rb'{"a":{"a":2,"\u0061":4}}',
+            b"NaN",
+            b"1e9999",
+            b"-Infinity",
+            b"\xff",
+            rb'"\udfff"',
+            b"{}{}",
+        ]:
+            with self.subTest(v=v), self.assertRaises(ValueError):
+                load_json(v)
+        with self.assertRaises(ValueError):
+            load_jsonl(b"{}\n\n")
+        with self.assertRaises(ValueError):
+            load_jsonl(b"{}\n{}", max_records=1)
+        raw = b"9" * 6000
+        self.assertEqual(canonical_json_bytes(load_json(raw)), raw + b"\n")
+
+    def test_csv(self):
+        for row in [
+            b"a,b\n1",
+            b"a,a\n1,2",
+            b"a,b\n1,2,3",
+            b'a,b\n"1,2',
+            b"a,b\n-0,2",
+            b"a,b\n01,3",
+        ]:
+            with self.assertRaises(ValueError):
+                parse_csv(row, expected_header=["a", "b"], integer_columns=["a"])
+
+    def test_archive(self):
+        b = io.BytesIO()
+        with zipfile.ZipFile(b, "w") as z, warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            for _ in range(2):
+                z.writestr("x", "1")
+        with self.assertRaises(ValueError):
+            read_zip_members(b.getvalue(), expected_members=["x"])
+
+    def test_budget(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            for i, (code, b) in enumerate(
+                [
+                    ("import time;time.sleep(1)", Budget(seconds=0.1)),
+                    ('print("a"*9999)', Budget(output=10)),
+                    ("import time; time.sleep(.3)", Budget(rss=4)),
+                ]
+            ):
+                with self.assertRaises(ValueError):
+                    execute(["python", "-c", code], d, d / str(i), b)
+            (d / "data.jsonl").write_text("{}\n{}\n")
+            with self.assertRaises(ValueError):
+                tally(d, Budget(rows=1))
+
+    def test_indirect(self):
+        sources = {"x.py": b"import middle", "middle.py": b"import y", "y.py": b""}
+        with self.assertRaises(ValueError):
+            graph(sources, {"x.py"}, {"y.py"})
+        with self.assertRaises(ValueError):
+            graph(sources, {"y.py"}, {"x.py"})
+        self.assertGreater(independence(Registry())["modules"], 150)
+
+    def test_workflow(self):
+        ws = list((ROOT / ".github/workflows").glob("*.yml"))
+        self.assertEqual(len(ws), 1)
+        jobs = yaml.safe_load(ws[0].read_bytes())["jobs"]
+        self.assertTrue({"historical", "platform", "regression", "acceptance"} <= jobs.keys())
+        baseline = read(ROOT / "archive/workflows.json")
+        self.assertEqual(set(baseline), set(jobs["historical"]["strategy"]["matrix"]["group"]))
+        for name, entry in baseline.items():
+            raw = git("show", BASE + ":.github/workflows/" + name + ".yml")
+            self.assertEqual(digest(raw), entry["sha256"])
+            import shlex
+
+            steps = list(yaml.safe_load(raw)["jobs"].values())[0]["steps"]
+            expected = [
+                shlex.split(line)
+                for s in steps
+                for line in s.get("run", "").splitlines()
+                if line.startswith(
+                    ("python verification/", "python -m verification.", "python -m unittest")
+                )
+                and "import_r3_001_history" not in line
+            ]
+            self.assertEqual(expected, entry["commands"])
+        r = Registry()
+        self.assertEqual(sum(len(r.units[s]["browser"]) for s in SERIES), 9)
+        self.assertEqual(sum(len(r.units[s]["check"]) for s in SERIES), 70)
+        for f in ["lab/registry.py", "registry/lock.json", "new", "src/powersum/model.py"]:
+            self.assertTrue(set(SERIES) <= set(r.route([f])))
+        self.assertEqual(r.route(["studies/r3-005/data/manifest.json"]), ["r3-005"])
+
+
+class Location(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.base = Path(cls.tmp.name)
+        cls.root = cls.base / "other path"
+        git("clone", "--quiet", "--shared", str(ROOT), str(cls.root))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def cli(self, *args):
+        return subprocess.check_output(
+            [sys.executable, str(self.root / "pslab.py"), *args], cwd=self.base, text=True
+        )
+
+    def test_lifecycle(self):
+        sid = "example-square"
+        self.cli("new", sid)
+        git("add", ".", root=self.root)
+        git(
+            "-c",
+            "user.name=Fixture",
+            "-c",
+            "user.email=fixture@localhost",
+            "commit",
+            "-qm",
+            "Fixture",
+            root=self.root,
+        )
+        self.cli("candidate", sid, "--out", "candidate")
+        self.assertEqual(read(self.base / "candidate/candidate.json")["status"], "CANDIDATE")
+        self.assertEqual(
+            json.loads((self.base / "candidate/experiment/product/values.json").read_bytes()),
+            [4, 9, 25],
+        )
+        self.cli("stage", sid, "--out", "kit")
+        (self.base / "kit/generated").mkdir()
+        (self.base / "kit/generated/values.json").write_text("[4,9,true]")
+        with self.assertRaises(subprocess.CalledProcessError):
+            subprocess.run(
+                [sys.executable, f"kits/{sid}/oracle.py"],
+                cwd=self.base / "kit",
+                capture_output=True,
+                check=True,
+            )
+
+    def test_move(self):
+        r = Registry(self.root)
+        key = "datasets/r3-005/manifest.json"
+        sid = "r3-005"
+        old = r.get(sid, key)
+        manifest = self.root / r.index[sid]
+        current = manifest.parent
+        newpath = self.root / "moved"
+        current.rename(newpath)
+        index = read(self.root / "registry/locations.json")
+        index[sid] = "moved/study.json"
+        write(self.root / "registry/locations.json", index)
+        reg = Registry(self.root)
+        self.assertEqual(r.pins, reg.pins)
+        self.assertEqual(reg.get(sid, key), old)
+        self.assertIn("PASS", self.cli("check", "phase-0", "--out", "early"))
+        self.cli("stage", sid, "--out", "relocated")
+        for args in [
+            ["-m", "verification.check_r3_005_evidence"],
+            ["-m", "verification.r3_005_research"],
+            ["experiments/r3_005.py", "--worker", "produce", "--output", "fresh"],
+        ]:
+            subprocess.run(
+                [sys.executable, *args],
+                cwd=self.base / "relocated",
+                check=True,
+                capture_output=True,
+            )
+        self.assertEqual(read(self.base / "relocated/fresh/manifest.json")["primary_rows"], 9846)
+        self.assertEqual(
+            json.loads(
+                self.cli(
+                    "math", "count", "--n", "2", "--p", "2", "--q", "1", "--c", "0", "--height", "5"
+                )
+            )["ordered"],
+            13,
+        )
+        with self.assertRaises(ValueError):
+            reg.resolve(sid, key, dict(version="2.0.0", sha256="0" * 64))
+        with self.assertRaises(ValueError):
+            reg.get("phase-1", key)
+        bound = reg.files[key]
+        once = Path.read_bytes
+
+        def swap(p):
+            raw = once(p)
+            if p == bound:
+                p.write_bytes(b"{}")
+            return raw
+
+        with patch.object(Path, "read_bytes", swap):
+            self.assertEqual(reg.get(sid, key), old)
+        with self.assertRaises(ValueError):
+            reg.get(sid, key)
+        bound.write_bytes(old)
+        spec = read(newpath / "study.json")
+        spec["resources"]["alias"] = spec["resources"][key]
+        write(newpath / "study.json", spec)
+        with self.assertRaises(ValueError):
+            Registry(self.root)
+        write(newpath / "study.json", r.units[sid])
+        newpath.rename(current)
+        write(self.root / "registry/locations.json", r.index)
+
+    def test_packages(self):
+        for sid in ("phase-5", "r3-003", "r3-004", "r3-005"):
+            d = self.base / sid
+            package(Registry(self.root), sid, d.with_suffix(".zip"))
+            with zipfile.ZipFile(d.with_suffix(".zip")) as z:
+                z.extractall(d)
+            for name, sha in read(d / "provenance.json")["files"].items():
+                self.assertEqual(digest((d / name).read_bytes()), sha)
+            for p in d.rglob("*.py"):
+                subprocess.run(
+                    [sys.executable, p.name], cwd=p.parent, check=True, capture_output=True
+                )

@@ -1,0 +1,117 @@
+{
+  "browser": [
+    [
+      "python",
+      "verification/browser_r3_004.py",
+      "--browser-executable",
+      "{browser}",
+      "--output",
+      "{out}/browser-r3_004"
+    ]
+  ],
+  "check": [
+    [
+      "python",
+      "verification/r3_004_checker.py",
+      "--data",
+      "datasets/r3-004"
+    ],
+    [
+      "python",
+      "-m",
+      "verification.r3_004_research"
+    ],
+    [
+      "python",
+      "-m",
+      "unittest",
+      "verification.test_r3_004",
+      "-v"
+    ],
+    [
+      "node",
+      "verification/test_r3_004.cjs"
+    ],
+    [
+      "python",
+      "-m",
+      "verification.r3_004_evidence_consistency"
+    ],
+    [
+      "python",
+      "research/r3-004/reproduce.py"
+    ]
+  ],
+  "experiment": [
+    [
+      "python",
+      "experiments/r3_004.py",
+      "--output",
+      "generated"
+    ]
+  ],
+  "id": "r3-004",
+  "oracle": [
+    "verification/r3_004_checker.py"
+  ],
+  "package": [
+    "research/r3-004/literature.md",
+    "research/r3-004/mathematics.md",
+    "research/r3-004/plan.json",
+    "research/r3-004/reproduce.py",
+    "research/r3-004/result-registry.json",
+    "datasets/r3-004/families.jsonl.gz",
+    "datasets/r3-004/manifest.json",
+    "datasets/r3-004/signed.jsonl.gz",
+    "datasets/r3-004/families.csv.gz",
+    "datasets/r3-004/signed.csv.gz"
+  ],
+  "producer": [
+    "experiments/r3_004.py"
+  ],
+  "requires": [
+    "r3-003"
+  ],
+  "resources": {
+    "datasets/r3-004/README.md": "data/README.md",
+    "datasets/r3-004/execution.json": "data/execution.json",
+    "datasets/r3-004/families.csv.gz": "data/families.csv.gz",
+    "datasets/r3-004/families.jsonl.gz": "data/families.jsonl.gz",
+    "datasets/r3-004/manifest.json": "data/manifest.json",
+    "datasets/r3-004/signed.csv.gz": "data/signed.csv.gz",
+    "datasets/r3-004/signed.jsonl.gz": "data/signed.jsonl.gz",
+    "experiments/analyze_r3_004.py": "experiments/analyze_r3_004.py",
+    "experiments/plot_r3_004.py": "experiments/plot_r3_004.py",
+    "experiments/r3_004.py": "experiments/r3_004.py",
+    "research/r3-004/README.md": "papers/README.md",
+    "research/r3-004/acceptance-r3-003.md": "papers/acceptance-r3-003.md",
+    "research/r3-004/beginner-guide.md": "papers/beginner-guide.md",
+    "research/r3-004/comparison-observations.json": "papers/comparison-observations.json",
+    "research/r3-004/confirmation-observations.json": "papers/confirmation-observations.json",
+    "research/r3-004/discovery-freeze.md": "papers/discovery-freeze.md",
+    "research/r3-004/discovery-observations.json": "papers/discovery-observations.json",
+    "research/r3-004/evaluation-overlay.json": "papers/evaluation-overlay.json",
+    "research/r3-004/figures/frontiers-gap.png": "papers/figures/frontiers-gap.png",
+    "research/r3-004/figures/integer-regions.png": "papers/figures/integer-regions.png",
+    "research/r3-004/gallery-presets.json": "papers/gallery-presets.json",
+    "research/r3-004/hypotheses.json": "papers/hypotheses.json",
+    "research/r3-004/literature.md": "papers/literature.md",
+    "research/r3-004/mathematics.md": "papers/mathematics.md",
+    "research/r3-004/plan.json": "papers/plan.json",
+    "research/r3-004/prior-core.json": "papers/prior-core.json",
+    "research/r3-004/references.csv": "papers/references.csv",
+    "research/r3-004/reproduce.py": "papers/reproduce.py",
+    "research/r3-004/researcher-guide.md": "papers/researcher-guide.md",
+    "research/r3-004/result-registry.json": "papers/result-registry.json",
+    "research/r3-004/results.md": "papers/results.md",
+    "research/r3-004/verification-report.md": "papers/verification-report.md",
+    "verification/browser_r3_004.py": "checks/browser_r3_004.py",
+    "verification/check_r3_004_evidence.py": "checks/check_r3_004_evidence.py",
+    "verification/r3_004_checker.py": "oracle/r3_004_checker.py",
+    "verification/r3_004_evidence_consistency.py": "checks/r3_004_evidence_consistency.py",
+    "verification/r3_004_research.py": "checks/r3_004_research.py",
+    "verification/test_r3_004.cjs": "checks/test_r3_004.cjs",
+    "verification/test_r3_004.py": "checks/test_r3_004.py"
+  },
+  "version": "2.0.0"
+}

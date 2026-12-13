@@ -1,0 +1,37 @@
+{
+  "phase-3": {
+    "manifest": "fabe168161ac8bbd2bfa17d07d765122f83489506f59710d26b001859c83ec17",
+    "projection": "eb82de7777facba0f0af72405682e3b81f2375f1",
+    "rows": 16921
+  },
+  "phase-4": {
+    "manifest": "4a958582720ae97b13674b33ba85483fd9ed55138192d80ecbec8c9c360af462",
+    "projection": "540a221c8ff277acc5ae79d20ef15508bab52228",
+    "rows": 143329
+  },
+  "r3-001": {
+    "manifest": "86f052656e5bc875bb2500175ddcf4f4d16e76585d4e47262d3d2e3e0a3835b4",
+    "projection": "9d19cc980b9918242c05b1e6644d06a2ffa7fcb2",
+    "rows": 48040
+  },
+  "r3-002": {
+    "manifest": "964d37f0efa9682a1b7c7a2463a25bccfdd89ff76fc032dea2f15d5d9158fced",
+    "projection": "b0ccc7aa256a9899a36bfd8e0ceb242a86725d34",
+    "rows": 35088
+  },
+  "r3-003": {
+    "manifest": "465406ffb7af93a1ccd2e145cc932d6b9123a5a442139e085b1154398bc1484c",
+    "projection": "e2c30c1a03f36685852f527597e626bb179be84e",
+    "rows": 3677
+  },
+  "r3-004": {
+    "manifest": "a4eaa8d3e8aa7826551224e878cfe621d4565498e41ba8ffaada5c4c438c95c2",
+    "projection": "410241200db6cfc0ce34db9e050ca26d6ea7958e",
+    "rows": 23825
+  },
+  "r3-005": {
+    "manifest": "e758b6bd7420d3bb5b380fc7e79d1e8111027f652397df07b7d6e26f68f29c8a",
+    "projection": "67df1df834bd0ed115e2bd16b4f725f40d0c2f14",
+    "rows": 9846
+  }
+}

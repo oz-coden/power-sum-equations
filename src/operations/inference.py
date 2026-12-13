@@ -26,8 +26,7 @@ def node(identifier, subject, rule="witness", parents=(), parameters=None, previ
         request = parameters["certificate"]["request"]
         if (
             request["subject"] != subject.to_dict()
-            or check(parameters["certificate"], request)["guarantee"]
-            != "local_obstruction"
+            or check(parameters["certificate"], request)["guarantee"] != "local_obstruction"
         ):
             raise ValueError("Not a local obstruction for this subject")
         return {
@@ -53,25 +52,18 @@ def node(identifier, subject, rule="witness", parents=(), parameters=None, previ
                 "claim": {"kind": "empty"},
             }
             return out
-        x, y = [
-            tuple(v2.decimal(a) for a in values)
-            for values in source["claim"]["witness"]
-        ]
+        x, y = [tuple(v2.decimal(a) for a in values) for values in source["claim"]["witness"]]
         kind = "exists"
         if rule == "exchange":
             e, x, y = v2.exchange(e, x, y)
         elif rule == "pad_zero":
             e, x, y = v2.pad_zero(e, x, y, parameters["a"], parameters["b"])
         elif rule == "common":
-            e, x, y = v2.append_common(
-                e, x, y, tuple(v2.decimal(a) for a in parameters["values"])
-            )
+            e, x, y = v2.append_common(e, x, y, tuple(v2.decimal(a) for a in parameters["values"]))
         elif rule == "scale":
             e, x, y = v2.scale(e, x, y, parameters["t"])
         elif rule == "single":
-            e, x, y = v2.append_single(
-                e, x, y, v2.decimal(parameters["base"]), parameters["sign"]
-            )
+            e, x, y = v2.append_single(e, x, y, v2.decimal(parameters["base"]), parameters["sign"])
         elif rule == "lower_degree":
             e, x, y = v2.lower_degree(e, x, y, parameters["d"])
         elif rule == "remove_zero":
@@ -81,10 +73,7 @@ def node(identifier, subject, rule="witness", parents=(), parameters=None, previ
         elif rule == "compose":
             other = inputs[1]
             s2 = Subject.from_dict(other["subject"])
-            xx, yy = [
-                tuple(v2.decimal(a) for a in values)
-                for values in other["claim"]["witness"]
-            ]
+            xx, yy = [tuple(v2.decimal(a) for a in values) for values in other["claim"]["witness"]]
             e, x, y = v2.compose(e, x, y, s2.equation, xx, yy)
         elif rule == "scale_infinite":
             kind = "infinite"
@@ -151,9 +140,7 @@ def bounded_propagation(seed_subject, seed_witness, targets):
             )
         elif (t.n, t.p, t.q, t.c) == (e.n, e.q, e.p, -e.c):
             out.append(
-                certificate(
-                    [first, node("target", target, "exchange", ["seed"], {}, [first])]
-                )
+                certificate([first, node("target", target, "exchange", ["seed"], {}, [first])])
             )
         elif (
             t.n == e.n

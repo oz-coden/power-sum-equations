@@ -1,0 +1,139 @@
+{
+  "browser": [
+    [
+      "python",
+      "verification/browser_r3_001.py",
+      "--browser-executable",
+      "{browser}",
+      "--output",
+      "{out}/browser-r3_001"
+    ],
+    [
+      "python",
+      "verification/browser_r3_response.py",
+      "--browser-executable",
+      "{browser}",
+      "--output",
+      "{out}/browser-r3_response"
+    ]
+  ],
+  "check": [
+    [
+      "python",
+      "verification/r3_001_checker.py",
+      "--data",
+      "datasets/r3-001"
+    ],
+    [
+      "python",
+      "-m",
+      "unittest",
+      "verification.test_r3_001",
+      "-v"
+    ],
+    [
+      "node",
+      "verification/test_r3_001.cjs"
+    ],
+    [
+      "python",
+      "-m",
+      "unittest",
+      "verification.test_r3_response",
+      "-v"
+    ],
+    [
+      "node",
+      "verification/test_r3_response.cjs"
+    ]
+  ],
+  "experiment": [
+    [
+      "python",
+      "experiments/run_r3_001.py"
+    ]
+  ],
+  "id": "r3-001",
+  "oracle": [
+    "verification/r3_001_checker.py",
+    "verification/r3_response_checker.py"
+  ],
+  "package": [],
+  "producer": [
+    "experiments/r3_001.py"
+  ],
+  "requires": [
+    "r4-001"
+  ],
+  "resources": {
+    "datasets/r3-001/README.md": "data/README.md",
+    "datasets/r3-001/calibration.json": "data/calibration.json",
+    "datasets/r3-001/execution.json": "data/execution.json",
+    "datasets/r3-001/image-pool.csv.gz": "data/image-pool.csv.gz",
+    "datasets/r3-001/image-pool.jsonl.gz": "data/image-pool.jsonl.gz",
+    "datasets/r3-001/independent-verification.json": "data/independent-verification.json",
+    "datasets/r3-001/manifest.json": "data/manifest.json",
+    "datasets/r3-001/power-wide-00.csv.gz": "data/power-wide-00.csv.gz",
+    "datasets/r3-001/power-wide-00.jsonl.gz": "data/power-wide-00.jsonl.gz",
+    "datasets/r3-001/power-wide-01.csv.gz": "data/power-wide-01.csv.gz",
+    "datasets/r3-001/power-wide-01.jsonl.gz": "data/power-wide-01.jsonl.gz",
+    "datasets/r3-001/power-wide-02.csv.gz": "data/power-wide-02.csv.gz",
+    "datasets/r3-001/power-wide-02.jsonl.gz": "data/power-wide-02.jsonl.gz",
+    "datasets/r3-001/power-wide-03.csv.gz": "data/power-wide-03.csv.gz",
+    "datasets/r3-001/power-wide-03.jsonl.gz": "data/power-wide-03.jsonl.gz",
+    "datasets/r3-001/power-wide-04.csv.gz": "data/power-wide-04.csv.gz",
+    "datasets/r3-001/power-wide-04.jsonl.gz": "data/power-wide-04.jsonl.gz",
+    "datasets/r3-001/power-wide-05.csv.gz": "data/power-wide-05.csv.gz",
+    "datasets/r3-001/power-wide-05.jsonl.gz": "data/power-wide-05.jsonl.gz",
+    "datasets/r3-001/power-wide-06.csv.gz": "data/power-wide-06.csv.gz",
+    "datasets/r3-001/power-wide-06.jsonl.gz": "data/power-wide-06.jsonl.gz",
+    "datasets/r3-001/power-wide-07.csv.gz": "data/power-wide-07.csv.gz",
+    "datasets/r3-001/power-wide-07.jsonl.gz": "data/power-wide-07.jsonl.gz",
+    "datasets/r3-001/saturation-wide.csv.gz": "data/saturation-wide.csv.gz",
+    "datasets/r3-001/saturation-wide.jsonl.gz": "data/saturation-wide.jsonl.gz",
+    "datasets/r3-001/signed-wide.csv.gz": "data/signed-wide.csv.gz",
+    "datasets/r3-001/signed-wide.jsonl.gz": "data/signed-wide.jsonl.gz",
+    "experiments/r3_001-spec.json": "experiments/r3_001-spec.json",
+    "experiments/r3_001.py": "experiments/r3_001.py",
+    "experiments/r3_001_analysis.py": "experiments/r3_001_analysis.py",
+    "experiments/r3_001_existing.py": "experiments/r3_001_existing.py",
+    "experiments/r3_001_figures.py": "experiments/r3_001_figures.py",
+    "experiments/r3_001_phase3.py": "experiments/r3_001_phase3.py",
+    "experiments/run_r3_001.py": "experiments/run_r3_001.py",
+    "research/r3-001/README.md": "papers/README.md",
+    "research/r3-001/acceptance-r4-001.json": "papers/acceptance-r4-001.json",
+    "research/r3-001/audit-response.md": "papers/audit-response.md",
+    "research/r3-001/claim-impact.json": "papers/claim-impact.json",
+    "research/r3-001/data-dictionary.json": "papers/data-dictionary.json",
+    "research/r3-001/data-guide.md": "papers/data-guide.md",
+    "research/r3-001/existing-analysis.json": "papers/existing-analysis.json",
+    "research/r3-001/figures/period-and-fibers.png": "papers/figures/period-and-fibers.png",
+    "research/r3-001/figures/saturation.png": "papers/figures/saturation.png",
+    "research/r3-001/figures/sign-splits.png": "papers/figures/sign-splits.png",
+    "research/r3-001/findings.json": "papers/findings.json",
+    "research/r3-001/hypothesis-freeze.json": "papers/hypothesis-freeze.json",
+    "research/r3-001/knownness.md": "papers/knownness.md",
+    "research/r3-001/mathematics-addendum.md": "papers/mathematics-addendum.md",
+    "research/r3-001/mathematics.md": "papers/mathematics.md",
+    "research/r3-001/old-data-addendum.json": "papers/old-data-addendum.json",
+    "research/r3-001/phase3-analysis.json": "papers/phase3-analysis.json",
+    "research/r3-001/presets.json": "papers/presets.json",
+    "research/r3-001/protocol.md": "papers/protocol.md",
+    "research/r3-001/result-registry.json": "papers/result-registry.json",
+    "research/r3-001/results.md": "papers/results.md",
+    "research/r3-001/validator-amendment.json": "papers/validator-amendment.json",
+    "verification/benchmark_r3_response.py": "checks/benchmark_r3_response.py",
+    "verification/browser_r3_001.py": "checks/browser_r3_001.py",
+    "verification/browser_r3_response.py": "checks/browser_r3_response.py",
+    "verification/import_r3_001_history.py": "checks/import_r3_001_history.py",
+    "verification/r3_001_checker.py": "oracle/r3_001_checker.py",
+    "verification/r3_response_checker.py": "oracle/r3_response_checker.py",
+    "verification/r3_response_fixtures.py": "checks/r3_response_fixtures.py",
+    "verification/r3_response_sources.py": "checks/r3_response_sources.py",
+    "verification/test_r3_001.cjs": "checks/test_r3_001.cjs",
+    "verification/test_r3_001.py": "checks/test_r3_001.py",
+    "verification/test_r3_response.cjs": "checks/test_r3_response.cjs",
+    "verification/test_r3_response.py": "checks/test_r3_response.py"
+  },
+  "version": "2.0.0"
+}

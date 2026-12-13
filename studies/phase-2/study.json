@@ -1,0 +1,117 @@
+{
+  "browser": [],
+  "check": [
+    [
+      "python",
+      "-m",
+      "unittest",
+      "verification.test_phase2",
+      "verification.test_phase2_remediation",
+      "verification.test_dependency_remediation",
+      "-v"
+    ],
+    [
+      "python",
+      "-m",
+      "verification.check_phase2_artifacts"
+    ],
+    [
+      "python",
+      "verification/check_formal2.py"
+    ],
+    [
+      "python",
+      "verification/reproduce_phase2_findings.py",
+      "--expect-fixed"
+    ]
+  ],
+  "experiment": [
+    [
+      "python",
+      "experiments/run_phase2.py"
+    ]
+  ],
+  "id": "phase-2",
+  "oracle": [
+    "verification/check_phase2_artifacts.py"
+  ],
+  "package": [],
+  "producer": [],
+  "requires": [
+    "phase-1"
+  ],
+  "resources": {
+    "datasets/phase-2/README.md": "data/README.md",
+    "datasets/phase-2/certificates/cancellation.json": "data/certificates/cancellation.json",
+    "datasets/phase-2/certificates/common-addition.json": "data/certificates/common-addition.json",
+    "datasets/phase-2/certificates/common-infinity.json": "data/certificates/common-infinity.json",
+    "datasets/phase-2/certificates/composition.json": "data/certificates/composition.json",
+    "datasets/phase-2/certificates/degree-lowering.json": "data/certificates/degree-lowering.json",
+    "datasets/phase-2/certificates/degree-zero-single.json": "data/certificates/degree-zero-single.json",
+    "datasets/phase-2/certificates/empty-degree-contrapositive.json": "data/certificates/empty-degree-contrapositive.json",
+    "datasets/phase-2/certificates/empty-exchange.json": "data/certificates/empty-exchange.json",
+    "datasets/phase-2/certificates/empty-padding-contrapositive.json": "data/certificates/empty-padding-contrapositive.json",
+    "datasets/phase-2/certificates/exchange.json": "data/certificates/exchange.json",
+    "datasets/phase-2/certificates/finite-local-obstruction.json": "data/certificates/finite-local-obstruction.json",
+    "datasets/phase-2/certificates/local-obstruction.json": "data/certificates/local-obstruction.json",
+    "datasets/phase-2/certificates/multi-rule-chain.json": "data/certificates/multi-rule-chain.json",
+    "datasets/phase-2/certificates/scaling-infinity.json": "data/certificates/scaling-infinity.json",
+    "datasets/phase-2/certificates/scaling.json": "data/certificates/scaling.json",
+    "datasets/phase-2/certificates/single-addition.json": "data/certificates/single-addition.json",
+    "datasets/phase-2/certificates/witness.json": "data/certificates/witness.json",
+    "datasets/phase-2/certificates/zero-padding.json": "data/certificates/zero-padding.json",
+    "datasets/phase-2/certificates/zero-removal.json": "data/certificates/zero-removal.json",
+    "datasets/phase-2/dependency-impact.json": "data/dependency-impact.json",
+    "datasets/phase-2/dependency-remediation-before.json": "data/dependency-remediation-before.json",
+    "datasets/phase-2/local/degree-zero-nonzero.json": "data/local/degree-zero-nonzero.json",
+    "datasets/phase-2/local/empty-primitive.json": "data/local/empty-primitive.json",
+    "datasets/phase-2/local/sixth-primitive-bounded.json": "data/local/sixth-primitive-bounded.json",
+    "datasets/phase-2/local/three-cubes-obstruction.json": "data/local/three-cubes-obstruction.json",
+    "datasets/phase-2/map.json": "data/map.json",
+    "datasets/phase-2/metadata.json": "data/metadata.json",
+    "datasets/phase-2/remediation-before.json": "data/remediation-before.json",
+    "datasets/phase-2/remediation-changes.json": "data/remediation-changes.json",
+    "datasets/phase-2/views/all-sign-splits.json": "data/views/all-sign-splits.json",
+    "datasets/phase-2/views/all-sign-splits.md": "data/views/all-sign-splits.md",
+    "datasets/phase-2/views/degree-constant.json": "data/views/degree-constant.json",
+    "datasets/phase-2/views/degree-constant.md": "data/views/degree-constant.md",
+    "datasets/phase-2/views/degree-positive.json": "data/views/degree-positive.json",
+    "datasets/phase-2/views/degree-positive.md": "data/views/degree-positive.md",
+    "datasets/phase-2/views/degree-variables.json": "data/views/degree-variables.json",
+    "datasets/phase-2/views/degree-variables.md": "data/views/degree-variables.md",
+    "datasets/phase-2/views/exists-sign-split.json": "data/views/exists-sign-split.json",
+    "datasets/phase-2/views/exists-sign-split.md": "data/views/exists-sign-split.md",
+    "datasets/phase-2/views/positive-negative.json": "data/views/positive-negative.json",
+    "datasets/phase-2/views/positive-negative.md": "data/views/positive-negative.md",
+    "datasets/phase-2/views/variables-constant.json": "data/views/variables-constant.json",
+    "datasets/phase-2/views/variables-constant.md": "data/views/variables-constant.md",
+    "experiments/phase2_examples.py": "experiments/phase2_examples.py",
+    "experiments/run_phase2.py": "experiments/run_phase2.py",
+    "research/phase-2/README.md": "papers/README.md",
+    "research/phase-2/audit-remediation.md": "papers/audit-remediation.md",
+    "research/phase-2/audit-response.md": "papers/audit-response.md",
+    "research/phase-2/constant-sets.md": "papers/constant-sets.md",
+    "research/phase-2/definition-migration.md": "papers/definition-migration.md",
+    "research/phase-2/dependencies.md": "papers/dependencies.md",
+    "research/phase-2/dependency-remediation.md": "papers/dependency-remediation.md",
+    "research/phase-2/executive-summary.md": "papers/executive-summary.md",
+    "research/phase-2/experimental-mathematics-plan.md": "papers/experimental-mathematics-plan.md",
+    "research/phase-2/formal-verification.md": "papers/formal-verification.md",
+    "research/phase-2/guarantees-and-maps.md": "papers/guarantees-and-maps.md",
+    "research/phase-2/inference-and-certificates.md": "papers/inference-and-certificates.md",
+    "research/phase-2/limitations.md": "papers/limitations.md",
+    "research/phase-2/literature-integration.md": "papers/literature-integration.md",
+    "research/phase-2/propagation-rules.md": "papers/propagation-rules.md",
+    "research/phase-2/rederivation-study.md": "papers/rederivation-study.md",
+    "research/phase-2/research-direction.md": "papers/research-direction.md",
+    "research/phase-2/roadmap.md": "papers/roadmap.md",
+    "research/phase-2/solution-sets.md": "papers/solution-sets.md",
+    "research/phase-2/verification-report.md": "papers/verification-report.md",
+    "verification/check_phase2_artifacts.py": "oracle/check_phase2_artifacts.py",
+    "verification/phase2-report.json": "checks/phase2-report.json",
+    "verification/reproduce_phase2_findings.py": "checks/reproduce_phase2_findings.py",
+    "verification/test_phase2.py": "checks/test_phase2.py",
+    "verification/test_phase2_remediation.py": "checks/test_phase2_remediation.py"
+  },
+  "version": "2.0.0"
+}

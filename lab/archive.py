@@ -1,8 +1,8 @@
 """Historical identities are rooted in Git objects, never the live layout."""
 
 import hashlib
-import sys
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -69,9 +69,7 @@ def validate():
     from .strict import load_json
 
     index = load_json((ROOT / "archive/index.json").read_bytes())
-    revisions = (
-        git("rev-list", "--first-parent", "--reverse", BASE).decode().splitlines()[1:]
-    )
+    revisions = git("rev-list", "--first-parent", "--reverse", BASE).decode().splitlines()[1:]
     for study, commit, entry in zip(SERIES, revisions, index, strict=True):
         require((study, commit) == (entry["study"], entry["commit"]), study)
         require(
@@ -79,8 +77,7 @@ def validate():
             study,
         )
         require(
-            git("rev-parse", entry["reviewed"] + "^{tree}").decode().strip()
-            == entry["tree"],
+            git("rev-parse", entry["reviewed"] + "^{tree}").decode().strip() == entry["tree"],
             study,
         )
     return blobs()
@@ -92,6 +89,4 @@ def checkout(dest: Path):
     git("checkout", "-q", "--detach", BASE, root=dest)
     for name, (_, _, raw) in blobs().items():
         require((dest / name).read_bytes() == raw, name)
-    subprocess.run(
-        [sys.executable, "verification/import_r3_001_history.py"], cwd=dest, check=True
-    )
+    subprocess.run([sys.executable, "verification/import_r3_001_history.py"], cwd=dest, check=True)

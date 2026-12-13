@@ -1,0 +1,114 @@
+{
+  "browser": [
+    [
+      "python",
+      "verification/browser_phase5.py",
+      "--browser-executable",
+      "{browser}",
+      "--output",
+      "{out}/browser-phase5"
+    ]
+  ],
+  "check": [
+    [
+      "python",
+      "-m",
+      "verification.phase5_inventory",
+      "--check"
+    ],
+    [
+      "python",
+      "-m",
+      "verification.check_phase5"
+    ],
+    [
+      "python",
+      "-m",
+      "unittest",
+      "verification.test_phase5",
+      "-v"
+    ],
+    [
+      "python",
+      "research/notes/power-residue-recurrence/minimal_counterexample.py"
+    ],
+    [
+      "python",
+      "research/notes/power-residue-recurrence/verify_finite.py"
+    ]
+  ],
+  "experiment": [
+    [
+      "python",
+      "research/notes/power-residue-recurrence/minimal_counterexample.py"
+    ],
+    [
+      "python",
+      "research/notes/power-residue-recurrence/verify_finite.py"
+    ]
+  ],
+  "id": "phase-5",
+  "oracle": [],
+  "package": [
+    "research/notes/power-residue-recurrence/CITATION.bib",
+    "research/notes/power-residue-recurrence/README.md",
+    "research/notes/power-residue-recurrence/build-manifest.json",
+    "research/notes/power-residue-recurrence/build_pdf.sh",
+    "research/notes/power-residue-recurrence/claims-and-evidence.md",
+    "research/notes/power-residue-recurrence/minimal_counterexample.py",
+    "research/notes/power-residue-recurrence/note.en.md",
+    "research/notes/power-residue-recurrence/note.en.pdf",
+    "research/notes/power-residue-recurrence/note.ja.md",
+    "research/notes/power-residue-recurrence/note.ja.pdf",
+    "research/notes/power-residue-recurrence/prior-art-search.md",
+    "research/notes/power-residue-recurrence/publication-preparation.md",
+    "research/notes/power-residue-recurrence/source-comparison.csv",
+    "research/notes/power-residue-recurrence/source-inspection.json",
+    "research/notes/power-residue-recurrence/theorem-contract.json",
+    "research/notes/power-residue-recurrence/verify_finite.py"
+  ],
+  "producer": [],
+  "requires": [
+    "phase-4"
+  ],
+  "resources": {
+    "research/notes/power-residue-recurrence/CITATION.bib": "papers/notes/power-residue-recurrence/CITATION.bib",
+    "research/notes/power-residue-recurrence/README.md": "papers/notes/power-residue-recurrence/README.md",
+    "research/notes/power-residue-recurrence/build-manifest.json": "papers/notes/power-residue-recurrence/build-manifest.json",
+    "research/notes/power-residue-recurrence/build_pdf.sh": "papers/notes/power-residue-recurrence/build_pdf.sh",
+    "research/notes/power-residue-recurrence/claims-and-evidence.md": "papers/notes/power-residue-recurrence/claims-and-evidence.md",
+    "research/notes/power-residue-recurrence/minimal_counterexample.py": "papers/notes/power-residue-recurrence/minimal_counterexample.py",
+    "research/notes/power-residue-recurrence/note.en.md": "papers/notes/power-residue-recurrence/note.en.md",
+    "research/notes/power-residue-recurrence/note.en.pdf": "papers/notes/power-residue-recurrence/note.en.pdf",
+    "research/notes/power-residue-recurrence/note.ja.md": "papers/notes/power-residue-recurrence/note.ja.md",
+    "research/notes/power-residue-recurrence/note.ja.pdf": "papers/notes/power-residue-recurrence/note.ja.pdf",
+    "research/notes/power-residue-recurrence/prior-art-search.md": "papers/notes/power-residue-recurrence/prior-art-search.md",
+    "research/notes/power-residue-recurrence/publication-preparation.md": "papers/notes/power-residue-recurrence/publication-preparation.md",
+    "research/notes/power-residue-recurrence/source-comparison.csv": "papers/notes/power-residue-recurrence/source-comparison.csv",
+    "research/notes/power-residue-recurrence/source-inspection.json": "papers/notes/power-residue-recurrence/source-inspection.json",
+    "research/notes/power-residue-recurrence/theorem-contract.json": "papers/notes/power-residue-recurrence/theorem-contract.json",
+    "research/notes/power-residue-recurrence/verify_finite.py": "papers/notes/power-residue-recurrence/verify_finite.py",
+    "research/phase-5/README.md": "papers/README.md",
+    "research/phase-5/acceptance-phase4.md": "papers/acceptance-phase4.md",
+    "research/phase-5/asset-inventory.json": "papers/asset-inventory.json",
+    "research/phase-5/cubic-one-three-four.md": "papers/cubic-one-three-four.md",
+    "research/phase-5/dataset-catalogue.json": "papers/dataset-catalogue.json",
+    "research/phase-5/executive-summary.md": "papers/executive-summary.md",
+    "research/phase-5/hypothesis-index.json": "papers/hypothesis-index.json",
+    "research/phase-5/limitations.md": "papers/limitations.md",
+    "research/phase-5/proposition-catalogue.csv": "papers/proposition-catalogue.csv",
+    "research/phase-5/publication-and-execution-gates.md": "papers/publication-and-execution-gates.md",
+    "research/phase-5/research-tracks.json": "papers/research-tracks.json",
+    "research/phase-5/research-tracks.md": "papers/research-tracks.md",
+    "research/phase-5/researcher-guide.md": "papers/researcher-guide.md",
+    "research/phase-5/rq-crosswalk.md": "papers/rq-crosswalk.md",
+    "research/phase-5/status-history.json": "papers/status-history.json",
+    "research/phase-5/verification-report.md": "papers/verification-report.md",
+    "research/phase-5/view-presets.json": "papers/view-presets.json",
+    "verification/browser_phase5.py": "checks/browser_phase5.py",
+    "verification/check_phase5.py": "checks/check_phase5.py",
+    "verification/phase5_inventory.py": "checks/phase5_inventory.py",
+    "verification/test_phase5.py": "checks/test_phase5.py"
+  },
+  "version": "2.0.0"
+}

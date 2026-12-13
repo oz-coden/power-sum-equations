@@ -43,9 +43,7 @@ def _parse_integer(token: str) -> int:
     negative = token.startswith("-")
     digits = token[1:] if negative else token
     if len(digits) > _MAX_INTEGER_DIGITS:
-        raise EvidenceFormatError(
-            f"JSON integer digit limit exceeded ({_MAX_INTEGER_DIGITS})"
-        )
+        raise EvidenceFormatError(f"JSON integer digit limit exceeded ({_MAX_INTEGER_DIGITS})")
     value = 0
     for offset in range(0, len(digits), 1000):
         chunk = digits[offset : offset + 1000]
@@ -62,9 +60,7 @@ def _integer_text(value: int) -> str:
     while remaining:
         remaining, chunk = divmod(remaining, 10**1000)
         chunks.append(chunk)
-    digits = str(chunks[-1]) + "".join(
-        f"{chunk:01000d}" for chunk in reversed(chunks[:-1])
-    )
+    digits = str(chunks[-1]) + "".join(f"{chunk:01000d}" for chunk in reversed(chunks[:-1]))
     return f"-{digits}" if negative else digits
 
 
@@ -92,8 +88,7 @@ def _canonical_json(value: Any) -> str:
         return (
             "{"
             + ",".join(
-                _canonical_json(key) + ":" + _canonical_json(value[key])
-                for key in sorted(value)
+                _canonical_json(key) + ":" + _canonical_json(value[key]) for key in sorted(value)
             )
             + "}"
         )
@@ -134,16 +129,12 @@ def _decode_utf8(payload: bytes | str, source: str, max_bytes: int) -> str:
     try:
         if isinstance(payload, bytes):
             if len(payload) > max_bytes:
-                raise EvidenceFormatError(
-                    f"{source}: byte limit exceeded ({max_bytes})"
-                )
+                raise EvidenceFormatError(f"{source}: byte limit exceeded ({max_bytes})")
             text = payload.decode("utf-8", errors="strict")
         elif isinstance(payload, str):
             encoded = payload.encode("utf-8", errors="strict")
             if len(encoded) > max_bytes:
-                raise EvidenceFormatError(
-                    f"{source}: byte limit exceeded ({max_bytes})"
-                )
+                raise EvidenceFormatError(f"{source}: byte limit exceeded ({max_bytes})")
             text = payload
         else:
             raise TypeError("payload must be bytes or str")
@@ -209,9 +200,7 @@ def load_jsonl(
             raise EvidenceFormatError(f"{source}:{line_number}: expected a JSON object")
         records.append(value)
         if len(records) > max_records:
-            raise EvidenceFormatError(
-                f"{source}: record limit exceeded ({max_records})"
-            )
+            raise EvidenceFormatError(f"{source}: record limit exceeded ({max_records})")
     return records
 
 
@@ -235,9 +224,7 @@ def parse_canonical_integer(text: str, *, field: str = "integer") -> int:
     if not isinstance(text, str) or not _CANONICAL_INTEGER.fullmatch(text):
         raise EvidenceFormatError(f"{field}: expected canonical base-10 integer")
     if len(text.lstrip("-")) > _MAX_INTEGER_DIGITS:
-        raise EvidenceFormatError(
-            f"{field}: integer digit limit exceeded ({_MAX_INTEGER_DIGITS})"
-        )
+        raise EvidenceFormatError(f"{field}: integer digit limit exceeded ({_MAX_INTEGER_DIGITS})")
     return _parse_integer(text)
 
 
@@ -256,9 +243,7 @@ def parse_csv(
     text = _decode_utf8(payload, source, max_bytes)
     expected = tuple(expected_header)
     integers = frozenset(integer_columns)
-    if not expected or any(
-        not isinstance(column, str) or not column for column in expected
-    ):
+    if not expected or any(not isinstance(column, str) or not column for column in expected):
         raise ValueError("expected_header must contain non-empty strings")
     if len(set(expected)) != len(expected):
         raise ValueError("expected_header contains duplicate names")
@@ -287,9 +272,7 @@ def parse_csv(
             record: dict[str, str | int] = {}
             for column, value in zip(expected, row, strict=True):
                 record[column] = (
-                    parse_canonical_integer(
-                        value, field=f"{source}:{row_number}:{column}"
-                    )
+                    parse_canonical_integer(value, field=f"{source}:{row_number}:{column}")
                     if column in integers
                     else value
                 )
@@ -326,9 +309,7 @@ def read_zip_members(
     if len(payload) > max_archive_bytes:
         raise EvidenceFormatError(f"{source}: compressed size limit exceeded")
     expected = tuple(expected_members)
-    if len(set(expected)) != len(expected) or any(
-        not _safe_zip_name(name) for name in expected
-    ):
+    if len(set(expected)) != len(expected) or any(not _safe_zip_name(name) for name in expected):
         raise ValueError("expected_members must contain unique safe member names")
 
     try:
@@ -347,9 +328,7 @@ def read_zip_members(
             ):
                 raise EvidenceFormatError(f"{source}: unsafe or directory ZIP member")
             if any(member.flag_bits & 0x1 for member in members):
-                raise EvidenceFormatError(
-                    f"{source}: encrypted ZIP members are unsupported"
-                )
+                raise EvidenceFormatError(f"{source}: encrypted ZIP members are unsupported")
             actual = set(names)
             wanted = set(expected)
             missing = wanted - actual
@@ -365,9 +344,7 @@ def read_zip_members(
             for name in expected:
                 content = archive.read(archive.getinfo(name))
                 if len(content) != archive.getinfo(name).file_size:
-                    raise EvidenceFormatError(
-                        f"{source}: ZIP member size mismatch: {name}"
-                    )
+                    raise EvidenceFormatError(f"{source}: ZIP member size mismatch: {name}")
                 result[name] = content
             return result
     except EvidenceFormatError:

@@ -69,10 +69,10 @@ class Phase2Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)/'request.json'
             path.write_text(json.dumps({**req,'primitive':'false'}))
-            run=subprocess.run([sys.executable,'-m','powersum','residue-tuples',str(path)],cwd=ROOT,capture_output=True,text=True)
+            run=subprocess.run([sys.executable,'-m','operations','residue-tuples',str(path)],cwd=ROOT,capture_output=True,text=True)
             self.assertNotEqual(run.returncode,0)
             path.write_text(json.dumps(req))
-            run=subprocess.run([sys.executable,'-m','powersum','residue-tuples',str(path)],cwd=ROOT,capture_output=True,text=True,check=True)
+            run=subprocess.run([sys.executable,'-m','operations','residue-tuples',str(path)],cwd=ROOT,capture_output=True,text=True,check=True)
             self.assertEqual(json.loads(run.stdout)['accepted'],[[0,0],[1,1]])
         with self.assertRaises(ValueError):old_modular.passes_congruences(E1(2,1,1),(1,),(2,),[2],primitive=1)
         self.assertFalse(old_modular.passes_congruences(E1(2,1,1),(1,),(2,),iter([2])))

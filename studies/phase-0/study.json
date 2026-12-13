@@ -1,0 +1,61 @@
+{
+  "browser": [],
+  "check": [
+    [
+      "python",
+      "verification/verify.py"
+    ],
+    [
+      "python",
+      "verification/independent_check.py"
+    ],
+    [
+      "python",
+      "verification/check_foundations.py"
+    ],
+    [
+      "python",
+      "verification/check_definitions.py"
+    ],
+    [
+      "python",
+      "verification/resource_estimates.py"
+    ]
+  ],
+  "experiment": [
+    [
+      "python",
+      "verification/verify.py"
+    ]
+  ],
+  "id": "phase-0",
+  "oracle": [],
+  "package": [],
+  "producer": [],
+  "requires": [
+    "shared"
+  ],
+  "resources": {
+    "datasets/known-solutions.csv": "data/known-solutions.csv",
+    "research/phase-0/README.md": "papers/README.md",
+    "research/phase-0/acceptance.md": "papers/acceptance.md",
+    "research/phase-0/audit-response.md": "papers/audit-response.md",
+    "research/phase-0/computational-resource-plan.md": "papers/computational-resource-plan.md",
+    "research/phase-0/executive-summary.md": "papers/executive-summary.md",
+    "research/phase-0/existing-projects.md": "papers/existing-projects.md",
+    "research/phase-0/formal-definitions.md": "papers/formal-definitions.md",
+    "research/phase-0/known-results.md": "papers/known-results.md",
+    "research/phase-0/limitations.md": "papers/limitations.md",
+    "research/phase-0/mathematical-background.md": "papers/mathematical-background.md",
+    "research/phase-0/modular-conditions.md": "papers/modular-conditions.md",
+    "research/phase-0/open-problems.md": "papers/open-problems.md",
+    "research/phase-0/requirements-matrix.md": "papers/requirements-matrix.md",
+    "research/phase-0/research-gap-analysis.md": "papers/research-gap-analysis.md",
+    "research/phase-0/research-questions.md": "papers/research-questions.md",
+    "research/phase-0/roadmap.md": "papers/roadmap.md",
+    "research/phase-0/search-algorithms.md": "papers/search-algorithms.md",
+    "research/phase-0/sixth-power-status.md": "papers/sixth-power-status.md",
+    "research/phase-0/verification-report.md": "papers/verification-report.md"
+  },
+  "version": "2.0.0"
+}

@@ -1,0 +1,92 @@
+{
+  "browser": [
+    [
+      "python",
+      "verification/browser_r4_001.py",
+      "--browser-executable",
+      "{browser}",
+      "--output",
+      "{out}/browser-r4_001"
+    ]
+  ],
+  "check": [
+    [
+      "python",
+      "-m",
+      "verification.r4_001_checker"
+    ],
+    [
+      "python",
+      "-m",
+      "unittest",
+      "verification.test_r4_001",
+      "-v"
+    ],
+    [
+      "node",
+      "verification/test_r4_001.cjs"
+    ],
+    [
+      "python",
+      "-m",
+      "verification.check_r4_001_preservation"
+    ]
+  ],
+  "experiment": [
+    [
+      "python",
+      "-m",
+      "experiments.r4_001"
+    ],
+    [
+      "python",
+      "-m",
+      "verification.r4_001_checker"
+    ]
+  ],
+  "id": "r4-001",
+  "oracle": [
+    "verification/r4_001_checker.py"
+  ],
+  "package": [],
+  "producer": [
+    "experiments/r4_001.py",
+    "verification/r4_001_oracle.py"
+  ],
+  "requires": [
+    "phase-5"
+  ],
+  "resources": {
+    "datasets/r4-001/README.md": "data/README.md",
+    "datasets/r4-001/boundary-overlay.json": "data/boundary-overlay.json",
+    "datasets/r4-001/finite-verification.json": "data/finite-verification.json",
+    "datasets/r4-001/manifest.json": "data/manifest.json",
+    "datasets/r4-001/solutions.json": "data/solutions.json",
+    "experiments/r4_001-spec.json": "experiments/r4_001-spec.json",
+    "experiments/r4_001.py": "experiments/r4_001.py",
+    "experiments/r4_l01_amendment.py": "experiments/r4_l01_amendment.py",
+    "research/r3-001/r4-l01-amendment.json": "papers/r4-l01-amendment.json",
+    "research/r3-001/r4-l01-original/r4-001-app.js": "papers/r4-l01-original/r4-001-app.js",
+    "research/r3-001/r4-l01-original/r4-001-contracts.js": "papers/r4-l01-original/r4-001-contracts.js",
+    "research/r3-001/r4-l01-original/r4_001_checker.py": "papers/r4-l01-original/r4_001_checker.py",
+    "research/r4-001/README.md": "papers/README.md",
+    "research/r4-001/acceptance-phase5.md": "papers/acceptance-phase5.md",
+    "research/r4-001/boundary-update.md": "papers/boundary-update.md",
+    "research/r4-001/finite-search.md": "papers/finite-search.md",
+    "research/r4-001/knownness-and-next-work.md": "papers/knownness-and-next-work.md",
+    "research/r4-001/mathematics.md": "papers/mathematics.md",
+    "research/r4-001/result-registry.json": "papers/result-registry.json",
+    "research/r4-001/results.md": "papers/results.md",
+    "research/r4-001/track-history.json": "papers/track-history.json",
+    "research/r4-001/verification-report.md": "papers/verification-report.md",
+    "research/r4-001/viewer-guide.md": "papers/viewer-guide.md",
+    "verification/browser_r4_001.py": "checks/browser_r4_001.py",
+    "verification/check_r4_001_preservation.py": "checks/check_r4_001_preservation.py",
+    "verification/r4_001_checker.py": "oracle/r4_001_checker.py",
+    "verification/r4_001_oracle.py": "oracle/r4_001_oracle.py",
+    "verification/r4_l01_sources.py": "checks/r4_l01_sources.py",
+    "verification/test_r4_001.cjs": "checks/test_r4_001.cjs",
+    "verification/test_r4_001.py": "checks/test_r4_001.py"
+  },
+  "version": "2.0.0"
+}

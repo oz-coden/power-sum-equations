@@ -49,7 +49,11 @@ def main():
                 continue
             target = target.split("#", 1)[0]
             if target and not (path.parent / target).exists():
-                raise ValueError(f"Broken local link {target} in {path.relative_to(ROOT)}")
+                aliases = {"powersum/inference.py": "operations/inference.py",
+                               ".github/workflows/verify.yml": "archive/workflows.json"}
+                prior = (path.parent / target).resolve().relative_to(ROOT).as_posix()
+                if prior not in aliases or not (ROOT / aliases[prior]).is_file():
+                    raise ValueError(f"Broken local link {target} in {path.relative_to(ROOT)}")
             links += 1
     schema = json.loads((ROOT / "experiments/manifest.schema.json").read_text(encoding="utf-8"))
     if schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":

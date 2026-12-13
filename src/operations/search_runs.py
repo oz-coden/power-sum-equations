@@ -14,9 +14,7 @@ from verification.search_checker import check, intervals
 
 def digest(value):
     return hashlib.sha256(
-        json.dumps(
-            value, sort_keys=True, separators=(",", ":"), ensure_ascii=False
-        ).encode()
+        json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
     ).hexdigest()
 
 
@@ -52,11 +50,7 @@ def check_coverage(subject, parts):
         for p in sorted(parts, key=lambda x: x["bounds"][0][0]):
             intervals(s, p["bounds"])
             b = p["bounds"]
-            if (
-                b[1:] != [list(z) for z in full[1:]]
-                or b[0][0] != cursor
-                or b[0][1] < b[0][0]
-            ):
+            if b[1:] != [list(z) for z in full[1:]] or b[0][0] != cursor or b[0][1] < b[0][0]:
                 raise ValueError("Gap/overlap/noncanonical partition")
             cursor = b[0][1] + 1
         if cursor != full[0][1] + 1:

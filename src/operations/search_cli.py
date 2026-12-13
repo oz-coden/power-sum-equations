@@ -11,9 +11,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("subject", type=Path)
     ap.add_argument("--algorithm", choices=ALGORITHMS, default="modular_dfs")
-    ap.add_argument(
-        "--mode", choices=["all", "count", "minimum", "exists", "one"], default="all"
-    )
+    ap.add_argument("--mode", choices=["all", "count", "minimum", "exists", "one"], default="all")
     ap.add_argument("--output", type=Path, required=True)
     ap.add_argument("--checkpoint", type=Path)
     ap.add_argument("--width", type=int, default=2)
@@ -24,9 +22,7 @@ def main():
     s = Subject.from_dict(json.loads(a.subject.read_text()))
     limits = Limits(a.work, a.seconds, a.entries)
     root = Path(__file__).resolve().parents[1]
-    sha = subprocess.check_output(
-        ["git", "rev-parse", "HEAD"], cwd=root, text=True
-    ).strip()
+    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
     hashes = {
         p: hashlib.sha256((root / p).read_bytes()).hexdigest()
         for p in [

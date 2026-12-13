@@ -1,0 +1,15 @@
+{
+  "phase-0": "studies/phase-0/study.json",
+  "phase-1": "studies/phase-1/study.json",
+  "phase-2": "studies/phase-2/study.json",
+  "phase-3": "studies/phase-3/study.json",
+  "phase-4": "studies/phase-4/study.json",
+  "phase-5": "studies/phase-5/study.json",
+  "r3-001": "studies/r3-001/study.json",
+  "r3-002": "studies/r3-002/study.json",
+  "r3-003": "studies/r3-003/study.json",
+  "r3-004": "studies/r3-004/study.json",
+  "r3-005": "studies/r3-005/study.json",
+  "r4-001": "studies/r4-001/study.json",
+  "shared": "shared.json"
+}
