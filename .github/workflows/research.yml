@@ -1,0 +1,109 @@
+name: Research
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Registered study ID for a self-checked candidate (optional)
+        type: string
+        required: false
+permissions:
+  contents: read
+jobs:
+  platform:
+    runs-on: ubuntu-latest
+    outputs:
+      studies: ${{ steps.route.outputs.studies }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements-validation.txt ruff==0.17.7
+      - run: |
+          python -m ruff format --check lab tests pslab.py src/operations
+          python -m ruff check lab tests pslab.py
+          python -m unittest discover -s tests -v
+          python pslab.py integrity
+          python pslab.py compare
+      - id: route
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: echo "studies=$(python pslab.py route --batches --base "$BASE")" >> "$GITHUB_OUTPUT"
+  regression:
+    needs: platform
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        batch: ${{ fromJSON(needs.platform.outputs.studies) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash ci/toolchain.sh
+      - name: Verify mathematics, adversarial fixtures and browser observations
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          export POWERSUM_LEAN="$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
+          read -ra studies <<< "$BATCH"
+          for study in "${studies[@]}"; do
+            python pslab.py check "$study" --cff "$RUNNER_TEMP/cff.json" --browser "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --out "$RUNNER_TEMP/evidence/check"
+            python pslab.py browser "$study" --cff "$RUNNER_TEMP/cff.json" --browser "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --out "$RUNNER_TEMP/evidence/browser"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/evidence
+  acceptance:
+    if: github.event_name == 'workflow_dispatch'
+    needs: [platform, regression]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash ci/toolchain.sh
+      - env:
+          CANDIDATE: ${{ inputs.candidate }}
+        run: |
+          export POWERSUM_LEAN="$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
+          if [[ -n "$CANDIDATE" ]]; then
+            python pslab.py candidate "$CANDIDATE" --cff "$RUNNER_TEMP/cff.json" --browser "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --out "$RUNNER_TEMP/formal"
+          else
+            python pslab.py experiment all --cff "$RUNNER_TEMP/cff.json" --browser "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" --out "$RUNNER_TEMP/formal"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          if-no-files-found: error
+          name: formal
+          path: ${{ runner.temp }}/formal

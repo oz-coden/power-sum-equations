@@ -1,112 +1,60 @@
-# Power-Sum Equations
+# Power-Sum Equations · Version 2
 
-**Research on Generalized Power-Sum Equations**
+一般化べき乗和方程式
 
-一般化べき乗和方程式における整数解の存在性と計算機探索
+$$
+E(m,p,q,c)\colon\quad \sum_{i=1}^{p}x_i^m-\sum_{j=1}^{q}y_j^m=c
+$$
 
-This independent research project studies mathematical regularities governing the existence, number, distribution and structure of solutions to
+の整数解について、存在・非存在、個数、分布、合同障害を調べる。次数と変数の個数は独立で、実装の `n` は次数を表す。定義域、順序、置換による商、原始性、高さの扱いは各研究の条件に従う。[記法](foundation/docs/notation.md)と[正式定義](studies/phase-0/papers/formal-definitions.md)を参照。
 
-\[
-E(m,p,q,c):\quad\sum_{i=1}^{p}x_i^m-\sum_{j=1}^{q}y_j^m=c.
-\]
+## 現在の成果
 
-Degree m, the positive and negative term counts p,q, and the integer constant c are independent parameters. The total variable count is k=p+q. Code retains `n` for degree. The **current primary domain is nonnegative integers, with the explicit convention 0^0=1** and empty sums equal to zero. Repeated bases, common terms and scaled solutions are allowed. Positive-integer solutions and additional restrictions are separate, explicit solution sets.
+[大域56件と局所31件](archive/math.json)の命題・説明、主データ64組、280,726行を収録。R4の証拠ノード、反例、画像プール、同じ表のCSV版は別に管理する。一般単調性と離散凹性は未解決。数学的新規性と優先権は未確定で、人間専門家の査読は受けていない。V1の独立監査は[各確定tree](archive/index.json)が対象で、V2の評価は[検証手順と判定](guides/validation.md)に分けた。
 
-The first objective is solvability itself. Three complementary approaches expand what can be guaranteed:
+| 研究 | 読み始める資料 | 主行 |
+| --- | --- | ---: |
+| Phase 0 | [定義・文献・既知解](studies/phase-0/papers/executive-summary.md) | — |
+| Phase 1 | [計数・合同証明書・48小領域](studies/phase-1/papers/executive-summary.md) | — |
+| Phase 2 | [推論規則と証明書](studies/phase-2/papers/inference-and-certificates.md) | — |
+| Phase 3 | [探索・逆像・手法比較](studies/phase-3/papers/data-dictionary.md) | 16,921 |
+| Phase 4 | [剰余像・境界・探索費用](studies/phase-4/papers/experiment-spec.md) | 143,329 |
+| Phase 5 | [命題の統合と研究索引](studies/phase-5/papers/executive-summary.md) · [漸化式の訂正ノート](studies/phase-5/papers/notes/power-residue-recurrence/note.ja.md) | — |
+| R4-001 | [三次方程式の有限境界と最小性](studies/r4-001/papers/results.md) | — |
+| R3-001 | [剰余像と符号分割の広域実験](studies/r3-001/papers/results.md) | 48,040 |
+| R3-002 | [加法的飽和](studies/r3-002/papers/results.md) | 35,088 |
+| R3-003 | [符号分割の最適性と反例](studies/r3-003/papers/results.md) | 3,677 |
+| R3-004 | [位数3の飽和境界](studies/r3-004/papers/results.md) | 23,825 |
+| R3-005 | [衝突数と素数冪](studies/r3-005/papers/results.md) · [訂正](studies/r3-005/papers/correction-L01.md) | 9,846 |
 
-- **Existence:** sufficient conditions, constructive proofs, generating families, lower bounds, infinitude and propagation between equation families.
-- **Nonexistence:** obstructions, necessary conditions, upper bounds and structural restrictions, including sound contraposition between families.
-- **Undetermined cases:** exact searches, safe pruning, counterexamples, conjecture evaluation and independently checkable evidence.
+## 最初の実行
 
-Counting, distribution, primitive solutions, minimality and decomposition are additional research dimensions. General propositions and their special cases are studied with explicit proof dependencies. Software supports mathematics, while resulting computational and verification methods may have independent research value. Solving a particular open problem is not required for project success. The general equation format itself is not claimed to be new.
+Linux、Python 3.12、Gitの全履歴を使う。リポジトリ直下の `pslab.py` は絶対パスでも起動できる。出力先は実行したディレクトリが基準で、既存の実行記録は上書きしない。
 
-**Current stage:** Phases 0–5 passed independent AI audits and are merged. Phase 5 was finalized at `42aab7e7cfe986f59dc1e32bd7549e53e83c1fda`, with the audited tree `e29d48a7c10ac21a00a21346bf30f14af14a5fe9`. Continuing research R4-001 resolves the two previously undetermined cells in the initial 572-cell boundary: 252 existence guarantees and 320 nonexistence guarantees. This completes only that specified parameter region. The R4-001 changes are submitted separately for independent review; large unknown-region searches remain gated.
-
-## Start here
-
-- [R3-001: wide experimental mathematics, exact period explanations and counterexamples](research/r3-001/README.md), [new data and saved observation conditions](analysis/r3-001-tours.html). R4-001 is finalized at `a9af8652f05c83cfdb0f2adc6d067745c44ef304`; R3-001 is a separate result pending independent review.
-
-- [R4-001: cubic witnesses, complete finite boxes and the initial boundary](research/r4-001/README.md), [current versioned boundary viewer](analysis/r4-001.html), and [preserved Phase 4/5 viewer](analysis/boundary.html).
-
-- [Phase 5 integration and continuing research](research/phase-5/README.md), [56 propositions](research/phase-5/proposition-catalogue.csv), [RQ crosswalk](research/phase-5/rq-crosswalk.md) and [six research tracks](research/phase-5/research-tracks.md).
-- [Standalone recurrence correction note, English/Japanese and reproduction](research/notes/power-residue-recurrence/README.md). The ordinary proof of T412 passed independent AI evaluation; mathematical novelty, priority and human expert peer review remain unconfirmed.
-- [Researcher data guide](research/phase-5/researcher-guide.md) and [ready-to-use Observatory tours](analysis/tours.html): 44 datasets, 160,250 primary rows, plus a separate 10,138-row exact-image dictionary.
-
-- [Phase 4 research results](research/phase-4/README.md), [mathematical explanations](research/phase-4/mathematical-results.md), [interactive data use](research/phase-4/observatory-guide.md), [exact datasets](datasets/phase-4/README.md)
-
-- [Phase 3 overview](research/phase-3/README.md), [local interactive observatory](analysis/README.md), [data dictionary](research/phase-3/data-dictionary.md) and [results](research/phase-3/results.md)
-
-- [Phase 2 overview](research/phase-2/README.md), [summary](research/phase-2/executive-summary.md) and [research direction](research/phase-2/research-direction.md)
-- [Definition migration](research/phase-2/definition-migration.md), [solution sets](research/phase-2/solution-sets.md), [proofs T201–T221](research/theory/phase2-propositions.md)
-- [Propagation rules](research/phase-2/propagation-rules.md), [representable constants](research/phase-2/constant-sets.md), [rederivation study](research/phase-2/rederivation-study.md)
-- [Guarantees and maps](research/phase-2/guarantees-and-maps.md), [inference certificates](research/phase-2/inference-and-certificates.md), [proof dependencies](research/phase-2/dependencies.md)
-- [Initial catalogue](datasets/phase-2/README.md), [verification report](research/phase-2/verification-report.md), [limitations](research/phase-2/limitations.md) and [roadmap](research/phase-2/roadmap.md)
-- [Literature/claim ledgers](research/references/README.md), [Phase 0 survey](research/phase-0/README.md) and [archived Phase 1](research/phase-1/README.md)
-
-## Why the solution set matters
-
-For m≥1,c=0, the nonnegative all-zero point always exists. If both sides have terms, zero-padded cancellation families already give infinitely many solutions. This does not settle the positive-integer or cancellation-free problems.
-
-For example, x³+y³=z³ has no positive-integer solution by Fermat's Last Theorem, but its nonnegative solutions are the two rays (t,0;t) and (0,t;t). They give exactly two ordered primitive solutions, or one same-side permutation orbit. These are different guarantees about explicitly different sets.
-
-The project connects to diagonal Diophantine equations, equal sums of like powers, Euler/Lander–Parkin–Selfridge questions, Waring-type representation, local solvability and integer-point counting. Prouhet–Tarry–Escott imposes simultaneous equations at multiple degrees and differs from a single equation here. [Source integration](research/phase-2/literature-integration.md).
-
-## Use the reference tools
-
-Python 3.12+ is used. Install the validation dependencies when running schema/CFF/SMT checks:
-
-```sh
-python -m pip install -r requirements-validation.txt
-python -m powersum count --n 0 --p 1 --q 0 --c 1 --height 0
-python -m powersum.map_cli --n 3 --p 2 --q 1 --c 0 --primitive
-python -m powersum.map_cli --n 3 --p 2 --q 1 --c 0 --domain positive
-python -m unittest verification.test_phase1 verification.test_phase2 verification.test_phase2_remediation -v
-python -m verification.check_phase2_artifacts
+```bash
+python pslab.py list
+python pslab.py math count --n 2 --p 2 --q 1 --c 0 --height 5
+python pslab.py integrity
+python pslab.py compare
+python pslab.py check r3-005 --out build/check
+python pslab.py experiment r3-005 --out build/experiment
+python pslab.py serve
 ```
 
-The count example includes the base zero and returns one solution. The two map examples return exact count 2 and nonexistence respectively. `from powersum import Equation, Subject` uses version 2. The explicit `powersum.model` compatibility API retains version 1; see [migration](research/phase-2/definition-migration.md). Historical positive-domain results are preserved with their original assumptions and revisions.
+例の計数は非負整数で順序付き13解、左右それぞれの置換を除くと7軌道になる。`integrity` は台帳、入力、依存方向、資料参照を調べる。`compare` は保存データ・命題索引と固定した参照値の照合、`check` は保存結果の検証、`experiment` は隔離再生成を行う。R3の事前校正が時間枠超過を予測した場合、その実行は未完了で終了する。
 
-The saved Phase 2 catalogue binds its implementation commit and expanded code/schema/theorem/data inputs in [metadata.json](datasets/phase-2/metadata.json). Regenerate from committed sources with `python experiments/run_phase2.py`; metadata may change. [Verification instructions](verification/README.md) include the pinned official CFF schema, Lean 4.19.0, seven-finding reproduction and complete public map/view checkers.
+分析画面は [主画面](http://127.0.0.1:8765/analysis/)・[観察例](http://127.0.0.1:8765/analysis/tours.html)・[境界履歴](http://127.0.0.1:8765/analysis/r4-001.html)・[位数3の格子](http://127.0.0.1:8765/analysis/r3-004.html) から開く。Ctrl+Cで終了する。
 
-Start the interactive analysis of the checked-in compressed datasets:
+## ガイド
 
-```sh
-python analysis/serve.py
-# Open http://127.0.0.1:8765/analysis/tours.html
-```
+- [構成と依存契約](guides/architecture.md) · [研究の追加、検証、配布](guides/research.md)
+- [再現と統合後の転送確認](guides/reproduction.md) · [品質方針](guides/guarantees.md)
+- [確定研究と訂正の来歴](archive/index.json) · [保存証拠](archive/evidence) · [来歴付き文献](foundation/papers/references/references.csv)
+- [ライセンス](LICENSE.md) · [引用情報](CITATION.cff)
 
-The viewer supports exact integer filters, sortable tables, axes/series, heatmaps, scatter/line/frequency plots, raw-record lookup and observation/data export. Plot coordinates are approximate; stored integers remain exact. [Hypotheses and counterexamples](research/phase-3/hypotheses-and-observations.md) are kept separate from proven propositions.
+保存論文の相対参照・旧コマンドは執筆時の論理名を含む。資料を横断する際は `python pslab.py stage r3-005 --out build/reading` で論理配置を取り出す。実行には現行のCLIを使う。移行時の台帳と旧実装はGit履歴から参照できる。
 
-## Repository
 
-| Path | Contents |
-|---|---|
-| `research/phase-0/`, `phase-1/`, `phase-2/`, `phase-3/`, `phase-4/`, `phase-5/` | Accepted prior work and current theory, analysis and plans |
-| `research/theory/`, `research/references/` | Proofs, source/claim ledgers, integration and dependency graph |
-| `powersum/` | Versioned exact reference APIs, guarantees, map queries and bounded inference |
-| `verification/`, `formal/` | Separate checking paths, schemas, regressions and Lean component proofs |
-| `datasets/` | 27 original records, 48 Phase 1 boxes, the accepted Phase 2 catalogue and bounded Phase 3/4 data |
-| `experiments/` | Reproducible bounded examples and future search-manifest contract |
-| `docs/`, `LICENSES/` | Research, reproducibility, notation, rights and citation policy |
+## 正式候補と再現の区別
 
-## Integrity and limits
-
-Known results, ordinary proofs, conjectures and finite observations are distinguished. AI supports research, proof drafts, implementation and documentation; AI generation alone is not evidence of correctness. Author-side checks, independent AI audits and expert peer review are distinct.
-
-Passing congruence conditions does not establish an integer solution. Finite negative results do not establish global nonexistence. Certificates here check local conditions and narrow derivations, not large-search coverage. Lean covers components, not the entire Python implementation. General rule application, modular analysis and certificate separation have prior art; mathematical novelty is not yet confirmed.
-
-Cloud execution requires separate prior-range, coverage, restart, stopping and current budget/quota validation. Historical pricing and credit figures are not current account information.
-
-## Citation and Attribution
-
-If you use the findings, datasets, algorithms, or other materials from this project in your research, publications, or software, citation of this project is appreciated.
-
-Where attribution is required by an applicable license, please comply with its terms.
-
-For mathematical facts, ideas, and other materials not subject to copyright or similar rights, citation is encouraged as a matter of scholarly transparency, rather than imposed as an additional legal restriction.
-
-Use [CITATION.cff](CITATION.cff), the repository URL and the specific commit used. `oz-coden` is a verified public pseudonym; no legal name, affiliation, ORCID or DOI is inferred.
-
-## Licenses
-
-Original source code, Lean code, schemas and workflows are [MIT](LICENSES/MIT.txt). Original research text and dataset contributions are [CC BY 4.0](LICENSES/CC-BY-4.0.md) to the extent applicable rights exist. Third-party materials retain their own terms. Mathematical facts and ideas acquire no additional legal restriction. [Scope and notices](docs/licensing.md).
+[新規研究の出力契約](guides/research.md)に従い、生成した全成果物を独立計算と照合する。工程ごとに入力を再展開し、集計時にも実ファイルと来歴を検査する。[保証の範囲](guides/guarantees.md)と[静的依存検査の限界](guides/architecture.md)を参照。候補は独立監査待ちの自己検証結果である。
