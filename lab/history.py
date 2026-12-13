@@ -2,16 +2,26 @@
 
 import tempfile
 from pathlib import Path
+from uuid import uuid4
 
 from .archive import BASE, ROOT, checkout, git, require
-from .registry import read, write
-from .runner import Budget, artifacts, execute
+from .registry import read
+from .runner import Budget, execute, seal
 
 
 def replay(out, cff, browser, group):
     out.mkdir(parents=True, exist_ok=False)
     contract = read(ROOT / "archive/workflows.json")
-    receipt = dict(commit=BASE, group=group, steps=[], status="INCOMPLETE")
+    receipt = dict(
+        schema="historical-3",
+        run_id=uuid4().hex,
+        params=dict(out=str(out), cff=str(cff), browser=str(browser)),
+        revision=git("rev-parse", "HEAD").decode().strip(),
+        commit=BASE,
+        group=group,
+        steps=[],
+        status="INCOMPLETE",
+    )
     try:
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp) / "v1"
@@ -35,6 +45,7 @@ def replay(out, cff, browser, group):
                         out / f"{name}-{i}.log",
                         Budget(cpu=600, seconds=720, output=256 * 1024**2),
                     )
+                    info.update(run_id=receipt["run_id"], log=f"{name}-{i}.log")
                     receipt["steps"].append(info)
             require(
                 receipt["steps"]
@@ -43,5 +54,4 @@ def replay(out, cff, browser, group):
             )
         receipt["status"] = "PASS"
     finally:
-        receipt["artifacts"] = artifacts(out)
-        write(out / "receipt.json", receipt)
+        seal(out, receipt)

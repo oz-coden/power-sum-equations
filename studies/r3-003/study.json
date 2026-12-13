@@ -109,5 +109,31 @@
     "verification/r3_003_research.py": "checks/r3_003_research.py",
     "verification/test_r3_003.py": "checks/test_r3_003.py"
   },
+  "results": {
+    "browser": [
+      "browser-r3_003/counterexample-window-observation.json",
+      "browser-r3_003/counterexample-window.jsonl",
+      "browser-r3_003/counterexample-window.png",
+      "browser-r3_003/five-power-observation.json",
+      "browser-r3_003/five-power.jsonl",
+      "browser-r3_003/nonunit-gap-observation.json",
+      "browser-r3_003/nonunit-gap.jsonl",
+      "browser-r3_003/report.json",
+      "browser-r3_003/seven-power-observation.json",
+      "browser-r3_003/seven-power.jsonl"
+    ],
+    "check": [],
+    "files": {
+      "crt.csv.gz": "csv.gz",
+      "crt.jsonl.gz": "jsonl.gz",
+      "execution.json": "json",
+      "families.csv.gz": "csv.gz",
+      "families.jsonl.gz": "jsonl.gz",
+      "manifest.json": "json"
+    },
+    "handoff": [],
+    "method": "tables",
+    "root": "generated"
+  },
   "version": "2.0.0"
 }

@@ -57,5 +57,18 @@
     "research/phase-0/sixth-power-status.md": "papers/sixth-power-status.md",
     "research/phase-0/verification-report.md": "papers/verification-report.md"
   },
+  "results": {
+    "browser": [],
+    "check": [],
+    "expected": {
+      "00.json": "e8fea5ffd9b6bf568b3f2b13136d8f56d11896155ce94d5ca2f5ddb99631ae0e"
+    },
+    "files": {
+      "00.json": "json"
+    },
+    "handoff": [],
+    "method": "stdout",
+    "root": "generated"
+  },
   "version": "2.0.0"
 }

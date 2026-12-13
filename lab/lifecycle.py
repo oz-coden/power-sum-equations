@@ -29,15 +29,20 @@ out.mkdir()
 (out / "values.json").write_text(json.dumps([x**2 for x in plan["values"]]))
 """,
         "oracle.py": """from pathlib import Path
-import json
+import json, sys, hashlib
 
 xs = json.loads(Path(__file__).with_name("plan.json").read_bytes())["values"]
-ys = json.loads(Path("generated/values.json").read_bytes())
-if not (type(xs) is list and type(ys) is list and xs and len(xs) == len(ys)):
-    raise ValueError("coverage")
-for x, y in zip(xs, ys, strict=True):
-    if type(x) is not int or type(y) is not int or y != x*x:
+if type(xs) is not list or any(type(x) is not int for x in xs):
+    raise ValueError("invalid input")
+expected = [x*x for x in xs]
+if sys.argv[1:] == ["--expected"]:
+    print(json.dumps({"values.json": expected}))
+else:
+    raw = Path("generated/values.json").read_bytes()
+    ys = json.loads(raw)
+    if type(ys) is not list or any(type(y) is not int for y in ys) or ys != expected:
         raise ValueError("incorrect square")
+    print(json.dumps({"values.json": hashlib.sha256(raw).hexdigest()}))
 """,
     }
     for name, body in src.items():
@@ -53,6 +58,15 @@ for x, y in zip(xs, ys, strict=True):
         version="1.0.0",
         requires=[],
         resources=keys,
+        results=dict(
+            method="oracle",
+            root="generated",
+            files={"values.json": "integers"},
+            verify=entry("oracle.py"),
+            check=[],
+            browser=[],
+            handoff=[],
+        ),
         check=[entry("produce.py"), entry("oracle.py")],
         experiment=[entry("produce.py")],
         browser=[],
@@ -68,7 +82,13 @@ for x, y in zip(xs, ys, strict=True):
 def package(r, sid, target):
     contents = {key: r.get(sid, key) for key in r.units[sid]["package"]}
     require(contents, "no reader kit declared")
-    for k in ("LICENSE.md", "CITATION.cff", "LICENSES/CC-BY-4.0.md", "LICENSES/MIT.txt"):
+    for k in (
+        "docs/licensing.md",
+        "LICENSE.md",
+        "CITATION.cff",
+        "LICENSES/CC-BY-4.0.md",
+        "LICENSES/MIT.txt",
+    ):
         if k in r.files:
             contents[k] = r.get(r.owners[k], k)
     scripts = [
@@ -116,10 +136,21 @@ def candidate(r, sid, out, cff, browser):
     )
     independence(r)
     out.mkdir(parents=True, exist_ok=False)
+    from .measure import collect
+
+    recorded = {}
     for action in ("experiment", "check", "browser"):
         if action == "browser" and not r.units[sid][action]:
             continue
         run(r, sid, action, out / action, cff=cff, browser=browser)
+        recorded.update({action + "/" + k: v for k, v in artifacts(out / action).items()})
+        recorded[action + "/receipt.json"] = digest((out / action / "receipt.json").read_bytes())
+    proof = {
+        a: collect(out / a, r, a, sid)
+        for a in ("experiment", "check", "browser")
+        if r.units[sid][a]
+    }
+    require(artifacts(out) == recorded, "candidate evidence changed")
     require(not git("status", "--porcelain", root=r.root), "working tree changed")
     write(
         out / "candidate.json",
@@ -128,6 +159,8 @@ def candidate(r, sid, out, cff, browser):
             identity=r.pins[sid]["identity"],
             status="CANDIDATE",
             review="independent audit pending",
-            files=artifacts(out),
+            files=recorded,
+            validation=proof,
+            revision=git("rev-parse", "HEAD", root=r.root).decode().strip(),
         ),
     )

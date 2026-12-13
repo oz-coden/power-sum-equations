@@ -34,7 +34,9 @@
     [
       "python",
       "experiments/phase3_data.py",
-      "--timings"
+      "--timings",
+      "--output",
+      "generated"
     ]
   ],
   "id": "phase-3",
@@ -132,6 +134,44 @@
     "verification/phase3_dependencies.py": "checks/phase3_dependencies.py",
     "verification/test_phase3.py": "checks/test_phase3.py",
     "verification/test_phase3_analysis.py": "checks/test_phase3_analysis.py"
+  },
+  "results": {
+    "browser": [],
+    "check": [
+      "restart.json"
+    ],
+    "files": {
+      "accepted-map.csv.gz": "csv.gz",
+      "accepted-map.jsonl.gz": "jsonl.gz",
+      "algorithm-performance.csv.gz": "csv.gz",
+      "algorithm-performance.jsonl.gz": "jsonl.gz",
+      "constant-classes.csv.gz": "csv.gz",
+      "constant-classes.jsonl.gz": "jsonl.gz",
+      "constant-fibers.csv.gz": "csv.gz",
+      "constant-fibers.jsonl.gz": "jsonl.gz",
+      "fiber-frequency.csv.gz": "csv.gz",
+      "fiber-frequency.jsonl.gz": "jsonl.gz",
+      "finite-solvability.csv.gz": "csv.gz",
+      "finite-solvability.jsonl.gz": "jsonl.gz",
+      "forward-cost.csv.gz": "csv.gz",
+      "forward-cost.jsonl.gz": "jsonl.gz",
+      "forward-inverse.csv.gz": "csv.gz",
+      "forward-inverse.jsonl.gz": "jsonl.gz",
+      "image-growth.csv.gz": "csv.gz",
+      "image-growth.jsonl.gz": "jsonl.gz",
+      "manifest.json": "json",
+      "power-residues.csv.gz": "csv.gz",
+      "power-residues.jsonl.gz": "jsonl.gz",
+      "reachable-residues.csv.gz": "csv.gz",
+      "reachable-residues.jsonl.gz": "jsonl.gz",
+      "search-pruning.csv.gz": "csv.gz",
+      "search-pruning.jsonl.gz": "jsonl.gz",
+      "search-results.csv.gz": "csv.gz",
+      "search-results.jsonl.gz": "jsonl.gz"
+    },
+    "handoff": [],
+    "method": "tables",
+    "root": "generated"
   },
   "version": "2.0.0"
 }

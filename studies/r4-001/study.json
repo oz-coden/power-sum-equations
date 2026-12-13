@@ -88,5 +88,28 @@
     "verification/test_r4_001.cjs": "checks/test_r4_001.cjs",
     "verification/test_r4_001.py": "checks/test_r4_001.py"
   },
+  "results": {
+    "browser": [
+      "browser-r4_001/exchange.png",
+      "browser-r4_001/historical.png",
+      "browser-r4_001/report.json",
+      "browser-r4_001/witness.png"
+    ],
+    "check": [],
+    "files": {
+      "boundary-overlay.json": "json",
+      "finite-verification.json": "json",
+      "manifest.json": "json",
+      "solutions.json": "json"
+    },
+    "handoff": [
+      "boundary-overlay.json",
+      "finite-verification.json",
+      "manifest.json",
+      "solutions.json"
+    ],
+    "method": "boundary",
+    "root": "datasets/r4-001"
+  },
   "version": "2.0.0"
 }

@@ -156,5 +156,33 @@
     "verification/test_r3_005_inputs.py": "checks/test_r3_005_inputs.py",
     "verification/test_r3_005_m01.py": "checks/test_r3_005_m01.py"
   },
+  "results": {
+    "browser": [
+      "browser-r3_005/127-6-6.csv",
+      "browser-r3_005/127-6-6.json",
+      "browser-r3_005/37-3-3.csv",
+      "browser-r3_005/37-3-3.json",
+      "browser-r3_005/P127.png",
+      "browser-r3_005/P37.png",
+      "browser-r3_005/report.json"
+    ],
+    "check": [
+      "inputs/rebound.zip",
+      "inputs/report.json",
+      "m01/fixture-payloads.zip",
+      "m01/report.json"
+    ],
+    "files": {
+      "collisions.csv.gz": "csv.gz",
+      "collisions.jsonl.gz": "jsonl.gz",
+      "execution.json": "json",
+      "families.csv.gz": "csv.gz",
+      "families.jsonl.gz": "jsonl.gz",
+      "manifest.json": "json"
+    },
+    "handoff": [],
+    "method": "tables",
+    "root": "generated"
+  },
   "version": "2.0.0"
 }

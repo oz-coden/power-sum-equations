@@ -105,96 +105,194 @@ def execute(cmd, cwd, log, budget=Budget()):
     return dict(command=cmd, seconds=elapsed, cpu=cpu, rss_bytes=peak, log_sha256=digest(raw))
 
 
+def files(folder, *, workspace=False):
+    found = {}
+    require(folder.is_dir() and not folder.is_symlink(), str(folder))
+    for path in folder.rglob("*"):
+        rel = path.relative_to(folder)
+        if workspace and rel.parts[0] == ".git":
+            continue
+        require(not path.is_symlink(), f"aliased file {rel}")
+        if path.is_dir():
+            continue
+        require(path.is_file(), str(rel))
+        found[str(rel)] = digest(path.read_bytes())
+    return found
+
+
 def artifacts(folder):
-    return {
-        str(p.relative_to(folder)): digest(p.read_bytes())
-        for p in sorted(folder.rglob("*"))
-        if p.is_file() and p != folder / "receipt.json"
-    }
+    return {k: v for k, v in files(folder).items() if k != "receipt.json"}
+
+
+def seal(out, z):
+    from .registry import sha
+
+    if z["status"] == "PASS":
+        write(out / "binding.json", {"sha256": sha([z, artifacts(out)])})
+    z["artifacts"] = artifacts(out)
+    write(out / "receipt.json", z)
+
+
+def revision(r):
+    return git("rev-parse", "HEAD", root=r.root).decode().strip()
+
+
+def identity(r, sid):
+    from .registry import sha
+
+    unit = r.units[sid]
+    return dict(
+        study=sid,
+        identity=r.pins[sid]["identity"],
+        revision=revision(r),
+        plan_sha256=sha(unit),
+        inputs={s: r.pins[s]["identity"] for s in sorted(r.closure([sid]))},
+        programs={
+            role: {k: r.pins[sid]["files"][k] for k in unit[role]}
+            for role in ("producer", "oracle")
+        },
+    )
+
+
+def isolated(base, projection, fixed, cmd, log, *, outputs=(), handoff=None):
+    """Never launch a program in the reference tree. Only explicit outputs may change."""
+    with tempfile.TemporaryDirectory() as td:
+        dest = Path(td) / "workspace"
+        shutil.copytree(base, dest, symlinks=True)
+        require(files(dest, workspace=True) == fixed, "staging changed")
+        for name in set(outputs) | set(handoff or {}):
+            (dest / name).unlink(missing_ok=True)
+        for name, raw in (handoff or {}).items():
+            path = dest / name
+            path.parent.mkdir(exist_ok=True, parents=True)
+            with path.open("xb") as f:
+                f.write(raw)
+        before = files(dest, workspace=True)
+
+        def head():
+            require(
+                git("rev-parse", "HEAD", root=dest).decode().strip() == projection,
+                "projection changed",
+            )
+
+        head()
+        info = execute(cmd, dest, log)
+        head()
+        after = files(dest, workspace=True)
+        require(
+            {k: v for k, v in after.items() if k not in outputs}
+            == {k: v for k, v in before.items() if k not in outputs},
+            f"fixed input or undeclared output: {[k for k in before.keys() | after.keys() if before.get(k) != after.get(k) and k not in outputs][:4]}",
+        )
+        generated = {k: (dest / k).read_bytes() for k in outputs}
+        require(all(generated.values()), "empty output")
+        return info, generated
 
 
 def run(r: Registry, sid, action, out: Path, *, cff=None, browser=None):
+    from uuid import uuid4
+
+    from .products import validate
+    from .registry import sha
+
     out = out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     spec = r.units[sid]
+    plan = spec["results"]
     require(spec[action], "no " + action + " registered for " + sid)
+    params = dict(out=str(out), cff=str(cff or ""), browser=str(browser or ""))
     limits = Budget()
-    receipt = dict(
-        schema="receipt-2",
-        study=sid,
+    z = dict(
+        schema="receipt-3",
+        run_id=uuid4().hex,
         action=action,
         status="INCOMPLETE",
         budget=asdict(limits),
-        identity=r.pins[sid]["identity"],
+        **identity(r, sid),
         python=platform.python_version(),
         platform=platform.platform(),
-        revision=git("rev-parse", "HEAD", root=r.root).decode().strip(),
+        params=params,
         steps=[],
         assessment="self-check",
     )
     try:
         with tempfile.TemporaryDirectory() as tmp:
-            dest = Path(tmp) / "workspace"
-            receipt["projection"] = r.stage(dest, [sid])
-            if action == "experiment" and sid in ("phase-3", "phase-4", "r3-001"):
-                # Never let pre-existing tables satisfy a producer's coverage obligation.
-                for p in (dest / "datasets" / sid).glob("*.gz"):
-                    p.unlink()
-                (dest / "datasets" / sid / "manifest.json").unlink()
+            base = Path(tmp) / "inputs"
+            proj = z["projection"] = r.stage(base, [sid])
+            fixed = files(base, workspace=True)
+            outputs = {plan["root"] + "/" + k for k in plan["files"]}
+            if plan["root"] == "generated":
+                require(not any(k.startswith("generated/") for k in fixed), "output collision")
+            transfer = {}
             for i, cmd in enumerate(spec[action]):
-                args = [v.format(out=out, cff=cff or "", browser=browser or "") for v in cmd]
+                args = [v.format(**params) for v in cmd]
                 require(all(args), "missing --cff or --browser")
-                step = execute(args, dest, out / f"{i:02}.log", limits)
-                receipt["steps"].append(step)
+                allowed = set()
+                if action == "experiment" and plan["method"] != "stdout":
+                    if sid == "phase-4":
+                        allowed = (
+                            {plan["root"] + "/" + p for p in plan["handoff"]}
+                            if not i
+                            else (outputs - transfer.keys()) | {"generated/manifest.json"}
+                        )
+                    elif i == 0:
+                        allowed = outputs
+                if action == "check" and plan["method"] == "oracle" and not i:
+                    allowed = outputs
+                prev = files(out)
+                name = f"{i:02}.log"
+                step, produced = isolated(
+                    base, proj, fixed, args, out / name, outputs=allowed, handoff=transfer
+                )
+                require(prev.items() <= files(out).items(), "modified earlier evidence")
+                step.update(
+                    log=name,
+                    run_id=z["run_id"],
+                    received=sha({k: digest(v) for k, v in transfer.items()}),
+                    emitted={k: digest(v) for k, v in produced.items()},
+                )
+                z["steps"].append(step)
+                if plan["method"] == "stdout" and action == "experiment":
+                    produced = {f"generated/{i:02}.json": (out / name).read_bytes()}
+                transfer.update(produced)
+                if (
+                    action == "experiment"
+                    and i + 1 < len(spec[action])
+                    and plan["method"] != "stdout"
+                ):
+                    require(
+                        set(transfer) == {plan["root"] + "/" + p for p in plan["handoff"]},
+                        "intermediate set",
+                    )
                 tally(out, limits)
             if action == "experiment":
-                generated = dest / "generated"
-                if not generated.exists() and sid in (
-                    "phase-1",
-                    "phase-2",
-                    "phase-3",
-                    "phase-4",
-                    "r4-001",
-                    "r3-001",
-                ):
-                    generated = dest / "datasets" / sid
-                if sid == "r3-001":
-                    require(
-                        read(generated / "calibration.json")["decision"].startswith("execute_"),
-                        "pilot only",
-                    )
-                if sid in ("phase-3", "phase-4") or sid in (
-                    "r3-001",
-                    "r3-002",
-                    "r3-003",
-                    "r3-004",
-                    "r3-005",
-                ):
-                    from .integrity import replay_rows
-
-                    receipt["matched_primary_rows"] = replay_rows(
-                        r, sid, generated, receipt["projection"]
-                    )
-                if generated.exists():
-                    target = out / "product"
-                    for p in generated.rglob("*"):
-                        if not p.is_file():
-                            continue
-                        k = str(p.relative_to(dest))
-                        if (
-                            k in r.owners
-                            and r.get(sid, k) == p.read_bytes()
-                            and not p.name.endswith((".csv.gz", ".jsonl.gz"))
-                        ):
-                            continue
-                        q = target / p.relative_to(generated)
-                        q.parent.mkdir(parents=True, exist_ok=True)
-                        shutil.copyfile(p, q)
-            receipt.update(tally(out, limits), status="PASS")
+                require(set(transfer) == outputs, "incomplete product")
+                for key, raw in transfer.items():
+                    p = out / "product" / Path(key).relative_to(plan["root"])
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    with p.open("xb") as f:
+                        f.write(raw)
+                tally(out, limits)
+                z["validation"] = validate(r, sid, out, proj, base, fixed, create=True)
+                z["matched_primary_rows"] = z["validation"]["primary"]
+            elif action == "check" and plan["method"] == "oracle":
+                require(
+                    read(out / name)
+                    == {k: digest(transfer["generated/" + k]) for k in plan["files"]},
+                    "oracle target",
+                )
+            required = {x["log"] for x in z["steps"]}
+            if action == "experiment":
+                required.update("product/" + k for k in plan["files"])
+                if plan["method"] == "oracle":
+                    required.update(["expected.log", "verify.log"])
+            else:
+                required.update(plan[action])
+            require(set(files(out)) == required, ("evidence set", set(files(out)) ^ required))
+            z.update(tally(out, limits), status="PASS")
     except Exception as error:
-        receipt["failure"] = str(error)[:2000]
+        z["failure"] = str(error)[:2000]
         raise
     finally:
-        receipt["artifacts"] = artifacts(out)
-        write(out / "receipt.json", receipt)
-    return receipt
+        seal(out, z)
+    return z

@@ -110,5 +110,44 @@
     "verification/phase5_inventory.py": "checks/phase5_inventory.py",
     "verification/test_phase5.py": "checks/test_phase5.py"
   },
+  "results": {
+    "browser": [
+      "browser-phase5/browser-report.json",
+      "browser-phase5/costs-observation.json",
+      "browser-phase5/costs.jsonl",
+      "browser-phase5/cubic-window-observation.json",
+      "browser-phase5/cubic-window.jsonl",
+      "browser-phase5/fiber-frequency-observation.json",
+      "browser-phase5/fiber-frequency.jsonl",
+      "browser-phase5/image-growth-observation.json",
+      "browser-phase5/image-growth.jsonl",
+      "browser-phase5/inverse-observation.json",
+      "browser-phase5/inverse.jsonl",
+      "browser-phase5/minimum-height-observation.json",
+      "browser-phase5/minimum-height.jsonl",
+      "browser-phase5/prime-gcd-observation.json",
+      "browser-phase5/prime-gcd.jsonl",
+      "browser-phase5/prime-power-observation.json",
+      "browser-phase5/prime-power.jsonl",
+      "browser-phase5/prime-power.png",
+      "browser-phase5/signed-cubes-observation.json",
+      "browser-phase5/signed-cubes.jsonl",
+      "browser-phase5/squares-difference-observation.json",
+      "browser-phase5/squares-difference.jsonl",
+      "browser-phase5/squares-difference.png"
+    ],
+    "check": [],
+    "expected": {
+      "00.json": "5f3f32b4f36562eeb211493d387fcd8037ae7342cbf627f8cb35e4d42fbdd098",
+      "01.json": "7ae4300a9714e45e6157a9a6bbfed3fd20fe3df37cd7efa2f1fff851b7781416"
+    },
+    "files": {
+      "00.json": "json",
+      "01.json": "json"
+    },
+    "handoff": [],
+    "method": "stdout",
+    "root": "generated"
+  },
   "version": "2.0.0"
 }

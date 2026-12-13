@@ -113,5 +113,37 @@
     "verification/test_r3_004.cjs": "checks/test_r3_004.cjs",
     "verification/test_r3_004.py": "checks/test_r3_004.py"
   },
+  "results": {
+    "browser": [
+      "browser-r3_004/127-12-12.csv",
+      "browser-r3_004/127-12-12.json",
+      "browser-r3_004/127-4-4.csv",
+      "browser-r3_004/127-4-4.json",
+      "browser-r3_004/37-0-0.csv",
+      "browser-r3_004/37-0-0.json",
+      "browser-r3_004/37-2-2.csv",
+      "browser-r3_004/37-2-2.json",
+      "browser-r3_004/P127.png",
+      "browser-r3_004/P37.png",
+      "browser-r3_004/recovered-boolean.json",
+      "browser-r3_004/recovered-extra.json",
+      "browser-r3_004/recovered-out_of_bounds.json",
+      "browser-r3_004/recovered-wrong_source.json",
+      "browser-r3_004/recovered-wrong_subject.json",
+      "browser-r3_004/report.json"
+    ],
+    "check": [],
+    "files": {
+      "execution.json": "json",
+      "families.csv.gz": "csv.gz",
+      "families.jsonl.gz": "jsonl.gz",
+      "manifest.json": "json",
+      "signed.csv.gz": "csv.gz",
+      "signed.jsonl.gz": "jsonl.gz"
+    },
+    "handoff": [],
+    "method": "tables",
+    "root": "generated"
+  },
   "version": "2.0.0"
 }

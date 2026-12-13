@@ -7,7 +7,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from .archive import BASE, ROOT, digest, git, require, restore_sources
+from .archive import BASE, ROOT, SERIES, digest, git, require, restore_sources
 from .strict import canonical_json_bytes, load_json
 
 
@@ -73,6 +73,7 @@ class Registry:
                     "package",
                     "oracle",
                     "producer",
+                    *([] if sid == "shared" else ["results"]),
                 },
                 file,
             )
@@ -103,6 +104,8 @@ class Registry:
                 require(key not in self.owners and target not in self.paths, f"ambiguous {key}")
                 self.paths[target] = key
                 self.owners[key] = sid
+            if sid != "shared":
+                validate_plan(unit)
             self.units[sid] = unit
         self.files = {v: k for k, v in self.paths.items()}
         lock = {} if refresh else read(self.root / "registry/lock.json")
@@ -154,7 +157,7 @@ class Registry:
         owner = self.owners[key]
         require(owner in self.closure([consumer]), "undeclared input " + key)
         require(identity == self.pins[owner]["identity"], "unlocked dependency " + owner)
-        raw = self.files[key].read_bytes()
+        raw = local(self.root, str(self.files[key].relative_to(self.root))).read_bytes()
         require(digest(raw) == self.pins[owner]["files"][key], key)
         return raw
 
@@ -206,3 +209,62 @@ class Registry:
             if packed.is_file():
                 restore_sources(dest, packed.read_bytes())
             return head
+
+
+def entry(cmd):
+    require(cmd[0] == "python", "Python entry point required")
+    if cmd[1] == "-m":
+        require(re.fullmatch(r"\w+(\.\w+)*", cmd[2]), "module")
+        return cmd[2].replace(".", "/") + ".py"
+    require(not cmd[1].startswith("-") and cmd[1].endswith(".py"), "script")
+    return str(relative(cmd[1]))
+
+
+def validate_plan(u):
+    sid = u["id"]
+    plan = u["results"]
+    for name in ("check", "browser", "handoff"):
+        items = plan[name]
+        require(type(items) is list and len(set(items)) == len(items), name)
+        for p in items:
+            relative(p)
+    files = plan["files"]
+    require(type(files) is dict and files and set(plan["handoff"]) <= files.keys(), sid)
+    for p in files:
+        relative(p)
+    if sid in SERIES:
+        method = {
+            "phase-0": "stdout",
+            "phase-5": "stdout",
+            "phase-1": "snapshot",
+            "phase-2": "snapshot",
+            "r4-001": "boundary",
+        }.get(sid, "tables")
+        root = "datasets/" + sid if sid in ("r3-001", "r4-001") else "generated"
+        require(
+            plan["method"] == method
+            and plan["root"] == root
+            and all(files[p] == p.split(".", 1)[-1] for p in files),
+            sid,
+        )
+        return
+    require(
+        set(plan) == {"method", "root", "files", "handoff", "check", "browser", "verify"}
+        and plan["method"] == "oracle"
+        and plan["root"] == "generated"
+        and not plan["handoff"],
+        "new studies require an independent oracle",
+    )
+    require(
+        all(t in ("integers", "integer", "object") for t in files.values()), "unknown output type"
+    )
+    require(
+        len(u["experiment"]) == 1
+        and u["producer"] == [entry(u["experiment"][0])]
+        and u["oracle"] == [entry(plan["verify"])]
+        and u["check"] == [u["experiment"][0], plan["verify"]],
+        "role/command mismatch",
+    )
+    require(
+        not any(k.startswith("generated/") for k in u["resources"]), "reserved results directory"
+    )
