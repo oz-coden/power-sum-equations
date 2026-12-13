@@ -56,3 +56,7 @@ git -C build/restored fsck --full
 ```
 
 実施済みはGit内の履歴・検証証拠の保持、一時bundle作成、復元、fsck、証拠検査まで。外部保管や定期保全は未実施。長期運用ではbundle、ハッシュ目録、監査本文、ツールチェーン、Python wheel一式を別媒体2系統へ保存し、定期的に独立復元を試す。PRコメントのURLやGitタグだけでは、サービス消失や履歴削除に耐えられない。
+
+## 実行記録の集計
+
+`python -m lab.measure build/runs --out build/summary.json` で、`build/runs/{check,browser,experiment}/<研究ID>/` と `build/runs/historical/<群名>/` に集めたreceiptと成果物を照合する。historicalは4群を個別に再現した出力を使う。成功したコマンド列、出力hash、現行研究のlock、主行数を検査する。署名された第三者証明ではない。

@@ -33,3 +33,15 @@ Phase 2の `v2` というモデル名は当時の数学スキーマの版で、�
 ## 保全契約
 
 移行台帳はV1から移行時treeへの写像である。SHA-256はこの遷移の記録で、現在のREADMEやライブラリに永久に適用する制約ではない。現役の入力はlockで検証し、V1由来の数学データ・証明文・保存証拠はV1のblobと照合する。将来、符号化を変える際には比較器と対象範囲を同時に更新し、型付きレコードと独立再計算による一致を示す。訂正は適用範囲と旧状態を残す。V1固有の822件等の不変性検査は隔離再現だけで実行する。
+
+## 旧入口との対応
+
+| V1 | V2 |
+| --- | --- |
+| `python -m powersum count` | `python pslab.py math count` |
+| `python -m powersum.map_cli` | `python pslab.py math map` |
+| `python -m powersum.search_cli` | `python pslab.py math search` |
+| `powersum.inference`、`powersum.search_runs` | 展開先の `operations.inference`、`operations.search_runs` |
+| `python analysis/serve.py` | `python pslab.py serve` |
+
+例えば `python pslab.py math map --n 2 --p 2 --q 1 --c 0 --height 5` の出力のsubjectオブジェクトをJSONとして保存すると、`python pslab.py math search subject.json --output result.json` で同条件を探索できる。
