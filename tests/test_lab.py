@@ -115,6 +115,17 @@ class Boundary(unittest.TestCase):
         with self.assertRaises(ValueError):
             read_zip_members(b.getvalue(), expected_members=["x"])
 
+    def test_zip_boundary(self):
+        b = io.BytesIO()
+        with zipfile.ZipFile(b, "w") as z:
+            z.writestr("x", "1")
+            z.comment = b"ok"
+        raw = b.getvalue()
+        self.assertEqual(read_zip_members(raw, expected_members=["x"]), {"x": b"1"})
+        for bad in (raw + b"junk", raw[:-1]):
+            with self.assertRaises(ValueError):
+                read_zip_members(bad, expected_members=["x"])
+
     def test_budget(self):
         with tempfile.TemporaryDirectory() as t:
             d = Path(t)
@@ -325,6 +336,13 @@ class Location(unittest.TestCase):
         with self.assertRaises(ValueError):
             reg.get("phase-1", key)
         bound = reg.files[key]
+        link = self.base / "same-content"
+        bound.rename(link)
+        bound.symlink_to(link)
+        with self.assertRaises(ValueError):
+            reg.get(sid, key)
+        bound.unlink()
+        link.rename(bound)
         once = Path.read_bytes
 
         def swap(p):
@@ -353,6 +371,7 @@ class Location(unittest.TestCase):
             package(Registry(self.root), sid, d.with_suffix(".zip"))
             with zipfile.ZipFile(d.with_suffix(".zip")) as z:
                 z.extractall(d)
+                self.assertIn("docs/licensing.md", z.namelist())
             for name, sha in read(d / "provenance.json")["files"].items():
                 self.assertEqual(digest((d / name).read_bytes()), sha)
             for p in d.rglob("*.py"):

@@ -14,7 +14,7 @@ from .strict import load_json, load_jsonl, parse_csv
 
 # These are reviewed non-arithmetic bytes. A familiar filename alone is insufficient.
 COMMON = {
-    "lab/strict.py": "0fba783e812b6a64a4e8dbd7c4c9e1e45c10a57150d3c8a4e03d5186fca3751e",
+    "lab/strict.py": "f211743e381fe61cb55934ff75e81b49b08142ee5422cca374bcab5d1b66721e",
     "lab/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "verification/__init__.py": "3fa7a8ce4ec7f7db533e1b6490364b0524e7f713f462fe29b87ac56742d19f09",
 }

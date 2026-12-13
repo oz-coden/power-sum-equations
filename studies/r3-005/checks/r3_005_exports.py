@@ -16,6 +16,7 @@ def validate_csv(raw,view):
  if P not in [37,127] or m!=(P-1)//3 or not 0<=p<=(6 if P==37 else 12) or not 0<=q<=(6 if P==37 else 12) or view.get('family_id')!=f'R34F-{P}-{m}':raise ValueError('bounded subject required')
  z=26 if P==37 else 107;reader=csv.DictReader(io.StringIO(raw.decode()));assert reader.fieldnames==['u','v','residue','positive_counts','negative_counts'];seen=set()
  for r in reader:
+  if None in r or None in r.values():raise ValueError("exact CSV width required")
   u,v,res=[integer(r[k]) for k in ['u','v','residue']];pc=[integer(s) for s in r['positive_counts'].split(';')];nc=[integer(s) for s in r['negative_counts'].split(';')];assert len(pc)==len(nc)==3 and min(pc+nc)>=0 and sum(pc)<=p and sum(nc)<=q
   coeff=[x-y for x,y in zip(pc,nc)];assert (coeff[0]-coeff[2],coeff[1]-coeff[2])==(u,v) and 0<=res<P and res==(u+z*v)%P and (u,v) not in seen;seen.add((u,v))
  expected={(u-x,v-y) for u,v in positive(p) for x,y in positive(q)};assert seen==expected

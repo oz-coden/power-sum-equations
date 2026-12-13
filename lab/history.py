@@ -6,7 +6,7 @@ from uuid import uuid4
 
 from .archive import BASE, ROOT, checkout, git, require
 from .registry import read
-from .runner import Budget, execute, seal
+from .runner import Budget, execute, record_step, seal
 
 
 def replay(out, cff, browser, group):
@@ -46,7 +46,7 @@ def replay(out, cff, browser, group):
                         Budget(cpu=600, seconds=720, output=256 * 1024**2),
                     )
                     info.update(run_id=receipt["run_id"], log=f"{name}-{i}.log")
-                    receipt["steps"].append(info)
+                    record_step(out, receipt, info)
             require(
                 receipt["steps"]
                 and not git("status", "--porcelain", "--untracked-files=no", root=work),

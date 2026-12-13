@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from .archive import BASE, ROOT, require
+from .archive import BASE, ROOT, git, require
 from .registry import Registry, read, write
 from .runner import artifacts
 
@@ -19,6 +19,10 @@ def collect(folder, registry, group, sid):
     from .runner import Budget, identity, revision, tally
     from .tables import equal, measured
 
+    require(
+        not git("status", "--porcelain", "--untracked-files=no", root=registry.root),
+        "tracked files differ from revision",
+    )
     claimed = z.pop("artifacts")
     actual = artifacts(folder)
     require(z["status"] == "PASS" and actual == claimed, "incomplete evidence")
@@ -56,7 +60,7 @@ def collect(folder, registry, group, sid):
         spec = registry.units[sid]
         plan = spec["results"]
         expected = [[v.format(**params) for v in cmd] for cmd in spec[group]]
-        needed = {f"{i:02}.log" for i in range(len(expected))}
+        needed = {f"{i:02}.log" + suffix for i in range(len(expected)) for suffix in ("", ".json")}
         if group == "experiment":
             needed.update("product/" + k for k in plan["files"])
             if plan["method"] == "oracle":
@@ -102,6 +106,17 @@ def collect(folder, registry, group, sid):
             and step["log"] == log
             and step["log_sha256"] == actual[log],
             "log binding",
+        )
+        equal(
+            read(folder / (log + ".json")),
+            {
+                "run_id": z["run_id"],
+                "revision": revision(registry),
+                "subject": sid,
+                "projection": BASE if group == "historical" else z["projection"],
+                "step_sha256": sha(step),
+            },
+            "step receipt",
         )
         require(cmd == step["command"] and all(cmd), "unexpected command")
         for metric in ("seconds", "cpu", "rss_bytes"):

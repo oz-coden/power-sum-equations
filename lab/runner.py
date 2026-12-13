@@ -67,7 +67,12 @@ def execute(cmd, cwd, log, budget=Budget()):
     peak = 0
     with log.open("xb") as stream:
         env = {k: v for k, v in os.environ.items() if not k.startswith(("GIT_", "PYTHONPATH"))}
-        env.update(PYTHONDONTWRITEBYTECODE="1", PYTHONHASHSEED="0", GIT_NO_REPLACE_OBJECTS="1")
+        env.update(
+            PYTHONNOUSERSITE="1",
+            PYTHONDONTWRITEBYTECODE="1",
+            PYTHONHASHSEED="0",
+            GIT_NO_REPLACE_OBJECTS="1",
+        )
         proc = subprocess.Popen(
             argv,
             cwd=cwd,
@@ -122,6 +127,23 @@ def files(folder, *, workspace=False):
 
 def artifacts(folder):
     return {k: v for k, v in files(folder).items() if k != "receipt.json"}
+
+
+def record_step(out, z, step):
+    """Keep a per-command record independent of the aggregate receipt."""
+    from .registry import sha
+
+    write(
+        out / (step["log"] + ".json"),
+        {
+            "run_id": z["run_id"],
+            "revision": z["revision"],
+            "subject": z.get("study", z.get("group")),
+            "projection": z.get("projection", z.get("commit")),
+            "step_sha256": sha(step),
+        },
+    )
+    z["steps"].append(step)
 
 
 def seal(out, z):
@@ -251,7 +273,7 @@ def run(r: Registry, sid, action, out: Path, *, cff=None, browser=None):
                     received=sha({k: digest(v) for k, v in transfer.items()}),
                     emitted={k: digest(v) for k, v in produced.items()},
                 )
-                z["steps"].append(step)
+                record_step(out, z, step)
                 if plan["method"] == "stdout" and action == "experiment":
                     produced = {f"generated/{i:02}.json": (out / name).read_bytes()}
                 transfer.update(produced)
@@ -281,7 +303,7 @@ def run(r: Registry, sid, action, out: Path, *, cff=None, browser=None):
                     == {k: digest(transfer["generated/" + k]) for k in plan["files"]},
                     "oracle target",
                 )
-            required = {x["log"] for x in z["steps"]}
+            required = {x["log"] + suffix for x in z["steps"] for suffix in ("", ".json")}
             if action == "experiment":
                 required.update("product/" + k for k in plan["files"])
                 if plan["method"] == "oracle":

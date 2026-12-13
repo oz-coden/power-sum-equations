@@ -308,6 +308,10 @@ def read_zip_members(
         raise ValueError("ZIP limits must be nonnegative integers")
     if len(payload) > max_archive_bytes:
         raise EvidenceFormatError(f"{source}: compressed size limit exceeded")
+    # ZipFile accepts suffixes. The declared archive comment must end at EOF.
+    end = payload.rfind(b"PK\x05\x06", max(0, len(payload) - 65557))
+    if end < 0 or end + 22 + int.from_bytes(payload[end + 20 : end + 22], "little") != len(payload):
+        raise EvidenceFormatError(f"{source}: incomplete ZIP or trailing bytes")
     expected = tuple(expected_members)
     if len(set(expected)) != len(expected) or any(not _safe_zip_name(name) for name in expected):
         raise ValueError("expected_members must contain unique safe member names")
