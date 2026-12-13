@@ -53,3 +53,8 @@ python pslab.py serve
 - [ライセンス](LICENSE.md) · [引用情報](CITATION.cff)
 
 保存論文の相対参照・旧コマンドは執筆時の論理名を含む。資料を横断する際は `python pslab.py stage r3-005 --out build/reading` で論理配置を取り出す。V1当時の入口と実行手順は `python pslab.py snapshot --out build/v1` で取得できる。
+
+
+## 正式候補と再現の区別
+
+[新規研究の出力契約](guides/research.md)に従い、生成した全成果物を独立計算と照合する。工程ごとに入力を再展開し、集計時にも実ファイルと来歴を検査する。[保証の範囲](guides/guarantees.md)と[静的依存検査の限界](guides/architecture.md)を参照。候補は独立監査待ちの自己検証結果である。

@@ -1,4 +1,12 @@
-# V2移行の自己検証報告
+# V2の検証記録
+
+## 第1回監査後の再検証
+
+[第1回監査](https://github.com/oz-coden/power-sum-equations/pull/14#issuecomment-7667902426) は ecd413f の受入をFAILとした。以下の旧計測は当時の記録であり、修正後の判定に流用しない。現在の検証条件は[保証対応表](guarantees.md)に記載する。修正結果と対象SHAはPR #14の対応報告を参照する。
+
+`python -m unittest discover -s tests -v` で欠落、余剰、型、別対象、遅延変更、入力汚染、別実行、再結合、共有算術、Phase 2の連続再現を検査する。全体回帰は[再現手順](reproduction.md)の全研究、全履歴群を実行し、同じcommitの証拠で再集計する。
+
+## 第1回監査前の自己検証報告
 
 2026-12-13。自己判定 **READY（独立監査への提出）**。この報告はマージ承認、人間査読、独立監査のいずれも兼ねない。検査対象は [lock](../registry/lock.json) の内容識別子で固定した研究群。検査の単位と計測値は [measurements.json](../archive/measurements.json)、主表比較は [regenerated.json](../archive/regenerated.json) に記録した。
 

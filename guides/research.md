@@ -24,7 +24,13 @@ python pslab.py candidate example-square --out build/candidate
 python pslab.py package example-square --out build/example.zip
 ```
 
-例の生成値は `[4,9,25]`。検査側は乗算で再計算する。生成時の正確な入力は `study.json` のresourcesに登録する。各コマンドはshell文字列ではなく引数の配列で、`{out}`、`{browser}`、`{cff}` を指定できる。実験成果の既定出力先は作業領域の `generated/`。検査は別のクリーンな作業領域で実行するため、確認対象を登録するか、例のように検査内で再生成する。
+例の生成値は `[4,9,25]`。検査側は乗算で再計算する。生成時の正確な入力は `study.json` のresourcesに登録する。各コマンドはshell文字列ではなく引数の配列で、`{out}`、`{browser}`、`{cff}` を指定できる。実験成果の既定出力先は作業領域の `generated/`。検証工程には実験で作成した実ファイルを渡す。単独の `check` でも新たに生成して次の検証工程に引き渡す。
+
+### 新規研究の出力契約
+
+`study.json` の `results.files` に `generated/` からの相対名と型を列挙する。型はJSON整数の `integer`、整数配列の `integers`、JSON辞書の `object` を利用できる。空配列は期待値が空配列のときだけ有効。複合データの必須キー、適用範囲、完了状態は検証器が独自に計算して辞書全体に含める。新しい型は共通契約と異常系試験の追加を要する。
+
+`experiment` に生成コマンドを1件、`results.verify` に検証コマンドを登録する。いずれもPythonスクリプトまたは `python -m` で起動し、宣言した役割のエントリーと一致させる。`check` はこの順の2件。検証器は `--expected` で計画だけからファイル名をキーとする期待値辞書をJSON出力し、通常実行では受け取った実ファイルを検査して同じキーのSHA-256辞書をJSON出力する。標準出力と標準エラーは同一ログに入るため診断を成功時のJSONに混ぜない。補助的なブラウザ証拠の名前も `results.browser` に登録する。例の `scope`、平方の定義、検査の独立性は研究ごとのレビューで確認する。
 
 `requires` は既存研究のID、`producer` と `oracle` は数学コードの入力名、`package` は読者向け配布対象。版を更新し `python pslab.py lock` を実行後、lockの差分をレビューする。保存先だけの変更はlocationsまたはresourcesの値を編集する。入力名、版、digest、利用コードは保つ。
 
