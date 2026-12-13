@@ -104,6 +104,69 @@ class Studies(unittest.TestCase):
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, "fixed input"):
                 run(Registry(self.repo, refresh=True), "square", "experiment", self.base / str(i))
 
+    def test_recomputed_step(self):
+        from lab.runner import Budget, sidecar, tally
+
+        r = self.commit()
+        out = self.base / "result"
+        run(r, "square", "experiment", out)
+        seen = set()
+        collect(out, r, "experiment", "square", seen)
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            collect(out, r, "experiment", "square", seen)
+        for key, value in [
+            ("role", "oracle"),
+            ("exit_code", 2),
+            ("seconds", 361),
+            ("cpu", 301),
+            ("rss_bytes", 4 * 1024**3),
+            ("emitted", {}),
+            ("received", "0" * 64),
+        ]:
+            folder = self.base / key
+            shutil.copytree(out, folder)
+            z = read(folder / "receipt.json")
+            for f in ("receipt.json", "binding.json"):
+                (folder / f).unlink()
+            del z["artifacts"]
+            step = z["steps"][0]
+            step[key] = value
+            write(folder / "00.log.json", sidecar(z, step))
+            z.update(tally(folder, Budget()))
+            seal(folder, z)
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                collect(folder, r, "experiment", "square")
+
+    def test_verifier_arguments_and_browser(self):
+        u = read(self.study / "study.json")
+        oracle = self.study / "oracle.py"
+        oracle.write_text(
+            "import sys,pathlib\nassert pathlib.Path(sys.argv.pop(1)).is_absolute()\n"
+            + oracle.read_text()
+        )
+        for cmd in (u["check"][1], u["results"]["verify"]):
+            cmd.append("{out}")
+        u["resources"]["kits/square/observe.py"] = "observe.py"
+        u["browser"] = [["python", "kits/square/observe.py", "{out}"]]
+        u["results"]["browser"] = ["observation.json"]
+        write(self.study / "study.json", u)
+        observed = self.study / "observe.py"
+        for i, raw in enumerate(["", '{"ok":true}']):
+            observed.write_text(
+                f'from pathlib import Path\nimport sys\n(Path(sys.argv[1])/"observation.json").write_text({raw!r})'
+            )
+            r = self.commit()
+            out = self.base / f"候補 {i}"
+            if i:
+                run(r, "square", "check", self.base / "単独 検査")
+                candidate(r, "square", out, None, None)
+                c = read(out / "candidate.json")
+                self.assertEqual(c["files"]["browser/observation.json"], digest(raw.encode()))
+            else:
+                with self.assertRaises(ValueError):
+                    candidate(r, "square", out, None, None)
+                self.assertFalse((out / "candidate.json").exists())
+
     def test_rebound_receipt(self):
         r = self.commit()
         original = self.base / "original"

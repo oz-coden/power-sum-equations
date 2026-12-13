@@ -25,7 +25,9 @@ def auxiliary(path, legacy):
         doc = load_json(raw, require_object=True)
         if not legacy:
             require(
-                doc and doc.get("ok", True) is True and doc.get("status", "PASS") == "PASS",
+                ("ok" in doc or "status" in doc)
+                and doc.get("ok", True) is True
+                and doc.get("status", "PASS") == "PASS",
                 path.name,
             )
         return doc
@@ -57,14 +59,17 @@ def auxiliary(path, legacy):
 
 def structured_log(path, schema, node):
     raw = path.read_bytes()
-    if type(schema) is int:
+    if isinstance(schema, dict) and "tests" in schema:
+        cases = re.findall(r"(?m)^(test_.*) \.\.\. ok$", raw.decode())
+        require(digest("\n".join(cases).encode()) == schema["cases"], "test identity")
+        schema = schema["tests"]
         text = raw.decode().rstrip()
         require(
             re.search(rf"(?m)^Ran {schema} tests? in ", text) and text.endswith("\nOK"),
             "unittest summary",
         )
         return {}
-    if isinstance(schema, dict):
+    if isinstance(schema, dict) and "examples" in schema:
         rows = load_jsonl(raw)
         equal([sorted(row) for row in rows], schema["examples"], "example log")
         return {}
@@ -75,6 +80,10 @@ def structured_log(path, schema, node):
             raw,
         )
     result = load_json(raw, require_object=True)
+    if isinstance(schema, dict):
+        for name, value in schema["fixed"].items():
+            equal(result[name], value, "fixed observation " + name)
+        schema = schema["keys"]
     require(
         sorted(result) == schema and result.get("status", "PASS") == "PASS",
         "structured command log " + path.name,
@@ -164,6 +173,13 @@ def observe(folder, definition, group, sid, index, params, projection):
         if known and doc is not None:
             if group == "historical" and "checks" in schema:
                 historical_report(doc, schema, log, params)
+                prior = {
+                    "r4-001-report.json": "phase5-report.json",
+                    "r3-001-report.json": "r4-001-report.json",
+                    "r3-002-report.json": "r3-001-report.json",
+                }
+                if name in prior:
+                    equal(doc["legacy"], read(folder / prior[name]), "legacy report chain")
             elif path.name in {"browser-report.json", "report.json"}:
                 compare_report(doc, log)
                 if "head_sha" in doc:
@@ -238,6 +254,8 @@ def validate_run(folder, z, defs, group, sid, budget, plan=None):
     from .runner import artifacts, sidecar
 
     need = required_files(defs, plan if group == "experiment" else None)
+    if group == "check" and plan["method"] == "oracle":
+        need.update("check-product/" + k for k in plan["files"])
     require(defs and set(artifacts(folder)) - {"binding.json"} == need, "evidence set")
     for d, s in zip(defs, z["steps"], strict=True):
         require(
@@ -293,6 +311,11 @@ def validate_run(folder, z, defs, group, sid, budget, plan=None):
                 read(folder / "00.log"), {k: meta[k] for k in read(folder / "00.log")}, "map report"
             )
     elif group == "check" and plan["method"] == "oracle":
+        equal(
+            {key: digest((folder / "check-product" / key).read_bytes()) for key in plan["files"]},
+            {k: transfer["generated/" + k] for k in plan["files"]},
+            "check bytes",
+        )
         equal(
             read(folder / defs[-1].log),
             {k: transfer["generated/" + k] for k in plan["files"]},

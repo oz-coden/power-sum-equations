@@ -22,6 +22,17 @@ def main():
     violations = []
 
     def check(event, args):
+        if event in {
+            "os.chdir",
+            "os.system",
+            "os.exec",
+            "subprocess.Popen",
+            "os.fork",
+            "os.posix_spawn",
+            "ctypes.dlopen",
+        }:
+            violations.append("unsupported formal execution: " + event)
+            raise RuntimeError(violations[0])
         if event not in {"import", "exec"}:
             return
         if tuple(sys.path) != original:

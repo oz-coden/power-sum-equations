@@ -45,6 +45,9 @@ def oracle(plan, out, base, projection, fixed, create, params, permitted):
             permitted=permitted,
         )
         equal(read(logs / "expected.log"), actual, "independent recomputation")
+        verify = Path(td) / "verify"
+        verify.mkdir()
+        cmd = resolve(plan["verify"], dict(params or {}, out=str(verify)))
         isolated(
             base,
             projection,

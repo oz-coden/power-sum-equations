@@ -246,6 +246,9 @@ def roles_for(r, sid):
         return {}
     unit = r.units[sid]
     allowed = r.closure([sid])
+    for k, owner in r.owners.items():
+        if owner in allowed:
+            require(not k.endswith((".pyc", ".so", ".pyd", ".pth")), "unsupported loader artifact")
     values = {
         k: r.get(sid, k) for k, owner in r.owners.items() if owner in allowed and k.endswith(".py")
     }

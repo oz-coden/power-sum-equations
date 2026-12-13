@@ -326,6 +326,12 @@ def run(r: Registry, sid, action, out: Path, *, cff=None, browser=None):
                     r, sid, out, proj, base, fixed, create=True, params=params
                 )
                 z["matched_primary_rows"] = z["validation"]["primary"]
+            elif action == "check" and plan["method"] == "oracle":
+                for key, raw in transfer.items():
+                    target = out / "check-product" / Path(key).relative_to(plan["root"])
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    with target.open("xb") as stream:
+                        stream.write(raw)
             validate_run(out, z, steps, action, sid, limits, plan)
             require("binding.json" not in files(out), "reserved evidence")
             z.update(tally(out, limits), status="PASS")

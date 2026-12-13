@@ -15,6 +15,8 @@ RESERVED = {
     "expected.log",
     "verify.log",
     "product",
+    "check-product",
+    "handoff",
 }
 
 
@@ -83,7 +85,12 @@ def check_plan(unit):
             )
             require(not any(name.startswith(other + "/") for other in names), "overlapping paths")
         names_for(commands, names)
-    require(not set(plan["browser"]) & set(plan["check"]), "overlapping roles")
+    for a in plan["browser"]:
+        for b in plan["check"]:
+            require(
+                a != b and not a.startswith(b + "/") and not b.startswith(a + "/"),
+                "overlapping roles",
+            )
     if plan["method"] == "oracle":
         require(
             not any(
