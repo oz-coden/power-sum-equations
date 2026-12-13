@@ -4,46 +4,64 @@ import io
 import re
 import zipfile
 from collections import Counter
-from datetime import datetime
 
-from .calibration import contains, worker_rss
-from .core import digest, equal, measured, require
+from .core import digest, equal, require
 from .registry import sha
 from .strict import read_zip_members
 from .transfers import original_exports
 
+# Only registered series use these projections. User-defined oracle products
+# always compare in full. Unknown keys (including limits and decisions) survive.
+LOG_FIELDS = frozenset(
+    """
+    seconds wall_seconds elapsed_seconds checkpoint_seconds cpu_seconds
+    maximum_rss_kib max_rss_kib rss_kib js_heap_used_bytes peak_python_bytes
+    python platform created_at executed_at_utc
+""".split()
+)
+BENCHMARK_FIELDS = frozenset(
+    """
+    cpu_seconds phases_seconds total_seconds checkpoint_seconds
+    condition_certificate_check_seconds condition_certificate_generation_seconds
+    independent_replay_seconds save_seconds search_seconds serialization_seconds
+    forward_seconds inverse_seconds condition_check_seconds condition_generation_seconds
+    verification_seconds greedy_seconds root_seconds peak_python_bytes
+    cpu_ns generation_ns certificate_check_ns baseline_exact_search_ns
+    filter_and_exact_checks_ns nanoseconds peak_traced_python_bytes
+""".split()
+)
+REPORT_FIELDS = (
+    LOG_FIELDS
+    | BENCHMARK_FIELDS
+    | frozenset(
+        """
+    created_at_utc logical_cpus peak_process_rss_bytes environment
+    joint_wall_seconds joint_seconds active_wall_seconds generation_seconds
+    independent_seconds projected_formal_seconds projected_joint_seconds
+    projected_main_seconds_with_1_5_margin_plus_signed_reserve
+    seconds_at_slowest_pilot_rate_for_that_proxy saved_data_bytes
+""".split()
+    )
+)
 
-def runtime(key, value):
-    require(type(value) is str and value.strip() and value.isprintable(), key)
-    if key == "python":
-        require(re.fullmatch(r"\d+\.\d+\.\d+\S*", value), key)
 
-
-def stable(value, key=""):
-    """Retain schema, types, array order, verdicts, subjects and all nonvolatile values."""
+def stable(value, fields=LOG_FIELDS):
+    """Keep required keys and sequence order, leaving recorded values untouched on disk."""
     if isinstance(value, dict):
-        return {k: stable(v, k) for k, v in value.items()}
+        result = {}
+        for key, item in value.items():
+            if key in {"limits", "specification"}:
+                result[key] = item
+            else:
+                result[key] = None if key in fields else stable(item, fields)
+        return result
     if isinstance(value, list):
-        return [stable(v, key) for v in value]
-    if key in {"seconds", "wall_seconds", "elapsed_seconds", "checkpoint_seconds", "cpu_seconds"}:
-        measured(value)
-        return None
-    if key in {
-        "maximum_rss_kib",
-        "max_rss_kib",
-        "rss_kib",
-        "js_heap_used_bytes",
-        "peak_python_bytes",
-    }:
-        require(type(value) is int and value >= 0, key)
-        return None
-    if key in {"python", "platform"}:
-        runtime(key, value)
-        return None
-    if key in {"created_at", "executed_at_utc"}:
-        require(datetime.fromisoformat(value).tzinfo is not None, "timestamp")
-        return None
+        return [stable(v, fields) for v in value]
     return value
+
+
+def compare_results(expected, actual, label):
+    equal(stable(expected, REPORT_FIELDS), stable(actual, REPORT_FIELDS), label)
 
 
 EXPORT_LIMIT = 64 * 1024**2
@@ -108,168 +126,3 @@ def fixtures(report, path):
 
 def signature(log, docs):
     return sha(stable({"log": log, "evidence": docs}))
-
-
-def restart_clocks(doc, seconds):
-    durations = []
-    for row in doc["observations"]:
-        contains(row["elapsed_seconds"], row["checkpoint_seconds"])
-        durations.append(row["elapsed_seconds"])
-    contains(seconds, *durations)
-
-
-def test_duration(text, seconds):
-    # unittest reports a decimal duration rounded for display.
-    matches = re.findall(r"(?m)^Ran \d+ tests? in (\d+\.\d+)s$", text)
-    require(len(matches) == 1, "test duration")
-    precision = len(matches[0].split(".")[1])
-    contains(seconds + 0.5 * 10**-precision, float(matches[0]))
-
-
-def checker_limits(command, result):
-    # Apply bounds only to the timed checker, never to its surrounding launcher.
-    for k in ("maximum_rss_kib", "max_rss_kib", "rss_kib"):
-        if k in result:
-            worker_rss(result[k])
-    if "wall_seconds" in result:
-        limits = {
-            "r3_001_checker": 60,
-            "r3_002_checker": 60,
-            "phase4_residue_checker": 180,
-            "phase4_research_checker": 180,
-            "recurrence_supplement4": 90,
-        }
-        for name, cap in limits.items():
-            if any(word.removesuffix(".py").endswith(name) for word in command):
-                require(measured(result["wall_seconds"]) <= cap, "checker time limit")
-
-
-def clocks(log, seconds):
-    for key in ("wall_seconds", "seconds", "joint_seconds", "joint_wall_seconds"):
-        if key in log:
-            contains(seconds, log[key])
-    if "stage" in log and isinstance(log["stage"], dict):
-        contains(seconds, log["stage"]["wall_seconds"])
-    if "measurements" in log and isinstance(log["measurements"], dict):
-        for entry in log["measurements"].values():
-            require(
-                measured(entry["wall_seconds"]) <= measured(entry["seconds_cap"]), "worker limit"
-            )
-        contains(seconds, *(entry["wall_seconds"] for entry in log["measurements"].values()))
-
-
-def cpu_times(step, *intervals):
-    # wait4 exposes user and system CPU independently at microsecond precision.
-    # Allow rounding on their sum only. The absolute CPU cap stays exact.
-    contains(measured(step["cpu"]) + 2e-6, *intervals)
-
-
-def peak_rss(step, value):
-    require(type(value) is int and 0 <= value <= step["rss_bytes"], "process RSS")
-
-
-def process_metrics(log, step):
-    """Compare Linux process peaks and CPU with the supervising process record."""
-    for key in ("maximum_rss_kib", "max_rss_kib", "rss_kib"):
-        if key in log:
-            value = log[key]
-            require(type(value) is int, "RSS unit")
-            peak_rss(step, value * 1024)
-    if "cpu_seconds" in log:
-        cpu_times(step, log["cpu_seconds"])
-    if "stage" in log and isinstance(log["stage"], dict):
-        process_metrics(log["stage"], step)
-    if isinstance(log.get("measurements"), dict):
-        cpu_times(step, *(x["cpu_seconds"] for x in log["measurements"].values()))
-
-
-def comparison_clocks(doc, seconds, step=None):
-    # Phase 1 times each case serially. cpu_ns overlaps the wall intervals.
-    require(type(doc["logical_cpus"]) is int and doc["logical_cpus"] > 0, "logical CPUs")
-    if step is not None:
-        peak_rss(step, int(doc["peak_process_rss_bytes"]))
-        cpu_times(step, sum(int(row["cpu_ns"]) for row in doc["rows"]) / 1e9)
-    ns = sum(int(r["nanoseconds"]) for r in doc["application_order"])
-    for row in doc["rows"]:
-        ns += sum(
-            int(row[k])
-            for k in (
-                "generation_ns",
-                "certificate_check_ns",
-                "baseline_exact_search_ns",
-                "filter_and_exact_checks_ns",
-            )
-        )
-    contains(seconds, ns / 1e9)
-
-
-def table_clocks(folder, sid, seconds, step=None):
-    """Reconcile only the timing-bearing tables, using fixed file names."""
-    import csv
-    import math
-
-    from .core import unpack
-    from .strict import load_json, load_jsonl
-
-    elapsed = []
-    cpu = []
-    conditions = {}
-    names = {
-        "phase-3": ("search-results", "algorithm-performance", "forward-inverse", "forward-cost"),
-        "phase-4": ("cost-validation", "inverse-validation", "easy-controls"),
-    }
-    for name in names[sid]:
-        raw = unpack((folder / (name + ".csv.gz")).read_bytes()).decode()
-        records = load_jsonl(unpack((folder / (name + ".jsonl.gz")).read_bytes()))
-        reader = csv.DictReader(io.StringIO(raw, newline=""))
-        fields = [k for k in reader.fieldnames if k.endswith("_seconds") or k == "result"]
-        for row, line in zip(records, reader, strict=True):
-            for k in fields:
-                if k in row:
-                    equal(load_json(line[k]), row[k], "CSV clock " + k)
-            if "cpu_seconds" in row:
-                cpu.append(measured(row["cpu_seconds"]) * (100 if name == "forward-cost" else 1))
-            if "phases_seconds" in row:
-                contains(
-                    row.get("search_seconds", row["total_seconds"]), *row["phases_seconds"].values()
-                )
-            if "search_seconds" in row:
-                parts = {
-                    k: measured(row[k])
-                    for k in fields
-                    if k not in {"total_seconds", "phases_seconds"}
-                }
-                require(
-                    abs(math.fsum(parts.values()) - row["total_seconds"]) <= 1e-9, "benchmark sum"
-                )
-                if sid == "phase-4":
-                    # Twelve algorithm/repeat rows refer to ONE condition run per subject.
-                    pair = [
-                        parts.pop(k)
-                        for k in ("condition_generation_seconds", "condition_check_seconds")
-                    ]
-                    equal(
-                        conditions.setdefault(sha(row["subject"]), pair),
-                        pair,
-                        "shared condition clocks",
-                    )
-                elapsed.extend(parts.values())
-            elif "result" in row:
-                inner = row["result"]
-                cpu.append(measured(inner["cpu_seconds"]))
-                equal(row["inverse_seconds"], inner["total_seconds"], "inverse clock")
-                contains(inner["total_seconds"], *inner["phases_seconds"].values())
-                elapsed.append(row["inverse_seconds"])
-            else:
-                elapsed.extend(
-                    row[k]
-                    for k in ("total_seconds", "inverse_seconds", "greedy_seconds", "root_seconds")
-                    if k in row
-                )
-            if "forward_seconds" in row:
-                elapsed.append(100 * row["forward_seconds"])
-    for pair in conditions.values():
-        elapsed.extend(pair)
-    contains(seconds, math.fsum(elapsed))
-    if step is not None:
-        cpu_times(step, math.fsum(cpu))

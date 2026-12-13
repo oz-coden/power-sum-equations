@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 from lab.core import ROOT, digest
-from lab.observations import fixtures, runtime, signature
+from lab.observations import compare_results, fixtures, signature
 from lab.registry import read
 
 
@@ -43,12 +43,34 @@ class Observations(unittest.TestCase):
         ]:
             self.assertNotEqual(signature(dict(sample, **update), {}), expected)
 
-    def test_environment(self):
-        for key in ("python", "platform"):
-            for bad in ["", " ", False, [], {}, 1, "value\n"]:
-                with self.assertRaises(ValueError):
-                    runtime(key, bad)
-        runtime("python", "3.12.10")
+    def test_run_results(self):
+        original = dict(
+            environment={"python": "3.12.16"},
+            wall_seconds=1,
+            seconds_limit=60,
+            limits={"seconds": 60},
+            steps=[dict(status="PASS", rows=12, max_rss_kib=100, cpu_seconds=0.2)],
+            complete=True,
+            decision="execute",
+            input_hash="abc",
+        )
+        other = dict(
+            original,
+            environment={"python": "3.12.17", "cpu": "other"},
+            wall_seconds=2,
+            steps=[dict(original["steps"][0], max_rss_kib=125, cpu_seconds=3)],
+        )
+        compare_results(original, other, "replay")
+        for change in (
+            dict(complete=False),
+            dict(seconds_limit=61),
+            dict(limits={"seconds": 61}),
+            dict(decision="stop"),
+            dict(input_hash="def"),
+            dict(steps=[dict(other["steps"][0], rows=11)]),
+        ):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                compare_results(original, other | change, "replay")
 
     def test_cases(self):
         buf = io.BytesIO()

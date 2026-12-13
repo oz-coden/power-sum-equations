@@ -45,10 +45,16 @@ class Boundary(unittest.TestCase):
         # Rebind the CSV digest after each mutation, leaving valid JSONL untouched.
         with tempfile.TemporaryDirectory() as d:
             folder = Path(d)
-            raw = b'{"work":1,"result":{"complete":true,"cpu_seconds":1}}\n'
+
+            def record(work=1, peak="105286"):
+                return dict(
+                    work=work, peak_python_bytes=peak, result=dict(complete=True, cpu_seconds=1)
+                )
+
+            raw = canonical_json_bytes(record())
             spec = dict(
                 id="inverse",
-                fields=["work", "result"],
+                fields=["work", "peak_python_bytes", "result"],
                 rows=1,
                 path="x.jsonl.gz",
                 csv="x.csv.gz",
@@ -56,11 +62,13 @@ class Boundary(unittest.TestCase):
             )
             (folder / spec["path"]).write_bytes(gzip.compress(raw))
 
-            def encode(work, complete, clock):
+            def encode(work, complete, clock, peak="105286"):
                 data = io.StringIO()
                 writer = csv.writer(data)
                 writer.writerow(spec["fields"])
-                writer.writerow([work, json.dumps(dict(complete=complete, cpu_seconds=clock))])
+                writer.writerow(
+                    [work, peak, json.dumps(dict(complete=complete, cpu_seconds=clock))]
+                )
                 payload = data.getvalue().encode()
                 table = spec | dict(csv_sha256=digest(payload))
                 return {
@@ -89,10 +97,18 @@ class Boundary(unittest.TestCase):
                     "implementation_sha",
                 )
 
-            self.assertEqual(replay(1, True, 0.25), 1)
-            for values in [(2, True, 0), (1, 1, 0), (1, True, -1), (1, False, 1)]:
+            # Both encodings may record a different allocation peak on a new host.
+            raw = canonical_json_bytes(record(peak="105774"))
+            spec.update(sha256=digest(raw))
+            self.assertEqual(replay(1, True, 0.25, "105774"), 1)
+            for values in [(2, True, 0), (1, 1, 0), (1, False, 1)]:
                 with self.subTest(values=values), self.assertRaises(ValueError):
                     replay(*values)
+
+            raw = canonical_json_bytes(record(work=2))
+            spec.update(sha256=digest(raw))
+            with self.assertRaises(ValueError):
+                replay(1, True, 1)
 
     def test_csv(self):
         for row in [

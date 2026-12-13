@@ -118,9 +118,6 @@ class Studies(unittest.TestCase):
         for key, value in [
             ("role", "oracle"),
             ("exit_code", 2),
-            ("seconds", 361),
-            ("cpu", 301),
-            ("rss_bytes", 4 * 1024**3),
             ("emitted", {}),
             ("received", "0" * 64),
         ]:

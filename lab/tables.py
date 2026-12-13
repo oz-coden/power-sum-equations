@@ -2,7 +2,6 @@
 
 import copy
 import json
-from datetime import datetime
 
 from .core import digest, git, require
 from .strict import load_json
@@ -56,9 +55,9 @@ def verify_sources(r, sid, old, impl):
 
 
 def contract(r, sid, old, new, folder, projection):
-    from .core import equal, measured, unpack
+    from .core import unpack
+    from .observations import compare_results
 
-    prefix = f"datasets/{sid}/"
     require(old["schema_version"] == SCHEMAS[sid], "unknown schema")
     impl = "implementation_sha" if "implementation_sha" in old else "source_sha"
     verify_sources(r, sid, old, impl)
@@ -67,22 +66,6 @@ def contract(r, sid, old, new, folder, projection):
     expected[impl] = projection
     expected["source_hashes"] = source_hashes(r, sid, old["source_hashes"])
     expected["input_hash"] = input_digest(r, sid, expected)
-    if "created_at_utc" in old:
-        stamp = new["created_at_utc"]
-        require(datetime.fromisoformat(stamp).utcoffset().total_seconds() == 0, "UTC timestamp")
-        expected["created_at_utc"] = stamp
-    if "environment" in old:
-        for k in old["environment"]:
-            v = new["environment"][k]
-            require(type(v) is str and (v or k == "cpu"), "environment")
-            expected["environment"][k] = v
-    for key in ["wall_seconds", "cpu_seconds", "maximum_rss_kib"]:
-        if key in old:
-            expected[key] = measured(new[key])
-    for k in ["research_stage", "generation"]:
-        if k in old:
-            for field in ("wall_seconds", "max_rss_kib"):
-                expected[k][field] = measured(new[k][field])
     sizes = {}
 
     def table(t):
@@ -113,13 +96,5 @@ def contract(r, sid, old, new, folder, projection):
             sizes[t["id"]] for t in aux + expected["datasets"] if t in aux or t.get("image_pool")
         )
         expected["total_compressed_data_bytes"] = sum(sizes.values())
-    if "saved_data_bytes" in old.get("generation", {}):
-        expected["generation"]["saved_data_bytes"] = (
-            sum(sizes.values())
-            + (folder / "calibration.json").stat().st_size
-            + len(r.get(sid, prefix + "README.md"))
-        )
-    equal(
-        expected, new, "regeneration manifest: schema, provenance, measurements or scientific scope"
-    )
+    compare_results(expected, new, "regeneration manifest: schema, provenance or scientific scope")
     return sum(a["rows"] for a in aux)

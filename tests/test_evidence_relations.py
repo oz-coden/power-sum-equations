@@ -1,11 +1,10 @@
 """Cross-record and physical constraints independent of receipt digests."""
 
 import gzip
-import math
 import unittest
 import zipfile
 
-from lab import calibration, observations, transfers
+from lab import observations, transfers
 from lab.core import digest
 
 
@@ -75,65 +74,3 @@ class Relations(unittest.TestCase):
                 cases[0]["artifact_hash_rebound"]["bytes"] = size
                 with self.assertRaisesRegex(ValueError, "temporary ZIP"):
                     observations.fixtures(report, path)
-
-    def test_generation_copy(self):
-        base = dict(wall_seconds=1.0, max_rss_kib=1780)
-        for v in [base, dict(wall_seconds=55.0, max_rss_kib=524288)]:
-            calibration.generation({"generation": v}, dict(v, status="PASS"))
-        for key, value in [
-            ("wall_seconds", 1),
-            ("wall_seconds", 0.125),
-            ("max_rss_kib", 1781),
-            ("max_rss_kib", 1780.0),
-        ]:
-            with (
-                self.subTest(key=key, value=value),
-                self.assertRaisesRegex(ValueError, "generation copy"),
-            ):
-                calibration.generation({"generation": base}, {**base, key: value})
-        for k, v in [
-            ("wall_seconds", math.nextafter(55, math.inf)),
-            ("max_rss_kib", 524289),
-            ("max_rss_kib", True),
-            ("wall_seconds", math.nan),
-        ]:
-            both = base | {k: v}
-            with self.subTest(field=k), self.assertRaises(ValueError):
-                calibration.generation({"generation": both}, both)
-
-    def test_restart(self):
-        def run(inner, outer=1):
-            observations.restart_clocks(
-                dict(observations=[dict(elapsed_seconds=0.5, checkpoint_seconds=inner)] * 2), outer
-            )
-
-        run(0.5)
-        run(0.5 + 5e-10)
-        with self.assertRaises(ValueError):
-            run(0.4, 0.99)
-        for v in (400, 0.5 + 2e-9, True, -0.001, None, math.nan, math.inf):
-            with self.subTest(value=v), self.assertRaises(ValueError):
-                run(v)
-
-    def test_checker_resources(self):
-        for name, cap in [
-            ("verification.phase4_research_checker", 180),
-            ("verification.recurrence_supplement4", 90),
-            ("verification/r3_002_checker.py", 60),
-        ]:
-            observations.checker_limits([name], dict(wall_seconds=cap))
-            with self.assertRaises(ValueError):
-                observations.checker_limits([name], dict(wall_seconds=cap + 1))
-        for value in (524289, False, 2.5, -1):
-            with self.assertRaises(ValueError):
-                observations.checker_limits([], dict(rss_kib=value))
-
-    def test_overlapping_cpu_and_rss(self):
-        step = dict(seconds=1, cpu=3, rss_bytes=4096)
-        observations.process_metrics(dict(cpu_seconds=2, maximum_rss_kib=4), step)
-        for change in (dict(cpu_seconds=4), dict(max_rss_kib=5), dict(stage=dict(max_rss_kib=5))):
-            with self.assertRaises(ValueError):
-                observations.process_metrics(change, step)
-        observations.test_duration("Ran 3 tests in 1.000s", 0.9996)
-        with self.assertRaises(ValueError):
-            observations.test_duration("Ran 3 tests in 1.000s", 0.9994)

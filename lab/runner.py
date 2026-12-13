@@ -109,7 +109,7 @@ def run(r: Registry, sid, action, out: Path, *, cff=None, browser=None):
                     target.parent.mkdir(parents=True, exist_ok=True)
                     with target.open("xb") as stream:
                         stream.write(raw)
-            validate_run(out, z, steps, action, sid, limits, plan)
+            validate_run(out, z, steps, action, sid, plan)
             require("binding.json" not in files(out), "reserved evidence")
             z.update(tally(out, limits), status="PASS")
     except Exception as error:

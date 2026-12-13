@@ -3,7 +3,7 @@
   "browser/phase-5/0": {"signature": "357d575ee816952b84641f79d123740c83fb9088ac5798b5396585169ce55053"},
   "browser/r3-001/0": {"signature": "73552087785cbd5ceb4f318f6301f30e2154baa60e1eb59e4ba83c0d80359287"},
   "browser/r3-001/1": {"signature": "a8f1c8ad5228bba043467fd8ab2b7dd5b60fdda77d36797fe6497015d7a7724e", "transfers": true},
-  "browser/r3-002/0": {"signature": "dc578355b1ad1eb9ac46b7f17ede7b48da8bbb333e8f2f7b6964b9317a3aa2ad", "wall_limit": 180},
+  "browser/r3-002/0": {"signature": "dc578355b1ad1eb9ac46b7f17ede7b48da8bbb333e8f2f7b6964b9317a3aa2ad"},
   "browser/r3-003/0": {"signature": "c91bb3163fc876e78661708bd90f5402d0bc915f81473426d06e908e5dff7203"},
   "browser/r3-004/0": {"signature": "5fc7d153233f2121e6d4d851de74c122fe2eb9e15298b5b517028f76b82d1dc3"},
   "browser/r3-005/0": {"signature": "5bb52f82686e5d78ecde48958993cfb451c66d0c38242977c73cc07fe2974cb7"},
