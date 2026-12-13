@@ -7,6 +7,7 @@ import re
 import zipfile
 from pathlib import Path
 
+from . import calibration
 from .archive import BASE, ROOT, SERIES, TREE, digest, require
 from .registry import read, sha
 from .strict import load_json, load_jsonl, read_zip_members
@@ -230,6 +231,8 @@ def validate_steps(folder, receipt, definitions, group, sid, limit):
             observe(folder, d, group, sid, i, receipt["params"], projection),
             "step evidence",
         )
+        if group == "experiment" and sid in calibration.GATES:
+            calibration.check(sid, read(folder / "product/execution.json"), step["seconds"])
         for key, bound in (
             ("cpu", limit.cpu),
             ("seconds", limit.seconds),
