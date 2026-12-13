@@ -29,6 +29,8 @@ class Imports(unittest.TestCase):
                 )
         for source in [
             b"import missing",
+            b"import importlib as il; f=il.import_module; f(unknown)",
+            b"import sys; p=sys.path; p.append('other')",
             b"import sys;sys.path.append('other')",
             b"import importlib as il;il.import_module(name)",
             b"from sys import path as p;p.insert(0,other)",

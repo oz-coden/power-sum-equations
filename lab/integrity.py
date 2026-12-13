@@ -60,6 +60,31 @@ def graph(sources, producer, oracle):
             if isinstance(n, ast.Import):
                 for a in n.names:
                     aliases[a.asname or a.name] = a.name
+        for n in ast.walk(tree):
+            if isinstance(n, (ast.Assign, ast.AnnAssign)) and n.value is not None:
+                expr = ast.unparse(n.value)
+                first, sep, rest = expr.partition(".")
+                resolved = aliases.get(first, first) + sep + rest
+                if resolved in {
+                    "sys.path",
+                    "__import__",
+                    "importlib.import_module",
+                    "importlib",
+                    "sys",
+                }:
+                    errors[key].append("unresolved loader or path alias")
+            if (
+                isinstance(n, ast.Call)
+                and isinstance(n.func, ast.Name)
+                and n.func.id == "getattr"
+                and len(n.args) > 1
+            ):
+                if isinstance(n.args[1], ast.Constant) and n.args[1].value in {
+                    "__import__",
+                    "import_module",
+                    "path",
+                }:
+                    errors[key].append("indirect import configuration")
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
                 imports[key].extend((a.name, True, False) for a in node.names)
@@ -182,6 +207,15 @@ def independence(r):
         name: {p for study in r.units.values() for p in study[name]}
         for name in ["producer", "oracle"]
     }
+    for sid, unit in r.units.items():
+        if sid in SERIES or sid == "shared":
+            continue
+        allowed = r.closure([sid])
+        graph(
+            {p: raw for p, raw in values.items() if r.owners[p] in allowed},
+            set(unit["producer"]),
+            set(unit["oracle"]),
+        )
     return graph(values, **roles)
 
 
