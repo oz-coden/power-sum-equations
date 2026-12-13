@@ -7,7 +7,7 @@ import re
 import zipfile
 from pathlib import Path
 
-from . import calibration, observations
+from . import calibration, observations, transfers
 from .archive import BASE, ROOT, SERIES, TREE, digest, require
 from .registry import read, sha
 from .strict import load_json, load_jsonl, read_zip_members
@@ -251,6 +251,8 @@ def observe(folder, definition, group, sid, index, params, projection, seconds):
                 [[row["id"], row["rows"]] for row in manifest["datasets"]],
                 "datasets",
             )
+        if key in {"browser/r3-001/1", "historical/verify/12"}:
+            transfers.response_files(folder, docs)
         expected = read(ROOT / "lab/observations.json")[key]
         equal(observations.signature(log, docs, params), expected, "fixed observations " + key)
     return records

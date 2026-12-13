@@ -12,6 +12,7 @@ from .calibration import contains
 from .registry import sha
 from .strict import read_zip_members
 from .tables import equal, measured
+from .transfers import original_exports, zip_floor
 
 
 def runtime(key, value):
@@ -68,6 +69,7 @@ def fixtures(report, path):
         equal(counts, report["counts"], "case totals")
         equal(dict(Counter(c["rejected_at"] for c in cases)), report["layers"], "rejection layers")
     else:
+        exports = original_exports()
         names = [f"{c['P']}/{c['kind']}/{c['filename']}" for c in cases]
         equal(report["rebound_rejections"], len(cases), "M01 total")
         require(len(cases) == 58, "R3-005 M01 plan")
@@ -94,11 +96,16 @@ def fixtures(report, path):
         else:
             require(c["accepted"] is False and c["semantic_rejection"] is True, "M01 verdict")
             # V1 retained the changed member, not the timestamped temporary archive.
+            filename = c["filename"]
+            require(filename in exports and data != exports[filename], "unchanged fixture")
+            minimum = zip_floor(exports | {filename: data})
             bound = row.pop("artifact_hash_rebound")
             require(
-                set(bound) == {"bytes", "sha256"}
+                type(bound) is dict
+                and set(bound) == {"bytes", "sha256"}
                 and type(bound["bytes"]) is int
-                and bound["bytes"] > 0
+                and minimum <= bound["bytes"] < 2**64
+                and type(bound["sha256"]) is str
                 and re.fullmatch("[0-9a-f]{64}", bound["sha256"]),
                 "temporary ZIP metadata",
             )
