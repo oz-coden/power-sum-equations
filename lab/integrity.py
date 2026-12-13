@@ -12,85 +12,159 @@ from .archive import SERIES, digest, require, validate
 from .registry import Registry
 from .strict import load_json, load_jsonl, parse_csv
 
+# These are reviewed non-arithmetic bytes. A familiar filename alone is insufficient.
+COMMON = {
+    "lab/strict.py": "0fba783e812b6a64a4e8dbd7c4c9e1e45c10a57150d3c8a4e03d5186fca3751e",
+    "lab/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/__init__.py": "3fa7a8ce4ec7f7db533e1b6490364b0524e7f713f462fe29b87ac56742d19f09",
+}
+
 
 def graph(sources, producer, oracle):
-    modules = {p[:-3].replace("/", ".").removesuffix(".__init__"): p for p in sources}
+    import sys
+    from pathlib import PurePosixPath
+
+    modules = {}
     edges = {k: set() for k in sources}
-
-    def connect(key, mod):
-        if not mod:
-            return
-        if mod in modules:
-            edges[key].add(modules[mod])
-        if "." not in mod and "verification." + mod in modules:
-            edges[key].add(modules["verification." + mod])
-        if "." in mod:
-            connect(key, mod.rpartition(".")[0])
-
+    errors = {k: [] for k in sources}
+    for k in sources:
+        name = k[:-3].replace("/", ".").removesuffix(".__init__")
+        require(name not in modules, "ambiguous Python module " + name)
+        modules[name] = k
+    imports = {k: [] for k in sources}
     for name, key in modules.items():
         tree = ast.parse(sources[key], filename=key)
-        # The pilot compares both results before authorizing a run. It is an
-        # integration entry point and cannot be called by a production kernel.
+        package = name if key.endswith("/__init__.py") else name.rpartition(".")[0]
+        if package:
+            imports[key].append((package, False, True))
         if re.fullmatch("experiments/r3_00[2-5].py", key):
+            integration = {"pilot", "calibration", "execute"}
             tree.body = [
                 n
                 for n in tree.body
-                if not isinstance(n, ast.FunctionDef)
-                or n.name not in ("pilot", "calibration", "execute")
+                if not isinstance(n, ast.FunctionDef) or n.name not in integration
             ]
             for fn in tree.body:
                 if isinstance(fn, ast.FunctionDef):
                     require(
                         not any(
-                            isinstance(n, ast.Name) and n.id in ("pilot", "calibration", "execute")
-                            for n in ast.walk(fn)
+                            isinstance(n, ast.Name) and n.id in integration for n in ast.walk(fn)
                         ),
                         key,
                     )
+        aliases = {}
+        for n in ast.walk(tree):
+            if isinstance(n, ast.ImportFrom):
+                for a in n.names:
+                    aliases[a.asname or a.name] = (n.module or "") + "." + a.name
+            if isinstance(n, ast.Import):
+                for a in n.names:
+                    aliases[a.asname or a.name] = a.name
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
-                for alias in node.names:
-                    connect(key, alias.name)
+                imports[key].extend((a.name, True, False) for a in node.names)
             if isinstance(node, ast.ImportFrom):
-                module = node.module or ""
+                mod = node.module or ""
                 if node.level:
-                    module = resolve_name(
-                        "." * node.level + module,
-                        name if key.endswith("__init__.py") else name.rpartition(".")[0],
+                    mod = resolve_name("." * node.level + mod, package)
+                imports[key].append((mod, True, bool(node.level)))
+                imports[key].extend(
+                    (mod + "." + a.name, False, bool(node.level)) for a in node.names
+                )
+            if isinstance(node, (ast.Assign, ast.AugAssign, ast.AnnAssign, ast.Delete)):
+                if "sys.path" in ast.unparse(node).replace(" ", ""):
+                    errors[key].append("mutable import path")
+            if not isinstance(node, ast.Call):
+                continue
+            fn = ast.unparse(node.func)
+            first, sep, rest = fn.partition(".")
+            fn = aliases.get(first, first) + sep + rest
+            if fn.startswith("sys.path."):
+                # Only the legacy workspace and verification roots are modelled.
+                if not (
+                    key.startswith(("experiments/", "verification/"))
+                    and ast.unparse(node).replace(" ", "")
+                    in (
+                        "sys.path.insert(0,str(ROOT))",
+                        "sys.path.insert(0,str(ROOT/'verification'))",
                     )
-                connect(key, module)
-                for a in node.names:
-                    connect(key, module + "." + a.name)
-            if isinstance(node, ast.Call) and (
-                getattr(node.func, "id", None) == "__import__"
-                or getattr(node.func, "attr", None) == "import_module"
+                ):
+                    errors[key].append("unresolved sys.path")
+            if fn.split(".")[-1] in ("import_module", "__import__"):
+                arg = node.args[0] if node.args else None
+                if (
+                    isinstance(arg, ast.Constant)
+                    and isinstance(arg.value, str)
+                    and not arg.value.startswith(".")
+                ):
+                    imports[key].append((arg.value, True, False))
+                else:
+                    errors[key].append("dynamic import")
+            if fn.split(".")[-1] in (
+                "exec",
+                "eval",
+                "run_path",
+                "run_module",
+                "spec_from_file_location",
+                "SourceFileLoader",
+                "exec_module",
+                "load_module",
             ):
-                if node.args and isinstance(node.args[0], ast.Constant):
-                    connect(key, node.args[0].value)
-                elif key in producer | oracle:
-                    raise ValueError("dynamic import " + key)
+                errors[key].append("unresolved execution " + fn)
 
     def walk(seeds):
+        # Preserve the script's search root through transitive imports. Resolve
+        # both module and file launches conservatively, including re-exports.
         seen = set()
-        stack = list(seeds)
+        stack = [(k, str(PurePosixPath(k).parent).replace("/", ".")) for k in seeds]
         while stack:
-            n = stack.pop()
-            if n not in seen:
-                seen.add(n)
-                stack.extend(edges[n])
-        return seen
+            key, root = stack.pop()
+            if (key, root) in seen:
+                continue
+            seen.add((key, root))
+            require(not errors[key], (key, errors[key]))
+            for mod, required, absolute in imports[key]:
+                if not mod:
+                    continue
+                paths = {mod}
+                if not absolute:
+                    if root != ".":
+                        paths.add(root + "." + mod)
+                    if key.startswith("verification/"):
+                        paths.add("verification." + mod)
+                hits = {
+                    p for p in paths if p in modules or any(n.startswith(p + ".") for n in modules)
+                }
+                external = mod.split(".")[0] in sys.stdlib_module_names | {
+                    "jsonschema",
+                    "z3",
+                    "playwright",
+                    "yaml",
+                }
+                require(
+                    len(hits) <= 1 and not (hits and external), ("ambiguous import", key, mod, hits)
+                )
+                require(hits or not required or external, ("undeclared import", key, mod))
+                for path in hits:
+                    while path:
+                        if path in modules and modules[path] != key:
+                            edges[key].add(modules[path])
+                            stack.append((modules[path], root))
+                        path = path.rpartition(".")[0]
+        return {k for k, _ in seen}
 
     left, right = walk(producer), walk(oracle)
-    overlap = (left & right) - {"lab/strict.py", "lab/__init__.py", "verification/__init__.py"}
-    require(not overlap, f"shared arithmetic: {overlap}")
+    shared = left & right
+    for k in shared:
+        require(COMMON.get(k) == digest(sources[k]), "shared arithmetic: " + k)
     require(
-        not any(p.startswith(("experiments/", "powersum/", "operations/")) for p in right),
+        not any(k.startswith(("experiments/", "powersum/", "operations/")) for k in right),
         "oracle depends on production",
     )
     require(
         not any(
-            p.startswith(("verification/", "operations/"))
-            for p in walk({p for p in sources if p.startswith("powersum/")})
+            k.startswith(("verification/", "operations/"))
+            for k in walk({p for p in sources if p.startswith("powersum/")})
         ),
         "reverse dependency",
     )
