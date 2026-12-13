@@ -2,6 +2,7 @@
 
 import csv
 import io
+import json
 import tempfile
 from datetime import datetime
 from pathlib import Path
@@ -79,6 +80,7 @@ def validate(r, sid, out, projection, base, fixed, *, create=False):
             execution(r, sid, folder, projection, names)
         require(names == set(before), "unaccounted table")
     elif method == "boundary":
+        boundary(r, sid, folder, projection)
         # The pinned R4 checker consumes precisely the bytes being certified.
         with tempfile.TemporaryDirectory() as td:
             inputs = {plan["root"] + "/" + k: (folder / k).read_bytes() for k in before}
@@ -223,3 +225,40 @@ def execution(r, sid, folder, projection, names):
         a[1]["command"][-1] = a[2]["command"][-1] = data
     equal(expected, actual, "execution report")
     require(actual.get("joint_seconds", actual.get("joint_wall_seconds")) <= 60, "execution budget")
+
+
+def boundary(r, sid, folder, projection):
+    """Pin full R4 metadata and all nested references before arithmetic replay."""
+
+    def baseline(name):
+        return load_json(r.get(sid, f"datasets/{sid}/" + name))
+
+    manifest = baseline("manifest.json")
+    sources = manifest["binding"]["source_hashes"]
+    for key in sources:
+        sources[key] = digest(r.get(sid, key))
+    h = digest(
+        json.dumps(
+            manifest["binding"], sort_keys=True, ensure_ascii=False, separators=(",", ":")
+        ).encode()
+    )
+    manifest.update(implementation_sha=projection, input_hash=h)
+    for ref in manifest["artifacts"].values():
+        raw = (folder / Path(ref["path"]).name).read_bytes()
+        ref.update(bytes=len(raw), sha256=digest(raw))
+    equal(manifest, read(folder / "manifest.json"), "R4 manifest")
+    equal(baseline("solutions.json"), read(folder / "solutions.json"), "solutions")
+    for name in ("finite-verification.json", "boundary-overlay.json"):
+        old, new = baseline(name), read(folder / name)
+        old.update(implementation_sha=projection, input_hash=h, source_hashes=sources)
+        if "environment" in old:
+            for key in old["environment"]:
+                v = new["environment"][key]
+                require(type(v) is str and v, key)
+                old["environment"][key] = v
+            for path, metrics in old["measurements"].items():
+                for k in ("wall_seconds", "cpu_seconds", "peak_python_bytes"):
+                    metrics[k] = measured(new["measurements"][path][k])
+        else:
+            old["finite_evidence"] = old["roots"][1]["evidence"] = manifest["artifacts"]["finite"]
+        equal(old, new, name)

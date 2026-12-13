@@ -50,6 +50,21 @@ def input_digest(r, sid, m):
     return digest(json.dumps(v, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode())
 
 
+def verify_sources(r, sid, old, impl):
+    import tempfile
+    from pathlib import Path
+
+    # The R3-001 amendment is deliberately absent from a normal full clone.
+    # Reconstruct its objects in the same isolated projection as the checker.
+    with tempfile.TemporaryDirectory() as tmp:
+        root = r.root
+        if sid == "r3-001":
+            root = Path(tmp) / "history"
+            r.stage(root, [sid])
+        for key, h in old["source_hashes"].items():
+            require(digest(git("show", old[impl] + ":" + key, root=root)) == h, key)
+
+
 def contract(r, sid, old, new, folder, projection):
     from .integrity import unpack
 
@@ -61,8 +76,7 @@ def contract(r, sid, old, new, folder, projection):
         "V1 baseline",
     )
     impl = "implementation_sha" if "implementation_sha" in old else "source_sha"
-    for key, h in old["source_hashes"].items():
-        require(digest(git("show", old[impl] + ":" + key, root=r.root)) == h, key)
+    verify_sources(r, sid, old, impl)
     require(old["input_hash"] == input_digest(r, sid, old), "historic binding")
     expected = copy.deepcopy(old)
     expected[impl] = projection

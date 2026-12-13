@@ -203,6 +203,11 @@ class Location(unittest.TestCase):
         git("clone", "-q", "--no-local", "--no-checkout", str(ROOT), str(clean))
         git("checkout", "-q", "--detach", git("rev-parse", "HEAD").decode().strip(), root=clean)
         self.assertFalse((clean / ".git/objects/info/alternates").exists())
+        from lab.tables import verify_sources
+
+        cloned = Registry(clean)
+        old = read(cloned.files["datasets/r3-001/manifest.json"])
+        verify_sources(cloned, "r3-001", old, "implementation_sha")
         subprocess.check_call(
             [
                 sys.executable,
