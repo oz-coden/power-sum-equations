@@ -122,7 +122,7 @@ def clocks(log, seconds):
             require(
                 measured(entry["wall_seconds"]) <= measured(entry["seconds_cap"]), "worker limit"
             )
-            contains(seconds, entry["wall_seconds"])
+        contains(seconds, *(entry["wall_seconds"] for entry in log["measurements"].values()))
 
 
 def historical_clocks(doc, seconds):
@@ -141,3 +141,86 @@ def historical_clocks(doc, seconds):
             ("phase4.json", "phase3.json", "old.json", "--cff-schema")
         ):
             historical_clocks(doc.get("legacy", doc.get("legacy_results")), durations[0])
+
+
+def comparison_clocks(doc, seconds):
+    # Phase 1 times each case serially. cpu_ns overlaps the wall intervals.
+    require(type(doc["logical_cpus"]) is int and doc["logical_cpus"] > 0, "logical CPUs")
+    ns = sum(int(r["nanoseconds"]) for r in doc["application_order"])
+    for row in doc["rows"]:
+        ns += sum(
+            int(row[k])
+            for k in (
+                "generation_ns",
+                "certificate_check_ns",
+                "baseline_exact_search_ns",
+                "filter_and_exact_checks_ns",
+            )
+        )
+    contains(seconds, ns / 1e9)
+
+
+def table_clocks(folder, sid, seconds):
+    """Reconcile only the timing-bearing tables, using fixed file names."""
+    import csv
+    import math
+
+    from .integrity import unpack
+    from .strict import load_json, load_jsonl
+
+    elapsed = []
+    conditions = {}
+    names = {
+        "phase-3": ("search-results", "algorithm-performance", "forward-inverse", "forward-cost"),
+        "phase-4": ("cost-validation", "inverse-validation", "easy-controls"),
+    }
+    for name in names[sid]:
+        raw = unpack((folder / (name + ".csv.gz")).read_bytes()).decode()
+        records = load_jsonl(unpack((folder / (name + ".jsonl.gz")).read_bytes()))
+        reader = csv.DictReader(io.StringIO(raw, newline=""))
+        fields = [k for k in reader.fieldnames if k.endswith("_seconds") or k == "result"]
+        for row, line in zip(records, reader, strict=True):
+            for k in fields:
+                if k in row:
+                    equal(load_json(line[k]), row[k], "CSV clock " + k)
+            if "phases_seconds" in row:
+                contains(
+                    row.get("search_seconds", row["total_seconds"]), *row["phases_seconds"].values()
+                )
+            if "search_seconds" in row:
+                parts = {
+                    k: measured(row[k])
+                    for k in fields
+                    if k not in {"total_seconds", "phases_seconds"}
+                }
+                require(
+                    abs(math.fsum(parts.values()) - row["total_seconds"]) <= 1e-9, "benchmark sum"
+                )
+                if sid == "phase-4":
+                    # Twelve algorithm/repeat rows refer to ONE condition run per subject.
+                    pair = [
+                        parts.pop(k)
+                        for k in ("condition_generation_seconds", "condition_check_seconds")
+                    ]
+                    equal(
+                        conditions.setdefault(sha(row["subject"]), pair),
+                        pair,
+                        "shared condition clocks",
+                    )
+                elapsed.extend(parts.values())
+            elif "result" in row:
+                inner = row["result"]
+                equal(row["inverse_seconds"], inner["total_seconds"], "inverse clock")
+                contains(inner["total_seconds"], *inner["phases_seconds"].values())
+                elapsed.append(row["inverse_seconds"])
+            else:
+                elapsed.extend(
+                    row[k]
+                    for k in ("total_seconds", "inverse_seconds", "greedy_seconds", "root_seconds")
+                    if k in row
+                )
+            if "forward_seconds" in row:
+                elapsed.append(100 * row["forward_seconds"])
+    for pair in conditions.values():
+        elapsed.extend(pair)
+    contains(seconds, math.fsum(elapsed))

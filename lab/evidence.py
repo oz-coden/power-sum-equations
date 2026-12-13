@@ -338,6 +338,7 @@ def validate_run(folder, z, defs, group, sid, budget, plan=None):
                 "manifest.json",
                 "finite-verification.json",
                 "metadata.json",
+                "comparison.json",
             ):
                 file = folder / "product" / name
                 if file.is_file():
@@ -346,9 +347,18 @@ def validate_run(folder, z, defs, group, sid, budget, plan=None):
                     for field in ("python", "platform"):
                         if field in env:
                             equal(env[field], z[field], "runtime " + field)
+        if sid == "phase-1":
+            observations.comparison_clocks(
+                read(folder / "product/comparison.json"), z["steps"][0]["seconds"]
+            )
+        if sid == "phase-3":
+            observations.table_clocks(folder / "product", sid, z["steps"][0]["seconds"])
         if sid == "phase-4":
             first = read(folder / "handoff/manifest.json")
             final = read(folder / "product/manifest.json")
+            extension = final["research_stage"]["wall_seconds"]
+            require(first["wall_seconds"] <= 180 and extension <= 180, "Phase 4 deadline")
+            observations.table_clocks(folder / "product", sid, extension)
             require(
                 digest((folder / "handoff/manifest.json").read_bytes())
                 == z["steps"][0]["emitted"]["generated/manifest.json"],

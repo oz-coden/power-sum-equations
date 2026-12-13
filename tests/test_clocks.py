@@ -60,3 +60,56 @@ class Clocks(unittest.TestCase):
             check("r3-001", self.report(), 59.9)
         with self.assertRaises(ValueError):
             check("r3-001", dict(self.report(), complete=False))
+
+    def test_serial_measurements(self):
+        from lab.observations import clocks, comparison_clocks
+
+        log = {
+            "measurements": {k: dict(wall_seconds=0.25, seconds_cap=10) for k in ("a", "b", "c")}
+        }
+        clocks(log, 0.75)
+        with self.assertRaises(ValueError):
+            clocks(log, 0.74)
+        row = dict(
+            cpu_ns="9000000000",
+            generation_ns="1",
+            certificate_check_ns="2",
+            baseline_exact_search_ns="3",
+            filter_and_exact_checks_ns="4",
+        )
+        doc = dict(logical_cpus=1, rows=[row], application_order=[dict(nanoseconds="1000000000")])
+        comparison_clocks(doc, 1.00000001)
+        with self.assertRaises(ValueError):
+            comparison_clocks(doc, 1)
+
+    def test_shared_conditions(self):
+        import gzip
+        import tempfile
+        from pathlib import Path
+
+        from lab.observations import table_clocks
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            for table in ("inverse-validation", "easy-controls"):
+                (root / (table + ".csv.gz")).write_bytes(gzip.compress(b"id\n1\n"))
+                (root / (table + ".jsonl.gz")).write_bytes(gzip.compress(b'{"id":1}\n'))
+            fields = b"subject,search_seconds,total_seconds,condition_generation_seconds,condition_check_seconds\n"
+            (root / "cost-validation.csv.gz").write_bytes(
+                gzip.compress(fields + 2 * b"1,1,4,1,2\n")
+            )
+            row = b'{"subject":1,"search_seconds":1,"total_seconds":4,"condition_generation_seconds":1,"condition_check_seconds":2}\n'
+            (root / "cost-validation.jsonl.gz").write_bytes(gzip.compress(2 * row))
+            table_clocks(root, "phase-4", 5)
+            with self.assertRaises(ValueError):
+                table_clocks(root, "phase-4", 4.9)
+            (root / "cost-validation.csv.gz").write_bytes(
+                gzip.compress(fields + 2 * b"1,1,5,1,2\n")
+            )
+            with self.assertRaisesRegex(ValueError, "CSV clock"):
+                table_clocks(root, "phase-4", 6)
+            (root / "cost-validation.jsonl.gz").write_bytes(
+                gzip.compress(2 * row.replace(b":4,", b":5,"))
+            )
+            with self.assertRaisesRegex(ValueError, "benchmark sum"):
+                table_clocks(root, "phase-4", 6)
