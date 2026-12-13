@@ -1,0 +1,58 @@
+# 実行・再現・バックアップ
+
+## Linuxでの準備
+
+Python 3.12、Node 22、Git、zstd、unzip、curl、Chromiumの実行に必要なシステムライブラリを使う。浅いcloneでは履歴照合ができない。GitHub Actionsではcheckoutのfetch-depthを0にする。オンライン準備は以下の一回。
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+export RUNNER_TEMP="$(mktemp -d)"
+bash ci/toolchain.sh
+export POWERSUM_LEAN="$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
+browser="$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell"
+cff="$RUNNER_TEMP/cff.json"
+```
+
+CFF 1.2.0、Lean 4.19.0、Chrome Headless Shell 136.0.7103.25は取得後にSHA-256を照合する。Pythonの直接依存は固定、推移依存とOS全体の同一性までは固定していない。オフライン利用時は取得済みの環境、キャッシュ、完全なGitオブジェクトを保持する。ブラウザ検査はloopbackを使う。
+
+## V2の全体回帰
+
+```bash
+python -m unittest discover -s tests -v
+python pslab.py integrity
+python pslab.py compare
+python pslab.py check all --cff "$cff" --out build/live
+python pslab.py browser all --browser "$browser" --out build/ui
+python pslab.py experiment all --out build/replay
+```
+
+同一出力先への再実行は拒否する。失敗時はその実行のreceiptとログを残し、原因を調べたうえで別出力先で再開する。R3の校正はCPUの競合に敏感で、実行予測超過時には本計算へ進まない。再生成時は保存表の内容と一致するかを検査し、実行条件を変えた追試は新しい研究IDで扱う。
+
+## 旧確定版
+
+```bash
+python pslab.py snapshot --out build/v1
+git -C build/v1 rev-parse HEAD 'HEAD^{tree}'
+python pslab.py history --out build/history --cff "$cff" --browser "$browser"
+```
+
+snapshotは全921パスを検証してdetached checkoutを作り、履歴外の35オブジェクトをハッシュ検証して追加する。historyは別途クリーンなcloneを用意する。単独実行は `--group verify`、`r3-003`、`r3-004`、`r3-005` のいずれかを指定する。verifyはPhase 0からR3-002までの55工程を委譲する。監査記録は[索引](../archive/index.json)を参照。
+
+## 長期保全
+
+全履歴bundleの復元をV1で試験した。任意の現在ブランチからは次のように対象commitを一時的な別cloneのローカルブランチに置く。リポジトリ本体のrefは変更しない。
+
+```bash
+mkdir -p build
+git clone --no-local --no-checkout . build/source-copy
+git -C build/source-copy branch frozen-v1 7e71cd513602f7ad62f08b4097acfd601d88c39f
+git -C build/source-copy bundle create ../v1.bundle frozen-v1
+git bundle verify build/v1.bundle
+sha256sum build/v1.bundle
+git clone -b frozen-v1 build/v1.bundle build/restored
+git -C build/restored fsck --full
+(cd build/restored && python verification/import_r3_001_history.py)
+```
+
+実施済みはGit内の履歴・検証証拠の保持、一時bundle作成、復元、fsck、証拠検査まで。外部保管や定期保全は未実施。長期運用ではbundle、ハッシュ目録、監査本文、ツールチェーン、Python wheel一式を別媒体2系統へ保存し、定期的に独立復元を試す。PRコメントのURLやGitタグだけでは、サービス消失や履歴削除に耐えられない。
