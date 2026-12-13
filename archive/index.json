@@ -1,0 +1,126 @@
+[
+  {
+    "study": "phase-0",
+    "commit": "684da2f2a9bcccf39b86fa30742389abbb22d5bb",
+    "tree": "773ed368e27fb94f7076325cf9f1b6a9f1da7c49",
+    "reviewed": "be7f8ed782423dbe1715992dbf60f21b0aab9850",
+    "audit": "https://github.com/oz-coden/power-sum-equations/pull/1#issuecomment-7488298058",
+    "manifests": []
+  },
+  {
+    "study": "phase-1",
+    "commit": "06bc12be7d831407ac596cb29105a5da8bacf02a",
+    "tree": "ac66cd6852b7583db43af6e3de9bce4eba0d0d61",
+    "reviewed": "261f1f2df0d2824c0804e128b967fc75ef045360",
+    "audit": "https://github.com/oz-coden/power-sum-equations/pull/2#issuecomment-7499719812",
+    "manifests": []
+  },
+  {
+    "study": "phase-2",
+    "commit": "22b752d377c88d158a4f67c0535f92e3f770f4de",
+    "tree": "2187b9bf7dccbc63ad56b171f1b903393dcee164",
+    "reviewed": "af2ab36af92ceed297762ea98f9c4294629a85b2",
+    "audit": "https://github.com/oz-coden/power-sum-equations/pull/3#issuecomment-7543811570",
+    "manifests": []
+  },
+  {
+    "study": "phase-3",
+    "commit": "86807274738f6c1a64dfbde16db1051931784b14",
+    "tree": "de809fa7e175906573a51d6f8bb74534cd6aa3b0",
+    "reviewed": "bc356e18829324c8bf0efcb15b51ff0feebfaafc",
+    "audit": "https://github.com/oz-coden/power-sum-equations/pull/4#issuecomment-7574472383",
+    "manifests": [
+      "datasets/phase-3/manifest.json"
+    ]
+  },
+  {
+    "study": "phase-4",
+    "commit": "77db92199a51b4156f501c6079980a1bf95c5be6",
+    "tree": "c43a476cb0da41b892141b7e93766eb5b1ce6ac6",
+    "reviewed": "30ebafa263148de6d1ba7dfdc0aa6a88b6f8aaec",
+    "audit": "https://github.com/oz-coden/power-sum-equations/pull/5#issuecomment-7591590695",
+    "manifests": [
+      "datasets/phase-4/boundary-guarantees-manifest.json",
+      "datasets/phase-4/manifest.json"
+    ]
+  },
+  {
+    "study": "phase-5",
+    "commit": "42aab7e7cfe986f59dc1e32bd7549e53e83c1fda",
+    "tree": "e29d48a7c10ac21a00a21346bf30f14af14a5fe9",
+    "reviewed": "fa4e51b79da447eb97d8fad71ff698766feed0bb",
+    "audit": "https://github.com/oz-coden/power-sum-equations/pull/6#issuecomment-7614130480",
+    "manifests": []
+  },
+  {
+    "study": "r4-001",
+    "commit": "a9af8652f05c83cfdb0f2adc6d067745c44ef304",
+    "tree": "02753e15abc07a4c25a76518a917acd50bda426a",
+    "reviewed": "bb637bacf7e61760a91ca6f3699fccd3ef93f315",
+    "audit": "https://github.com/oz-coden/power-sum-equations/pull/7#issuecomment-7618618540",
+    "manifests": [
+      "datasets/r4-001/manifest.json",
+      "verification/evidence/r4-001/execution-manifest.json"
+    ]
+  },
+  {
+    "study": "r3-001",
+    "commit": "5d93bd9f4fa3a280e08a44dbd3dbac0eb9778c1c",
+    "tree": "991210e8eb87e7548c068f10ac7ac5f3e2375dd1",
+    "reviewed": "56cef7a18a9fe0b6b484f05db65d53af417e3a9b",
+    "audit": "https://github.com/oz-coden/power-sum-equations/pull/8#issuecomment-7625419358",
+    "manifests": [
+      "datasets/r3-001/manifest.json",
+      "verification/evidence/r3-001-response/manifest.json",
+      "verification/evidence/r3-001/execution-manifest.json"
+    ]
+  },
+  {
+    "study": "r3-002",
+    "commit": "1a491b6670e018bc2d704bd2d9c70ee73b5738af",
+    "tree": "706b54300e2ff0400f46a59f95393020702f990b",
+    "reviewed": "564cff548baea7fcc4d1c8f7483d76414d09ee87",
+    "audit": "https://github.com/oz-coden/power-sum-equations/pull/9#issuecomment-7641806629",
+    "manifests": [
+      "datasets/r3-002/manifest.json",
+      "verification/evidence/r3-002/manifest.json"
+    ]
+  },
+  {
+    "study": "r3-003",
+    "commit": "e20707b9d04a897006a57633c0c9a6426b507308",
+    "tree": "565b4f4ad8031c45a55e1ce8fa6718b73e38cb6b",
+    "reviewed": "ae7491d197c9ada55c335507a40b9bf5c2871866",
+    "audit": "https://github.com/oz-coden/power-sum-equations/pull/10#issuecomment-7644640322",
+    "manifests": [
+      "datasets/r3-003/manifest.json",
+      "verification/evidence/r3-003/manifest.json"
+    ]
+  },
+  {
+    "study": "r3-004",
+    "commit": "083e50b9e0e658050adb135a097ec929fa3cdcbd",
+    "tree": "e33b45e8fb9a558205e1b6925539055b1aea4f5b",
+    "reviewed": "d257b6e62668d8a0bbc757baf698711b899ddfff",
+    "audit": "https://github.com/oz-coden/power-sum-equations/pull/11#issuecomment-7647924745",
+    "manifests": [
+      "datasets/r3-004/manifest.json",
+      "verification/evidence/r3-004/manifest.json"
+    ]
+  },
+  {
+    "study": "r3-005",
+    "commit": "7e71cd513602f7ad62f08b4097acfd601d88c39f",
+    "tree": "0c41ab98e2c42d5dbe231594c34689240341f963",
+    "reviewed": "b5989e5d272812e0a21fe4ed4ca8a48c1c36245f",
+    "audit": "https://github.com/oz-coden/power-sum-equations/pull/12#issuecomment-7655342225",
+    "manifests": [
+      "datasets/r3-005/manifest.json",
+      "verification/evidence/r3-005-inputs/manifest.json",
+      "verification/evidence/r3-005-inputs/repair-manifest.json",
+      "verification/evidence/r3-005-m01/manifest.json",
+      "verification/evidence/r3-005-m01/repair-manifest.json",
+      "verification/evidence/r3-005/manifest.json"
+    ]
+  }
+]
