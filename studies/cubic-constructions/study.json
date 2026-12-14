@@ -1,0 +1,50 @@
+{
+  "browser": [],
+  "experiment": [
+    [
+      "python",
+      "kits/r4-003/produce.py"
+    ]
+  ],
+  "id": "r4-003",
+  "package": [
+    "kits/r4-003/README.md",
+    "kits/r4-003/mathematics.md",
+    "kits/r4-003/results.md",
+    "kits/r4-003/literature.md",
+    "kits/r4-003/plan.json",
+    "kits/r4-003/focus.csv",
+    "kits/r4-003/minima.csv",
+    "kits/r4-003/seeds.csv",
+    "kits/r4-003/produce.py",
+    "kits/r4-003/oracle.py"
+  ],
+  "requires": [],
+  "resources": {
+    "kits/r4-003/README.md": "README.md",
+    "kits/r4-003/mathematics.md": "mathematics.md",
+    "kits/r4-003/results.md": "results.md",
+    "kits/r4-003/literature.md": "literature.md",
+    "kits/r4-003/plan.json": "plan.json",
+    "kits/r4-003/focus.csv": "focus.csv",
+    "kits/r4-003/minima.csv": "minima.csv",
+    "kits/r4-003/seeds.csv": "seeds.csv",
+    "kits/r4-003/produce.py": "produce.py",
+    "kits/r4-003/oracle.py": "oracle.py"
+  },
+  "results": {
+    "browser": [],
+    "check": [],
+    "files": {
+      "cubes.json": "object"
+    },
+    "handoff": [],
+    "method": "oracle",
+    "root": "generated",
+    "verify": [
+      "python",
+      "kits/r4-003/oracle.py"
+    ]
+  },
+  "version": "1.0.0"
+}
