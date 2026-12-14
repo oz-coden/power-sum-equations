@@ -9,5 +9,10 @@
   "local_scope": "Counts of ordered triples (d,a,b) for every (h,c) modulo each N, x=d+h. Check support of the all-moduli criterion at N=63 and lift counts at c=4.",
   "examples": {"pell_steps": 6, "family_parameters": [[2,1],[3,2],[1,2]], "last_t": 12},
   "selection": "Exploration included c=4 through 3000, gap 2 with b<=50000, constants -100..100 through 120, and targeted probes to 1000 for missing strict cases. Formal recomputation covers the entire two boxes and local tables with independent algorithms. No statistical holdout.",
+  "followup": {
+    "origin": "After inspection of the survey. Extract and check one primitive Pell seed per constant. Separately test the degenerate slices, including even u and a common divisor of u and a.",
+    "slices": "For 1<=u<=32 and 1<=a<=12, h=2u, c=2u^3-a^3, list all 0<a<=b<=d<x<=2000 and their primitive flags.",
+    "max_u": 32, "max_a": 12, "height": 2000
+  },
   "limits": "Linux Python 3.12, one process per script, 512 MiB address space and 120 s per invocation. Complete all listed boxes, no stopping at first hit. Abort on incomplete computation or discrepancy. Optional timings separate from correctness."
 }
