@@ -23,7 +23,11 @@ $$
 
 [格子商での閉形式と証明](studies/discrete-concavity/mathematics.md) · [数値例と6,985分割の検算](studies/discrete-concavity/results.md) · [先行研究](studies/discrete-concavity/literature.md) · [仮説と証明の対応](guides/results.md)
 
-単元像が9要素の例では離散凹性が崩れる。均等方向の単調性はその例でも保たれ、任意の位数に対する一般的な成否は本研究では未判定である。すべての剰余を覆えても、整数方程式の解の存在は保証されない。
+**一般の位数では三つの予想が崩れる。** 法2281・120乗・4項で到達数は $2053,2262,2243,2262,2053$。中央に近づくと減ることがあり、中央が最大とも限らない。法7669・36乗では2項の純和が7456種類、差が7243種類で、純和最小も崩れる。これらは各違反の最小法である。一方、次数11以下なら全整数法・全項数で離散凹性が成立する。
+
+[入門と反例](studies/signed-monotonicity/README.md) · [素数冪への還元・固定次数の有限判定](studies/signed-monotonicity/mathematics.md) · [最小性の検算と被覆予想の反例](studies/signed-monotonicity/results.md)
+
+すべての剰余を覆えても、整数方程式の解の存在は保証されない。
 
 ## 各剰余を何通りで作れるか
 

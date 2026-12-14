@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "base": "9b3ce436d0d92d16e4f91794886cbdd08970a200",
+  "bound": 7669,
+  "domain": "Every odd prime power Q=l^s up to bound and every odd d>=5 dividing l-1. Exponent (l-1)*l^(s-1)/d. Record all p=0..k for k=0 through the first fully saturated row, at latest Q-1.",
+  "tests": "Check all adjacent steps toward balance, balanced maximum, pure minimum, discrete concavity and saturated splits. Compare complete rows. Derive first failures by modulus after local reduction.",
+  "missing": [[2281,120,4],[3671,734,10],[3911,782,10],[6271,1254,11],[7193,248,4],[7211,1442,12],[7669,36,2],[13171,2634,14],[16273,48,2],[29,48,2]],
+  "certificates": "For primes in missing, columns p=0..floor(k/2) give least representatives of all missing multiplicative orbits for p positive terms. Include complete rows for those primes through all-split saturation.",
+  "product": [29,16273,48,3],
+  "extra": [[1,1,1],[8,2,4],[64,2,4],[512,4,17],[125,4,6],[343,2,6],[1331,2,7],[121,22,7],[49,14,8],[37,12,6]],
+  "controls": "Product [a,b,m,K] and extra [N,m,K] use every p and 0<=k<=K. Compare CRT with direct product modulus. Include sign symmetry, square and higher even powers, nonunits and zero-fiber effects.",
+  "selection": "Exploratory prime scans (small odd orders through 129 and k<=15, plus two-term coset comparisons by even index) suggested these cases. The bound includes the discovered pure-minimum failure. Recalculation, not a blind holdout.",
+  "limits": "Linux Python 3.12 standard library, one process per script, 240 s wall and 512 MiB address space per invocation. Stop on error, limit or discrepancy. No inference from incomplete runs."
+}

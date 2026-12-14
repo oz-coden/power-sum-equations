@@ -1,0 +1,44 @@
+{
+  "browser": [],
+  "experiment": [
+    [
+      "python",
+      "kits/r3-008/produce.py"
+    ]
+  ],
+  "id": "r3-008",
+  "package": [
+    "kits/r3-008/README.md",
+    "kits/r3-008/mathematics.md",
+    "kits/r3-008/results.md",
+    "kits/r3-008/literature.md",
+    "kits/r3-008/plan.json",
+    "kits/r3-008/produce.py",
+    "kits/r3-008/oracle.py"
+  ],
+  "requires": [],
+  "resources": {
+    "kits/r3-008/README.md": "README.md",
+    "kits/r3-008/mathematics.md": "mathematics.md",
+    "kits/r3-008/results.md": "results.md",
+    "kits/r3-008/literature.md": "literature.md",
+    "kits/r3-008/plan.json": "plan.json",
+    "kits/r3-008/produce.py": "produce.py",
+    "kits/r3-008/oracle.py": "oracle.py"
+  },
+  "results": {
+    "browser": [],
+    "check": [],
+    "files": {
+      "profiles.json": "object"
+    },
+    "handoff": [],
+    "method": "oracle",
+    "root": "generated",
+    "verify": [
+      "python",
+      "kits/r3-008/oracle.py"
+    ]
+  },
+  "version": "1.0.0"
+}
