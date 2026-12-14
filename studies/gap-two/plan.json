@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "base": "be556b51e748a2412bd5e2775089cea11140c051",
+  "equation": "a^3+b^3+2=6z^2, 0<=a<=b<z, n=(a+b)/2",
+  "max_n": 60000,
+  "heights": [5000, 500000, 1000000, 2000000, 4000000, 6000000, 8000000],
+  "local_moduli": [2, 3, 4, 7, 8, 9, 13, 16, 25, 27, 49, 63, 81],
+  "scope": "All triples in the n box. Count H=z+1 at the indicated caps. List n with all-moduli solubility. For each listed modulus, project the unsorted congruence onto a.",
+  "selection": "Exploratory prime filters and square tests through n=100000 suggested the repeated n and the examples. Recompute the smaller box in two ways. No statistical holdout.",
+  "limits": "Linux, Python 3.12, standard library. One process per script, 120 seconds, 512 MiB address space. Finish the full box. Abort on any error, resource limit or mismatch."
+}
