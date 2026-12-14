@@ -17,7 +17,7 @@ from collections import deque
 
 from powersum.map_views import slice_map
 from verification.dependencies import (
-    ROOT, REFERENCE_ROLES, IMPACT_ROOTS, closure, extract_ids, impact,
+    ROOT, IMPACT_ROOTS, closure, extract_ids, impact,
     record_references, validate_review,
 )
 from verification.view_checker import check as check_view
@@ -25,7 +25,6 @@ from verification.view_checker import check as check_view
 FIXTURE_FILES = (
     'research/references/propositions.json',
     'research/references/references.csv',
-    'research/references/dependency-review.csv',
     'research/references/inference-rules.json',
     'research/theory/phase1-propositions.md',
     'research/theory/phase2-propositions.md',
@@ -39,16 +38,6 @@ def fixture(directory):
         (root / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, root / name)
     return root
-
-
-def edit_review(root, key, change):
-    path = root / 'research/references/dependency-review.csv'
-    with path.open() as stream:
-        rows = list(csv.DictReader(stream))
-    change(next(r for r in rows if r['proposition_id'] == key))
-    with path.open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
-        writer.writeheader(); writer.writerows(rows)
 
 
 def resolve(value, pointer):

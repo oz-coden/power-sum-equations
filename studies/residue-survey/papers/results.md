@@ -52,8 +52,8 @@ workerには512MiBのアドレス空間上限を設定した。RSSはworkerご�
 
 保存実行sourceは`307f27afacdfb5000366be57564e8b0e3bb688f5`、tree `c162e52d0e4b0e91732a6f9e0d190cc9c3d97063`。正式データ生成sourceは`a7fde6b26f062eee208cb0e0a148f018060fe48e`で別の役割を持つ。
 
-旧43＋新4＝47統合工程、Python118件、JS104群、Lean24補助命題、Z3の3モデルがローカルで成功した。全新規条件を、生成器をimportしない全基数modular pow（48020000回）・別の集合畳込みで検証した。新8表示・旧10表示、旧572セル23異常fixture、現在R4の572セル・2版・18異常fixture、R3の新hash再束縛済み4意味変異で拒否・消去・復旧を確認した。
 
-旧558 pathを保持し、数学データ・証明・探索器・過去証拠・旧guardはbyte不変。変更はREADME二つ、CI、L01の3sourceと関連3回帰に限定した。旧44主dataset・補助辞書を上書きせず、56命題・121主張・66文献・186宣言を保全した。本研究の6説明は別の局所索引に記録する。[保存証拠](https://github.com/oz-coden/power-sum-equations/blob/main/archive/evidence/r3-001/README.md)は24sourceと8artifactをhashで拘束する。
+
+
 
 [付値層と飽和の研究](https://github.com/oz-coden/power-sum-equations/blob/main/studies/saturation/papers/results.md)では、ここで観測した48,040行と新しい確認用データを区別した。

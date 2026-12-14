@@ -4,7 +4,7 @@
 
 ## ファイルと型
 
-fresh cloneでCLI検証する前に `python verification/import_r3_001_history.py` を実行する。保存されたGit commit/treeのSHAを維持したまま復元し、数学データの生成SHAを再ラベルしない。Web画面は通常のHTTP配信だけで動作する。
+リポジトリ直下で `python pslab.py check r3-001 --out build/residue-check` を実行する。保存した実験の生成元は実行用ツリーに復元される。
 
 `datasets/r3-001/manifest.json`が全10主datasetを列挙する。`power-wide-00`～`07`は法を50個ずつ、全100次数を保持し各5000行。`signed-wide`は7920行の全到達集合、`saturation-wide`は120行の閾値である。`image-pool`の55行は選択条件の全image/fiberであり、主条件数には重複計上しない。
 
@@ -44,4 +44,4 @@ R3入口は正式planから10主datasetの期待Subjectを構成し、全JSONL�
 
 残る39,945べき条件は、Subject被覆・型・原像総数・密度・群型・block・周期メタデータ等の構造検査を行う。ブラウザで全基数を再列挙するものではなく、保存された独立算術とCLI checkerの検査を併用する。hashは転送整合性を検査し、意味検査や生成者の認証とは区別する。CSV exportは検証したJSONLから構成し、保存元CSV自体の全件照合はCLI checkerが担う。
 
-共通rendererはbyte不変。R3 bootstrapはその全体digestを確認し、R3専用の表示前検証と検証済みprofile参照だけを適用する。過去の生成SHA・保存実行SHAと現在のvalidator sourceは別のreceiptで束縛する。独立監査のP01～P06通常証明PASSは局所索引へ記録するが、新規性・優先権・人間査読・一般形式証明を意味しない。取得可能なローカル履歴は内容と親順序の証拠であり、外部の未観察時刻証明ではない。次回の事前固定は生成前の時刻付き公開commit等で残す。
+R3 bootstrapはその全体digestを確認し、R3専用の表示前検証と検証済みprofile参照だけを適用する。過去の生成SHA・保存実行SHAと現在のvalidator sourceは別のreceiptで束縛する。独立監査のP01～P06通常証明PASSは局所索引へ記録するが、新規性・優先権・人間査読・一般形式証明を意味しない。取得可能なローカル履歴は内容と親順序の証拠であり、外部の未観察時刻証明ではない。次回の事前固定は生成前の時刻付き公開commit等で残す。

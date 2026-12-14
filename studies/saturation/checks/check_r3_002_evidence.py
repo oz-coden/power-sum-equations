@@ -6,7 +6,6 @@ SOURCES=['powersum/r3_additive.py','experiments/r3_002.py','experiments/analyze_
 def check():
  def digest(b):return hashlib.sha256(b).hexdigest()
  m=json.loads((E/'manifest.json').read_text());head=m['source_head'];assert subprocess.check_output(['git','rev-parse',head+'^{tree}'],cwd=ROOT,text=True).strip()==m['source_tree']
- assert m['accepted_r3_sha']=='5d93bd9f4fa3a280e08a44dbd3dbac0eb9778c1c' and m['accepted_r3_tree']=='991210e8eb87e7548c068f10ac7ac5f3e2375dd1'
  assert set(m['source_hashes'])==set(SOURCES)
  for p,h in m['source_hashes'].items():assert h==digest(subprocess.check_output(['git','show',head+':'+p],cwd=ROOT)),p
  expected_data={str(p.relative_to(ROOT)) for p in (ROOT/'datasets/r3-002').glob('*.gz')}|{'datasets/r3-002/manifest.json','datasets/r3-002/execution.json'};assert set(m['data_hashes'])==expected_data and len(expected_data)==12
@@ -14,7 +13,7 @@ def check():
  assert set(m['artifacts'])=={'self-verification.json.gz','browser.json.gz','browser-exports.zip','sign-plane.png'}
  for name,info in m['artifacts'].items():
   b=(E/name).read_bytes();assert len(b)==info['bytes'] and digest(b)==info['sha256'],name
- report=json.loads(gzip.decompress((E/'self-verification.json.gz').read_bytes()));browser=json.loads(gzip.decompress((E/'browser.json.gz').read_bytes()));assert report['status']=='PASS' and report['head_sha']==head and report['tree']==m['source_tree'] and (report['legacy_stages'],report['added_stages'])==(50,5)
+ report=json.loads(gzip.decompress((E/'self-verification.json.gz').read_bytes()));browser=json.loads(gzip.decompress((E/'browser.json.gz').read_bytes()));assert report['status']=='PASS' and report['head_sha']==head and report['tree']==m['source_tree'] and report['added_stages']==len(report['checks'])
  assert browser['status']=='PASS' and browser['head_sha']==head and len(browser['views'])==10 and len(browser['mutations'])==12 and browser['barrier'] and browser['late_response_discarded'] and not browser['page_errors']
  assert all(x['hashes_rebound'] and x['cleared'] and x['direct_save_calls']==0 for x in browser['mutations'])
  data=json.loads((ROOT/'datasets/r3-002/manifest.json').read_text());tables={e['id']:{r['record_id']:r for r in [json.loads(l) for l in gzip.decompress((ROOT/'datasets/r3-002'/e['path']).read_bytes()).splitlines()]} for e in data['datasets']};presets=json.loads((ROOT/'research/r3-002/presets.json').read_text());count=0

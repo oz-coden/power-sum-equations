@@ -1,14 +1,7 @@
-# R3-005 検証証拠
+# 格子点の衝突の実験記録
 
-実装担当者によるsource-bound自己検証。独立監査ではない。生成sourceは`01f2fd0499f8019965b5ae1948378abe61e5d1eb`、計画は`b647b0964b012d2ee414df4fd8dddec835f895eb`、発見解釈固定は`64aa58d166032df3e82d874ed40c35589de59cf8`。
+[browser-exports.zip](browser-exports.zip) · [browser.json.gz](browser.json.gz) · [manifest.json](manifest.json) · [self-verification.json.gz](self-verification.json.gz)
 
-manifestは別の保存検証source SHA/tree、30 source hash、新規データ全hash、5 artifact hash/容量を束縛する。新しい通常証明6件の独立評価、新規性、人間査読、一般形式化をこの保存証拠で認定するものではない。
+[研究の概要と計算条件](../../../studies/collisions/papers/README.md) · [現行の再現手順](../../../guides/reproduction.md)
 
-- `self-verification.json.gz`：6追加工程。旧68工程はbyte不変workflowで同じ最終HEADへ適用。
-- `browser.json.gz`：旧格子教材の新2観察、実HTTP/Chromium、91+343点。
-- `browser-exports.zip`：全CSVと保存観察JSON。JSONは旧live source、新データは新sourceと明示。
-- `P37.png`,`P127.png`：操作例。
-
-新証拠checkerはCSVの剰余写像、正負整数係数、全整数領域被覆を検算する。旧E01の不正剰余の再束縛fixtureも拒否する。旧正しい証拠・checkerを変更せず、新しい意味検査層を接続した。
-
-[Experiment and interpretation](../../../studies/collisions/papers/results.md)
+保存値は生成時の入力と環境に対応する。圧縮された JSON は展開して読む。実行時のファイル名はマニフェストの論理名である。

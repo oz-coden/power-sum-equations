@@ -67,11 +67,4 @@ URL条件は検証後に一括適用し、DOMへ任意のキーをそのまま�
 
 ## 検証
 
-```sh
-node verification/test_analysis.cjs
-python -m unittest verification.test_phase3_analysis verification.test_analysis_numeric -v
-python verification/browser_phase3_remediation.py --browser-executable /path/to/chromium --output /tmp/phase3-browser
-python verification/browser_phase3_numeric.py --browser /path/to/chrome-headless-shell --output /tmp/phase3-numeric-browser
-```
-
-通常CIはNode 22と既存Python統合検証を使う。十進比較の197値の全比較行列、固定seedの20,000三つ組、実データの数値列をPython Decimalの別参照と比較する。Numberの解釈にはJavaScript組込みStringだけを使い、対象の比較関数を期待順の生成へ使わない。実ブラウザ検証は別途Playwrightを必要とする。従来のremediation検証はHTTP不可能時にrequest routingを許す。numeric検証は実loopback HTTPだけを使い、整数/非整数X、4グラフ、2尺度、系列、table、復元と異常入力を検査する。全軸の直積や他ブラウザを保証するものではない。合成fixtureは画面契約の試験用であり、新しい数学データや生成者の真正性の証拠ではない。
+[実行環境](../../guides/reproduction.md)を用意し、リポジトリ直下で `python pslab.py check phase-3 --out build/numeric-check` を実行する。数値の比較、表示条件と復元を検査する。ブラウザによる境界表の検査は `python pslab.py browser phase-4 --browser "$browser" --out build/boundary-browser` で実行できる。

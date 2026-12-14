@@ -1,6 +1,6 @@
 # 命題の依存関係と無効化の影響
 
-[propositions.json](https://github.com/oz-coden/power-sum-equations/blob/main/foundation/papers/references/propositions.json)は既存94主張、旧P01～P05、T101～T116、新T201～T221、既知四平方K201を含む137ノードを持つ。安定ID、全文、仮定、結論、方程式族、対象集合、証明依存、方法、出典、形式/計算検査、新規性、例外を保持する。旧主張の空のuncertainty由来欄は「未登録」であり、反例が存在しないことの証明ではない。
+[命題台帳](../../../foundation/papers/references/propositions.json)は各命題の仮定、結論、定義域、依存先と出典を記録する。
 
 方向は「この結果が依存する親」をdependenciesに列挙する。T214→C001はFLTの既知定理を用いたことを隠さない。T221→K201は四平方定理への依存。対してT211は平方差の既存分類を仮定せず直接証明する。v1の証明手法を適応しただけの参照はrelated_legacy_proofsとし、異なる域へ旧定理を無条件適用する証明依存とは分ける。
 
@@ -15,23 +15,6 @@ python -m verification.dependencies C001
 C001を無効化した例ではC001、C059、C085、T109、T214が影響する。これは記録済み依存からの影響集合であり、照会エンジンのコードを自動的に書き換える機能ではない。結果訂正時は影響集合を再評価し、該当する保存セル・規則の利用を止めて再検証する。
 
 DFSによる循環検査と逆向き到達閉包を、生成側と別のartifact検査側で実施する。未申告の依存や、名前の異なる実質同値命題を使った隠れた循環まで自動判定することはできない。再導出試行では、元の定理を仮定していないかを通常証明でも確認する。
-
-## 監査後の依存点検と成果物の逆引き
-
-T202→T201/T204、T210→T205/T206/T208/T209を明示した。他にも、T109→T101、T116→T106、T209→T204、零項の属性を利用する命題→T219等を点検した。正域の旧命題を異なる域へ直接適用していない参照は、related_legacy_proofsへ分ける。T217の非負6次の単元数部分には自己完結した証明を追加した。
-
-[dependency-review.csv](https://github.com/oz-coden/power-sum-equations/blob/main/foundation/papers/references/dependency-review.csv)は旧16・新21の全37命題について、使用する証明前提、本文中の参照、対比・境界説明等の非前提参照を記録する。[inference-rules.json](https://github.com/oz-coden/power-sum-equations/blob/main/foundation/papers/references/inference-rules.json)は実装された16規則と通常命題を対応付ける。本文の参照一覧・命題台帳の全文との一致を検査するが、自然言語の意味を完全に機械判定したものではない。
-
-```sh
-python pslab.py stage phase-2 --out build/dependencies
-cd build/dependencies
-python -m verification.dependencies T201
-python -m verification.dependencies T206
-```
-
-結果は影響する命題/主張、規則、MAPセル、図表のrow/column/member、推論/局所証明書を返す。生成データにも[dependency-impact.json](https://github.com/oz-coden/power-sum-equations/blob/main/studies/inference/data/dependency-impact.json)を保存し、再計算と照合する。T201の無効化はT202/C073へ、T206はT210/C081へ伝わる。引用来歴と数学的な証明前提は分け、訂正の影響集合を生成することと照会エンジンを自動停止することは区別する。
-
-旧T108の空の属性条件は[現行補足](https://github.com/oz-coden/power-sum-equations/blob/main/foundation/papers/theory/legacy-clarifications.md)へ記録し、監査済み旧本文を履歴として保持する。
 
 ## 種別と参照箇所を保つ成果物索引（index_version=2）
 
@@ -58,12 +41,6 @@ map-record-v2.schemaの外部ID fieldはproof_id、claim_id、reference_idsで�
 
 説明用の自然言語を解析して全ての意味上の依存を発見する機能ではない。引用文字列を証明前提へ無条件に変えず、外部来歴を認証したとも主張しない。
 
-## 日本語と明示IDの参照レビュー
+## 証明本文と推論規則
 
-本文IDの抽出はUnicodeの単語境界を使わず、ASCII識別子の境界とASCII数字を明示する。対象はT/C/K/Rの3桁IDとPの2桁ID。`T999を用いる。`、`命題T201による。`、Markdownリンク・コード内のIDを抽出し、`AT201`、`T2010`、`T201_A`、異なる桁数を部分一致として扱わない。Phase 3で数値境界を補強し、IDの直前・直後がUnicode数字文字（`str.isdigit()`）である混合表記も抽出対象から除外する。例えば`T201１`、`P05１`、`T201٠`、`１T201`は参照を生成しない。構造化ID自体はASCIIのままで、日本語文字に接する正規IDは引き続き抽出する。未知IDは空白の有無にかかわらずレビュー検査で拒否する。
-
-37命題のレビュー表には、本文中の全明示IDと、premise / related_method / comparison / counterexample / explanation / declaration / sourceの分類、根拠説明を保存する。見出しの自命題IDは除外し、C番号の主張ラベルはdeclarationであって証明前提ではない。本文に番号を明記していない数学的前提もproof_dependenciesの手動レビュー対象とする。
-
-T202のT201は前提、T103は正域式との比較。T205のT219は属性の前提、T107は原始性を失う反例。T217のT110/T111/T112は関連手法と域の比較であり、新しい自己完結した証明の前提ではない。16推論規則にも依存根拠を記録する。、命題DAGの辺と16規則の依存集合は変更していない。機械検査はIDの完全な棚卸し、分類の排他性、既知ID、宣言DAGと前提分類の対応等を検査するが、分類理由そのものの意味的正しさは手動レビューである。
-
-境界補足：漢数字の「一」「三」やローマ数文字は数字文字（isdigit）ではないため、日本語本文との境界として保持する。例：`T201一部`は正規T201を抽出する。全角・アラビア/インド・上付き数字等の混合IDは抽出しない。
+証明に明記された命題番号と文献番号を台帳に照合する。たとえば「T201による」のように日本語が続いても番号を識別する。本文で比較のために言及する命題がすべて証明の前提になるわけではない。証明の依存先は `dependencies` に記録する。[規則台帳](../../../foundation/papers/references/inference-rules.json)の規則名は検証器が実装する規則と照合する。

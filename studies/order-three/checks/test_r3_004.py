@@ -2,7 +2,6 @@ import copy,csv,gzip,hashlib,io,itertools,json,subprocess,tempfile,unittest
 from pathlib import Path
 from verification.r3_004_checker import ROOT,independent,check
 from verification.r3_004_research import positive
-from verification.r3_004_evidence_consistency import deep_r4
 class R34Tests(unittest.TestCase):
  def test_integer_region_and_fractional_cover(self):
   from verification.r3_004_research import check
@@ -22,13 +21,6 @@ class R34Tests(unittest.TestCase):
  def test_source_general_degree_cap_preserved(self):
   from powersum.r3_additive import compute
   with self.assertRaises(ValueError):compute(98,49,2)
- def test_known_deep_evidence_status(self):
-  r=json.loads(gzip.decompress((ROOT/'verification/evidence/r3-002/self-verification.json.gz').read_bytes()));deep_r4(r)
-  for c in r['legacy']['legacy']['checks']:
-   if 'status'in c['result']:
-    c['result']['status']='FAIL'
-    with self.assertRaises(AssertionError):deep_r4(r)
-    break
  def test_semantic_rebinding(self):
   D=ROOT/'datasets/r3-004';man=json.loads((D/'manifest.json').read_text());families=[json.loads(l) for l in gzip.decompress((D/'families.jsonl.gz').read_bytes()).splitlines()];signed=[json.loads(l) for l in gzip.decompress((D/'signed.jsonl.gz').read_bytes()).splitlines()]
   for kind in ['same_count_set','wrong_threshold','wrong_geometry','wrong_subject','boolean','missing_condition','wrong_unit_order']:

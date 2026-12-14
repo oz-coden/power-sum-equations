@@ -17,6 +17,6 @@ Subjectは版・零乗規約・式・domain・height・quotient・全filterを�
 
 永続CSVはUTF-8、RFC4180型の引用規則。厳密な基数・定数・大きな個数は10進文字列とし、JSONでもNumberに落とさない。n,p,q,M等の上限付き小整数とboolは厳格に区別する。Pythonのboolを整数入力として受け入れない。複数文献IDはセミコロン区切り。
 
-`datasets/known-solutions.csv`とPhase 1データはv1の正域・旧0^0拒否契約の歴史的レコード。0次でも正基数のみ。x_json/y_jsonは10進文字列のJSON配列、空のheightは空欄/null。検算は最小性・優先権・過去探索被覆を証明しない。v2で0を許した再実験とは区別する。
+[既知解](../../studies/definitions/data/known-solutions.csv)と[有限箱の計数](../../studies/counting/data/README.md)は正整数を対象とする。0次でも正基数のみ。x_json/y_jsonは10進文字列のJSON配列、空のheightは空欄/null。検算は最小性・優先権・過去探索被覆を証明しない。v2で0を許した再実験とは区別する。
 
 マップの上下界・無限性・構造は別field。＝は現在permutation_trivialのみの表示で、他の零構造は専用属性に保持する。マップの非存在は必ず対象集合と箱/無限域へ束縛する。

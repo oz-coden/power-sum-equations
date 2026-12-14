@@ -15,8 +15,6 @@ ROOT = Path(__file__).resolve().parents[1]
 # ID; ASCII identifier characters and Unicode digit characters cannot border
 # an ID. Japanese letters remain valid prose boundaries.
 ID_PATTERN = re.compile(r'(?<![A-Za-z0-9_])(?:[CTKR][0-9]{3}|P[0-9]{2})(?![A-Za-z0-9_])')
-REFERENCE_ROLES = ('premise', 'related_method', 'comparison', 'counterexample',
-                   'explanation', 'declaration', 'source')
 IMPACT_ROOTS = ('T201', 'T206', 'T217', 'T112', 'T108', 'C007', 'R006')
 
 

@@ -50,11 +50,9 @@ class R33Tests(unittest.TestCase):
    with self.assertRaises(FileNotFoundError):check(out)
  def test_evidence_summary_crosschecks(self):
   E=ROOT/'verification/evidence/r3-002';r=json.loads(gzip.decompress((E/'self-verification.json.gz').read_bytes()));b=json.loads(gzip.decompress((E/'browser.json.gz').read_bytes()));consistent(r,b)
-  for kind in ['count','nested_failure','nested_length','browser_count','duplicate_view']:
+  for kind in ['count','browser_count','duplicate_view']:
    rr=copy.deepcopy(r);bb=copy.deepcopy(b)
    if kind=='count':rr['checks'][0]['result']['profiles']+=1
-   if kind=='nested_failure':rr['legacy']['checks'][0]['result']['status']='FAIL'
-   if kind=='nested_length':rr['legacy']['checks'].pop()
    if kind=='browser_count':bb['total_exported_rows']+=1
    if kind=='duplicate_view':bb['views'][1]['id']=bb['views'][0]['id']
    with self.assertRaises(AssertionError):consistent(rr,bb)

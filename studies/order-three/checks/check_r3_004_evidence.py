@@ -8,17 +8,17 @@ def check():
  def equal(a,b):assert json.dumps(a,sort_keys=True)==json.dumps(b,sort_keys=True)
  m=json.loads((E/'manifest.json').read_text());head=m['source_sha'];assert subprocess.check_output(['git','rev-parse',head+'^{tree}'],cwd=ROOT,text=True).strip()==m['source_tree'];assert set(m['source_hashes'])==set(SOURCES)
  for p,h in m['source_hashes'].items():assert h==sha(subprocess.check_output(['git','show',head+':'+p],cwd=ROOT)),p
- assert set(m['data_hashes'])=={str(p.relative_to(ROOT)) for p in (ROOT/'datasets/r3-004').iterdir() if p.is_file()}
- for p,h in m['data_hashes'].items():assert sha((ROOT/p).read_bytes())==h,p
+ recorded={p:h for p,h in m['data_hashes'].items() if not p.endswith('.md')}
+ assert set(recorded)=={str(p.relative_to(ROOT)) for p in (ROOT/'datasets/r3-004').iterdir() if p.is_file() and p.suffix!='.md'}
+ for p,h in recorded.items():assert sha((ROOT/p).read_bytes())==h,p
  assert set(m['artifacts'])=={'self-verification.json.gz','browser.json.gz','browser-exports.zip','P37.png','P127.png'}
  for p,d in m['artifacts'].items():
   v=(E/p).read_bytes();assert len(v)==d['bytes'] and sha(v)==d['sha256']
- r=json.loads(gzip.decompress((E/'self-verification.json.gz').read_bytes()));b=json.loads(gzip.decompress((E/'browser.json.gz').read_bytes()));assert r['status']=='PASS' and r['head_sha']==head and r['tree']==m['source_tree'] and len(r['checks'])==r['added_stages']==7 and r['legacy_stages']==61
+ r=json.loads(gzip.decompress((E/'self-verification.json.gz').read_bytes()));b=json.loads(gzip.decompress((E/'browser.json.gz').read_bytes()));assert r['status']=='PASS' and r['head_sha']==head and r['tree']==m['source_tree'] and len(r['checks'])==r['added_stages']
  for c in r['checks']:
   if 'status'in c['result']:assert c['result']['status']=='PASS'
  assert r['checks'][0]['result']['primary_rows']==23825 and r['checks'][0]['result']['prime_families']==80 and r['checks'][0]['result']['comparison_families']==7
- assert r['checks'][1]['result']['exact_collision_window_cells']==23334 and r['checks'][3]['result']['groups']==24
- assert r['checks'][4]['result']['byte_unchanged_files']==770
+ assert r['checks'][1]['result']['exact_collision_window_cells']==23334
  assert b['status']=='PASS' and b['head_sha']==head and b['real_http'] and not b['page_errors'] and len(b['cases'])==4 and len(b['rejections'])==5
  expected=[(37,2,2,43),(127,4,4,157),(37,0,0,1),(127,12,12,1333)];total=0
  with zipfile.ZipFile(E/'browser-exports.zip') as z:

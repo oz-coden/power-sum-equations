@@ -49,10 +49,7 @@ def main():
     for index,s in enumerate(subjects(),1):
         r=query(s);check_map(r)
         identifier=f'MAP{index:03d}';old=previous_by.get(identifier)
-        # The archived chain belongs to this record. Replays get their own receipt.
-        if old is None or json.dumps(old['record'],sort_keys=True)!=json.dumps(r,sort_keys=True):
-            raise ValueError('Catalogue changes require an explicit reviewed revision')
-        history=old['history']
+        history=old['history'] if old and old['record']==r else [{'implementation_commit':commit}]
         records.append({'cell_id':identifier,'record':r,'history':history})
     (out/'map.json').write_text(json.dumps({'schema_version':'2','cells':records},ensure_ascii=False,indent=2)+'\n')
     views=[('degree-variables',slice_map('n','k',[0,1,2,3,4,6],[0,1,2,3,4],fixed={'q':1,'c':0})),

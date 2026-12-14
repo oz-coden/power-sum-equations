@@ -246,13 +246,11 @@ class Tables(unittest.TestCase):
             with self.assertRaises(ValueError):
                 replay_rows(r, sid, folder, proj)
 
-    def test_phase_two_history(self):
+    def test_phase_two_replay(self):
         r = Registry()
         with tempfile.TemporaryDirectory() as tmp:
-            for i in range(2):
-                out = Path(tmp) / str(i)
-                run(r, "phase-2", "experiment", out)
-                self.assertEqual(
-                    (out / "product/map.json").read_bytes(),
-                    r.get("phase-2", "datasets/phase-2/map.json"),
-                )
+            out = Path(tmp) / "replay"
+            run(r, "phase-2", "experiment", out)
+            self.assertEqual(
+                read(out / "product/map.json"), read(r.files["datasets/phase-2/map.json"])
+            )

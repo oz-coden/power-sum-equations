@@ -34,11 +34,6 @@
     ],
     [
       "python",
-      "-m",
-      "verification.r3_004_evidence_consistency"
-    ],
-    [
-      "python",
       "research/r3-004/reproduce.py"
     ]
   ],
@@ -106,7 +101,6 @@
     "verification/browser_r3_004.py": "checks/browser_r3_004.py",
     "verification/check_r3_004_evidence.py": "checks/check_r3_004_evidence.py",
     "verification/r3_004_checker.py": "oracle/r3_004_checker.py",
-    "verification/r3_004_evidence_consistency.py": "checks/r3_004_evidence_consistency.py",
     "verification/r3_004_research.py": "checks/r3_004_research.py",
     "verification/test_r3_004.cjs": "checks/test_r3_004.cjs",
     "verification/test_r3_004.py": "checks/test_r3_004.py"

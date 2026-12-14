@@ -4,6 +4,6 @@
 
 基数、定数、任意精度の解数・高さは十進文字列。次数・項数・小さな資源counterはJSON整数。タイミングは近似実測値。nullの大域上界を0にしない。Subjectのfalse追加述語は「制約なし」であり、証人の属性がfalseという意味ではない。
 
-旧27レコード、主44dataset、補助pool、旧572セル・履歴は別の凍結資産。ここを旧manifestへ追加して独立標本数を増やさない。正式checkerはpreviewを拒否し、ソースcommitの実bytesと生成時bytesの一致を確認する。
+境界表の各条件と更新方法は[判定の更新](../papers/boundary-update.md)を参照。
 
 再生成：`python pslab.py experiment r4-001 --out build/cubic`。独立検査：`python pslab.py check r4-001 --out build/cubic-check`。[研究資料](../papers/README.md)。

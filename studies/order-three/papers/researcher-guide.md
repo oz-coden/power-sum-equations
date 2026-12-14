@@ -31,7 +31,7 @@ URLのfragmentにも同じ観察条件を保存する。共有や再現は生成
 
 図のu,vは係数座標。幾何的な距離の等方座標ではない。描画位置は近似だが点の元座標・剰余・分解は整数。表示は全点であり先頭切捨てを使わない。最大p=q=12でも1,333点を実ブラウザで照合した。
 
-既存ObservatoryとR3-001～003画面はbyte不変。本研究の主datasetを既存のdataset選択へ黙って追加せず、専用データ辞書の局所IDとして管理する。[全データ](https://github.com/oz-coden/power-sum-equations/blob/main/studies/order-three/data/README.md)は解凍CSVを表計算へ読み込むか、短い標準Pythonで集合を復元できる。`residues_hex`列を数値へ自動変換しない。
+本研究の主datasetを既存のdataset選択へ黙って追加せず、専用データ辞書の局所IDとして管理する。[全データ](https://github.com/oz-coden/power-sum-equations/blob/main/studies/order-three/data/README.md)は解凍CSVを表計算へ読み込むか、短い標準Pythonで集合を復元できる。`residues_hex`列を数値へ自動変換しない。
 
 ## 全80素数を調べる
 
