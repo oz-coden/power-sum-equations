@@ -1,0 +1,50 @@
+{
+  "browser": [],
+  "experiment": [
+    [
+      "python",
+      "kits/r4-002/produce.py"
+    ]
+  ],
+  "id": "r4-002",
+  "package": [
+    "kits/r4-002/README.md",
+    "kits/r4-002/mathematics.md",
+    "kits/r4-002/distribution.md",
+    "kits/r4-002/literature.md",
+    "kits/r4-002/results.md",
+    "kits/r4-002/integer.csv",
+    "kits/r4-002/profiles.csv",
+    "kits/r4-002/plan.json",
+    "kits/r4-002/produce.py",
+    "kits/r4-002/oracle.py"
+  ],
+  "requires": [],
+  "resources": {
+    "kits/r4-002/README.md": "README.md",
+    "kits/r4-002/mathematics.md": "mathematics.md",
+    "kits/r4-002/distribution.md": "distribution.md",
+    "kits/r4-002/literature.md": "literature.md",
+    "kits/r4-002/results.md": "results.md",
+    "kits/r4-002/integer.csv": "integer.csv",
+    "kits/r4-002/profiles.csv": "profiles.csv",
+    "kits/r4-002/plan.json": "plan.json",
+    "kits/r4-002/produce.py": "produce.py",
+    "kits/r4-002/oracle.py": "oracle.py"
+  },
+  "results": {
+    "browser": [],
+    "check": [],
+    "files": {
+      "inverse.json": "object"
+    },
+    "handoff": [],
+    "method": "oracle",
+    "root": "generated",
+    "verify": [
+      "python",
+      "kits/r4-002/oracle.py"
+    ]
+  },
+  "version": "1.0.0"
+}
