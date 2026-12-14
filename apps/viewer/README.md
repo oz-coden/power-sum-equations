@@ -20,7 +20,7 @@ python pslab.py serve
 
 整数フィルタはBigInt、数値ソート/折れ線順は整数・小数・指数表記を同じ十進比較で扱う。表示とJSONL/CSVは元の値を保持し、座標と色だけNumber近似へ変換する。欠損・非数値・Number範囲外（overflow/underflow）・対数ゼロ/負値は理由と件数を表示する。一定軸は中央へ配置する。頻度は未使用Y列に依存せず全抽出行の厳密X/系列から集計し、対数Yを集計後の頻度へ適用する。有効点の先頭2,500点を描画し、全抽出行は表とexportに保持。集計行数・群数・描画点数を区別する。数GB級データのstreaming解析ではない。集計によって欠損や下界を正確値へ補完しない。
 
-表示条件URLはversion 3、軸・系列・ソートfield、フィルタ値、c範囲、選択行、来歴を検証して復元する。不正条件は表示・保存を停止する。通常操作で選択行がフィルタ外になれば解除する。降順・昇順ラベルは復元後も実際の順序と一致する。来歴を含まない旧version 3の条件には、今回検証したデータへ適用した旨を表示する。
+表示条件URLはversion 3、軸・系列・ソートfield、フィルタ値、c範囲、選択行、来歴を検証して復元する。不正条件は表示・保存を停止する。通常操作で選択行がフィルタ外になれば解除する。降順・昇順ラベルは復元後も実際の順序と一致する。来歴を含まない旧version 3の条件には、読み込み時に検証したデータへ適用した旨を表示する。
 
 [データ辞書](https://github.com/oz-coden/power-sum-equations/blob/main/studies/finite-search/papers/data-dictionary.md)と[仮説台帳](https://github.com/oz-coden/power-sum-equations/blob/main/foundation/papers/conjectures/phase3-hypotheses.json)を併読する。[検証方法](contracts.md#検証)を参照。
 
@@ -30,4 +30,4 @@ python pslab.py serve
 
 ## べき剰余像の広域データ
 
-[http://127.0.0.1:8765/analysis/?phase=4](http://127.0.0.1:8765/analysis/?phase=4)で31datasets・143329summary行を法/次数familyごとに観察できる。初期ヒートマップは909点を省略なく表示。正確な剰余集合/fiberはhash検証後に必要部分だけ読込み、全抽出行の頻度集計と点描画の上限を区別する。[操作例・制約](https://github.com/oz-coden/power-sum-equations/blob/main/studies/finite-images/papers/observatory-guide.md)、[データ辞書](https://github.com/oz-coden/power-sum-equations/blob/main/studies/finite-images/papers/data-dictionary.md)、[検証画像](https://github.com/oz-coden/power-sum-equations/blob/main/archive/evidence/phase4/browser/residue-heatmap.png)を参照。Phase 3のデータ・数値比較契約を保持する。
+[http://127.0.0.1:8765/analysis/?phase=4](http://127.0.0.1:8765/analysis/?phase=4)で31表の集計結果143,329行を法/次数familyごとに観察できる。初期ヒートマップは909点を省略なく表示。正確な剰余集合/fiberはhash検証後に必要部分だけ読込み、全抽出行の頻度集計と点描画の上限を区別する。[操作例・制約](https://github.com/oz-coden/power-sum-equations/blob/main/studies/finite-images/papers/observatory-guide.md)、[データ辞書](https://github.com/oz-coden/power-sum-equations/blob/main/studies/finite-images/papers/data-dictionary.md)、[検証画像](https://github.com/oz-coden/power-sum-equations/blob/main/archive/evidence/phase4/browser/residue-heatmap.png)を参照。Phase 3のデータ・数値比較契約を保持する。

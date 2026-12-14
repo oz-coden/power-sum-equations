@@ -1,4 +1,4 @@
-# -CE01 — the one-term saving bound is false
+# A counterexample to the one-term saving bound
 
 **Refuted statement:** R3-002-H08, τ₊(m,M)−τ∃(m,M)≤1 for every positive m and M≥2.
 

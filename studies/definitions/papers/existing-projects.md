@@ -12,7 +12,7 @@
 | `jorisperrenet/equal_sums_of_powers` [R021] | GitHub README確認、CUDAソースを提供 | 7次4対4等のGPU探索 | 実行可能なコードの所在は確認。全探索の監査は別、GPUを使える環境も別 |
 | `rfryeSigma/Euler_413` [R022] | 著者README確認 | 4次3対1、因数分解を利用する別方針 | 使用権と実装を個別確認してから再利用 |
 | `JeffreyMBraun/Euler514` [R039] | 論文からリンクを辿りREADME確認 | C++20/OpenMP/TBB、MITM比較、分割、**modular-residue-reachability-analyzer** | 自動合同条件生成との直接の先行重複。証明書と独立検査へ課題を絞る |
-| `AndrewVSutherland/SumsOfThreeCubes` [R040] | 論文からREADME確認 | C、primesieve、GMP。READMEの対象はcubefreeかつ \(k\equiv\pm3\pmod9,|k|\le1000\) | 論文の一般的議論と、このコマンドの対象を分ける |
+| `AndrewVSutherland/SumsOfThreeCubes` [R040] | 論文からREADME確認 | C、primesieve、GMP。READMEの対象はcubefreeかつ \(k\equiv\pm3\pmod9,\lvert k\rvert\le1000\) | 論文の一般的議論と、このコマンドの対象を分ける |
 | Bernstein sortedsums [R018,R019] | 著者の検索索引・大学書誌。本文ダウンロード失敗 | 対和の低メモリ列挙ツールの記述 | 原文・tarball取得とビルドは未確認 |
 | Elkies 格子法 [R020] | 原文HTMLの方法・仮定 | 曲線近傍とnear miss | 理論的な関連。汎用solverの利用可能性を確認したわけではない |
 | mathlib EulerSumOfPowers [R034] | 公開ドキュメント | 既知反例等の形式的記述 | カーネル実行は未実施。完全探索証明書と将来接続する候補 |

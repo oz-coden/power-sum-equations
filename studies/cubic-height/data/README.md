@@ -1,4 +1,4 @@
-# 付き証拠
+# 三次方程式の解と最小高さの検証データ
 
 `manifest.json`は正式ソースcommit、11source hash、入力hash、旧保証親hashと3artifactのbytes/hashを束縛する。`finite-verification.json`に研究者提供入力、属性、3経路、計時・Python追跡heap、有限/大域保証を保存する。`solutions.json`はH34全6ordered解、side/storage代表、交換後の全解。`boundary-overlay.json`は2セルだけの疎な更新、2根拠、過去版と現在版の集計。
 

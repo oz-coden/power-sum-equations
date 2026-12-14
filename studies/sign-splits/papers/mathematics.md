@@ -1,4 +1,4 @@
-# — sign optimality and prime-power saturation
+# Sign optimality and prime-power saturation
 
 All groups below are additive `Z/MZ`, M≥2. Unless stated otherwise m≥1 and R=R_m(M), so 0,1∈R. Set sums have independent choices and repetitions; the empty sum is {0}. This is a local residue problem, not a sufficient criterion for global integer solvability. The existing general Subject/checker degree cap is unchanged.
 

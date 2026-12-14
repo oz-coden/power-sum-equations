@@ -1,9 +1,5 @@
 # 剰余像と符号分割の比較
 
-## 高さの訂正
-
-R4-L01では有限解集合の冗長heightとSubject.heightを照合するよう修正した。元反例の`height=33`、Subjectの34は、複製とhashを再束縛した状態でもPython・JS・実HTTPブラウザで拒否された。旧解集合、最小高さ34、全6解、左右交換、252存在・320非存在・過去履歴は不変。旧生成SHAを付け替えず、改訂validatorは別receiptでsource/hashを束縛する。
-
 ## 実験と資源
 
 | 項目 | 実績 |

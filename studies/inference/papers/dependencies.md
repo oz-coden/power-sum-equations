@@ -18,7 +18,7 @@ DFSによる循環検査と逆向き到達閉包を、生成側と別のartifact
 
 ## 種別と参照箇所を保つ成果物索引（index_version=2）
 
-[独立再監査](https://github.com/oz-coden/power-sum-equations/pull/3#issuecomment-7525474314)のM01残存部分に対応し、mapレコードとview memberで同じ`record_references`抽出を使う。`map_cells[cell_id]`は参照オブジェクトの列、`view_members[file]`はrow/column/memberと`references`の列を返す。旧形式のID列や`proofs`列を受け取る利用者はこの版の型を確認する。
+判定表のセルと各表示の構成要素から、同じ関数 `record_references` で参照を抽出する。`map_cells[cell_id]` は参照の一覧、`view_members[file]` は行・列・構成要素と各参照の一覧を返す。
 
 | kind | 明示的な参照field | 訂正時に再評価する情報 |
 |---|---|---|

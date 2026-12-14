@@ -31,7 +31,7 @@ python pslab.py experiment phase-3 --out build/finite-search-replay
 | density_numerator / density_denominator | [-20,20]の41整数中、当該有限像に入る定数の数/41 |
 | density_approx / mean_fiber_approx / reduction_approx | 可視化用近似。厳密な分子/分母または原記録も保持 |
 | largest_internal_gap | 有限像を昇順に並べた隣接値間で欠ける整数の最大数。外側の無限区間を含まない |
-| input_bits / output_bits | 固定入力基数の最大bit長 / |c|のbit長。箱上限のbit長とは別 |
+| input_bits / output_bits | 固定入力基数の最大bit長 / 定数 c の絶対値のビット長。箱上限のbit長とは別 |
 | phases_seconds / *_seconds | 秒。前処理・検索・検査・I/O等の区別は比較資料を参照 |
 | implementation_sha / input_hash | commit・仕様とsource hashの結合。生成者の認証ではない |
 

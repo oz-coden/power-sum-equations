@@ -19,7 +19,7 @@ E(m,p,q,c)は全基数非負。任意係数、項別の次数、有理/実変数
 - `from powersum import Equation, Subject` と `powersum.v2`、rootのcount CLIは現在の非負・零乗1契約。
 - `powersum.model`、`powersum.counting`、v1の`powersum.modular`は明示的なPhase 1互換経路。`Equation`の旧デフォルトは正域で、旧0^0拒否を保持する。
 - v2の局所証明書はschema_version=2、subject内zero_power=oneを必須にする。v1証明書を無印でv2へ読み替えない。
-- root certificate CLIはrequestの版2を新生成器へ、それ以外の正規v1 requestを旧生成器へ送る。補助residue-tuples CLIはv1 requestのままで、L01の厳密型検査を追加した。
+- root certificate CLIはrequestの版2を新生成器へ、それ以外の正規v1 requestを旧生成器へ送る。補助residue-tuples CLIはv1 requestのままで、入力の型を厳密に検査する。
 
 旧データを新しい定義域で実行した結果として書き換えない。Phase 1保存実験の実装SHAと7hashは当時のcommitのblobへ照合する。現在の実装が変わっただけで歴史的データの来歴を破損扱いにせず、保存された全解集合の別列挙検査は維持する。
 
