@@ -43,7 +43,7 @@ $$
 
 $$34^3-14^3-23^3-29^3=4$$
 
-非負整数で $E(3,1,3,4)$ の最小高さは34。高さ34以下には負側の置換による6解があり、置換を同一視すると1解になる。高さ5000以下では32代表・順序付き189解。高さを制限しないこの符号配分の総数は未確定。左右交換も含め、指定した572条件の判定は存在252・非存在320となった。
+この例は[ChatGPTによる計算機探索](studies/cubic-height/papers/knownness-and-next-work.md)で得られた。数学上の優先権は未確定。非負整数で $E(3,1,3,4)$ の最小高さは34。高さ34以下には負側の置換による6解があり、置換を同一視すると1解になる。高さ5000以下では32代表・順序付き189解。高さを制限しないこの符号配分の総数は未確定。左右交換も含め、指定した572条件の判定は存在252・非存在320となった。
 
 [証明](studies/cubic-height/papers/mathematics.md) · [全有限解](studies/cubic-height/data/solutions.json) · [探索範囲と実測値](studies/cubic-height/data/finite-verification.json) · [境界表の更新](studies/cubic-height/papers/boundary-update.md)
 
