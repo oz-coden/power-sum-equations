@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "scope": "Rows [N,m,k]. For each row and both B (bases) and R (distinct powers), enumerate all p=0,...,k and all target residues from 0 to N-1. Ordered with repetition. Include 0^0=1. For restrictions use B only, all p, and k=2.",
+  "examples": [[3,2,2],[3,2,4],[7,2,4],[7,2,5],[8,2,4],[9,6,7],[29,4,5],[37,12,4]],
+  "confirmation": [
+    [5,0,3],[6,1,0],[10,1,2],[27,3,4],[25,2,6],
+    [11,2,6],[13,4,6],[17,16,6],[19,6,6],[23,22,6],
+    [9,2,6],[9,6,6],[27,18,6],[49,2,6],[49,14,6],[81,2,6],
+    [2,2,6],[4,2,6],[8,2,8],[16,2,8],[32,2,8],
+    [16,4,6],[32,4,6],[64,4,32],[16,6,16],[64,8,64],
+    [15,2,6],[24,2,8],[45,6,6],[63,2,6],[72,6,16],[112,4,8]
+  ],
+  "restrictions": [[3,2,2],[6,2,2],[9,2,2],[12,2,2],[25,4,2]],
+  "method": "Prime-power convolution and CRT versus direct ordered tuples for N^k <= 100000 and carry-free integer polynomial evaluation otherwise. Primitive and off-diagonal counts by subtraction versus direct tuples. Check all cells, mass, second moments and predicted ties (maximum, third and fourth moments, translation).",
+  "origin": "Selected after exploratory convolutions on small moduli and prime powers. Confirmation exercises boundary conditions, including previously explored parameters. Neither a blind sample nor a minimality claim.",
+  "limits": "One local process per script, no parallel workers or network. 120 s and 512 MiB address space per script. Finish the lists once per invocation. Stop on mismatch or resource failure; incomplete runs yield no conclusion."
+}

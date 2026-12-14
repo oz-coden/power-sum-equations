@@ -24,10 +24,11 @@
 | [位数3の格子と飽和](order-three/papers/README.md) | [被覆証明](order-three/papers/mathematics.md) · [極値の訂正](collisions/papers/correction-L01.md) | [23,825行](order-three/data/manifest.json) | `r3-004` |
 | [格子点の衝突と素数冪](collisions/papers/README.md) | [有限交差公式](collisions/papers/mathematics.md) | [9,846行](collisions/data/manifest.json) | `r3-005` |
 | [固定符号和の離散凹性](discrete-concavity/README.md) | [一般証明と位数9の反例](discrete-concavity/mathematics.md) | [入力条件](discrete-concavity/plan.json) · [6,985分割の再現](discrete-concavity/results.md) | `r3-006` |
+| [べき乗和合同方程式の解数分布](residue-counts/README.md) | [二乗和と極値](residue-counts/mathematics.md) · [偶数項の同点条件](residue-counts/equality.md) | [数値例と反例](residue-counts/results.md) · [整数探索への応用](residue-counts/search.md) | `r3-007` |
 
 ## データを読むときの注意
 
-[命題と仮定](../foundation/papers/theory/README.md)から各証明へ進める。[データ辞書](catalogue/papers/dataset-catalogue.json)は有限探索と有限像の列の型・意味を説明する。 `python pslab.py compare` の行数は各実験の主表を合計したもの。補助辞書、境界の更新履歴、独立に実行する離散凹性の検算は含めない。
+[命題と仮定](../foundation/papers/theory/README.md)から各証明へ進める。[データ辞書](catalogue/papers/dataset-catalogue.json)は有限探索と有限像の列の型・意味を説明する。 `python pslab.py compare` の行数は各実験の主表を合計したもの。補助辞書、境界の更新履歴、独立に実行する離散凹性・解数分布の検算は含めない。
 
 CSVとJSONLは同じ表の別表現である。包含関係のある有限箱や、剰余環の分解で結び付いた行を独立標本と見なさない。計測時間と描画座標は近似値であり、巨大整数は元の十進文字列で照合する。
 

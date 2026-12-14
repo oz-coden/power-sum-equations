@@ -1,0 +1,48 @@
+{
+  "browser": [],
+  "experiment": [
+    [
+      "python",
+      "kits/r3-007/produce.py"
+    ]
+  ],
+  "id": "r3-007",
+  "package": [
+    "kits/r3-007/plan.json",
+    "kits/r3-007/README.md",
+    "kits/r3-007/produce.py",
+    "kits/r3-007/oracle.py",
+    "kits/r3-007/equality.md",
+    "kits/r3-007/literature.md",
+    "kits/r3-007/mathematics.md",
+    "kits/r3-007/results.md",
+    "kits/r3-007/search.md"
+  ],
+  "requires": [],
+  "resources": {
+    "kits/r3-007/README.md": "README.md",
+    "kits/r3-007/equality.md": "equality.md",
+    "kits/r3-007/literature.md": "literature.md",
+    "kits/r3-007/mathematics.md": "mathematics.md",
+    "kits/r3-007/oracle.py": "oracle.py",
+    "kits/r3-007/plan.json": "plan.json",
+    "kits/r3-007/produce.py": "produce.py",
+    "kits/r3-007/results.md": "results.md",
+    "kits/r3-007/search.md": "search.md"
+  },
+  "results": {
+    "browser": [],
+    "check": [],
+    "files": {
+      "counts.json": "object"
+    },
+    "handoff": [],
+    "method": "oracle",
+    "root": "generated",
+    "verify": [
+      "python",
+      "kits/r3-007/oracle.py"
+    ]
+  },
+  "version": "1.0.0"
+}
