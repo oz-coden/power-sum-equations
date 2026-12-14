@@ -1,0 +1,14 @@
+{
+  "base": "6018368bad2ccf24465642e3a9f6055f1d0992fe",
+  "version": 1,
+  "degrees": [12,14,16,18,20,22,24,26,28,30,32,34,36],
+  "domain": "Odd primes l. Put b=gcd(m,l-1), d=(l-1)/b. Keep odd d>=3. For s=1 keep d^2-(b^3-3b^2+b+3)d-b^2+2<=0. Also take all 2<=s<=1+v_l(m) without a size filter. Deduplicate (b,l^s).",
+  "local": "All p=0..k and k from 0 through first simultaneous saturation, at latest Q-1 for Q=l^s. Store primes saturated at k=2 by index b. Compare every other row explicitly. Test concavity, monotonicity, balanced maximum and pure minimum.",
+  "products": "For each degree and k>=4, combine all subsets of nonconstant reduced rows with distinct underlying primes. Check second differences at all interior positions. For k=2,3 use symmetry and the local tests.",
+  "small_factors": 73,
+  "auxiliary": "For the degree-independent minimum modulus of concavity failure, include every odd prime power Q<=73 and odd order d>=3 dividing l-1. Test pairs Q1*Q2<2281 with distinct primes for every k>=4 where both vary.",
+  "witnesses": [[7669,36,2],[15338,36,2],[2281,120,4]],
+  "control": [727,769,30976,17],
+  "selection": "Prior study r3-008 supplies the degree-36 upper bound, the unrestricted local minimum and the known orbit labels. Exploratory low-order profiles below 12000 informed the product reduction. Complete verification, not blind sampling.",
+  "limits": "Linux Python 3.12, standard library, one process per script. 240 s wall time, 512 MiB address space per invocation. Stop on error, mismatch or timeout. No conclusion from an incomplete enumeration."
+}
