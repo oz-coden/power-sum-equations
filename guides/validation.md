@@ -8,7 +8,7 @@
 | regression | 選択された現行研究の検査と登録済みのブラウザ試験。工程ごとのログと実ファイルを保存 |
 | experiment | 隔離して再生成し、各研究が定めた比較・検証を実行。既存12研究の主行と補助11,066行の合計を集計時に確認 |
 | candidate | 指定研究の再生成・検査・登録済みのブラウザ試験をまとめ、再検証した候補を作成 |
-| acceptance | 手動実行だけで全件のexperimentまたは単独candidateを生成・転送。統合後の確認はU01を参照 |
+| acceptance | 手動実行だけで全件のexperimentまたは単独candidateを生成・転送。[転送確認](reproduction.md)を参照 |
 
 ## 実行範囲
 

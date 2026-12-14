@@ -1,0 +1,147 @@
+{
+  "browser": [
+    [
+      "python",
+      "verification/browser_phase5.py",
+      "--browser-executable",
+      "{browser}",
+      "--output",
+      "{out}/browser-phase5"
+    ]
+  ],
+  "check": [
+    [
+      "python",
+      "-m",
+      "verification.phase5_inventory",
+      "--check"
+    ],
+    [
+      "python",
+      "-m",
+      "verification.check_phase5"
+    ],
+    [
+      "python",
+      "-m",
+      "unittest",
+      "verification.test_phase5",
+      "-v"
+    ],
+    [
+      "python",
+      "research/notes/power-residue-recurrence/minimal_counterexample.py"
+    ],
+    [
+      "python",
+      "research/notes/power-residue-recurrence/verify_finite.py"
+    ]
+  ],
+  "experiment": [
+    [
+      "python",
+      "research/notes/power-residue-recurrence/minimal_counterexample.py"
+    ],
+    [
+      "python",
+      "research/notes/power-residue-recurrence/verify_finite.py"
+    ]
+  ],
+  "id": "phase-5",
+  "oracle": [],
+  "package": [
+    "research/notes/power-residue-recurrence/CITATION.bib",
+    "research/notes/power-residue-recurrence/README.md",
+    "research/notes/power-residue-recurrence/build-manifest.json",
+    "research/notes/power-residue-recurrence/build_pdf.sh",
+    "research/notes/power-residue-recurrence/claims-and-evidence.md",
+    "research/notes/power-residue-recurrence/minimal_counterexample.py",
+    "research/notes/power-residue-recurrence/note.en.md",
+    "research/notes/power-residue-recurrence/note.en.pdf",
+    "research/notes/power-residue-recurrence/note.ja.md",
+    "research/notes/power-residue-recurrence/note.ja.pdf",
+    "research/notes/power-residue-recurrence/prior-art-search.md",
+    "research/notes/power-residue-recurrence/source-comparison.csv",
+    "research/notes/power-residue-recurrence/source-inspection.json",
+    "research/notes/power-residue-recurrence/theorem-contract.json",
+    "research/notes/power-residue-recurrence/verify_finite.py"
+  ],
+  "producer": [],
+  "requires": [
+    "phase-4"
+  ],
+  "resources": {
+    "research/notes/power-residue-recurrence/CITATION.bib": "notes/power-residue-recurrence/CITATION.bib",
+    "research/notes/power-residue-recurrence/README.md": "notes/power-residue-recurrence/README.md",
+    "research/notes/power-residue-recurrence/build-manifest.json": "notes/power-residue-recurrence/build-manifest.json",
+    "research/notes/power-residue-recurrence/build_pdf.sh": "notes/power-residue-recurrence/build_pdf.sh",
+    "research/notes/power-residue-recurrence/claims-and-evidence.md": "notes/power-residue-recurrence/claims-and-evidence.md",
+    "research/notes/power-residue-recurrence/minimal_counterexample.py": "notes/power-residue-recurrence/minimal_counterexample.py",
+    "research/notes/power-residue-recurrence/note.en.md": "notes/power-residue-recurrence/note.en.md",
+    "research/notes/power-residue-recurrence/note.en.pdf": "notes/power-residue-recurrence/note.en.pdf",
+    "research/notes/power-residue-recurrence/note.ja.md": "notes/power-residue-recurrence/note.ja.md",
+    "research/notes/power-residue-recurrence/note.ja.pdf": "notes/power-residue-recurrence/note.ja.pdf",
+    "research/notes/power-residue-recurrence/prior-art-search.md": "notes/power-residue-recurrence/prior-art-search.md",
+    "research/notes/power-residue-recurrence/source-comparison.csv": "notes/power-residue-recurrence/source-comparison.csv",
+    "research/notes/power-residue-recurrence/source-inspection.json": "notes/power-residue-recurrence/source-inspection.json",
+    "research/notes/power-residue-recurrence/theorem-contract.json": "notes/power-residue-recurrence/theorem-contract.json",
+    "research/notes/power-residue-recurrence/verify_finite.py": "notes/power-residue-recurrence/verify_finite.py",
+    "research/phase-5/README.md": "papers/README.md",
+    "research/phase-5/acceptance-phase4.md": "records/acceptance-phase4.md",
+    "research/phase-5/asset-inventory.json": "papers/asset-inventory.json",
+    "research/phase-5/cubic-one-three-four.md": "papers/cubic-one-three-four.md",
+    "research/phase-5/dataset-catalogue.json": "papers/dataset-catalogue.json",
+    "research/phase-5/hypothesis-index.json": "papers/hypothesis-index.json",
+    "research/phase-5/limitations.md": "papers/limitations.md",
+    "research/phase-5/proposition-catalogue.csv": "papers/proposition-catalogue.csv",
+    "research/phase-5/researcher-guide.md": "papers/researcher-guide.md",
+    "research/phase-5/rq-crosswalk.md": "papers/rq-crosswalk.md",
+    "research/phase-5/status-history.json": "papers/status-history.json",
+    "research/phase-5/verification-report.md": "records/verification-report.md",
+    "research/phase-5/view-presets.json": "papers/view-presets.json",
+    "verification/browser_phase5.py": "checks/browser_phase5.py",
+    "verification/check_phase5.py": "checks/check_phase5.py",
+    "verification/phase5_inventory.py": "checks/phase5_inventory.py",
+    "verification/test_phase5.py": "checks/test_phase5.py"
+  },
+  "results": {
+    "browser": [
+      "browser-phase5/browser-report.json",
+      "browser-phase5/costs-observation.json",
+      "browser-phase5/costs.jsonl",
+      "browser-phase5/cubic-window-observation.json",
+      "browser-phase5/cubic-window.jsonl",
+      "browser-phase5/fiber-frequency-observation.json",
+      "browser-phase5/fiber-frequency.jsonl",
+      "browser-phase5/image-growth-observation.json",
+      "browser-phase5/image-growth.jsonl",
+      "browser-phase5/inverse-observation.json",
+      "browser-phase5/inverse.jsonl",
+      "browser-phase5/minimum-height-observation.json",
+      "browser-phase5/minimum-height.jsonl",
+      "browser-phase5/prime-gcd-observation.json",
+      "browser-phase5/prime-gcd.jsonl",
+      "browser-phase5/prime-power-observation.json",
+      "browser-phase5/prime-power.jsonl",
+      "browser-phase5/prime-power.png",
+      "browser-phase5/signed-cubes-observation.json",
+      "browser-phase5/signed-cubes.jsonl",
+      "browser-phase5/squares-difference-observation.json",
+      "browser-phase5/squares-difference.jsonl",
+      "browser-phase5/squares-difference.png"
+    ],
+    "check": [],
+    "expected": {
+      "00.json": "5f3f32b4f36562eeb211493d387fcd8037ae7342cbf627f8cb35e4d42fbdd098",
+      "01.json": "7ae4300a9714e45e6157a9a6bbfed3fd20fe3df37cd7efa2f1fff851b7781416"
+    },
+    "files": {
+      "00.json": "json",
+      "01.json": "json"
+    },
+    "handoff": [],
+    "method": "stdout",
+    "root": "generated"
+  },
+  "version": "2.0.0"
+}

@@ -11,4 +11,4 @@ This repository contains differently licensed materials, not a blanket dual lice
 The notices apply only to rights held by the researcher. Mathematical facts,
 theorems, ideas, numerical identities and other unprotected material acquire no
 additional legal restriction through this project. Scholarly citation of their
-provenance is encouraged. [Full scope and attribution policy](docs/licensing.md).
+provenance is encouraged. [Full scope and attribution policy](https://github.com/oz-coden/power-sum-equations/blob/main/foundation/docs/licensing.md).

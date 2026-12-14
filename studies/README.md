@@ -1,0 +1,34 @@
+# 研究テーマと再現用ID
+
+題名から研究の定義・限界と証明に進める。表の右端は `python pslab.py check` や `experiment` に渡す固定ID。ディレクトリ名や研究の優先順位を表さない。
+
+## 整数解の存在と計数
+
+| テーマ | 証明・条件 | データ | ID |
+| --- | --- | --- | --- |
+| [正整数の既知例](definitions/papers/README.md) | [定義](definitions/papers/formal-definitions.md) · [基本命題](../foundation/papers/theory/elementary-propositions.md) | [27例](definitions/data/known-solutions.csv) | `phase-0` |
+| [計数と合同障害](counting/papers/README.md) | [閉形式と必要条件](../foundation/papers/theory/phase1-propositions.md) | [48有限箱](counting/data/comparison.json) | `phase-1` |
+| [可解性の推論](inference/papers/README.md) | [対象集合と保証](../foundation/papers/theory/phase2-propositions.md) | [推論規則](../foundation/papers/references/inference-rules.json) · [判定表](inference/data/map.json) | `phase-2` |
+| [有限探索の被覆と計算費用](finite-search/papers/README.md) | [探索の正当性](../foundation/papers/theory/phase3-propositions.md) | [13表・16,921行](finite-search/data/manifest.json) | `phase-3` |
+| [剰余像・定数像と境界](finite-images/papers/README.md) | [有限像の公式](../foundation/papers/theory/phase4-propositions.md) | [31表・143,329行](finite-images/data/manifest.json) | `phase-4` |
+| [三次方程式の最小高さ](cubic-height/papers/README.md) | [証明](cubic-height/papers/mathematics.md) · [完全探索](cubic-height/papers/finite-search.md) | [初期判定](finite-images/data/boundary-guarantees.json) · [2セルの更新](cubic-height/data/boundary-overlay.json) | `r4-001` |
+
+## べき剰余と符号の配分
+
+| テーマ | 検討の中心 | データ | ID |
+| --- | --- | --- | --- |
+| [素数冪の漸化式](catalogue/notes/power-residue-recurrence/README.md) | [日英ノートの主張と根拠](catalogue/notes/power-residue-recurrence/claims-and-evidence.md) | [原資料の版](catalogue/notes/power-residue-recurrence/source-inspection.json) | `phase-5` |
+| [剰余像と符号分割の比較](residue-survey/papers/README.md) | [命題](residue-survey/papers/mathematics.md) · [平方の補足](residue-survey/papers/mathematics-addendum.md) | [48,040行](residue-survey/data/manifest.json) | `r3-001` |
+| [加法的飽和と付値](saturation/papers/README.md) | [飽和の条件](saturation/papers/mathematics.md) | [35,088行](saturation/data/manifest.json) | `r3-002` |
+| [符号分割の最適性](sign-splits/papers/README.md) | [反例](sign-splits/papers/counterexample.md) · [証明](sign-splits/papers/mathematics.md) | [3,677行](sign-splits/data/manifest.json) | `r3-003` |
+| [位数3の格子と飽和](order-three/papers/README.md) | [被覆証明](order-three/papers/mathematics.md) · [極値の訂正](collisions/papers/correction-L01.md) | [23,825行](order-three/data/manifest.json) | `r3-004` |
+| [格子点の衝突と素数冪](collisions/papers/README.md) | [有限交差公式](collisions/papers/mathematics.md) | [9,846行](collisions/data/manifest.json) | `r3-005` |
+| [固定符号和の離散凹性](discrete-concavity/README.md) | [一般証明と位数9の反例](discrete-concavity/mathematics.md) | [入力条件](discrete-concavity/plan.json) · [6,985分割の再現](discrete-concavity/results.md) | `r3-006` |
+
+## データを読むときの注意
+
+[命題カタログ](catalogue/papers/proposition-catalogue.csv)は一般命題56件、[列の型と意味](catalogue/papers/dataset-catalogue.json)は初期の44表と補助辞書を収録する。後続の剰余像の研究を含む[照合対象](../archive/math.json)は主表64組・280,726行、一般56件と局所31件の計87命題。三次方程式の証拠、離散凹性の証明・検算、補助辞書や境界の履歴をこの行数に加算しない。
+
+CSVとJSONLは同じ表の別表現である。包含関係のある有限箱や、剰余環の分解で結び付いた行を独立標本と見なさない。計測時間と描画座標は近似値であり、巨大整数は元の十進文字列で照合する。
+
+[仮説の更新と適用範囲](../guides/results.md) · [再現手順](../guides/reproduction.md) · [保存記録](../archive/README.md)

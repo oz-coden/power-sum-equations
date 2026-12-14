@@ -1,9 +1,11 @@
 # Power-Sum Observatory
 
-実際のPhase 3データをローカルで観察する最小分析環境。追加のPython runtime依存、CDN、外部アカウント、ビルド工程を必要としない。Python 3.12+と、BigInt/DecompressionStreamに対応する現行ブラウザを使用する。
+> 現行の入口は [pslab.py](https://github.com/oz-coden/power-sum-equations/blob/main/guides/reproduction.md)。以下の旧構成のパスは実行用の論理名で、保存当時の操作例を含む。
+
+有限探索の結果と剰余像の分布をローカルで観察できる。追加のPython runtime依存、CDN、外部アカウント、ビルド工程を必要としない。Python 3.12+と、BigInt/DecompressionStreamに対応する現行ブラウザを使用する。
 
 ```sh
-python analysis/serve.py
+python pslab.py serve
 ```
 
 [http://127.0.0.1:8765/analysis/](http://127.0.0.1:8765/analysis/)を開く。サーバはloopbackにだけbindし、Ctrl-Cで停止する。file://で直接開くとfetchできない。port変更は`--port 8766`。
@@ -20,12 +22,12 @@ python analysis/serve.py
 
 表示条件URLはversion 3、軸・系列・ソートfield、フィルタ値、c範囲、選択行、来歴を検証して復元する。不正条件は表示・保存を停止する。通常操作で選択行がフィルタ外になれば解除する。降順・昇順ラベルは復元後も実際の順序と一致する。来歴を含まない旧version 3の条件には、今回検証したデータへ適用した旨を表示する。
 
-[データ辞書](../research/phase-3/data-dictionary.md)と[仮説台帳](../research/conjectures/phase3-hypotheses.json)を併読する。`verification/browser_phase3.py`はPlaywright 1.62とChromiumによる任意の実ブラウザ検査。通常CIの必須依存にはしない。`--browser-executable /path/to/chromium`で別の実体を指定できる。検証hostがloopback通信を分離する場合は`--route-local-files --url http://localhost/analysis/`により、同じ静的bytesをPlaywrightのrequest routingで供給できる。保存画面・操作検査はheadless Chromium 136を使い、この方式で実行した。
+[データ辞書](https://github.com/oz-coden/power-sum-equations/blob/main/studies/finite-search/papers/data-dictionary.md)と[仮説台帳](https://github.com/oz-coden/power-sum-equations/blob/main/foundation/papers/conjectures/phase3-hypotheses.json)を併読する。`verification/browser_phase3.py`はPlaywright 1.62とChromiumによる任意の実ブラウザ検査。通常CIの必須依存にはしない。`--browser-executable /path/to/chromium`で別の実体を指定できる。検証hostがloopback通信を分離する場合は`--route-local-files --url http://localhost/analysis/`により、同じ静的bytesをPlaywrightのrequest routingで供給できる。保存画面・操作検査はheadless Chromium 136を使い、この方式で実行した。
 
 読込み時に展開後JSONLのSHA-256と行数をmanifestへ照合し、不一致なら表示を停止する。再生成途中の版混在や高速なデータセット切替で別版を誤表示しない。CSVをExcel等へ入れる場合は大整数列を文字列としてimportする。IEEE浮動小数として読む処理系にはJSONLを推奨する。
 
-監査対応後の[集計・描画・来歴契約](contracts.md)と[今回の検証証拠](../research/phase-3/audit-remediation.md)を参照。読込みはschema/version、dataset識別、fields、bytes/hash/行数、行とmanifestの実装SHA/input_hashを検査し、search-resultsだけ明示した継承契約を使う。検証完了まで保存を停止し、表示条件・仮説メモには検証済みsnapshotの来歴を付ける。
+監査対応後の[集計・描画・来歴契約](contracts.md)と[今回の検証証拠](https://github.com/oz-coden/power-sum-equations/blob/main/studies/finite-search/records/audit-remediation.md)を参照。読込みはschema/version、dataset識別、fields、bytes/hash/行数、行とmanifestの実装SHA/input_hashを検査し、search-resultsだけ明示した継承契約を使う。検証完了まで保存を停止し、表示条件・仮説メモには検証済みsnapshotの来歴を付ける。
 
-## Phase 4：広域データ
+## べき剰余像の広域データ
 
-[http://127.0.0.1:8765/analysis/?phase=4](http://127.0.0.1:8765/analysis/?phase=4)で31datasets・143329summary行を法/次数familyごとに観察できる。初期ヒートマップは909点を省略なく表示。正確な剰余集合/fiberはhash検証後に必要部分だけ読込み、全抽出行の頻度集計と点描画の上限を区別する。[操作例・制約](../research/phase-4/observatory-guide.md)、[データ辞書](../research/phase-4/data-dictionary.md)、[検証画像](../verification/evidence/phase4/browser/residue-heatmap.png)を参照。Phase 3のデータ・数値比較契約を保持する。
+[http://127.0.0.1:8765/analysis/?phase=4](http://127.0.0.1:8765/analysis/?phase=4)で31datasets・143329summary行を法/次数familyごとに観察できる。初期ヒートマップは909点を省略なく表示。正確な剰余集合/fiberはhash検証後に必要部分だけ読込み、全抽出行の頻度集計と点描画の上限を区別する。[操作例・制約](https://github.com/oz-coden/power-sum-equations/blob/main/studies/finite-images/papers/observatory-guide.md)、[データ辞書](https://github.com/oz-coden/power-sum-equations/blob/main/studies/finite-images/papers/data-dictionary.md)、[検証画像](https://github.com/oz-coden/power-sum-equations/blob/main/archive/evidence/phase4/browser/residue-heatmap.png)を参照。Phase 3のデータ・数値比較契約を保持する。

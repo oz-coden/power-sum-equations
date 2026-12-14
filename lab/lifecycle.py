@@ -95,14 +95,26 @@ def package(r, sid, target):
     scripts = [k for k in r.units[sid]["package"] if k.endswith(".py")]
     require(scripts, "standalone script required")
     instructions = [
-        "# " + sid,
+        "# Reproducing the finite examples",
         "",
         "Python 3.12. Extract the archive. Run from its root.",
         "",
         "These programs reproduce finite examples only. The data retain their original provenance.",
-        "No novelty claim or human review is implied.",
+        "AI assisted research, implementation and review. Human peer review and priority",
+        "are not established by these checks. See provenance.json for the study ID,",
+        "repository revision and SHA-256 digests.",
         "",
     ]
+    for key in contents:
+        if Path(key).name in {
+            "README.md",
+            "counterexample.md",
+            "mathematics.md",
+            "correction-L01.md",
+        }:
+            title = contents[key].decode().splitlines()[0].lstrip("# ")
+            instructions.append(f"- [{title}]({key})")
+    instructions.extend(["", "Run the commands in order from a fresh extraction.", ""])
     for s in scripts:
         instructions.append(f"- `(cd {Path(s).parent} && python {Path(s).name})`")
     contents["RUN.md"] = ("\n".join(instructions) + "\n").encode()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile three Phase 3 component lemmas and inspect foundational dependencies."""
+"""Compile three search lemmas and inspect foundational dependencies."""
 import json,os,re,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]

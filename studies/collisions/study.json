@@ -1,0 +1,187 @@
+{
+  "browser": [
+    [
+      "python",
+      "verification/browser_r3_005.py",
+      "--browser-executable",
+      "{browser}",
+      "--output",
+      "{out}/browser-r3_005"
+    ]
+  ],
+  "check": [
+    [
+      "python",
+      "verification/r3_005_checker.py",
+      "--data",
+      "datasets/r3-005"
+    ],
+    [
+      "python",
+      "-m",
+      "verification.r3_005_research"
+    ],
+    [
+      "python",
+      "-m",
+      "unittest",
+      "verification.test_r3_005",
+      "verification.test_r3_005_m01",
+      "-v"
+    ],
+    [
+      "python",
+      "-m",
+      "verification.r3_005_exports"
+    ],
+    [
+      "python",
+      "research/r3-005/reproduce.py"
+    ],
+    [
+      "python",
+      "-m",
+      "verification.check_r3_005_evidence"
+    ],
+    [
+      "python",
+      "-m",
+      "verification.r3_005_m01_rebinding",
+      "--output",
+      "{out}/m01"
+    ],
+    [
+      "python",
+      "-m",
+      "unittest",
+      "verification.test_r3_005_inputs",
+      "-v"
+    ],
+    [
+      "python",
+      "-m",
+      "verification.r3_005_input_regression",
+      "--output",
+      "{out}/inputs"
+    ]
+  ],
+  "experiment": [
+    [
+      "python",
+      "experiments/r3_005.py",
+      "--output",
+      "generated"
+    ]
+  ],
+  "id": "r3-005",
+  "oracle": [
+    "verification/r3_005_checker.py"
+  ],
+  "package": [
+    "research/r3-005/correction-L01.md",
+    "research/r3-005/literature.md",
+    "research/r3-005/mathematics.md",
+    "research/r3-005/plan.json",
+    "research/r3-005/reproduce.py",
+    "research/r3-005/result-registry.json",
+    "datasets/r3-005/collisions.jsonl.gz",
+    "datasets/r3-005/families.jsonl.gz",
+    "datasets/r3-005/manifest.json",
+    "datasets/r3-005/collisions.csv.gz",
+    "datasets/r3-005/families.csv.gz"
+  ],
+  "producer": [
+    "experiments/r3_005.py"
+  ],
+  "requires": [
+    "r3-004"
+  ],
+  "resources": {
+    "datasets/r3-005/README.md": "data/README.md",
+    "datasets/r3-005/collisions.csv.gz": "data/collisions.csv.gz",
+    "datasets/r3-005/collisions.jsonl.gz": "data/collisions.jsonl.gz",
+    "datasets/r3-005/contract.json": "data/contract.json",
+    "datasets/r3-005/execution.json": "data/execution.json",
+    "datasets/r3-005/families.csv.gz": "data/families.csv.gz",
+    "datasets/r3-005/families.jsonl.gz": "data/families.jsonl.gz",
+    "datasets/r3-005/manifest.json": "data/manifest.json",
+    "experiments/analyze_r3_005.py": "experiments/analyze_r3_005.py",
+    "experiments/plot_r3_005.py": "experiments/plot_r3_005.py",
+    "experiments/r3_005.py": "experiments/r3_005.py",
+    "research/r3-005/README.md": "papers/README.md",
+    "research/r3-005/acceptance-r3-004.md": "records/acceptance-r3-004.md",
+    "research/r3-005/beginner-guide.md": "papers/beginner-guide.md",
+    "research/r3-005/calibration-development.json": "papers/calibration-development.json",
+    "research/r3-005/comparison-observations.json": "papers/comparison-observations.json",
+    "research/r3-005/concave.smt2": "papers/concave.smt2",
+    "research/r3-005/confirmation-observations.json": "papers/confirmation-observations.json",
+    "research/r3-005/correction-L01.md": "papers/correction-L01.md",
+    "research/r3-005/discovery-freeze.md": "papers/discovery-freeze.md",
+    "research/r3-005/discovery-observations.json": "papers/discovery-observations.json",
+    "research/r3-005/evaluation-overlay.json": "papers/evaluation-overlay.json",
+    "research/r3-005/figures/collision-correction.png": "papers/figures/collision-correction.png",
+    "research/r3-005/figures/example37-p3q3.csv": "papers/figures/example37-p3q3.csv",
+    "research/r3-005/figures/example37-triple.json": "papers/figures/example37-triple.json",
+    "research/r3-005/figures/triple-fiber.png": "papers/figures/triple-fiber.png",
+    "research/r3-005/gallery-observations.json": "papers/gallery-observations.json",
+    "research/r3-005/hypotheses.json": "papers/hypotheses.json",
+    "research/r3-005/inputs/README.md": "papers/inputs/README.md",
+    "research/r3-005/literature.md": "papers/literature.md",
+    "research/r3-005/m01/README.md": "papers/m01/README.md",
+    "research/r3-005/m01/reproduce-before.py": "papers/m01/reproduce-before.py",
+    "research/r3-005/mathematics.md": "papers/mathematics.md",
+    "research/r3-005/monotonic.smt2": "papers/monotonic.smt2",
+    "research/r3-005/plan.json": "papers/plan.json",
+    "research/r3-005/prime-power-frontiers.json": "papers/prime-power-frontiers.json",
+    "research/r3-005/references.csv": "papers/references.csv",
+    "research/r3-005/reproduce.py": "papers/reproduce.py",
+    "research/r3-005/result-registry.json": "papers/result-registry.json",
+    "research/r3-005/results.md": "papers/results.md",
+    "research/r3-005/scope-counterexample.json": "papers/scope-counterexample.json",
+    "research/r3-005/symbolic-study.json": "papers/symbolic-study.json",
+    "research/r3-005/verification-report.md": "records/verification-report.md",
+    "verification/browser_r3_005.py": "checks/browser_r3_005.py",
+    "verification/check_r3_005_evidence.py": "checks/check_r3_005_evidence.py",
+    "verification/r3_005_checker.py": "oracle/r3_005_checker.py",
+    "verification/r3_005_exports.py": "checks/r3_005_exports.py",
+    "verification/r3_005_input_regression.py": "checks/r3_005_input_regression.py",
+    "verification/r3_005_inputs.py": "checks/r3_005_inputs.py",
+    "verification/r3_005_m01_fixtures.py": "checks/r3_005_m01_fixtures.py",
+    "verification/r3_005_m01_rebinding.py": "checks/r3_005_m01_rebinding.py",
+    "verification/r3_005_raw_cases.py": "checks/r3_005_raw_cases.py",
+    "verification/r3_005_research.py": "checks/r3_005_research.py",
+    "verification/r3_005_view.py": "checks/r3_005_view.py",
+    "verification/test_r3_005.py": "checks/test_r3_005.py",
+    "verification/test_r3_005_inputs.py": "checks/test_r3_005_inputs.py",
+    "verification/test_r3_005_m01.py": "checks/test_r3_005_m01.py"
+  },
+  "results": {
+    "browser": [
+      "browser-r3_005/127-6-6.csv",
+      "browser-r3_005/127-6-6.json",
+      "browser-r3_005/37-3-3.csv",
+      "browser-r3_005/37-3-3.json",
+      "browser-r3_005/P127.png",
+      "browser-r3_005/P37.png",
+      "browser-r3_005/report.json"
+    ],
+    "check": [
+      "inputs/rebound.zip",
+      "inputs/report.json",
+      "m01/fixture-payloads.zip",
+      "m01/report.json"
+    ],
+    "files": {
+      "collisions.csv.gz": "csv.gz",
+      "collisions.jsonl.gz": "jsonl.gz",
+      "execution.json": "json",
+      "families.csv.gz": "csv.gz",
+      "families.jsonl.gz": "jsonl.gz",
+      "manifest.json": "json"
+    },
+    "handoff": [],
+    "method": "tables",
+    "root": "generated"
+  },
+  "version": "2.0.0"
+}

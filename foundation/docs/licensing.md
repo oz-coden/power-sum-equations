@@ -2,7 +2,7 @@
 
 The public identifier `oz-coden` is used for copyright and citation metadata. It is
 the verified GitHub account identifier; no legal name, affiliation, ORCID or project
-DOI is asserted. The researcher can later supply a preferred personal citation name.
+DOI is asserted.
 
 | Paths/material | Applicable project license | Scope |
 |---|---|---|

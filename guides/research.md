@@ -1,5 +1,7 @@
 # 研究の追加と再現
 
+読者向けの資料は[テーマ別索引](../studies/README.md)にまとめている。研究の追加時は[公開資料の書き方](../CONTRIBUTING.md)を参照。
+
 ## 探索から確定まで
 
 1. **探索**。使い捨ての計算は `build/explore/` へ置く。採用する例について定義域・順序・計数条件・停止理由を残す。
@@ -42,11 +44,23 @@ python pslab.py package example-square --out build/example.zip
 ```bash
 mkdir -p build
 python pslab.py package phase-5 --out build/note.zip
+python pslab.py package r3-003 --out build/sign-splits.zip
+python pslab.py package r3-004 --out build/order-three.zip
 python pslab.py package r3-005 --out build/collisions.zip
 python pslab.py package r3-006 --out build/r3-006.zip
 ```
 
-Phase 5は日英の訂正ノート、参考資料、反例・有限検査を含む。R3-003〜005は個別の通常証明、必要データ、標準ライブラリのみの最小例を含む。[R3-006](../studies/r3-006/README.md)は通常証明、研究報告、先行研究との比較、検証計画と6,985分割の生成器・検証器を含む。展開してRUN.mdを参照する。provenance.jsonにファイルごとのSHA-256を記録する。R3-003〜005の最小例の主張範囲は全データの再計算より狭い。その他の研究は配布セット未指定。配布前に引用・権利と訂正履歴を確認する。CLIは投稿や外部送信を行わない。
+展開先の `RUN.md` に記した順で実行する。Python 3.12 の標準ライブラリで検算できる。`provenance.json` は作成時のコミット、入力の識別子と配布ファイルのSHA-256を記録する。既存のZIPは上書きしない。
+
+| 配布名 | 内容と照合範囲 |
+| --- | --- |
+| note | 日英ノートとPDF、原資料の対照、例外と補助計算。像数544件、一般式510件、漸化式109件の検査は対象が重なる |
+| sign-splits | 法37・次数12の反例と最適性の議論、比較データ |
+| order-three | 位数3の被覆と閾値、観測表。証明の極値に関する訂正を同梱のREADMEに記載 |
+| collisions | 衝突の有限計数、素数冪、訂正記録と検算例 |
+| r3-006 | [離散凹性](../studies/discrete-concavity/README.md)の証明、先行研究、閉形式の生成器と直接列挙。6,985分割を照合 |
+
+単独スクリプトが検算する有限例と、研究全体の再生成の範囲は異なる。後者には[再現手順](reproduction.md)の `experiment` を使う。配布の際は展開した資料、出典、権利表示、訂正と検査範囲を確認する。
 
 ## 正式な引数と補助証拠
 
