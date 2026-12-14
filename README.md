@@ -25,6 +25,14 @@ $$
 
 単元像が9要素の例では離散凹性が崩れる。均等方向の単調性はその例でも保たれ、任意の位数に対する一般的な成否は本研究では未判定である。すべての剰余を覆えても、整数方程式の解の存在は保証されない。
 
+## 各剰余を何通りで作れるか
+
+同じ法37の例で、基数の順序付き4つ組を数えると、1つの剰余に集まる最大解数は全項正で248,880、正負2項ずつで312,769になる。到達できる剰余が増えても、全剰余にわたる解数の二乗和はどちらも280,144,362,241である。
+
+一般に総項数を固定すると二乗和は符号配分によらない。偶数項では正負同数で最大解数と三乗以上の整数乗和が最大になる。ほかの配分がそのうち一つでも同点なら、解数列全体が平行移動で一致する。基数の組とべき剰余の組で同点条件は異なる。
+
+[法3からの入門](studies/residue-counts/README.md) · [素数冪ごとの同点条件](studies/residue-counts/equality.md) · [奇数項の反例](studies/residue-counts/results.md) · [候補数と逆像探索](studies/residue-counts/search.md)
+
 ## 素数冪の漸化式における例外
 
 [日本語ノート](studies/catalogue/notes/power-residue-recurrence/note.ja.md)（[PDF](studies/catalogue/notes/power-residue-recurrence/note.ja.pdf)） · [English note](studies/catalogue/notes/power-residue-recurrence/note.en.md)（[PDF](studies/catalogue/notes/power-residue-recurrence/note.en.pdf)） · [原資料との対照](studies/catalogue/notes/power-residue-recurrence/source-comparison.csv)
