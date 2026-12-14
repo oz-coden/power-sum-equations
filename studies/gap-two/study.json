@@ -1,0 +1,48 @@
+{
+  "browser": [],
+  "experiment": [
+    [
+      "python",
+      "kits/r4-004/produce.py"
+    ]
+  ],
+  "id": "r4-004",
+  "package": [
+    "kits/r4-004/README.md",
+    "kits/r4-004/mathematics.md",
+    "kits/r4-004/families.md",
+    "kits/r4-004/results.md",
+    "kits/r4-004/literature.md",
+    "kits/r4-004/plan.json",
+    "kits/r4-004/points.csv",
+    "kits/r4-004/produce.py",
+    "kits/r4-004/oracle.py"
+  ],
+  "requires": [],
+  "resources": {
+    "kits/r4-004/README.md": "README.md",
+    "kits/r4-004/mathematics.md": "mathematics.md",
+    "kits/r4-004/families.md": "families.md",
+    "kits/r4-004/results.md": "results.md",
+    "kits/r4-004/literature.md": "literature.md",
+    "kits/r4-004/plan.json": "plan.json",
+    "kits/r4-004/points.csv": "points.csv",
+    "kits/r4-004/produce.py": "produce.py",
+    "kits/r4-004/oracle.py": "oracle.py"
+  },
+  "results": {
+    "browser": [],
+    "check": [],
+    "files": {
+      "points.json": "object"
+    },
+    "handoff": [],
+    "method": "oracle",
+    "root": "generated",
+    "verify": [
+      "python",
+      "kits/r4-004/oracle.py"
+    ]
+  },
+  "version": "1.0.0"
+}

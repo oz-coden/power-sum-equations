@@ -15,7 +15,7 @@
 
 更新対象は `P4-finite-boundaries-000229` と `P4-finite-boundaries-000276`。各セルの旧3段階はunknownの履歴を保持し、その後へ存在保証を1ノードずつ追加する。旧H5個数0、H20完全探索不発、文献伝播後も未判定だった情報を6件や存在へ書き換えない。
 
-新根拠は研究者提供入力1ノードとH34完全検査1ノード。新history nodeは2。従ってhistoryは1716＋2＝1718、rootは6＋2＝8、合計1726ノード。570セルに架空の第4history nodeを作ったとは数えない。
+新根拠は[ChatGPTの計算機探索で得た入力](knownness-and-next-work.md)1ノードとH34完全検査1ノード。新history nodeは2。従ってhistoryは1716＋2＝1718、rootは6＋2＝8、合計1726ノード。570セルに架空の第4history nodeを作ったとは数えない。
 
 ## 独立検査
 
