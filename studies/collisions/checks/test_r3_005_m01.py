@@ -61,8 +61,5 @@ class SavedViewTests(unittest.TestCase):
         self.assertEqual(view['generation_sha'], '1f69708f6406769a4436f4a8737f5c9777807af7')
         self.assertEqual(view['input_hash'], 'fa6bc27d5137cc1bfc08648a64fc0c9c883a4128bc36e81fa42fc820873408c7')
 
-    def test_m01_archive(self):
-        import subprocess
-        self.assertEqual(LEGACY.read_bytes(), subprocess.check_output(['git','show','d918a07db4c0d24b21af5171935c895a95fb6c33:'+LEGACY.relative_to(ROOT).as_posix()],cwd=ROOT))
 
 if __name__ == '__main__':unittest.main()

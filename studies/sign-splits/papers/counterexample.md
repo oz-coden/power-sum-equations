@@ -1,4 +1,4 @@
-# R3-003-CE01 — the one-term saving bound is false
+# A counterexample to the one-term saving bound
 
 **Refuted statement:** R3-002-H08, τ₊(m,M)−τ∃(m,M)≤1 for every positive m and M≥2.
 
@@ -30,7 +30,7 @@ The predeclared confirmation block contains11 further exact-image representative
 
 ## Standalone independent reproduction
 
-Run `python research/r3-003/reproduce_counterexample.py`. It uses only the Python standard library, no project modules or generated files. It checks exact image, all splits through6, the frontier, and the table. This short verification proves the specific finite counterexample; global minimality additionally uses the complete core dataset and its independent checker.
+From this directory run `python reproduce_counterexample.py`. It uses only the Python standard library, no project modules or generated files. It checks exact image, all splits through6, the frontier, and the table. This short verification proves the specific finite counterexample; global minimality additionally uses the complete core dataset and its independent checker.
 
 ## Interpretation
 

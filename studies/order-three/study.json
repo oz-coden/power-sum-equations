@@ -34,11 +34,6 @@
     ],
     [
       "python",
-      "-m",
-      "verification.r3_004_evidence_consistency"
-    ],
-    [
-      "python",
       "research/r3-004/reproduce.py"
     ]
   ],
@@ -85,11 +80,9 @@
     "experiments/plot_r3_004.py": "experiments/plot_r3_004.py",
     "experiments/r3_004.py": "experiments/r3_004.py",
     "research/r3-004/README.md": "papers/README.md",
-    "research/r3-004/acceptance-r3-003.md": "records/acceptance-r3-003.md",
     "research/r3-004/beginner-guide.md": "papers/beginner-guide.md",
     "research/r3-004/comparison-observations.json": "papers/comparison-observations.json",
     "research/r3-004/confirmation-observations.json": "papers/confirmation-observations.json",
-    "research/r3-004/discovery-freeze.md": "papers/discovery-freeze.md",
     "research/r3-004/discovery-observations.json": "papers/discovery-observations.json",
     "research/r3-004/evaluation-overlay.json": "papers/evaluation-overlay.json",
     "research/r3-004/figures/frontiers-gap.png": "papers/figures/frontiers-gap.png",
@@ -105,11 +98,9 @@
     "research/r3-004/researcher-guide.md": "papers/researcher-guide.md",
     "research/r3-004/result-registry.json": "papers/result-registry.json",
     "research/r3-004/results.md": "papers/results.md",
-    "research/r3-004/verification-report.md": "records/verification-report.md",
     "verification/browser_r3_004.py": "checks/browser_r3_004.py",
     "verification/check_r3_004_evidence.py": "checks/check_r3_004_evidence.py",
     "verification/r3_004_checker.py": "oracle/r3_004_checker.py",
-    "verification/r3_004_evidence_consistency.py": "checks/r3_004_evidence_consistency.py",
     "verification/r3_004_research.py": "checks/r3_004_research.py",
     "verification/test_r3_004.cjs": "checks/test_r3_004.cjs",
     "verification/test_r3_004.py": "checks/test_r3_004.py"

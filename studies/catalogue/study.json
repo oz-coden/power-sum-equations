@@ -87,17 +87,12 @@
     "research/notes/power-residue-recurrence/theorem-contract.json": "notes/power-residue-recurrence/theorem-contract.json",
     "research/notes/power-residue-recurrence/verify_finite.py": "notes/power-residue-recurrence/verify_finite.py",
     "research/phase-5/README.md": "papers/README.md",
-    "research/phase-5/acceptance-phase4.md": "records/acceptance-phase4.md",
-    "research/phase-5/asset-inventory.json": "papers/asset-inventory.json",
     "research/phase-5/cubic-one-three-four.md": "papers/cubic-one-three-four.md",
     "research/phase-5/dataset-catalogue.json": "papers/dataset-catalogue.json",
     "research/phase-5/hypothesis-index.json": "papers/hypothesis-index.json",
     "research/phase-5/limitations.md": "papers/limitations.md",
-    "research/phase-5/proposition-catalogue.csv": "papers/proposition-catalogue.csv",
     "research/phase-5/researcher-guide.md": "papers/researcher-guide.md",
     "research/phase-5/rq-crosswalk.md": "papers/rq-crosswalk.md",
-    "research/phase-5/status-history.json": "papers/status-history.json",
-    "research/phase-5/verification-report.md": "records/verification-report.md",
     "research/phase-5/view-presets.json": "papers/view-presets.json",
     "verification/browser_phase5.py": "checks/browser_phase5.py",
     "verification/check_phase5.py": "checks/check_phase5.py",
@@ -131,10 +126,6 @@
       "browser-phase5/squares-difference.png"
     ],
     "check": [],
-    "expected": {
-      "00.json": "5f3f32b4f36562eeb211493d387fcd8037ae7342cbf627f8cb35e4d42fbdd098",
-      "01.json": "7ae4300a9714e45e6157a9a6bbfed3fd20fe3df37cd7efa2f1fff851b7781416"
-    },
     "files": {
       "00.json": "json",
       "01.json": "json"

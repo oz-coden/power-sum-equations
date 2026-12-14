@@ -8,7 +8,7 @@ Cochrane–Pinnerの負1変換、Alnaser–Cochraneの純和・easyの量化の�
 
 ## 書誌・版の記録（2026-12-12 JST）
 
-著者の[出版一覧](https://www.math.ksu.edu/~cochrane/research/research09.html)のWaring項2が、J. Number Theory125(2007), no.2,289–297を確認する。著者公開9頁PDFのSHA256は`b8be670851d7afacc84f2f03341181bcd8fa164cbaf87590822d586c6182cc06`。PDF metadataの作成/更新は2009-09-06 UTCで、掲載年とは別の版情報として記録する。DOI `10.1016/j.jnt.2006.12.001`は書誌引用で確認し、今回出版社版全文は取得していない。著者表記はJ. A. Cipra, T. Cochrane, C. Pinnerを用いる。
+著者の[出版一覧](https://www.math.ksu.edu/~cochrane/research/research09.html)のWaring項2が、J. Number Theory125(2007), no.2,289–297を確認する。著者公開9頁PDFのSHA256は`b8be670851d7afacc84f2f03341181bcd8fa164cbaf87590822d586c6182cc06`。PDF metadataの作成/更新は2009-09-06 UTCで、掲載年とは別の版情報として記録する。DOI `10.1016/j.jnt.2006.12.001`は書誌引用で確認し、出版社版全文は取得していない。著者表記はJ. A. Cipra, T. Cochrane, C. Pinnerを用いる。
 
 Theorem2(a)はPDF p4、位数3の格子証明は§4（PDF p5以降）。本文の根の記号に付いた逆元表示を画像でも確認した。a·bではなくa·b⁻¹であり、この違いは核基底の検査に直結する。純和/易しい表現の量化を定義から照合した。著者PDFの幾何的議論を、本研究の固定符号領域と整数代表に対して拡張した通常証明として記録する。
 
@@ -16,7 +16,7 @@ P05の整数点数にはPickの標準公式を使う。[TU Wienの数学講義�
 
 ## 追加検索と残る既知性調査
 
-検索は位数3/固定符号Waring/frontier、Eisenstein lattice coverage、Cipra–Cochrane–Pinner、sum/difference subgroupを中心に実施。Cochraneの著者資料・出版一覧と既存R3-003補遺を優先した。今回得た原著に固定p,qの必要十分条件が明示されているとは確認できていないが、これを未報告・世界初の証拠とはしない。和差の固定符号、整数格子の被覆、Eisenstein–Jacobi型グラフ等の関連研究を引き続き照合する。原PDFは再配布しない。
+検索は位数3/固定符号Waring/frontier、Eisenstein lattice coverage、Cipra–Cochrane–Pinner、sum/difference subgroupを中心に実施。Cochraneの著者資料・出版一覧と既存R3-003補遺を優先した。得た原著に固定p,qの必要十分条件が明示されているとは確認できていないが、これを未報告・世界初の証拠とはしない。和差の固定符号、整数格子の被覆、Eisenstein–Jacobi型グラフ等の関連研究を引き続き照合する。原PDFは再配布しない。
 
 |本研究の結果|既知部分との関係|
 |---|---|

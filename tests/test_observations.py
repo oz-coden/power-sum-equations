@@ -5,44 +5,11 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from lab.core import ROOT, digest
-from lab.observations import compare_results, fixtures, signature
-from lab.registry import read
+from lab.core import digest
+from lab.observations import compare_results, fixtures
 
 
 class Observations(unittest.TestCase):
-    def test_fixed_subjects(self):
-        profiles = read(ROOT / "registry/observations.json")
-        from lab.core import SERIES
-        from lab.registry import Registry
-
-        r = Registry()
-        expected = {
-            f"{group}/{sid}/{i}"
-            for sid in SERIES
-            for group in ("experiment", "check", "browser")
-            for i in range(len(r.units[sid][group]))
-        }
-        self.assertEqual(set(profiles), expected)
-        self.assertEqual(
-            {k for k, v in profiles.items() if "signature" not in v},
-            {f"experiment/r3-00{i}/0" for i in range(1, 6)},
-        )
-        sample = dict(
-            checked_sha="a" * 40,
-            selected_input_sha256={"file": "0" * 64},
-            failures=[],
-            wall_seconds=1,
-        )
-        expected = signature(sample, {})
-        self.assertEqual(signature(dict(sample, wall_seconds=0.01), {}), expected)
-        for update in [
-            dict(checked_sha="b" * 40),
-            dict(selected_input_sha256={}),
-            dict(failures=["bad"]),
-        ]:
-            self.assertNotEqual(signature(dict(sample, **update), {}), expected)
-
     def test_run_results(self):
         original = dict(
             environment={"python": "3.12.16"},

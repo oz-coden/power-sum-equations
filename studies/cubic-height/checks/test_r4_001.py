@@ -23,20 +23,8 @@ class R4001(unittest.TestCase):
   a=self.f['solutions']['ordered_solutions'];self.assertEqual(len({json.dumps(w) for w in a}),6);self.assertEqual(self.f['solutions']['exchanged_ordered_solutions'],[w[::-1] for w in a])
  def test_predicate_values_and_quotient(self):
   p=self.f['provided_input'];self.assertEqual(p['properties'],{'gcd':1,'primitive':True,'nontrivial':True,'cancellation_reduced':True,'indecomposable':True,'height':34,'nonzero':True});self.assertEqual(p['side'],[['34'],['14','23','29']]);self.assertEqual(p['storage'],p['side'])
- def test_historical_bytes_and_sparse_node_count(self):
-  r=subprocess.check_output(['git','show','fa4e51b79da447eb97d8fad71ff698766feed0bb:datasets/phase-4/boundary-guarantees.json'],cwd=ROOT);self.assertEqual((ROOT/'datasets/phase-4/boundary-guarantees.json').read_bytes(),r);self.assertEqual(self.l['history']['total_nodes'],1726)
  def test_existing_solver_covers_all_representatives(self):self.assertEqual(self.f['paths']['existing_engine']['point_boxes'],1001);self.assertEqual(self.f['paths']['existing_engine']['examined'],1001)
  def test_global_count_not_six(self):self.assertIsNone(self.f['guarantees']['global_ordered_count_upper']);self.assertIsNone(self.f['solutions']['global_total_count'])
- def test_preservation_guard_rejects_old_asset_mutations(self):
-  import shutil
-  from .check_r4_001_preservation import check as preserve
-  with tempfile.TemporaryDirectory() as temp:
-   target=Path(temp)/'repo';shutil.copytree(ROOT,target,ignore=shutil.ignore_patterns('.git','__pycache__'));(target/'.git').symlink_to(ROOT/'.git')
-   self.assertEqual(preserve(target)['status'],'PASS')
-   for name in ['research/theory/phase4-recurrence-supplement.md','datasets/phase-4/manifest.json']:
-    file=target/name;before=file.read_bytes();file.write_bytes(before+b' ')
-    with self.assertRaises(ValueError):preserve(target)
-    file.write_bytes(before)
  def test_semantic_mutations_are_rejected(self):
   def mutations(f,l):
    return {

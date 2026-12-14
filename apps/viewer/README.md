@@ -20,14 +20,14 @@ python pslab.py serve
 
 整数フィルタはBigInt、数値ソート/折れ線順は整数・小数・指数表記を同じ十進比較で扱う。表示とJSONL/CSVは元の値を保持し、座標と色だけNumber近似へ変換する。欠損・非数値・Number範囲外（overflow/underflow）・対数ゼロ/負値は理由と件数を表示する。一定軸は中央へ配置する。頻度は未使用Y列に依存せず全抽出行の厳密X/系列から集計し、対数Yを集計後の頻度へ適用する。有効点の先頭2,500点を描画し、全抽出行は表とexportに保持。集計行数・群数・描画点数を区別する。数GB級データのstreaming解析ではない。集計によって欠損や下界を正確値へ補完しない。
 
-表示条件URLはversion 3、軸・系列・ソートfield、フィルタ値、c範囲、選択行、来歴を検証して復元する。不正条件は表示・保存を停止する。通常操作で選択行がフィルタ外になれば解除する。降順・昇順ラベルは復元後も実際の順序と一致する。来歴を含まない旧version 3の条件には、今回検証したデータへ適用した旨を表示する。
+表示条件URLはversion 3、軸・系列・ソートfield、フィルタ値、c範囲、選択行、来歴を検証して復元する。不正条件は表示・保存を停止する。通常操作で選択行がフィルタ外になれば解除する。降順・昇順ラベルは復元後も実際の順序と一致する。来歴を含まない旧version 3の条件には、読み込み時に検証したデータへ適用した旨を表示する。
 
-[データ辞書](https://github.com/oz-coden/power-sum-equations/blob/main/studies/finite-search/papers/data-dictionary.md)と[仮説台帳](https://github.com/oz-coden/power-sum-equations/blob/main/foundation/papers/conjectures/phase3-hypotheses.json)を併読する。`verification/browser_phase3.py`はPlaywright 1.62とChromiumによる任意の実ブラウザ検査。通常CIの必須依存にはしない。`--browser-executable /path/to/chromium`で別の実体を指定できる。検証hostがloopback通信を分離する場合は`--route-local-files --url http://localhost/analysis/`により、同じ静的bytesをPlaywrightのrequest routingで供給できる。保存画面・操作検査はheadless Chromium 136を使い、この方式で実行した。
+[データ辞書](https://github.com/oz-coden/power-sum-equations/blob/main/studies/finite-search/papers/data-dictionary.md)と[仮説台帳](https://github.com/oz-coden/power-sum-equations/blob/main/foundation/papers/conjectures/phase3-hypotheses.json)を併読する。[検証方法](contracts.md#検証)を参照。
 
 読込み時に展開後JSONLのSHA-256と行数をmanifestへ照合し、不一致なら表示を停止する。再生成途中の版混在や高速なデータセット切替で別版を誤表示しない。CSVをExcel等へ入れる場合は大整数列を文字列としてimportする。IEEE浮動小数として読む処理系にはJSONLを推奨する。
 
-監査対応後の[集計・描画・来歴契約](contracts.md)と[今回の検証証拠](https://github.com/oz-coden/power-sum-equations/blob/main/studies/finite-search/records/audit-remediation.md)を参照。読込みはschema/version、dataset識別、fields、bytes/hash/行数、行とmanifestの実装SHA/input_hashを検査し、search-resultsだけ明示した継承契約を使う。検証完了まで保存を停止し、表示条件・仮説メモには検証済みsnapshotの来歴を付ける。
+[再現方法と検査範囲](../../guides/reproduction.md)
 
 ## べき剰余像の広域データ
 
-[http://127.0.0.1:8765/analysis/?phase=4](http://127.0.0.1:8765/analysis/?phase=4)で31datasets・143329summary行を法/次数familyごとに観察できる。初期ヒートマップは909点を省略なく表示。正確な剰余集合/fiberはhash検証後に必要部分だけ読込み、全抽出行の頻度集計と点描画の上限を区別する。[操作例・制約](https://github.com/oz-coden/power-sum-equations/blob/main/studies/finite-images/papers/observatory-guide.md)、[データ辞書](https://github.com/oz-coden/power-sum-equations/blob/main/studies/finite-images/papers/data-dictionary.md)、[検証画像](https://github.com/oz-coden/power-sum-equations/blob/main/archive/evidence/phase4/browser/residue-heatmap.png)を参照。Phase 3のデータ・数値比較契約を保持する。
+[http://127.0.0.1:8765/analysis/?phase=4](http://127.0.0.1:8765/analysis/?phase=4)で31表の集計結果143,329行を法/次数familyごとに観察できる。初期ヒートマップは909点を省略なく表示。正確な剰余集合/fiberはhash検証後に必要部分だけ読込み、全抽出行の頻度集計と点描画の上限を区別する。[操作例・制約](https://github.com/oz-coden/power-sum-equations/blob/main/studies/finite-images/papers/observatory-guide.md)、[データ辞書](https://github.com/oz-coden/power-sum-equations/blob/main/studies/finite-images/papers/data-dictionary.md)、[検証画像](https://github.com/oz-coden/power-sum-equations/blob/main/archive/evidence/phase4/browser/residue-heatmap.png)を参照。Phase 3のデータ・数値比較契約を保持する。

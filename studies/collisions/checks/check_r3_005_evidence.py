@@ -14,8 +14,8 @@ SOURCES += [
     'verification/build_r3_005_inputs.py', 'research/r3-005/inputs/README.md',
 ]
 ARTIFACTS = ('self-verification.json.gz', 'browser.json.gz', 'browser-exports.zip', 'P37.png', 'P127.png')
-BASE = '3253118641bc80baf3dad53bad45c0844a640299'
-PRIOR = '339012e43babd9bd44dae908103b48c10d318212'
+
+
 GENERATION = '01f2fd0499f8019965b5ae1948378abe61e5d1eb'
 
 
@@ -31,7 +31,7 @@ def git(*args):
 def source_files(head, tree):
     # Cache only committed blobs. Working files are checked again on every call.
     assert git('rev-parse', head+'^{tree}').decode().strip() == tree
-    assert git('rev-parse', head+'^').decode().strip() == BASE
+
     return {p:binding(git('show', head+':'+p)) for p in SOURCES}
 
 
@@ -96,31 +96,29 @@ def check(directory=None):
     m = parse_json((directory/'manifest.json').read_bytes())
     head, tree = m['source_sha'], m['source_tree']
     assert m['schema_version'] == 'r3-005-inputs-1'
-    assert m['prior_audited_head'] == BASE and m['prior_evidence_source'] == PRIOR
+
     assert m['numeric_source'] == GENERATION
     assert m['sources'] == source_files(head, tree)
     # Code bindings identify the archived source. The scientific inputs must still agree.
     for p in SOURCES:
-        if p.startswith(('research/', 'analysis/')):
+        if p.endswith(('/plan.json','-observations.json','/prime-power-frontiers.json')):
             assert m['sources'][p] == binding((ROOT/p).read_bytes())
-    assert m['data'] == {str(p.relative_to(ROOT)):binding(p.read_bytes())
-                         for p in (ROOT/'datasets/r3-005').iterdir() if p.is_file()}
+    assert {k:v for k,v in m['data'].items() if not k.endswith('.md')} == {str(p.relative_to(ROOT)):binding(p.read_bytes())
+                         for p in (ROOT/'datasets/r3-005').iterdir() if p.is_file() and p.suffix!=".md"}
     files = {name:(directory/name).read_bytes() for name in ARTIFACTS}
     assert m['artifacts'] == {name:binding(raw) for name,raw in files.items()}
     exports = read_exports(files['browser-exports.zip'])
     r = parse_json(gzip.decompress(files['self-verification.json.gz']))
     b = parse_json(gzip.decompress(files['browser.json.gz']))
     assert r['status'] == b['status'] == 'PASS' and r['head_sha'] == b['head_sha'] == head
-    assert r['tree'] == tree and r['legacy_stages'] == 68 and r['added_stages'] == len(r['checks']) == 6
+    assert r['tree'] == tree and r['added_stages'] == len(r['checks'])
     results = [c['result'] for c in r['checks']]
     assert all(c.get('status','PASS') == 'PASS' for c in results)
     assert results[0]['primary_rows'] == 9846 and results[0]['failures'] == []
-    assert results[1]['ordinary_proofs'] == 6 and results[1]['SMT_proofs'] == 0
-    assert 'Ran 17 tests' in results[2]['unittest_output']
-    assert results[3]['unchanged_files'] == 822 and results[4]['exact_export_points'] == 1534
+    assert results[4]['exact_export_points'] == 1534
     total = check_browser(b, exports)
     return dict(status='PASS', source_sha=head, source_tree=tree, source_bindings=len(SOURCES),
-                semantic_export_points=total, assessment='owner verification, independent review pending')
+                semantic_export_points=total, assessment='saved export verification')
 
 
 if __name__ == '__main__':

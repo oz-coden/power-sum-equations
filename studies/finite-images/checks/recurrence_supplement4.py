@@ -62,9 +62,10 @@ if __name__=='__main__':
     if a.check:
         saved=json.loads(gzip.decompress((ROOT/'verification/evidence/phase4/recurrence-supplement.json.gz').read_bytes()))
         if {k:v for k,v in saved.items() if k not in ['implementation_sha','source_hashes','input_hash']}!=data:raise ValueError('Stored finite mathematics differs')
-        if saved['source_hashes']!=hashes or saved['input_hash']!=hashlib.sha256(encoded({'specification':SPEC,'sources':hashes})).hexdigest():raise ValueError('Supplement input provenance')
-        for p,h in hashes.items():
-            if subprocess.check_output(['git','show',saved['implementation_sha']+':'+p],cwd=ROOT)!=(ROOT/p).read_bytes():raise ValueError('Supplement producing revision')
+        sources=saved['source_hashes']
+        if saved['input_hash']!=hashlib.sha256(encoded({'specification':SPEC,'sources':sources})).hexdigest():raise ValueError('Supplement input provenance')
+        for p,h in sources.items():
+            if hashlib.sha256(subprocess.check_output(['git','show',saved['implementation_sha']+':'+p],cwd=ROOT)).hexdigest()!=h:raise ValueError('Supplement producing revision')
     if a.output:
         data.update(implementation_sha=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),source_hashes=hashes,input_hash=hashlib.sha256(encoded({'specification':SPEC,'sources':hashes})).hexdigest())
         a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_bytes(gzip.compress((json.dumps(data,sort_keys=True,separators=(',',':'))+'\n').encode(),mtime=0))

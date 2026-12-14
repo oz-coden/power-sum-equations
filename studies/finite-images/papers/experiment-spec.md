@@ -1,19 +1,15 @@
 # 実験仕様と再生成
 
-> 現行の入口は [pslab.py](https://github.com/oz-coden/power-sum-equations/blob/main/guides/reproduction.md)。以下の旧構成のパスは実行用の論理名で、保存当時の操作例を含む。
+[再現環境](https://github.com/oz-coden/power-sum-equations/blob/main/guides/reproduction.md)を準備し、リポジトリ直下で実行する。
 
-Python3.12+、通常生成は標準ライブラリのみ。実験実装は先にcommitし、manifestのimplementation_shaに束縛する。再生成では新しいHEADになるため来歴・hash・測定時間は変わり得る。数学的な集合・個数を独立checkerで比較する。
+Python 3.12+、通常生成は標準ライブラリのみ。実験実装は先にcommitし、manifestのimplementation_shaに束縛する。再生成では新しいHEADになるため来歴・hash・測定時間は変わり得る。数学的な集合・個数を独立checkerで比較する。
 
 ```sh
-python experiments/phase4_residues.py --output datasets/phase-4
-python experiments/phase4_research.py --data datasets/phase-4
-python -m verification.phase4_observations
-python verification/phase4_residue_checker.py
-python -m verification.phase4_research_checker
-python -m verification.phase4_observations --check
+python pslab.py check phase-4 --out build/finite-images-check
+python pslab.py experiment phase-4 --out build/finite-images-replay
 ```
 
-保存済みデータを検査するだけなら生成の3コマンドを実行する必要はない。生成先へ既存データがある場合は専用ディレクトリの版を揃える。正式データは2生成stageを順に実行した単一revisionであり、途中失敗した出力を完成版として用いない。
+保存表だけを検査する場合は `check` を使う。 `experiment` は剰余像と補助表を生成してから残りの表を計算する。
 
 べき剰余生成器は、単元群の座標、付値層、CRTにより全像とfiberを作る。独立checkerは全x=0..M−1に対するpow(x,m,M)のCounterを使う。単元群の公式を期待値として共有しない。全100899条件を直接照合し、群計算と同じ誤りの共有を減らす。数学的証明はT401–T404を別に保持する。
 

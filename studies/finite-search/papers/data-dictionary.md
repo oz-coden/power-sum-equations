@@ -1,20 +1,19 @@
 # データ契約と再生成
 
-> 現行の入口は [pslab.py](https://github.com/oz-coden/power-sum-equations/blob/main/guides/reproduction.md)。以下の旧構成のパスは実行用の論理名で、保存当時の操作例を含む。
+[再現環境](https://github.com/oz-coden/power-sum-equations/blob/main/guides/reproduction.md)を準備し、リポジトリ直下で実行する。
 
 [manifest](https://github.com/oz-coden/power-sum-equations/blob/main/studies/finite-search/data/manifest.json)を入口とする。正確なCSV/JSONLを決定的gzip（mtime=0）で保存する。Git上の容量を抑え、画面はブラウザのDecompressionStreamで読み込む。Pythonは標準`gzip`で読める。hashは**展開後JSONL**に対するSHA-256。性能と実行時刻の再生成はbyte一致を要求せず、数学的列の一致と各版の来歴を検査する。
 
 ```sh
-python experiments/phase3_data.py --timings
-python verification/check_phase3_data.py
-python -m gzip -dc datasets/phase-3/constant-fibers.csv.gz > /tmp/constant-fibers.csv
+python pslab.py check phase-3 --out build/finite-search-check
+python pslab.py experiment phase-3 --out build/finite-search-replay
 ```
 
-正式生成はcommit済み入力で実行し、manifestのimplementation_shaとsource_hashesを実際のgit blobへ照合する。`--allow-uncommitted-preview`は試行用で、この来歴検査を省略するため正式受入/CIには使わない。
+再生成には未使用の出力先を指定する。生成時の入力と環境は実行記録に保存される。
 
 ## 正規化されたmetadata
 
-有効レコードは、manifestの`normalized_record_defaults`＋データセットentry＋行の明示値から解釈する。行の値を優先する。共通実装SHA、入力hash、実行環境、仕様、seed、圧縮、対象列はmanifestから逆引きする。seedは将来のサンプリング用識別値で、今回の生成は決定的な全列挙・固定入力で乱数抽出を行わない。
+有効レコードは、manifestの`normalized_record_defaults`＋データセットentry＋行の明示値から解釈する。行の値を優先する。共通実装SHA、入力hash、実行環境、仕様、seed、圧縮、対象列はmanifestから逆引きする。seedは将来のサンプリング用識別値で、本研究の生成は決定的な全列挙・固定入力で乱数抽出を行わない。
 
 全行に計時を付けるのではなく、計測していない時間・CPU・プロセス最大RAM・費用はdefaultsのnull。性能行には実測秒と検索中のtracemalloc peak bytesがある。これをOS全体の最大RSSと同一視しない。課金費用は測定していない。欠損/nullを0に変換しない。
 
@@ -32,7 +31,7 @@ python -m gzip -dc datasets/phase-3/constant-fibers.csv.gz > /tmp/constant-fiber
 | density_numerator / density_denominator | [-20,20]の41整数中、当該有限像に入る定数の数/41 |
 | density_approx / mean_fiber_approx / reduction_approx | 可視化用近似。厳密な分子/分母または原記録も保持 |
 | largest_internal_gap | 有限像を昇順に並べた隣接値間で欠ける整数の最大数。外側の無限区間を含まない |
-| input_bits / output_bits | 固定入力基数の最大bit長 / |c|のbit長。箱上限のbit長とは別 |
+| input_bits / output_bits | 固定入力基数の最大bit長 / 定数 c の絶対値のビット長。箱上限のbit長とは別 |
 | phases_seconds / *_seconds | 秒。前処理・検索・検査・I/O等の区別は比較資料を参照 |
 | implementation_sha / input_hash | commit・仕様とsource hashの結合。生成者の認証ではない |
 
@@ -43,7 +42,7 @@ python -m gzip -dc datasets/phase-3/constant-fibers.csv.gz > /tmp/constant-fiber
 | power-residues | m=0～64、法2～32。各法の全基数剰余像 |
 | reachable-residues | m=0～16,31,32,61,64、法4/7/8/9/16/25、k=0～4の全p/q分割。局所必要条件のみ |
 | constant-fibers | m=0/1/2/3/4/6、(p,q)=(1,0),(1,1),(2,0),(2,1),(2,2)、H=1/2/4/6。全タプル像と全原像数 |
-| finite-solvability | 同じ120family、定数[-20,20]の有限箱可解性・正確数。global noへ昇格しない |
+| finite-solvability | 同じ120 条件、定数[-20,20]の有限箱可解性・正確数。global noへ昇格しない |
 | image-growth / fiber-frequency / constant-classes | 同じ全タプルデータの像・分布・法4/8/9への集計 |
 | search-pruning / search-results | 8 Subject×5方式。生の全解結果と対応する候補評価数 |
 | algorithm-performance | 8 Subject×5方式×3測定。ウォームアップ1回後。通常CIは再測定しない |

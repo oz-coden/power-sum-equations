@@ -216,8 +216,6 @@
     "experiments/phase4_residues.py": "experiments/phase4_residues.py",
     "experiments/phase4_spec.json": "experiments/phase4_spec.json",
     "research/phase-4/README.md": "papers/README.md",
-    "research/phase-4/acceptance-phase3.md": "records/acceptance-phase3.md",
-    "research/phase-4/audit-remediation.md": "records/audit-remediation.md",
     "research/phase-4/boundary-refinement.md": "papers/boundary-refinement.md",
     "research/phase-4/complexity-and-search.md": "papers/complexity-and-search.md",
     "research/phase-4/data-dictionary.md": "papers/data-dictionary.md",
@@ -230,7 +228,6 @@
     "research/phase-4/recurrence-literature-followup.md": "papers/recurrence-literature-followup.md",
     "research/phase-4/research-plan.md": "papers/research-plan.md",
     "research/phase-4/results.md": "papers/results.md",
-    "research/phase-4/verification-report.md": "records/verification-report.md",
     "verification/boundary_followup4.py": "checks/boundary_followup4.py",
     "verification/boundary_guarantees4.py": "checks/boundary_guarantees4.py",
     "verification/boundary_guarantees_checker.py": "oracle/boundary_guarantees_checker.py",
@@ -246,8 +243,7 @@
     "verification/test_boundary4.cjs": "checks/test_boundary4.cjs",
     "verification/test_phase4.py": "checks/test_phase4.py",
     "verification/test_phase4_analysis.cjs": "checks/test_phase4_analysis.cjs",
-    "verification/test_phase4_remediation.py": "checks/test_phase4_remediation.py",
-    "verification/document-edits.json": "checks/document-edits.json"
+    "verification/test_phase4_remediation.py": "checks/test_phase4_remediation.py"
   },
   "results": {
     "browser": [

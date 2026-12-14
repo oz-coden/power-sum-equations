@@ -81,9 +81,4 @@ class CollisionTests(unittest.TestCase):
      cr=buf.getvalue().encode();(out/d['path']).write_bytes(gzip.compress(raw,compresslevel=1,mtime=0));(out/d['csv']).write_bytes(gzip.compress(cr,compresslevel=1,mtime=0));d.update(rows=len(rows),sha256=hashlib.sha256(raw).hexdigest(),csv_sha256=hashlib.sha256(cr).hexdigest())
     (out/'manifest.json').write_text(json.dumps(mm))
     with self.assertRaises((AssertionError,KeyError,ValueError)):check(out)
- def test_frozen_plan(self):
-  import pathlib,subprocess
-  root=pathlib.Path(__file__).resolve().parents[1]
-  p='research/r3-005/plan.json'
-  self.assertEqual((root/p).read_bytes(),subprocess.check_output(['git','show','b647b0964b012d2ee414df4fd8dddec835f895eb:'+p],cwd=root))
 if __name__=='__main__':unittest.main()

@@ -105,8 +105,7 @@ def check(root=ROOT):
  b=m['binding'];need(set(b['source_hashes'])==set(SOURCE_PATHS),'source set')
  need(sha(canonical(b))==m['input_hash'],'input hash')
  for path,h in b['source_hashes'].items():
-  from verification.r4_l01_sources import check_source
-  check_source(root,m,path,h)
+  need(sha(subprocess.check_output(['git','show',m['implementation_sha']+':'+path],cwd=root))==h,'generation source hash')
  def artifact(e):
   need(e['path'].startswith(('datasets/r4-001/','datasets/phase-4/','experiments/')) and '..' not in e['path'].split('/'),'artifact path')
   raw=(root/e['path']).read_bytes();need(type(e['bytes']) is int and len(raw)==e['bytes'] and sha(raw)==e['sha256'],'artifact bytes/hash');return json.loads(raw)

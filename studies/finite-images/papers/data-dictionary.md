@@ -24,7 +24,7 @@ m/n,p,q,H,法、mask等の小さな有界整数はJSON number。c、原像数、
 
 bitmaskのbit0..4はnonzero、primitive、nontrivial、cancellation_reduced、indecomposableが**Trueであること**。空タプルのprimitive/heightは未定義で、bitが0であることからFalseと再定義しない。空はk=0と高さnullで識別する。複数bit条件の頻度はmaskを選んで足す。述語ごとの個数を単純に引く操作は重複を生む。
 
-global_existence=noは明示された法で不可能と検証された場合のみ。unknownは今回の研究内で未判定であり、文献上の未解決を意味しない。見つかった有限証人は大域存在を保証するが、有限極小点は大域極小点とは限らない。
+global_existence=noは明示された法で不可能と検証された場合のみ。unknownは本研究の研究内で未判定であり、文献上の未解決を意味しない。見つかった有限証人は大域存在を保証するが、有限極小点は大域極小点とは限らない。
 
 observations.jsonと仮説台帳はentryのhash・selector・recordIDを保持する別の研究成果。性能の反復値は実測であり厳密な算術値とは異なる。nullは未定義/未判定であり0へ補完しない。
 

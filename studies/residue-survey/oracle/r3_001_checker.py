@@ -49,7 +49,7 @@ def positive_tau(m,M):
  raise ValueError('saturation bound violated')
 def verify(out,seconds=60):
  resource.setrlimit(resource.RLIMIT_AS,(536870912,536870912));start=time.perf_counter();manifest=json.loads((out/'manifest.json').read_text());need(manifest['schema_version']=='r3-001-1' and manifest['complete'] is True and manifest['stop_reason']=='complete_allocated_scope','manifest scope');need(digest(canonical({'specification':manifest['specification'],'sources':manifest['source_hashes']}))==manifest['input_hash'],'input hash')
- for path,h in manifest['source_hashes'].items():need(digest((ROOT/path).read_bytes())==h and digest(subprocess.check_output(['git','show',manifest['implementation_sha']+':'+path],cwd=ROOT))==h,'source commit/hash')
+ for path,h in manifest['source_hashes'].items():need(digest(subprocess.check_output(['git','show',manifest['implementation_sha']+':'+path],cwd=ROOT))==h,'source commit/hash')
  seen=set();groups=defaultdict(list);saturations=[];block_counts=Counter();predictions=Counter();pool={};all_ids=set()
  for e in manifest['auxiliary_pools']:
   for r in read(e,out):pool[r['record_id']]=r

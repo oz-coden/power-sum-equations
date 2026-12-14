@@ -1,6 +1,6 @@
-# R3-005 データ辞書と再現
+# データ辞書と再現
 
-2主dataset、9,846行。旧62dataset/270,880行を保存し、合計64dataset/280,726主行となる。CSVとJSONLは重複符号化で二重加算しない。以下の局所IDはこのmanifest内で用いる。
+2表で計9,846行。CSV と JSONL は同じ行を表す。表の ID はこの実験のマニフェスト内で使う。
 
 | ID | ファイル | 行数 | 意味 |
 |---|---|---:|---|
@@ -11,7 +11,7 @@
 
 ## 数学的対象と被覆
 
-新規は1000<P≤1500の全素数P≡1 mod3、代表次数m=(P−1)/3。発見19/確認16family。比較は37/12、127/42、49/14、343/98、169/52、361/114、961/310の7条件。前5条件は旧観察、最後2条件は新しい素数冪比較であり、盲検prime確認区画とはしない。
+新規は1000<P≤1500の全素数P≡1 mod3、代表次数m=(P−1)/3。発見19/確認16 条件。比較は37/12、127/42、49/14、343/98、169/52、361/114、961/310の7条件。前5条件は旧観察、最後2条件は新しい素数冪比較であり、盲検prime確認区画とはしない。
 
 各familyで最初の衝突ceil((2a+b)/3)≤k<Tの全k・全p≤floor(k/2)、境界0/衝突直前/E/Tを保存。重複境界は除く。反対側の符号分割はS(q,p)=−S(p,q)、fiberもr↦−rで正確に復元できる。省いた衝突前と全分割飽和後は既証明範囲で、無目的な再列挙を避けた。固定kは687条件、保存半分割9,804、全符号分割へ復元すると19,240条件。個々のCSV行はその範囲の厳密な剰余像で、無限域の整数解の個数ではない。
 
@@ -40,14 +40,14 @@ CSVの配列・真偽値はJSONセル。文字列列の自動数値推定を避�
 
 ## 再現と検査
 
-```bash
-python verification/r3_005_checker.py --data datasets/r3-005
-python -m verification.r3_005_research
-python research/r3-005/reproduce.py
+```sh
+python pslab.py check r3-005 --out build/collisions-check
+python pslab.py experiment r3-005 --out build/collisions-replay
+python studies/collisions/papers/reproduce.py
 ```
 
-正式生成は保存source`01f2fd0499f8019965b5ae1948378abe61e5d1eb`で`python experiments/r3_005.py --output <存在しない出力先>`。校正・生成・独立検算を親60秒deadline、worker仮想メモリ512MiBで実行し、成功後のみatomic publishする。既存出力は上書きしない。保存上限50MB、主50,000行を維持する。実測の34.95秒を別環境の保証とはしない。
+再生成には未使用の出力先を指定する。生成時の入力と環境は実行記録に保存される。
 
 Python標準ライブラリで`gzip.open(...,'rt')`と`json.loads`により読める。集合復元は`bits=int(row['residues_hex'],16)`、`{r for r in range(row['M']) if bits>>r&1}`。同じ画像数でも正確集合やfiberが違う可能性を検査し、件数だけで同一としない。
 
-[研究者向け図と教材](../../research/r3-005/beginner-guide.md)へ。独自資料の権利範囲にCC BY4.0、コードにMITを適用する既存方針を維持する。
+[研究者向け図と教材](../papers/beginner-guide.md)へ。独自資料の権利範囲にCC BY 4.0、コードにMITを適用する既存方針を維持する。

@@ -9,4 +9,4 @@
 
 Transient local path prefixes are replaced by explicit tokens in the compressed reports; original report hashes and the normalization rule are retained. Mathematical values and source SHAs are unchanged. The tour runner does not write a HEAD field; its invocation is paired with the same committed validation session, and final-head CI repeats it.
 
-Generation timings measure one run and Python traced heap, not a universal performance guarantee or whole-process RSS. The new mathematical data total about 24 KiB; compressed verification evidence and screenshots are separate. Reproduction commands appear in the [research record](../../../research/r4-001/README.md). CI artifacts supply reports for the final PR head.
+Generation timings measure one run and Python traced heap, not a universal performance guarantee or whole-process RSS. The new mathematical data total about 24 KiB; compressed verification evidence and screenshots are separate. Reproduction commands appear in the [research record](../../../studies/cubic-height/papers/README.md). CI artifacts supply reports for the final PR head.

@@ -1,6 +1,6 @@
 # 有限探索の被覆と計算費用
 
-自己検証と独立監査を区別する。数学的主張の根拠は[通常証明](https://github.com/oz-coden/power-sum-equations/blob/main/foundation/papers/theory/phase3-propositions.md)、計算結果は[manifest](https://github.com/oz-coden/power-sum-equations/blob/main/studies/finite-search/data/manifest.json)、実行検証は[検証報告](https://github.com/oz-coden/power-sum-equations/blob/main/studies/finite-search/records/verification-report.md)へ辿れる。
+[再現方法と検査範囲](../../../guides/reproduction.md)
 
 ## 成果
 
@@ -33,7 +33,7 @@
 
 tracemallocは探索内のPython割当peakのみ。総費用は記録された非重複phaseの和で、OS全体のRSS・将来の分散通信を含まない。単一共有hostの3反復なので一般的な優劣や漸近的高速性を主張しない。最終データに対応する中央値・範囲は`performance-summary.json`へ自動集計する。
 
-合同枝刈り率が高くても前処理・検査費用で総時間の利益が小さくなる場合がある。ordered出力へ全置換展開する対称性方式は、今回の小箱で直接列挙より遅くなる例があった。重複基数の軌道数や全出力の費用を省略した速度比較を行わない。
+合同枝刈り率が高くても前処理・検査費用で総時間の利益が小さくなる場合がある。ordered出力へ全置換展開する対称性方式は、本研究の小箱で直接列挙より遅くなる例があった。重複基数の軌道数や全出力の費用を省略した速度比較を行わない。
 
 ## 判定
 

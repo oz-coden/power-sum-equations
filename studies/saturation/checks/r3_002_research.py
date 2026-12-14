@@ -56,6 +56,7 @@ def check():
     A={0,2,3,4,7,11,12,14};A={(x-2)%61 for x in A};plus=sorted({(x+y)%61 for x in A for y in A});minus=sorted({(x-y)%61 for x in A for y in A});assert len(plus)==26 and len(minus)==25 and {0,1}<=A
     old={(r['m'],r['modulus'],r['p'],r['q']) for r in rows('signed-wide','r3-001')};all_signed=rows('signed-main')+rows('signed-scout')+rows('signed-zero');overlap=sum((r['m'],r['modulus'],r['p'],r['q']) in old for r in all_signed)
     registry=json.loads((ROOT/'research/r3-002/result-registry.json').read_text());nodes={n['id']:n for n in registry['nodes']};done=set();active=set()
+    assert len(nodes)==len(registry['nodes']), 'duplicate ID'
     def visit(n):
         if n in registry['imported_ids']:return
         assert n in nodes and n not in active

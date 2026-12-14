@@ -1,6 +1,6 @@
-# R3-004 データ辞書・再現
+# データ辞書・再現
 
-2主dataset・23,825行。CSVとJSONLは同じ数学データの二つの符号化であり、二重に件数へ数えない。旧60dataset/247,055行に加え、総計62dataset/270,880主行となる。図・2観察設定・3区画要約・既存17family再集計は派生補助資料であり、主行へ追加しない。
+2表で計23,825行。CSV と JSONL は同じ行を表す。図や観察用の集計は行数に含めない。
 
 | dataset ID | ファイル | 行数 | 正確な意味 |
 |---|---|---:|---|
@@ -11,7 +11,7 @@ IDはこのmanifest内での局所ID。行IDは`R34F-M-m`と`R34S-M-m-p-q`。結
 
 ## 対象と完全性
 
-素数7≤P≤1000, P≡1 mod3の全80family。次数は代表(P−1)/3。Pの増加順、発見45/確認35に分割。追加7比較familyは[計画](../../research/r3-004/plan.json)どおり。正次数・非負整数基数の剰余像、係数±1、零追加・重複を許す。`domain=residue_ring`, `quotient=ordered`は、剰余の変数枠を順序付きで選ぶ入力の契約。保存値はその像の集合であり、順序付き原像タプル数ではない。変数の置換によって像は変わらないが、原像数との同一視はしない。
+素数7≤P≤1000, P≡1 mod3の全80 条件。次数は代表(P−1)/3。Pの増加順、発見45/確認35に分割。追加7比較familyは[計画](../papers/plan.json)どおり。正次数・非負整数基数の剰余像、係数±1、零追加・重複を許す。`domain=residue_ring`, `quotient=ordered`は、剰余の変数枠を順序付きで選ぶ入力の契約。保存値はその像の集合であり、順序付き原像タプル数ではない。変数の置換によって像は変わらないが、原像数との同一視はしない。
 
 全familyで0≤k≤U、p+q=kの全分割を保存。完全frontierはp=0,…,T。p≥Tではq=0で飽和する。k>Uは零追加による持続で説明する。法外・異なる正確像・素数冪一般への被覆は主張しない。
 
@@ -50,7 +50,7 @@ Python標準ライブラリだけで正確集合を復元できる。
 
 ```python
 import gzip,json
-with gzip.open('datasets/r3-004/signed.jsonl.gz','rt') as f:
+with gzip.open('studies/order-three/data/signed.jsonl.gz','rt') as f:
     rows=[json.loads(line) for line in f]
 r=next(r for r in rows if r['family_id']=='R34F-37-12' and r['p']==r['q']==2)
 bits=int(r['residues_hex'],16)
@@ -60,12 +60,12 @@ assert exact==list(range(37))
 
 全データの検査と短い独立例：
 
-```bash
-python verification/r3_004_checker.py --data datasets/r3-004
-python -m verification.r3_004_research
-python research/r3-004/reproduce.py
+```sh
+python pslab.py check r3-004 --out build/order-three-check
+python pslab.py experiment r3-004 --out build/order-three-replay
+python studies/order-three/papers/reproduce.py
 ```
 
-正式再生成は`python experiments/r3_004.py --output <空の出力先>`。親processが校正/生成/独立検査の合計60秒を制御し、成功後のみ公開する。CLIの正確な引数は`--help`を参照。保存sourceの再現には生成commit`1f69708f6406769a4436f4a8737f5c9777807af7`をcheckoutする。新しい環境での実行時間が同じになる保証はない。既存データを不用意に上書きしない。
+再生成には未使用の出力先を指定する。生成時の入力と環境は実行記録に保存される。
 
-ライセンスは独自生成データにCC BY4.0（権利の及ぶ範囲）。[既存ライセンス方針](../../docs/licensing.md)に従い、数学的事実への追加制約を課さない。
+ライセンスは独自生成データにCC BY 4.0（権利の及ぶ範囲）。[既存ライセンス方針](../../../foundation/docs/licensing.md)に従い、数学的事実への追加制約を課さない。

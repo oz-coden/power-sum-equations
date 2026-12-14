@@ -11,9 +11,9 @@
 - [命題と証明](mathematics.md)
 - [観察・再現の案内](https://github.com/oz-coden/power-sum-equations/blob/main/studies/order-three/papers/researcher-guide.md)
 - [原著・記号・既知性の照合](literature.md)
-- [確認実験前の仮説と観察](https://github.com/oz-coden/power-sum-equations/blob/main/studies/order-three/papers/discovery-freeze.md)
+
 - [命題の依存関係](result-registry.json)
-- [実験当時の仮説](https://github.com/oz-coden/power-sum-equations/blob/main/studies/order-three/papers/hypotheses.json)
+- [仮説と現在の結論](https://github.com/oz-coden/power-sum-equations/blob/main/studies/order-three/papers/hypotheses.json)
 - [有限例の検算](reproduce.py)
 - [実験条件](plan.json)
 - [文献](https://github.com/oz-coden/power-sum-equations/blob/main/studies/order-three/papers/references.csv)

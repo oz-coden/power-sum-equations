@@ -29,7 +29,7 @@ class Studies(unittest.TestCase):
         self.code = self.producer.read_text()
 
     def commit(self):
-        r = Registry(self.repo, refresh=True)
+        r = Registry(self.repo)
         git("add", ".", root=self.repo)
         git(
             "-c",
@@ -58,7 +58,7 @@ class Studies(unittest.TestCase):
         ):
             with self.subTest(i=i), self.assertRaises((ValueError, OSError)):
                 self.producer.write_text("from pathlib import Path\nout=Path('generated')\n" + body)
-                run(Registry(self.repo, refresh=True), "square", "experiment", self.base / str(i))
+                run(Registry(self.repo), "square", "experiment", self.base / str(i))
 
     def test_wrong_candidate_and_oracle(self):
         self.producer.write_text(self.code.replace("x**2", "x**2+1"))
@@ -74,7 +74,7 @@ class Studies(unittest.TestCase):
         ):
             oracle.write_text(src)
             with self.assertRaises(ValueError):
-                run(Registry(self.repo, refresh=True), "square", "experiment", self.base / str(i))
+                run(Registry(self.repo), "square", "experiment", self.base / str(i))
 
     def test_preserve_empty_set_and_reject_late_change(self):
         write(self.study / "plan.json", {"scope": "fixture", "values": []})
@@ -103,7 +103,7 @@ class Studies(unittest.TestCase):
                 self.code + f"\nPath('kits/square/{name}').write_text('print(42)')"
             )
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, "fixed input"):
-                run(Registry(self.repo, refresh=True), "square", "experiment", self.base / str(i))
+                run(Registry(self.repo), "square", "experiment", self.base / str(i))
 
     def test_recomputed_step(self):
         from lab.execution import Budget, sidecar, tally
@@ -246,13 +246,11 @@ class Tables(unittest.TestCase):
             with self.assertRaises(ValueError):
                 replay_rows(r, sid, folder, proj)
 
-    def test_phase_two_history(self):
+    def test_phase_two_replay(self):
         r = Registry()
         with tempfile.TemporaryDirectory() as tmp:
-            for i in range(2):
-                out = Path(tmp) / str(i)
-                run(r, "phase-2", "experiment", out)
-                self.assertEqual(
-                    (out / "product/map.json").read_bytes(),
-                    r.get("phase-2", "datasets/phase-2/map.json"),
-                )
+            out = Path(tmp) / "replay"
+            run(r, "phase-2", "experiment", out)
+            self.assertEqual(
+                read(out / "product/map.json"), read(r.files["datasets/phase-2/map.json"])
+            )

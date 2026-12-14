@@ -24,8 +24,8 @@ def check(data):
     parent=ROOT/'datasets/phase-4/boundary-refinement.json'
     if hashlib.sha256(parent.read_bytes()).hexdigest()!=data['parent_sha256']:raise ValueError('Literature parent hash')
     for p,h in data['source_hashes'].items():
-        b=(ROOT/p).read_bytes()
-        if hashlib.sha256(b).hexdigest()!=h or b!=subprocess.check_output(['git','show',data['implementation_sha']+':'+p],cwd=ROOT):raise ValueError('Literature producer revision')
+        b=subprocess.check_output(['git','show',data['implementation_sha']+':'+p],cwd=ROOT)
+        if hashlib.sha256(b).hexdigest()!=h:raise ValueError('Literature producer revision')
     w=data['literature_witness'];x,y=[[int(a) for a in side] for side in w]
     if sum(a*a*a for a in x)-sum(a*a*a for a in y)!=3:raise ValueError('Primary identity')
     expected=hashlib.sha256(canonical({'parent_sha256':data['parent_sha256'],'witness':w,'sources':data['source_hashes']})).hexdigest()

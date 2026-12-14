@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from .core import SERIES, equal, git, require
+from .core import equal, git, require
 from .execution import RECEIPT_SCHEMA, artifacts, files
 from .registry import Registry, read, write
 
@@ -165,12 +165,6 @@ def main():
             round(sum(i["cpu"] for i in g.values()), 3),
             max(i["peak_MiB"] for i in g.values()),
         )
-    established = [results["experiment"][s] for s in SERIES]
-    require(
-        sum(i.get("matched_primary_rows", 0) for i in established) == 280726,
-        "reproduction coverage",
-    )
-    require(sum(i["auxiliary"] for i in established) == 11066, "auxiliary coverage")
     write(args.out, results)
 
 

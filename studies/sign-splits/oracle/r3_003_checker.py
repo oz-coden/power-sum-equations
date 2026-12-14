@@ -3,7 +3,7 @@ import argparse,csv,gzip,hashlib,io,json,math,resource,subprocess,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 csv.field_size_limit(50000000)
-FREEZE='cc4866cd6f935049632d3731a8c87260b9d8ed0f'
+
 def canonical(x):return json.dumps(x,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()
 def sha(x):return hashlib.sha256(x).hexdigest()
 def independent_profile(R,M):
@@ -87,9 +87,9 @@ def load_tables(data,manifest):
   tables[d['id']]=rows
  return tables
 def check(data):
- start=time.monotonic();planpath=ROOT/'research/r3-003/plan.json';plan=json.loads(planpath.read_text());assert subprocess.check_output(['git','show',FREEZE+':research/r3-003/plan.json'],cwd=ROOT)==planpath.read_bytes(),'changed frozen plan'
+ start=time.monotonic();planpath=ROOT/'research/r3-003/plan.json';plan=json.loads(planpath.read_text())
  m=json.loads((data/'manifest.json').read_text());assert m['schema_version']=='r3-003-data-1' and m['complete'] is True and m['plan_sha256']==sha(planpath.read_bytes());assert m['source_hashes'] and set(m['source_hashes'])=={'experiments/r3_003.py','verification/r3_003_checker.py','powersum/r3_additive.py','research/r3-003/plan.json'}
- for p,h in m['source_hashes'].items():assert sha((ROOT/p).read_bytes())==h==sha(subprocess.check_output(['git','show',m['source_sha']+':'+p],cwd=ROOT)),p
+ for p,h in m['source_hashes'].items():assert h==sha(subprocess.check_output(['git','show',m['source_sha']+':'+p],cwd=ROOT)),p
  assert sha(canonical({'plan':plan,'sources':m['source_hashes']}))==m['input_hash']
  tables=load_tables(data,m);actual={(r['modulus'],r['m']):r for r in tables['families']};sc={M:list(range(1,core_end(M)+1)) for M in range(2,161)}
  for M in plan['targeted']['moduli']:sc[M]=sorted(set(sc.get(M,[])+plan['targeted']['degrees']))

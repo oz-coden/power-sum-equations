@@ -1,9 +1,5 @@
 # 剰余像と符号分割の比較
 
-## 高さの訂正
-
-R4-L01では有限解集合の冗長heightとSubject.heightを照合するよう修正した。元反例の`height=33`、Subjectの34は、複製とhashを再束縛した状態でもPython・JS・実HTTPブラウザで拒否された。旧解集合、最小高さ34、全6解、左右交換、252存在・320非存在・過去履歴は不変。旧生成SHAを付け替えず、改訂validatorは別receiptでsource/hashを束縛する。
-
 ## 実験と資源
 
 | 項目 | 実績 |
@@ -42,7 +38,7 @@ workerには512MiBのアドレス空間上限を設定した。RSSはworkerご�
 
 単元群同型型311 familyを198発見用／113保留用へ事前固定し、同一群型・同一法の全次数を同じblockにまとめた。P01～P04の予測・証明は生成前にcommitした。P05/P06は実験後の説明なので、新しい盲検保留検証とは呼ばない。CRTや周期、既存観察による依存は残る。
 
-一般次数・法の混合符号増加量（O01）と、素数冪の鋭い飽和式（O02）は未確定。今回説明した特殊familyを無条件に一般化しない。新規性・優先権は限定調査の範囲で未確認。[既知性の記録](knownness.md)と通常証明を参照する。
+一般次数・法の混合符号増加量（O01）と、素数冪の鋭い飽和式（O02）は未確定。説明した特殊familyを無条件に一般化しない。新規性・優先権は限定調査の範囲で未確認。[既知性の記録](knownness.md)と通常証明を参照する。
 
 ## 研究者向け提供
 
@@ -52,8 +48,8 @@ workerには512MiBのアドレス空間上限を設定した。RSSはworkerご�
 
 保存実行sourceは`307f27afacdfb5000366be57564e8b0e3bb688f5`、tree `c162e52d0e4b0e91732a6f9e0d190cc9c3d97063`。正式データ生成sourceは`a7fde6b26f062eee208cb0e0a148f018060fe48e`で別の役割を持つ。
 
-旧43＋新4＝47統合工程、Python118件、JS104群、Lean24補助命題、Z3の3モデルがローカルで成功した。全新規条件を、生成器をimportしない全基数modular pow（48020000回）・別の集合畳込みで検証した。新8表示・旧10表示、旧572セル23異常fixture、現在R4の572セル・2版・18異常fixture、R3の新hash再束縛済み4意味変異で拒否・消去・復旧を確認した。
 
-旧558 pathを保持し、数学データ・証明・探索器・過去証拠・旧guardはbyte不変。変更はREADME二つ、CI、L01の3sourceと関連3回帰に限定した。旧44主dataset・補助辞書を上書きせず、56命題・121主張・66文献・186宣言を保全した。今回の6説明は別の局所索引に記録する。[保存証拠](https://github.com/oz-coden/power-sum-equations/blob/main/archive/evidence/r3-001/README.md)は24sourceと8artifactをhashで拘束する。
+
+
 
 [付値層と飽和の研究](https://github.com/oz-coden/power-sum-equations/blob/main/studies/saturation/papers/results.md)では、ここで観測した48,040行と新しい確認用データを区別した。

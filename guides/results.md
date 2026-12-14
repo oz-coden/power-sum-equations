@@ -2,7 +2,7 @@
 
 全像 $R$ から零と反復を許して正に $p$ 項、負に $k-p$ 項を選ぶ。$g_k(p)$ は得られる異なる剰余の個数であり、表現の通り数は数えない。$g_k(p)=g_k(k-p)$ は全項の符号反転から従う。
 
-[飽和境界の仮説](../studies/order-three/papers/hypotheses.json)と[衝突数の仮説](../studies/collisions/papers/hypotheses.json)は観察時点の状態を保存している。[後続の証明](../studies/discrete-concavity/mathematics.md)の結論を以下に示す。
+[飽和境界の仮説](../studies/order-three/papers/hypotheses.json)と[衝突数の仮説](../studies/collisions/papers/hypotheses.json)は次の結論と証明を参照している。[後続の証明](../studies/discrete-concavity/mathematics.md)の結論を以下に示す。
 
 | 問い | 結論 | 仮説ID |
 | --- | --- | --- |

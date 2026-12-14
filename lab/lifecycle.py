@@ -75,7 +75,7 @@ else:
     )
     write(base / "study.json", manifest)
     write(root / "registry/locations.json", r.index | {sid: f"studies/{sid}/study.json"})
-    Registry(root, refresh=True)
+    Registry(root)
 
 
 def package(r, sid, target):

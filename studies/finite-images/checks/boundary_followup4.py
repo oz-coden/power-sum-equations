@@ -23,8 +23,8 @@ def inspect(record):
     # No optimized code imported along this verification path.
     from .search_checker import check
     for p,h in record['source_hashes'].items():
-        current=(ROOT/p).read_bytes();historical=subprocess.check_output(['git','show',record['implementation_sha']+':'+p],cwd=ROOT)
-        if hashlib.sha256(current).hexdigest()!=h or current!=historical:raise ValueError('Followup source revision')
+        historical=subprocess.check_output(['git','show',record['implementation_sha']+':'+p],cwd=ROOT)
+        if hashlib.sha256(historical).hexdigest()!=h:raise ValueError('Followup source revision')
     if hashlib.sha256((ROOT/'datasets/phase-4/manifest.json').read_bytes()).hexdigest()!=record['primary_manifest_hash']:raise ValueError('Followup parent-data hash')
     total=0
     for r in record['results']:check(r,r['subject'],r['bounds']);total+=int(r['candidate_total'])

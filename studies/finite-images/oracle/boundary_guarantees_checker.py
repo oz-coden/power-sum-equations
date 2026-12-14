@@ -17,8 +17,8 @@ def run():
     sources=descriptor['source_hashes'];inputs=descriptor['inputs']
     if sha(canonical({'specification':descriptor['specification'],'sources':sources,'inputs':inputs}))!=descriptor['input_hash']:raise ValueError('Input hash')
     for p,h in sources.items():
-        b=(ROOT/p).read_bytes();old=subprocess.check_output(['git','show',descriptor['implementation_sha']+':'+p],cwd=ROOT)
-        if sha(b)!=h or old!=b:raise ValueError('Producer source revision')
+        old=subprocess.check_output(['git','show',descriptor['implementation_sha']+':'+p],cwd=ROOT)
+        if sha(old)!=h:raise ValueError('Producer source revision')
     blobs={}
     for name,e in inputs.items():
         b=(ROOT/e['path']).read_bytes()

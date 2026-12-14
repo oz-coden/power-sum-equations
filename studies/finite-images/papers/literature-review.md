@@ -9,7 +9,7 @@
 | R056 Bakšys/Koutsoukou-Argyraki, AFP2022 | Cauchy_Davenport theoremの非空・有限・素数の仮定、公式theory source | T406。Isabelle sessionは未再build |
 | R057 Lee/Rudnicki2002 | Dicksonの補題の形式化、有限基底 | T409は2次元を直接証明。Mizar全体の再検証ではない |
 | R058 Demiroğlu Karabulut2019 | 有限環のWaring問題、著者preprintの導入・選択した結果 | 局所飽和研究には先行研究がある。整数のWaringと有限環を区別 |
-| R059 Podestá/Videla2023 | 局所環のWaring数、Cayley graph、§1/4/5の選択した定理 | gcd(k,|R|)=1等の条件があり、本データ全域へ公式を適用しない |
+| R059 Podestá/Videla2023 | 局所環のWaring数、Cayley graph、§1/4/5の選択した定理 | gcd(k,\|R\|)=1等の条件があり、本データ全域へ公式を適用しない |
 | R060 Mathar2017 | §2.2/2.3/2.5、Theorem8、Conjecture6式29 | 像の乗法性は既知。式29の記載範囲に有限反例T410 |
 
 R058は著者の公開文献一覧とDOIを照合し、2017年arXiv版と2019年掲載版の頁差を記録した。R059は著者preprint、出版社、機関repositoryの書誌を照合した。R060はOEISで公開された著者原稿であり、査読論文として扱わない。

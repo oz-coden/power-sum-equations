@@ -1,10 +1,9 @@
-# Phase 5 verification evidence
+# Saved checks for the catalogue and boundary table
 
-[Execution manifest](execution-manifest.json) binds committed validation sources, input hash, accepted Phase4 tree and evidence hashes. The reports are implementation-owner checks, not independent audits.
+The [execution manifest](execution-manifest.json) identifies the inputs, source revision and output hashes for this run.
 
-- `self-verification.json.gz`: 34 retained and5 added checks, committed source34103b02c118cb29e09b907b9f32a47af71d8ada.
-- `browser-tours.json.gz`: all10 real-HTTP views, exact provenance, restore, selected source record and3059 exported rows.
-- `boundary-browser.json.gz`: unchanged boundary checker/UI over572 cells and23 malformed variants.
-- Two PNGs show actual prime-power and square-difference views.
+- `self-verification.json.gz` records the checks run at commit `34103b02c118cb29e09b907b9f32a47af71d8ada`.
+- `browser-tours.json.gz` covers 10 views over HTTP, restoration of saved settings, links to source records and 3,059 exported rows.
+- `boundary-browser.json.gz` covers 572 cells and 23 malformed inputs.
 
-Local transient path prefixes are replaced with explicit tokens in the published reports. The source binding and all mathematical results remain unchanged. Browser runs perform deterministic state assertions; wall times are observations, not speed guarantees. The source code remains available at verification/browser_phase5.py and verification/browser_boundary4.py. CI artifacts provide a separate report for the final PR head.
+The screenshots show the prime-power and square-difference views. For current commands and browser requirements, see the [reproduction guide](../../../guides/reproduction.md).

@@ -1,4 +1,4 @@
-"""Compare structured observations with reviewed contracts for frozen studies only."""
+"""Compare results while separating measurements from scientific values."""
 
 import io
 import re
@@ -6,7 +6,6 @@ import zipfile
 from collections import Counter
 
 from .core import digest, equal, require
-from .registry import sha
 from .strict import read_zip_members
 from .transfers import original_exports
 
@@ -122,7 +121,3 @@ def fixtures(report, path):
             row["payload"] = digest(data)
         rows.append(row)
     return dict(report, cases=rows)
-
-
-def signature(log, docs):
-    return sha(stable({"log": log, "evidence": docs}))

@@ -5,14 +5,14 @@
 | 資料 / プロジェクト | 確認した実体 | 適用・成果 | 再利用上の判断 |
 |---|---|---|---|
 | ESLP 1967 [R003] | 原論文のミラー本文 | 標準記号・原始性・共通和順・初期数表 | 歴史的基盤。最新状態表にはしない |
-| EulerNet [R038] | URLは原著から確認、今回は到達失敗 | 古い分散探索・数表 | 稼働中という保証なし。境界の数値を補完しない |
+| EulerNet [R038] | URLは原著から確認、ここでは到達失敗 | 古い分散探索・数表 | 稼働中という保証なし。境界の数値を補完しない |
 | BOINC Euler(6,2,5) [R006] | 原文・結果付録 | 250000未満、重複workunit検証を報告 | 分散設計の先例。現在参加可能かは未確認 |
 | Wróblewski ESLP tables [R017] | 著者の大学ページ | 4次・6次・7次等の表。6次3対3は共通和で境界指定 | データ候補。箱型の高さ上限へ勝手に変換しない |
 | Perrenet archive [R016] | 現行カテゴリーと更新情報 | 2026年12月の登録例・投稿探索範囲 | 恒等式・発見優先権・投稿者の完全性報告を分離。一部に1967年既出例 |
 | `jorisperrenet/equal_sums_of_powers` [R021] | GitHub README確認、CUDAソースを提供 | 7次4対4等のGPU探索 | 実行可能なコードの所在は確認。全探索の監査は別、GPUを使える環境も別 |
 | `rfryeSigma/Euler_413` [R022] | 著者README確認 | 4次3対1、因数分解を利用する別方針 | 使用権と実装を個別確認してから再利用 |
 | `JeffreyMBraun/Euler514` [R039] | 論文からリンクを辿りREADME確認 | C++20/OpenMP/TBB、MITM比較、分割、**modular-residue-reachability-analyzer** | 自動合同条件生成との直接の先行重複。証明書と独立検査へ課題を絞る |
-| `AndrewVSutherland/SumsOfThreeCubes` [R040] | 論文からREADME確認 | C、primesieve、GMP。READMEの対象はcubefreeかつ \(k\equiv\pm3\pmod9,|k|\le1000\) | 論文の一般的議論と、このコマンドの対象を分ける |
+| `AndrewVSutherland/SumsOfThreeCubes` [R040] | 論文からREADME確認 | C、primesieve、GMP。READMEの対象はcubefreeかつ \(k\equiv\pm3\pmod9,\lvert k\rvert\le1000\) | 論文の一般的議論と、このコマンドの対象を分ける |
 | Bernstein sortedsums [R018,R019] | 著者の検索索引・大学書誌。本文ダウンロード失敗 | 対和の低メモリ列挙ツールの記述 | 原文・tarball取得とビルドは未確認 |
 | Elkies 格子法 [R020] | 原文HTMLの方法・仮定 | 曲線近傍とnear miss | 理論的な関連。汎用solverの利用可能性を確認したわけではない |
 | mathlib EulerSumOfPowers [R034] | 公開ドキュメント | 既知反例等の形式的記述 | カーネル実行は未実施。完全探索証明書と将来接続する候補 |

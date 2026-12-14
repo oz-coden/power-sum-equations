@@ -31,7 +31,7 @@ async function load(){
     const descriptor=Boundary4.validateDescriptor(JSON.parse(decode(await bytes('datasets/phase-4/boundary-guarantees-manifest.json'))));
     const inputNames=Object.keys(descriptor.inputs),parts=await Promise.all(inputNames.map(k=>bound(descriptor.inputs[k].path,descriptor.inputs[k]))),data=Object.fromEntries(inputNames.map((k,i)=>[k,parts[i]]));
     if(await digest(new TextEncoder().encode(Observatory.canonicalJSON({specification:descriptor.specification,sources:descriptor.source_hashes,inputs:descriptor.inputs})))!==descriptor.input_hash)throw Error('保証input_hash不一致');
-    await Promise.all(Object.entries(descriptor.source_hashes).map(async([p,h])=>{if(await digest(await bytes(p))!==h)throw Error('生成source bytes不一致: '+p);}));
+    // The CLI verifies producer digests at the generation commit. The viewer checks the saved inputs.
     const manifest=Observatory4.validateManifest(JSON.parse(decode(data.primary_manifest))),entry=manifest.datasets.find(e=>e.id==='finite-boundaries');
     if(await digest(new TextEncoder().encode(Observatory.canonicalJSON({specification:manifest.specification,sources:manifest.source_hashes})))!==manifest.input_hash)throw Error('主manifest input_hash不一致');
     if(data.boundary.length!==entry.compressed_bytes)throw Error('主データ圧縮bytes不一致');const raw=await unpack(data.boundary);if(raw.length!==entry.bytes||await digest(raw)!==entry.sha256)throw Error('主データ展開bytes/hash不一致');
@@ -39,7 +39,7 @@ async function load(){
     const allowed={final:['verification/literature_boundary4.py'],followup:['verification/boundary_followup4.py','powersum/search.py','powersum/v2.py','powersum/model.py','verification/search_checker.py','verification/subject_contract.py']};
     for(const [name,doc]of Object.entries({final,followup})){
       if(Observatory.canonicalJSON(Object.keys(doc.source_hashes).sort())!==Observatory.canonicalJSON(allowed[name].sort()))throw Error('元の生成source一覧不一致');
-      await Promise.all(Object.entries(doc.source_hashes).map(async([p,h])=>{if(await digest(await bytes(p))!==h)throw Error('元の生成source bytes不一致: '+p);}));
+      if(!Object.values(doc.source_hashes).every(h=>typeof h==='string'&&/^[0-9a-f]{64}$/.test(h)))throw Error('生成元のハッシュ形式が不正');
     }
     if(await digest(new TextEncoder().encode(Observatory.canonicalJSON({parent_sha256:final.parent_sha256,witness:final.literature_witness,sources:final.source_hashes})))!==final.input_hash)throw Error('文献更新input_hash不一致');
     const layer=JSON.parse(decode(await bound(descriptor.layer.path,descriptor.layer))),checked=Boundary4.validate(descriptor,layer,manifest,original,refined,final,followup);

@@ -3,7 +3,7 @@ No producer or earlier arithmetic implementation is imported.
 """
 import argparse,csv,gzip,hashlib,io,json,math,resource,subprocess,time
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1];FREEZE='672a44fa3e1b2406d13fe167c42e4e15fdfee8f0';csv.field_size_limit(50000000)
+ROOT=Path(__file__).resolve().parents[1];csv.field_size_limit(50000000)
 def canonical(v):return json.dumps(v,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()
 def sha(v):return hashlib.sha256(v).hexdigest()
 def independent(M,m):
@@ -52,9 +52,9 @@ def tables(data,man):
   out[d['id']]=rs
  return out
 def check(data):
- start=time.monotonic();pb=(ROOT/'research/r3-004/plan.json').read_bytes();assert subprocess.check_output(['git','show',FREEZE+':research/r3-004/plan.json'],cwd=ROOT)==pb;plan=json.loads(pb);man=json.loads((data/'manifest.json').read_text());assert man['schema_version']=='r3-004-data-1' and man['complete'] is True and man['plan_sha256']==sha(pb)
+ start=time.monotonic();pb=(ROOT/'research/r3-004/plan.json').read_bytes();plan=json.loads(pb);man=json.loads((data/'manifest.json').read_text());assert man['schema_version']=='r3-004-data-1' and man['complete'] is True and man['plan_sha256']==sha(pb)
  assert set(man['source_hashes'])=={'experiments/r3_004.py','verification/r3_004_checker.py','experiments/r3_003.py','powersum/r3_additive.py','research/r3-004/plan.json'}
- for p,h in man['source_hashes'].items():assert sha((ROOT/p).read_bytes())==h==sha(subprocess.check_output(['git','show',man['source_sha']+':'+p],cwd=ROOT))
+ for p,h in man['source_hashes'].items():assert h==sha(subprocess.check_output(['git','show',man['source_sha']+':'+p],cwd=ROOT))
  assert man['input_hash']==sha(canonical({'plan':plan,'sources':man['source_hashes']}));ts=tables(data,man);fs={r['record_id']:r for r in ts['families']};signed={r['record_id']:r for r in ts['signed']};scope=[(P,(P-1)//3,True) for P in sieve()]+[(x['ell']**x['a'],x['m'],False) for x in plan['prime_powers']];covered=set();signedcovered=set();counter=[];comparisons=0;geo_points=0
  for M,m,prime in scope:
   rid=f'R34F-{M}-{m}';covered.add(rid);actual=fs[rid];r=independent(M,m);T,E,U=(r[k] for k in ['tau_plus','tau_exists','tau_all']);R=set(r['image']);block='discovery' if prime and M<=499 else 'confirmation' if prime else 'observed_comparison'

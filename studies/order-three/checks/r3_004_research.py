@@ -32,6 +32,7 @@ def check():
   if s['family_id'] not in byid:continue
   r=byid[s['family_id']];k=s['k'];unreduced=1+3*k*(k+1)//2+3*s['p']*s['q'];assert (s['residue_count']==unreduced)==(3*k<2*r['a']+r['b']);windows+=1
  reg=json.loads((ROOT/'research/r3-004/result-registry.json').read_text());known=set(reg['imported_ids']);pending={x['id']:set(x['dependencies']) for x in reg['nodes']}
+ assert len(pending)==len(reg['nodes']) and not known.intersection(pending),'duplicate ID'
  while pending:
   ready=[k for k,v in pending.items() if v<=known];assert ready,'cycle or unknown dependency'
   for k in ready:known.add(k);del pending[k]
