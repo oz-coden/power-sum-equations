@@ -47,6 +47,12 @@ $$34^3-14^3-23^3-29^3=4$$
 
 [証明](studies/cubic-height/papers/mathematics.md) · [全有限解](studies/cubic-height/data/solutions.json) · [探索範囲と実測値](studies/cubic-height/data/finite-verification.json) · [境界表の更新](studies/cubic-height/papers/boundary-update.md)
 
+## 一解を見つける費用と最小高さを求める費用
+
+奇数15を平方の差で表すなら、$8^2-7^2$ でも $4^2-1^2$ でもよい。最小高さを求めると、最も近い因子対が分かる。合同式では、許す根の範囲によって単項の平方でも存在判定の難しさが変わる。
+
+[入門と探索の手順](studies/inverse-complexity/README.md) · [計算量と帰着](studies/inverse-complexity/mathematics.md) · [解数分布と再抽出の成功率](studies/inverse-complexity/distribution.md) · [比較実験](studies/inverse-complexity/results.md)
+
 ## 手元で検算する
 
 Linux、Python 3.12、全履歴を含むGit cloneを使う。先頭2本は標準ライブラリだけで単独実行できる。リポジトリ直下から、未使用の出力先を指定する。

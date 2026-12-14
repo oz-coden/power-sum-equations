@@ -12,6 +12,7 @@
 | [有限探索の被覆と計算費用](finite-search/papers/README.md) | [探索の正当性](../foundation/papers/theory/phase3-propositions.md) | [13表・16,921行](finite-search/data/manifest.json) | `phase-3` |
 | [剰余像・定数像と境界](finite-images/papers/README.md) | [有限像の公式](../foundation/papers/theory/phase4-propositions.md) | [31表・143,329行](finite-images/data/manifest.json) | `phase-4` |
 | [三次方程式の最小高さ](cubic-height/papers/README.md) | [証明](cubic-height/papers/mathematics.md) · [完全探索](cubic-height/papers/finite-search.md) | [初期判定](finite-images/data/boundary-guarantees.json) · [2セルの更新](cubic-height/data/boundary-overlay.json) | `r4-001` |
+| [順逆計算量と探索困難性](inverse-complexity/README.md) | [七つの問題と計算量](inverse-complexity/mathematics.md) · [分布と一方向性](inverse-complexity/distribution.md) | [整数探索と合同解数の比較](inverse-complexity/results.md) | `r4-002` |
 
 ## べき剰余と符号の配分
 
@@ -28,7 +29,7 @@
 
 ## データを読むときの注意
 
-[命題と仮定](../foundation/papers/theory/README.md)から各証明へ進める。[データ辞書](catalogue/papers/dataset-catalogue.json)は有限探索と有限像の列の型・意味を説明する。 `python pslab.py compare` の行数は各実験の主表を合計したもの。補助辞書、境界の更新履歴、独立に実行する離散凹性・解数分布の検算は含めない。
+[命題と仮定](../foundation/papers/theory/README.md)から各証明へ進める。[データ辞書](catalogue/papers/dataset-catalogue.json)は有限探索と有限像の列の型・意味を説明する。 `python pslab.py compare` の行数は各実験の主表を合計したもの。補助辞書、境界の更新履歴、独立に実行する離散凹性・解数分布・順逆計算量の検算は含めない。
 
 CSVとJSONLは同じ表の別表現である。包含関係のある有限箱や、剰余環の分解で結び付いた行を独立標本と見なさない。計測時間と描画座標は近似値であり、巨大整数は元の十進文字列で照合する。
 
