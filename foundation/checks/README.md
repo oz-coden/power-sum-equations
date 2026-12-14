@@ -1,5 +1,7 @@
 # Verification
 
+> 現行の入口は [pslab.py](https://github.com/oz-coden/power-sum-equations/blob/main/guides/reproduction.md)。以下の旧構成のパスは実行用の論理名で、保存当時の操作例を含む。
+
 Run from the root with Python 3.12+. Install `requirements-validation.txt` for schema/CFF/Z3 checks, and the separately pinned Lean 4.19.0 toolchain as described in [formal/README.md](../formal/README.md).
 
 ```sh
@@ -34,7 +36,7 @@ The CFF file must match SHA-256 `0b8d22140da702d766df318dcff3a91af2f39521298dcf3
 | `check_formal.py`, `check_formal2.py` | Nine old plus seven new Lean component proofs and axiom reports |
 | `check_smt.py` | Three integer unit-count models; solver result without independent proof replay |
 
-The current primary contract is nonnegative bases and 0^0=1. `powersum.model` and its tests remain the explicit Phase 1 compatibility contract. A passing old undefined-zero-power rejection test does not assert that the v2 API rejects 0^0. [Migration details](../research/phase-2/definition-migration.md).
+The current primary contract is nonnegative bases and 0^0=1. `powersum.model` and its tests remain the explicit Phase 1 compatibility contract. A passing old undefined-zero-power rejection test does not assert that the v2 API rejects 0^0. [Migration details](https://github.com/oz-coden/power-sum-equations/blob/main/studies/inference/papers/definition-migration.md).
 
 The independent v2 checkers import no `powersum` implementation. Arithmetic, coordinate options, state replay and inference transformations are reconstructed separately. These paths share the author, Python runtime and ordinary mathematical specifications; they are not an external independent audit or a formal proof of all Python code.
 
@@ -50,10 +52,10 @@ python verification/certificate_checker.py v1-request.json v1-certificate.json
 
 Always supply the expected subject/request independently. The stored bundles contain examples, not authenticated context. Generation strings are descriptive and not signed. The checkers reject corrupt layers, false conclusions, changed conventions, cyclic/missing parents and invalid transfers under the tested cases. Resource refusal is not nonexistence.
 
-The public map checker validates schema, exact types, ledger/source IDs and mathematical semantics; `_check_semantics` is an internal function with preconditions. CLI and artifact paths use the complete public entry point. The view checker independently checks full sign-split coverage and rejects contradictory fixed/axis p/q scope. See [the remediation record](../research/phase-2/audit-remediation.md).
+The public map checker validates schema, exact types, ledger/source IDs and mathematical semantics; `_check_semantics` is an internal function with preconditions. CLI and artifact paths use the complete public entry point. The view checker independently checks full sign-split coverage and rejects contradictory fixed/axis p/q scope. See [the remediation record](https://github.com/oz-coden/power-sum-equations/blob/main/studies/inference/records/audit-remediation.md).
 
 The future shard manifest still needs semantic coverage/restart checks. Local-condition and narrow derivation certificates do not establish large-search coverage. Ordinary proofs, finite counterexample checks, kernel-checked components and audits are separately identified in the research reports.
 
 ## Phase 3
 
-`run_phase3.py`は旧14工程と新5工程を実行する。新しい有限探索の別算術replay、checkpoint境界、データ全行再検算、Lean新3補題を含む。性能の反復測定とブラウザ任意テストは通常CIから分離する。[詳細](../research/phase-3/verification-report.md)。
+`run_phase3.py`は旧14工程と新5工程を実行する。新しい有限探索の別算術replay、checkpoint境界、データ全行再検算、Lean新3補題を含む。性能の反復測定とブラウザ任意テストは通常CIから分離する。[詳細](https://github.com/oz-coden/power-sum-equations/blob/main/studies/finite-search/records/verification-report.md)。

@@ -1,4 +1,14 @@
-# 実行・再現・バックアップ
+# 計算結果の再現と保全
+
+[研究テーマ](../studies/README.md)からIDを選ぶ。例として `check r4-001` は三次方程式の有限解と最小性を検査し、`experiment r4-001` はその計算を再生成する。読者向けの有限例だけを実行するには[各研究のZIP](research.md#読者向け配布)も利用できる。
+
+### 保存資料をたどる
+
+古いデータ辞書、証明・検証記録の相対参照やコマンドには、当時の論理パスが残っている。GitHubでは[参照先の対応表](../archive/README.md#保存資料からの参照先)を使える。次のコマンドは旧来の12研究と共通資料を論理配置で展開する。実行にはリポジトリ直下のCLIを使う。離散凹性の資料は独立している。
+
+```bash
+python pslab.py stage r3-005 --out build/reading
+```
 
 ## Linuxでの準備
 
@@ -32,9 +42,9 @@ python -m lab.measure build/runs --out build/summary.json
 
 失敗した記録は診断用に残し、新しい出力先で再実行する。R3の事前校正はCPU競合に敏感で、時間超過を予測した場合は本計算へ進まない。保存表と生成表の数学的な内容をJSONLとCSVの両方で照合する。条件を変える研究は別IDにする。
 
-## 統合後の正式実行と転送確認（U01）
+## CIで再生成した成果物の転送確認
 
-独立受入と通常のマージ後に、同じmainのcommitで Actions → Research → Run workflow を2回実施する。1回は candidate 空欄で全研究の実験、もう1回は登録済みID指定で単独候補を作る。以下は `r3-005` の例。
+同じmainのcommitで Actions → Research → Run workflow を2回実施する。1回は candidate 空欄で全研究の実験、もう1回は登録済みID指定で単独候補を作る。以下は `r3-005` の例。
 
 1. 両方のrunでHEAD、platform、全regressionとacceptanceの実行・成功を確認する。skip、部分出力、失敗時の診断用転送は対象外。
 2. 各runの `formal` を別々にダウンロードする。空欄の結果は `build/full` 直下に研究IDの各ディレクトリ、指定分は `build/one` 直下に `candidate.json` と工程ディレクトリが来るように展開する。
@@ -45,7 +55,7 @@ python -m lab.measure build/full --formal all --out build/full-summary.json
 python -m lab.measure build/one --formal r3-005 --out build/one-summary.json
 ```
 
-4. 対象集合、revision、工程完了、ファイルのdigestと内容、候補の識別子と集計が一致したら、SHA・run URL・転送結果・確認結果を記録する。両方の確認が終わるまで新しい数学成果は確定しない。確認後も候補の独立審査は別途行う。
+4. 対象集合、revision、工程完了、ファイルのdigestと内容、候補の識別子と集計が一致したら、SHA・run URL・転送結果・確認結果を記録する。転送確認は数学的な主張の独立審査を兼ねない。
 
 ## 保全
 

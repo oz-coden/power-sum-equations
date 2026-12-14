@@ -1,0 +1,155 @@
+{
+  "browser": [
+    [
+      "python",
+      "verification/browser_r3_002.py",
+      "--browser-executable",
+      "{browser}",
+      "--output",
+      "{out}/browser-r3_002"
+    ]
+  ],
+  "check": [
+    [
+      "python",
+      "verification/r3_002_checker.py",
+      "--data",
+      "datasets/r3-002"
+    ],
+    [
+      "python",
+      "-m",
+      "verification.r3_002_research"
+    ],
+    [
+      "python",
+      "-m",
+      "unittest",
+      "verification.test_r3_002",
+      "-v"
+    ],
+    [
+      "node",
+      "verification/test_r3_002.cjs"
+    ]
+  ],
+  "experiment": [
+    [
+      "python",
+      "experiments/r3_002.py",
+      "--output",
+      "generated"
+    ]
+  ],
+  "id": "r3-002",
+  "oracle": [
+    "verification/r3_002_checker.py"
+  ],
+  "package": [],
+  "producer": [
+    "experiments/r3_002.py"
+  ],
+  "requires": [
+    "r3-001"
+  ],
+  "resources": {
+    "datasets/r3-002/README.md": "data/README.md",
+    "datasets/r3-002/execution.json": "data/execution.json",
+    "datasets/r3-002/manifest.json": "data/manifest.json",
+    "datasets/r3-002/profiles.csv.gz": "data/profiles.csv.gz",
+    "datasets/r3-002/profiles.jsonl.gz": "data/profiles.jsonl.gz",
+    "datasets/r3-002/saturation-main.csv.gz": "data/saturation-main.csv.gz",
+    "datasets/r3-002/saturation-main.jsonl.gz": "data/saturation-main.jsonl.gz",
+    "datasets/r3-002/signed-main.csv.gz": "data/signed-main.csv.gz",
+    "datasets/r3-002/signed-main.jsonl.gz": "data/signed-main.jsonl.gz",
+    "datasets/r3-002/signed-scout.csv.gz": "data/signed-scout.csv.gz",
+    "datasets/r3-002/signed-scout.jsonl.gz": "data/signed-scout.jsonl.gz",
+    "datasets/r3-002/signed-zero.csv.gz": "data/signed-zero.csv.gz",
+    "datasets/r3-002/signed-zero.jsonl.gz": "data/signed-zero.jsonl.gz",
+    "experiments/analyze_r3_002.py": "experiments/analyze_r3_002.py",
+    "experiments/r3_002.py": "experiments/r3_002.py",
+    "research/r3-002/README.md": "papers/README.md",
+    "research/r3-002/acceptance-r3-001.md": "records/acceptance-r3-001.md",
+    "research/r3-002/confirmation-observations.json": "papers/confirmation-observations.json",
+    "research/r3-002/data-dictionary.json": "papers/data-dictionary.json",
+    "research/r3-002/data-guide.md": "papers/data-guide.md",
+    "research/r3-002/discovery-observations.json": "papers/discovery-observations.json",
+    "research/r3-002/findings.json": "papers/findings.json",
+    "research/r3-002/hypothesis-freeze.json": "papers/hypothesis-freeze.json",
+    "research/r3-002/literature.md": "papers/literature.md",
+    "research/r3-002/mathematics.md": "papers/mathematics.md",
+    "research/r3-002/plan.json": "papers/plan.json",
+    "research/r3-002/presets.json": "papers/presets.json",
+    "research/r3-002/references.csv": "papers/references.csv",
+    "research/r3-002/result-registry.json": "papers/result-registry.json",
+    "research/r3-002/results.md": "papers/results.md",
+    "research/r3-002/valuation-gap.md": "papers/valuation-gap.md",
+    "research/r3-002/verification-report.md": "records/verification-report.md",
+    "verification/browser_r3_002.py": "checks/browser_r3_002.py",
+    "verification/check_r3_002_evidence.py": "checks/check_r3_002_evidence.py",
+    "verification/r3_002_checker.py": "oracle/r3_002_checker.py",
+    "verification/r3_002_evidence_consistency.py": "checks/r3_002_evidence_consistency.py",
+    "verification/r3_002_fixtures.py": "checks/r3_002_fixtures.py",
+    "verification/r3_002_research.py": "checks/r3_002_research.py",
+    "verification/test_r3_002.cjs": "checks/test_r3_002.cjs",
+    "verification/test_r3_002.py": "checks/test_r3_002.py"
+  },
+  "results": {
+    "browser": [
+      "browser-r3_002/crt-72-observation.json",
+      "browser-r3_002/crt-72.csv",
+      "browser-r3_002/crt-72.jsonl",
+      "browser-r3_002/crt-eight-observation.json",
+      "browser-r3_002/crt-eight.csv",
+      "browser-r3_002/crt-eight.jsonl",
+      "browser-r3_002/crt-nine-observation.json",
+      "browser-r3_002/crt-nine.csv",
+      "browser-r3_002/crt-nine.jsonl",
+      "browser-r3_002/http.log",
+      "browser-r3_002/nonunit-243-observation.json",
+      "browser-r3_002/nonunit-243.csv",
+      "browser-r3_002/nonunit-243.jsonl",
+      "browser-r3_002/quartic-observation.json",
+      "browser-r3_002/quartic.csv",
+      "browser-r3_002/quartic.jsonl",
+      "browser-r3_002/report.json",
+      "browser-r3_002/scout-63-observation.json",
+      "browser-r3_002/scout-63.csv",
+      "browser-r3_002/scout-63.jsonl",
+      "browser-r3_002/sign-plane-observation.json",
+      "browser-r3_002/sign-plane.csv",
+      "browser-r3_002/sign-plane.jsonl",
+      "browser-r3_002/sign-plane.png",
+      "browser-r3_002/square-exception-observation.json",
+      "browser-r3_002/square-exception.csv",
+      "browser-r3_002/square-exception.jsonl",
+      "browser-r3_002/square-exception.png",
+      "browser-r3_002/three-thresholds-observation.json",
+      "browser-r3_002/three-thresholds.csv",
+      "browser-r3_002/three-thresholds.jsonl",
+      "browser-r3_002/three-thresholds.png",
+      "browser-r3_002/zero-control-observation.json",
+      "browser-r3_002/zero-control.csv",
+      "browser-r3_002/zero-control.jsonl"
+    ],
+    "check": [],
+    "files": {
+      "execution.json": "json",
+      "manifest.json": "json",
+      "profiles.csv.gz": "csv.gz",
+      "profiles.jsonl.gz": "jsonl.gz",
+      "saturation-main.csv.gz": "csv.gz",
+      "saturation-main.jsonl.gz": "jsonl.gz",
+      "signed-main.csv.gz": "csv.gz",
+      "signed-main.jsonl.gz": "jsonl.gz",
+      "signed-scout.csv.gz": "csv.gz",
+      "signed-scout.jsonl.gz": "jsonl.gz",
+      "signed-zero.csv.gz": "csv.gz",
+      "signed-zero.jsonl.gz": "jsonl.gz"
+    },
+    "handoff": [],
+    "method": "tables",
+    "root": "generated"
+  },
+  "version": "2.0.0"
+}

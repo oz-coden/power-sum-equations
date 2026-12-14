@@ -1,0 +1,112 @@
+{
+  "browser": [],
+  "check": [
+    [
+      "python",
+      "-m",
+      "unittest",
+      "verification.test_phase1",
+      "-v"
+    ],
+    [
+      "python",
+      "verification/check_phase1_artifacts.py",
+      "--cff-schema",
+      "{cff}"
+    ],
+    [
+      "python",
+      "verification/check_formal.py"
+    ],
+    [
+      "python",
+      "verification/check_smt.py"
+    ]
+  ],
+  "experiment": [
+    [
+      "python",
+      "experiments/run_phase1.py",
+      "--output-dir",
+      "generated"
+    ]
+  ],
+  "id": "phase-1",
+  "oracle": [
+    "verification/check_phase1_artifacts.py"
+  ],
+  "package": [],
+  "producer": [],
+  "requires": [
+    "phase-0"
+  ],
+  "resources": {
+    "datasets/phase-1/README.md": "data/README.md",
+    "datasets/phase-1/certificates/sixth-mod504.json": "data/certificates/sixth-mod504.json",
+    "datasets/phase-1/certificates/sixth-mod7.json": "data/certificates/sixth-mod7.json",
+    "datasets/phase-1/certificates/sixth-mod8.json": "data/certificates/sixth-mod8.json",
+    "datasets/phase-1/certificates/sixth-mod9.json": "data/certificates/sixth-mod9.json",
+    "datasets/phase-1/certificates/sixth-structure.json": "data/certificates/sixth-structure.json",
+    "datasets/phase-1/certificates/three-cubes-mod9.json": "data/certificates/three-cubes-mod9.json",
+    "datasets/phase-1/comparison.csv": "data/comparison.csv",
+    "datasets/phase-1/comparison.json": "data/comparison.json",
+    "experiments/run_phase1.py": "experiments/run_phase1.py",
+    "research/phase-1/README.md": "papers/README.md",
+    "research/phase-1/acceptance.md": "records/acceptance.md",
+    "research/phase-1/boundary-cases.md": "papers/boundary-cases.md",
+    "research/phase-1/certificate-design.md": "papers/certificate-design.md",
+    "research/phase-1/comparative-experiments.md": "papers/comparative-experiments.md",
+    "research/phase-1/counting-functions.md": "papers/counting-functions.md",
+    "research/phase-1/degree-variable-relationship.md": "papers/degree-variable-relationship.md",
+    "research/phase-1/distribution-heuristics.md": "papers/distribution-heuristics.md",
+    "research/phase-1/equation-classification.md": "papers/equation-classification.md",
+    "research/phase-1/formal-verification-study.md": "papers/formal-verification-study.md",
+    "research/phase-1/limitations.md": "papers/limitations.md",
+    "research/phase-1/modular-condition-composition.md": "papers/modular-condition-composition.md",
+    "research/phase-1/modular-condition-generation.md": "papers/modular-condition-generation.md",
+    "research/phase-1/modular-theory.md": "papers/modular-theory.md",
+    "research/phase-1/research-gap-update.md": "papers/research-gap-update.md",
+    "research/phase-1/sixth-power-analysis.md": "papers/sixth-power-analysis.md",
+    "research/phase-1/structural-properties.md": "papers/structural-properties.md",
+    "research/phase-1/transformations.md": "papers/transformations.md",
+    "research/phase-1/verification-report.md": "records/verification-report.md",
+    "verification/check_phase1_artifacts.py": "oracle/check_phase1_artifacts.py",
+    "verification/phase1-report.json": "checks/phase1-report.json",
+    "verification/test_phase1.py": "checks/test_phase1.py"
+  },
+  "results": {
+    "browser": [],
+    "check": [],
+    "files": {
+      "certificates/sixth-mod504.json": "json",
+      "certificates/sixth-mod7.json": "json",
+      "certificates/sixth-mod8.json": "json",
+      "certificates/sixth-mod9.json": "json",
+      "certificates/sixth-structure.json": "json",
+      "certificates/three-cubes-mod9.json": "json",
+      "comparison.csv": "csv",
+      "comparison.json": "json"
+    },
+    "handoff": [],
+    "method": "snapshot",
+    "root": "generated",
+    "sources": [
+      "experiments/run_phase1.py",
+      "powersum/__init__.py",
+      "powersum/counting.py",
+      "powersum/easy_inverse.py",
+      "powersum/local_v2.py",
+      "powersum/map_views.py",
+      "powersum/maps.py",
+      "powersum/model.py",
+      "powersum/modular.py",
+      "powersum/r3_additive.py",
+      "powersum/r3_residues.py",
+      "powersum/residue4.py",
+      "powersum/search.py",
+      "powersum/v2.py",
+      "verification/certificate_checker.py"
+    ]
+  },
+  "version": "2.0.0"
+}

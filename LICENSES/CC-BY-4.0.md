@@ -9,5 +9,5 @@ Copyright © 2026 oz-coden.
 - Authoritative legal code: https://creativecommons.org/licenses/by/4.0/legalcode.en
 
 This notice applies by reference to the full official license; it is not a replacement
-for or modification of that license. See [the scope document](../docs/licensing.md)
+for or modification of that license. See [the scope document](https://github.com/oz-coden/power-sum-equations/blob/main/foundation/docs/licensing.md)
 for the distinction between project contributions, third-party material and facts.

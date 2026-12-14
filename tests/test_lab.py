@@ -380,15 +380,43 @@ class Location(unittest.TestCase):
         write(self.root / "registry/locations.json", r.index)
 
     def test_packages(self):
-        for sid in ("phase-5", "r3-003", "r3-004", "r3-005"):
+        # Review the reader-facing texts explicitly, including the bilingual note
+        # and the correction accompanying the original covering argument.
+        common = {"literature.md", "mathematics.md"}
+        texts = {
+            "phase-5": {
+                "README.md",
+                "note.en.md",
+                "note.ja.md",
+                "claims-and-evidence.md",
+                "prior-art-search.md",
+            },
+            "r3-003": common | {"counterexample.md"},
+            "r3-004": common | {"README.md"},
+            "r3-005": common | {"correction-L01.md"},
+            "r3-006": common | {"README.md", "results.md"},
+        }
+        r = Registry(self.root)
+        for sid, expected in texts.items():
             d = self.base / sid
-            package(Registry(self.root), sid, d.with_suffix(".zip"))
+            package(r, sid, d.with_suffix(".zip"))
             with zipfile.ZipFile(d.with_suffix(".zip")) as z:
                 z.extractall(d)
-                self.assertIn("docs/licensing.md", z.namelist())
+                names = z.namelist()
+                self.assertIn("docs/licensing.md", names)
+                self.assertEqual(len(names), len(set(names)))
+                self.assertCountEqual(
+                    [Path(n).name for n in names if n.endswith(".md")],
+                    expected | {"RUN.md", "LICENSE.md", "CC-BY-4.0.md", "licensing.md"},
+                )
+                self.assertEqual(
+                    set(names), set(read(d / "provenance.json")["files"]) | {"provenance.json"}
+                )
             for name, sha in read(d / "provenance.json")["files"].items():
                 self.assertEqual(digest((d / name).read_bytes()), sha)
-            for p in d.rglob("*.py"):
-                subprocess.run(
-                    [sys.executable, p.name], cwd=p.parent, check=True, capture_output=True
-                )
+            for name in r.units[sid]["package"]:
+                if name.endswith(".py"):
+                    p = d / name
+                    subprocess.run(
+                        [sys.executable, p.name], cwd=p.parent, check=True, capture_output=True
+                    )
