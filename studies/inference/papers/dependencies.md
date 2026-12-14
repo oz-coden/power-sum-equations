@@ -6,11 +6,10 @@
 
 同値関係はlogical_equivalencesへ保存し、証明依存の両方向辺にしない。命題の既知の同値性と証明が循環していることは別問題である。
 
-```python
-import json
-from powersum.maps import invalidate_dependents
-nodes = json.load(open('research/references/propositions.json'))['nodes']
-print(invalidate_dependents(nodes, ['C001']))
+```sh
+python pslab.py stage phase-2 --out build/dependencies
+cd build/dependencies
+python -m verification.dependencies C001
 ```
 
 C001を無効化した例ではC001、C059、C085、T109、T214が影響する。これは記録済み依存からの影響集合であり、照会エンジンのコードを自動的に書き換える機能ではない。結果訂正時は影響集合を再評価し、該当する保存セル・規則の利用を止めて再検証する。
@@ -24,6 +23,8 @@ T202→T201/T204、T210→T205/T206/T208/T209を明示した。他にも、T109�
 [dependency-review.csv](https://github.com/oz-coden/power-sum-equations/blob/main/foundation/papers/references/dependency-review.csv)は旧16・新21の全37命題について、使用する証明前提、本文中の参照、対比・境界説明等の非前提参照を記録する。[inference-rules.json](https://github.com/oz-coden/power-sum-equations/blob/main/foundation/papers/references/inference-rules.json)は実装された16規則と通常命題を対応付ける。本文の参照一覧・命題台帳の全文との一致を検査するが、自然言語の意味を完全に機械判定したものではない。
 
 ```sh
+python pslab.py stage phase-2 --out build/dependencies
+cd build/dependencies
 python -m verification.dependencies T201
 python -m verification.dependencies T206
 ```
@@ -63,6 +64,6 @@ map-record-v2.schemaの外部ID fieldはproof_id、claim_id、reference_idsで�
 
 37命題のレビュー表には、本文中の全明示IDと、premise / related_method / comparison / counterexample / explanation / declaration / sourceの分類、根拠説明を保存する。見出しの自命題IDは除外し、C番号の主張ラベルはdeclarationであって証明前提ではない。本文に番号を明記していない数学的前提もproof_dependenciesの手動レビュー対象とする。
 
-T202のT201は前提、T103は正域式との比較。T205のT219は属性の前提、T107は原始性を失う反例。T217のT110/T111/T112は関連手法と域の比較であり、新しい自己完結した証明の前提ではない。16推論規則にも依存根拠を記録する。今回、命題DAGの辺と16規則の依存集合は変更していない。機械検査はIDの完全な棚卸し、分類の排他性、既知ID、宣言DAGと前提分類の対応等を検査するが、分類理由そのものの意味的正しさは手動レビューである。
+T202のT201は前提、T103は正域式との比較。T205のT219は属性の前提、T107は原始性を失う反例。T217のT110/T111/T112は関連手法と域の比較であり、新しい自己完結した証明の前提ではない。16推論規則にも依存根拠を記録する。、命題DAGの辺と16規則の依存集合は変更していない。機械検査はIDの完全な棚卸し、分類の排他性、既知ID、宣言DAGと前提分類の対応等を検査するが、分類理由そのものの意味的正しさは手動レビューである。
 
 境界補足：漢数字の「一」「三」やローマ数文字は数字文字（isdigit）ではないため、日本語本文との境界として保持する。例：`T201一部`は正規T201を抽出する。全角・アラビア/インド・上付き数字等の混合IDは抽出しない。

@@ -1,20 +1,26 @@
 {
   "namespace": "R3-005",
-  "history": "plan.json frozen before generation",
   "hypotheses": [
     {
       "id": "R3-005-H01",
-      "status": "open universal form; finite support",
-      "finite_scope": "all35new prime families and7comparison blocks, critical range plus boundaries"
+      "claim": "The image size is nondecreasing toward a balanced split",
+      "status": "proved",
+      "scope": "All total lengths with a unit power image of order three",
+      "proof": "../../discrete-concavity/mathematics.md"
     },
     {
       "id": "R3-005-H02",
-      "status": "open universal unsaturated form; finite support",
-      "proved": "k>=E and collision-free window retained"
+      "claim": "A balanced split maximizes the image size",
+      "status": "proved",
+      "scope": "All total lengths with a unit power image of order three",
+      "proof": "../../discrete-concavity/mathematics.md"
     },
     {
       "id": "R3-005-H03",
-      "status": "open universal form; finite support"
+      "claim": "Every mixed split reaches at least as many residues as the pure sum",
+      "status": "proved",
+      "scope": "All total lengths with a unit power image of order three",
+      "proof": "../../discrete-concavity/mathematics.md"
     },
     {
       "id": "R3-005-H04",
@@ -24,10 +30,11 @@
     },
     {
       "id": "R3-005-H05",
-      "claim": "g_k(p) is discrete concave for all p in the norm class",
-      "status": "post-calibration stronger candidate; finite support only",
-      "origin": "observed37 calibration and all-block arithmetic; not prospective blind confirmation",
-      "SMT": "unknown timeout; not proof"
+      "claim": "The image size is discrete concave in the number of positive terms",
+      "status": "proved",
+      "scope": "All total lengths with a unit power image of order three",
+      "proof": "../../discrete-concavity/mathematics.md",
+      "origin": "Observed during calibration, outside the initial hypotheses"
     }
   ],
   "limits": "no novelty or priority claim; local saturation is not global integer solvability"

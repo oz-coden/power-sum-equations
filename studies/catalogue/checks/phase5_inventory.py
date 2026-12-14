@@ -1,6 +1,5 @@
-"""Recount frozen assets and generate a cross-phase, provenance-bound catalogue."""
-import argparse,csv,gzip,hashlib,io,json
-from collections import Counter
+"""Rebuild the viewer catalogue from dataset manifests and typed rows."""
+import argparse,gzip,hashlib,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'research/phase-5'
@@ -36,51 +35,13 @@ def dataset_catalogue():
         summary[f'phase{phase}']={'datasets':len(m['datasets']),'rows':total,'manifest_sha256':digest((ROOT/rel).read_bytes())}
     return result,summary,list(pools.values())
 
-def classification(tid):
-    if tid=='T410':return ['counterexample_to_versioned_literature_statement','exact_finite_calculation']
-    if tid=='T412':return ['corrected_proposition','independent_derivation_from_known_results','novelty_unconfirmed']
-    if tid in ['T211','T212','T213','T214']:return ['known_theorem_specialization_or_rederivation']
-    if tid in ['T401','T402','T403','T404','T405','T406','T407','T408','T409','T411']:return ['known_results_integrated_for_project','ordinary_proof']
-    if tid.startswith('T3'):return ['algorithmic_correctness_or_cost_proposition','ordinary_proof','novelty_unconfirmed']
-    return ['project_systematization_or_independent_derivation','ordinary_proof','novelty_unconfirmed']
-
-
-def facets(tid):
-    existence={'T107','T108','T115','T202','T204','T205','T206','T207','T208','T213','T218'}
-    obstruction={'T110','T111','T112','T113','T114','T116','T212','T214','T215','T216','T217','T218','T405'}
-    counting={'T102','T103','T104','T105','T106','T116','T201','T202','T203','T207','T209','T211','T214','T215','T218','T401','T402','T403','T404','T406','T407','T408','T409'}
-    labels=[]
-    if tid in existence:labels.append('constructive_existence_or_propagation')
-    if tid in obstruction:labels.append('conditional_nonexistence_or_necessary_condition')
-    if tid in counting:labels.append('counting_or_set_structure')
-    if tid in {'T301','T302','T303','T304','T305','T306'}:labels.append('finite_search_correctness_or_cost')
-    return ';'.join(labels) or 'see precise statement'
-
-def generate():
-    datasets,summary,pools=dataset_catalogue();nodes=[];props=[]
-    for f in ['propositions','phase3-propositions','phase4-propositions']:
-        rel='research/references/'+f+'.json';ns=read(rel)['nodes'];nodes+=ns
-        for n in ns:
-            if not n['id'].startswith('T'):continue
-            props.append({'proposition_id':n['id'],'statement':n['statement'],'assumptions':n.get('assumptions','See ordinary proof; retain original domain'),'target_solution_set':n.get('target_solution_set','See statement and assumptions'),'classification':';'.join(classification(n['id'])),'guarantee_facets':facets(n['id']),'evidence':n.get('evidence',''),'dependencies':';'.join(n.get('dependencies',[])),'references':';'.join(n.get('source',[])),'ordinary_proof_review':n.get('status','See accepted phase audit; no human peer-review claim'),'formal_verification':n.get('formal_verification','No general formalization claimed'),'computer_verification':n.get('computer_verification','See phase verification report'),'novelty':n.get('novelty','not established'),'registry':rel})
-    if len({n['id'] for n in nodes})!=len(nodes):raise ValueError('Duplicate graph ID')
-    guards=read('datasets/phase-4/boundary-guarantees.json');final=Counter(c['stages'][-1]['status'] for c in guards['cells'])
-    def csvcount(p):return len(list(csv.DictReader((ROOT/p).open())))
-    boxes=read('datasets/phase-1/complete-boxes.json') if (ROOT/'datasets/phase-1/complete-boxes.json').exists() else None
-    inventory={'schema_version':'5','source_baseline':'30ebafa263148de6d1ba7dfdc0aa6a88b6f8aaec','accepted_merge':'77db92199a51b4156f501c6079980a1bf95c5be6','accepted_tree':'c43a476cb0da41b892141b7e93766eb5b1ce6ac6','propositions':len(props),'declaration_nodes':len(nodes),'references':csvcount('research/references/references.csv'),'claims':csvcount('research/references/claims.csv'),'inference_rules':len(read('research/references/inference-rules.json')['rules']),'complete_boxes':len(read('datasets/phase-1/comparison.json')['rows']),'known_solution_records':csvcount('datasets/known-solutions.csv'),'datasets':summary,'primary_manifest_rows':sum(s['rows'] for s in summary.values()),'image_pool_files':len(pools),'image_pool_rows':sum(p['rows'] for p in pools),'boundary_cells':len(guards['cells']),'boundary_stage_nodes':sum(len(c['stages']) for c in guards['cells']),'boundary_evidence_roots':len(guards['roots']),'boundary_final_statuses':dict(sorted(final.items())),'counting_policy':'Count primary manifest rows once; CSV and JSONL are encodings; image pools are deduplicated auxiliary dictionaries; boundary history nodes are guarantees, not independent parameter cells. Derived families overlap mathematically. No sum is a count of independent observations.','initial_reviewed_references':62,'new_bibliographic_leads':4}
-    return inventory,props,datasets,pools
-
 def main(check=False):
-    inventory,props,datasets,pools=generate();outputs={'asset-inventory.json':inventory,'dataset-catalogue.json':{'schema_version':'5','datasets':datasets,'auxiliary_pools':pools}}
-    for filename,obj in outputs.items():
-        p=OUT/filename
-        if check:
-            if json.loads(p.read_text())!=obj:raise ValueError('Stale '+filename)
-        else:write_json(p,obj)
-    stream=io.StringIO();w=csv.DictWriter(stream,fieldnames=list(props[0]),lineterminator='\n');w.writeheader();w.writerows(props)
+    datasets,_,pools=dataset_catalogue()
+    obj={'schema_version':'5','datasets':datasets,'auxiliary_pools':pools}
+    path=OUT/'dataset-catalogue.json'
     if check:
-        if (OUT/'proposition-catalogue.csv').read_text()!=stream.getvalue():raise ValueError('Stale proposition catalogue')
-    else:(OUT/'proposition-catalogue.csv').write_text(stream.getvalue())
-    return {'status':'PASS',**inventory}
+        if json.loads(path.read_text())!=obj:raise ValueError('Stale dataset catalogue')
+    else:write_json(path,obj)
+    return {'status':'PASS','datasets':len(datasets)}
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--check',action='store_true');a=ap.parse_args();print(json.dumps(main(a.check),ensure_ascii=False))

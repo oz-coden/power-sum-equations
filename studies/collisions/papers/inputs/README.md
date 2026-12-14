@@ -1,4 +1,4 @@
-# R3-005 保存入力の契約と再現
+# 保存入力の契約と再現
 
 対象は [独立差分監査のM02・M03](https://github.com/oz-coden/power-sum-equations/pull/12#issuecomment-7654346131) と同じ観察CSVの列構造。旧監査HEADは `3253118641bc80baf3dad53bad45c0844a640299`。その親の検証sourceは `339012e43babd9bd44dae908103b48c10d318212`。この修正の自己検証と独立再確認を区別する。
 
@@ -13,57 +13,9 @@
 
 ## 再現
 
-Python 3.12を通常モードで使用する。履歴を含めてcheckoutする。最終版の証拠は `verification/evidence/r3-005-inputs/` にあり、過去の証拠ディレクトリは変更しない。
+[準備手順](../../../../guides/reproduction.md)に従い、リポジトリ直下で次を実行する。検査用入力は実験の表や公開用ファイルと別に出力される。
 
 ```bash
-python -m unittest verification.test_r3_005_inputs -v
-python -m verification.check_r3_005_evidence
-python -m verification.build_r3_005_inputs
-python -m verification.r3_005_m01_rebinding --output /tmp/r35-m01
-python -m verification.r3_005_input_regression --output /tmp/r35-inputs
+python pslab.py check r3-005 --out build/input-check
+python pslab.py browser r3-005 --browser "$browser" --out build/input-browser
 ```
-
-旧58件は元の4件を含む。inputs/report.json の audit40 は独立監査の追加40件、new は92件。各例で変更済みZIPのhash・bytesをmanifestに再束縛し、期待した解析・意味検査での拒否を要求する。inputs/rebound.zip は変異したZIP本体132件を格納する。M03で意図的に重複させた名前を保持するため内側のZIPを展開・再圧縮しない。m01/には従来の検査報告と58件の置換payloadを保存する。
-
-修正前は旧監査HEADの使い捨てcheckoutを用いる。before.jsonの各case名に .zip を付けた内側ZIPで旧r3-005-m01/browser-exports.zipを置換し、同階層のmanifest.json中の対応artifactをbefore.jsonのartifactに置換する。通常CLIでPASSとなる。最終版では同様にr3-005-inputsの一時複製へ適用し、当該JSONまたはZIP構造で拒否されることを確認できる。下記の関数は作業中の証拠を上書きしない。
-
-```python
-import json, shutil, tempfile, zipfile
-from pathlib import Path
-from verification import check_r3_005_evidence as checker
-
-# evidence は最終版にある r3-005-inputs の絶対パス
-def reproduce(evidence):
-    source = checker.E
-    try:
-        with zipfile.ZipFile(evidence / 'inputs/rebound.zip') as z:
-            for case in json.loads((evidence / 'before.json').read_bytes())['cases']:
-                with tempfile.TemporaryDirectory() as td:
-                    dest = Path(td) / 'copy'
-                    shutil.copytree(source, dest)
-                    (dest / 'browser-exports.zip').write_bytes(z.read(case['case'] + '.zip'))
-                    path = dest / 'manifest.json'
-                    m = json.loads(path.read_bytes())
-                    m['artifacts']['browser-exports.zip'] = case['artifact']
-                    path.write_text(json.dumps(m))
-                    checker.E = dest
-                    try:
-                        print(case['case'], checker.check()['status'])
-                    except ValueError as error:
-                        print(case['case'], type(error).__name__, str(error))
-    finally:
-        checker.E = source
-```
-
-## 検証sourceからの保存手順
-
-manifestのsource_shaを別の空のworktreeへcheckoutする。WORKは作業ディレクトリ外の空ディレクトリを指す。最終版のbefore.jsonをWORKにコピーする。公式Chrome for Testing 136.0.7103.25、Playwright 1.62.0、ZIP SHA-256 と実行ファイルは .github/workflows/r3-005.yml に従う。
-
-```bash
-python verification/run_r3_005.py --output "$WORK/self.json"
-python -m unittest verification.test_r3_005_inputs -v >"$WORK/unittest.log" 2>&1
-python verification/browser_r3_005.py --browser-executable "$CHROME" --output "$WORK/browser"
-python -m verification.build_r3_005_inputs --build "$WORK"
-```
-
-各回の所要時間、ZIPの時刻、描画環境は変動し得る。保存手順ではsourceを確定してから実行し、証拠は次のcommitで追加する。前回までの保存物、旧系列checker、教材JS、数学生成器、ZIP一般の安全性は修正対象外。旧58変異生成器は厳密検査済みの正常原本を読み、変更した証拠を現行checkerで再検査する。入力契約は新しいR3-005保存検証経路に限る。

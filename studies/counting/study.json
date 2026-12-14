@@ -52,7 +52,6 @@
     "datasets/phase-1/comparison.json": "data/comparison.json",
     "experiments/run_phase1.py": "experiments/run_phase1.py",
     "research/phase-1/README.md": "papers/README.md",
-    "research/phase-1/acceptance.md": "records/acceptance.md",
     "research/phase-1/boundary-cases.md": "papers/boundary-cases.md",
     "research/phase-1/certificate-design.md": "papers/certificate-design.md",
     "research/phase-1/comparative-experiments.md": "papers/comparative-experiments.md",
@@ -69,7 +68,6 @@
     "research/phase-1/sixth-power-analysis.md": "papers/sixth-power-analysis.md",
     "research/phase-1/structural-properties.md": "papers/structural-properties.md",
     "research/phase-1/transformations.md": "papers/transformations.md",
-    "research/phase-1/verification-report.md": "records/verification-report.md",
     "verification/check_phase1_artifacts.py": "oracle/check_phase1_artifacts.py",
     "verification/phase1-report.json": "checks/phase1-report.json",
     "verification/test_phase1.py": "checks/test_phase1.py"

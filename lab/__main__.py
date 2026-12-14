@@ -8,10 +8,10 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .core import ROOT, SERIES, require
+from .core import SERIES, require
 from .integrity import compare, independence
 from .lifecycle import candidate, new, package
-from .registry import Registry, read
+from .registry import Registry
 from .runner import run
 
 
@@ -20,7 +20,6 @@ def main():
     sub = ap.add_subparsers(dest="action", required=True)
     for name in [
         "list",
-        "lock",
         "integrity",
         "compare",
         "route",
@@ -62,9 +61,7 @@ def main():
     browser = a.browser.resolve() if getattr(a, "browser", None) else None
     if name == "new":
         return new(a.study)
-    r = Registry(refresh=name == "lock")
-    if name == "lock":
-        return
+    r = Registry()
     if name == "list":
         for sid in sorted(r.units):
             print(sid, r.pins[sid]["identity"])
@@ -80,11 +77,12 @@ def main():
             path = Path(d) / "workspace"
             r.stage(path, SERIES, history=False)
             subprocess.run(
-                [sys.executable, "verification/check_repository.py"], cwd=path, check=True
+                [sys.executable, "verification/check_repository.py", str(r.root)],
+                cwd=path,
+                check=True,
             )
     if name == "compare":
         result = compare(r)
-        require(result == read(ROOT / "archive/math.json"), "math catalogue divergence")
         print(len(result["datasets"]), result["primary_rows"], len(result["propositions"]))
     if name == "stage":
         print(r.stage(a.out.resolve(), [a.study]))

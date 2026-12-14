@@ -54,8 +54,8 @@ Nは順序付き全解数、Qは同符号置換のみの個数、Pは原始順�
 ## 再現
 
 ```sh
-python experiments/run_phase1.py
-python verification/check_phase1_artifacts.py
+python pslab.py check phase-1 --cff "$cff" --out build/counting-check
+python pslab.py experiment phase-1 --out build/counting-replay
 ```
 
 再実行は時刻・環境・時間・実装SHAを更新する。現保存値の数学的一致は独立artifact checkerで検査する。有限完全性はここで指定した直積箱を再生できるという限定的な意味であり、一般の大規模探索の被覆証明書ではない。

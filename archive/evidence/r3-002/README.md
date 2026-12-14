@@ -9,4 +9,4 @@
 
 Only transient local path prefixes in reports are replaced by explicit tokens. Original report hashes are retained; source identifiers and mathematical results are not relabelled. Final-head push/PR CI repeats all retained old views/42 R3-001 fixtures and the new validation. Final run links belong in PR #9, avoiding a self-referential commit SHA.
 
-Run `python -m verification.check_r3_002_evidence` after restoring historical objects as described in the [research record](../../../research/r3-002/README.md). Experiment generation limits and browser/CI costs are separate; no performance guarantee follows from one timed run.
+Run `python -m verification.check_r3_002_evidence` after restoring historical objects as described in the [research record](../../../studies/saturation/papers/README.md). Experiment generation limits and browser/CI costs are separate; no performance guarantee follows from one timed run.

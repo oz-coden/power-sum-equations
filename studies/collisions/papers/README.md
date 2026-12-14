@@ -9,9 +9,9 @@
 - [命題と証明](mathematics.md)
 - [被覆証明の訂正](correction-L01.md)
 - [先行研究照合（2026-12-12 JST）](literature.md)
-- [確認実験前の仮説と観察](discovery-freeze.md)
+
 - [命題の依存関係](result-registry.json)
-- [実験当時の仮説](hypotheses.json)
+- [仮説と現在の結論](hypotheses.json)
 - [有限例の検算](reproduce.py)
 - [実験条件](plan.json)
 - [文献](references.csv)

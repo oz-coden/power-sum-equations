@@ -19,8 +19,8 @@ result=subprocess.run([lean,str(source)],capture_output=True,text=True,timeout=6
 if 'sorryAx' in result.stdout+result.stderr or result.stderr.strip():
     raise RuntimeError('Unexpected diagnostic or omitted proof')
 lines=result.stdout.strip().splitlines()
-if len(lines)!=9:
-    raise RuntimeError('Expected axiom reports for nine component theorems')
+if not lines or len(lines)!=len(re.findall(r"(?m)^ *#print axioms ", source.read_text())):
+    raise RuntimeError('Missing axiom report')
 allowed={'propext','Classical.choice','Quot.sound'}
 for line in lines:
     if 'depends on axioms:' in line:
@@ -29,5 +29,5 @@ for line in lines:
             raise RuntimeError('Unapproved custom axiom')
     elif 'does not depend on any axioms' not in line:
         raise RuntimeError('Unexpected axiom report')
-print(json.dumps({'status':'PASS','lean':version,'theorems':9,'axiom_reports':lines,
+print(json.dumps({'status':'PASS','lean':version,'theorems':len(lines),'axiom_reports':lines,
                   'scope':'component lemmas only; no formal proof of Python implementation'}))

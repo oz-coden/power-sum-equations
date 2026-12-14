@@ -28,10 +28,7 @@ Phase 2の申告済み数学的依存DAGは定理・規則の関係を表す。�
 ## 再現
 
 ```sh
-python -m verification.boundary_guarantees4
-python -m verification.boundary_guarantees_checker
-node verification/test_boundary4.cjs
-python verification/browser_boundary4.py --browser-executable /path/to/chrome-headless-shell --output /tmp/boundary-browser
+python pslab.py check phase-4 --out build/finite-images-check
 ```
 
-新しい保証層を生成する場合は、生成器と検証sourceを先にcommitしてから`--generate`を実行する。主データ生成SHAを新しいHEADへ付け替えない。統合runnerは元28工程に加え仮説意味検査、保証層再構成、別列挙checker、JS変異、補足漸化式有限検査を実行する。CIでは実HTTP/Chromiumによる正常572セルと異常fixtureも検査する。
+この表の `final` は文献の証人を反映した段階を表す。現在の判定は[三次方程式の更新](../../cubic-height/papers/boundary-update.md)まで含めて読む。

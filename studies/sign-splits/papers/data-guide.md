@@ -63,6 +63,6 @@ coreはM=2～160の各法について、A=max素因数指数とCarmichael λを�
 
 ## 独立検査
 
-`python verification/r3_003_checker.py --data datasets/r3-003`。反復乗算で固定範囲の全次数を直接計算し、周期削減の誤りを共有しない。純和を集合DP、混合を桁上がりしない整数多項式積で計算する。CSVとJSONL、正確集合、全frontier、最小閾値、Subject・来歴・被覆を比較する。
+`python pslab.py check r3-003 --out build/splits`。反復乗算で固定範囲の全次数を直接計算し、周期削減の誤りを共有しない。純和を集合DP、混合を桁上がりしない整数多項式積で計算する。CSVとJSONL、正確集合、全frontier、最小閾値、Subject・来歴・被覆を比較する。
 
 同件数異集合、誤閾値、異Subject、欠落dataset、欠落条件、真偽値型の変更をhash再束縛して拒否する回帰テストがある。hash検査だけを数学的検査とは扱わない。ブラウザは旧データの全数学検証を行うが、新規JSONL全件の再計算はCLI checkerの担当。

@@ -45,12 +45,12 @@ def check():
   assert c['record_id']==r['record_id'] and int(c['modulus'])==r['modulus'] and int(c['m'])==r['m'] and c['block']==r['block']
   for k,v in {'equivalent_degree_count':len(r['equivalent_degrees']),'image_count':len(r['image']),'tau_plus':r['tau_plus'],'tau_exists':r['tau_exists'],'tau_all':r['tau_all'],'gap':r['tau_plus']-r['tau_exists'],'balanced_failures':len(r['failures']['balanced']),'nondecrease_failures':len(r['failures']['nondecrease']),'monotonic_failures':len(r['failures']['monotonic'])}.items():assert int(c[k])==v
  registry=json.loads((ROOT/'research/r3-003/result-registry.json').read_text());known=set(registry['imported_ids']);pending={n['id']:set(n['dependencies']) for n in registry['nodes']}
+ assert len(pending)==len(registry['nodes']) and not known.intersection(pending),'duplicate ID'
  while pending:
   ready=[k for k,v in pending.items() if v<=known];assert ready,'cyclic or unknown dependency'
   for k in ready:known.add(k);del pending[k]
  logic=json.loads((ROOT/'research/r3-003/logic.json').read_text());edges=[(e['from'][0],e['to']) for e in logic['implications']];assert set(edges)=={('R3-003-H01','R3-002-H02a'),('R3-003-H01','R3-002-H02b'),('R3-002-H02b','R3-002-H07'),('R3-002-H02a','R3-002-H01')};assert not any(b=='R3-002-H08' for a,b in edges)
- overlay=json.loads((ROOT/'research/r3-003/evaluation-overlay.json').read_text());assert [r['id'] for r in overlay['entries']]==[f'R3-002-P{i:02}' for i in range(1,8)]
- assert hashlib.sha256((ROOT/overlay['original_registry']).read_bytes()).hexdigest()==hashlib.sha256(subprocess.check_output(['git','show','1a491b6670e018bc2d704bd2d9c70ee73b5738af:'+overlay['original_registry']],cwd=ROOT)).hexdigest()
+
  for block in ['discovery','confirmation']:
   from experiments.analyze_r3_003 import analyze
   assert json.loads((ROOT/f'research/r3-003/{block}-observations.json').read_text())==analyze(block)

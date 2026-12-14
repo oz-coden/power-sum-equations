@@ -9,4 +9,4 @@ manifestは検証source SHA/tree、対象source hash、データhash、artifact 
 - `browser-exports.zip`：4設定の全CSV/観察JSONと5回復JSON。
 - `P37.png`, `P127.png`：正確整数点の操作例。数学的証明の代用ではない。
 
-全主行の生成と独立算術は[正式実行receipt](../../../datasets/r3-004/execution.json)。検証・表示・通常証明と資源計測の範囲は[検証報告](../../../research/r3-004/verification-report.md)を参照する。
+[Experiment and interpretation](../../../studies/order-three/papers/results.md)

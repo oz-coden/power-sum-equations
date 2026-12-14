@@ -8,7 +8,7 @@
 - [命題と証明](mathematics.md)
 - [データ辞書と研究者向け観察](data-guide.md)
 - [文献確認と量化の照合（2026-12-12 JST）](literature.md)
-- [確認実験前の仮説と観察](discovery-freeze.md)
+
 - [命題の依存関係](result-registry.json)
 - [反例の検算](reproduce_counterexample.py)
 - [実験条件](plan.json)

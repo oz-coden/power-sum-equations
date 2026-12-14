@@ -16,7 +16,7 @@
 | ？ | 照会した方法では存在または個数を確定できない |
 | — | 未調査/対象外。内部statusで区別 |
 
-`only_all_zero`、`only_zero_padded_cancellation`もstructureに保持し、＝へ自動的に同一視しない。＝だけで濃度を表さず、どの自明性かを記録する。未知の理由`method_inconclusive`と`open_in_cited_literature`は別。後者は出典付きの正域6次5対1に限定し、今回の全世界の文献網羅を意味しない。存在既知でも個数上界が未知ならN↑に留まる。
+`only_all_zero`、`only_zero_padded_cancellation`もstructureに保持し、＝へ自動的に同一視しない。＝だけで濃度を表さず、どの自明性かを記録する。未知の理由`method_inconclusive`と`open_in_cited_literature`は別。後者は出典付きの正域6次5対1に限定し、本研究の全世界の文献網羅を意味しない。存在既知でも個数上界が未知ならN↑に留まる。
 
 各セルはproof_id、reference_ids、必要条件、構成の説明、正確に検算した証人、検証範囲、新規性を持つ。永続データの外枠にはcell_idと更新履歴、生成実装SHAを付す。一般命題は[propositions.json](https://github.com/oz-coden/power-sum-equations/blob/main/foundation/papers/references/propositions.json)に保持し、照会コードが適用条件を確認する。46セルだけが一般定理の有効範囲という設計ではない。
 
@@ -45,9 +45,9 @@
 ## 利用
 
 ```sh
-python -m powersum.map_cli --n 3 --p 2 --q 1 --c 0 --primitive
-python -m powersum.map_cli --n 3 --p 2 --q 1 --c 0 --domain positive
-python -m powersum.map_cli --n 2 --p 1 --q 1 --c 9 --height 8 --quotient side
+python pslab.py math map --n 3 --p 2 --q 1 --c 0 --primitive
+python pslab.py math map --n 3 --p 2 --q 1 --c 0 --domain positive
+python pslab.py math map --n 2 --p 1 --q 1 --c 9 --height 8 --quotient side
 ```
 
 参照プロトタイプはn≤64,k≤8、直接箱は原則100,000候補まで。拒否/上限超過は数学的非存在でない。規則の網羅性や汎用定理証明能力を主張せず、適用できた保証と方法の限界を返す。
@@ -63,6 +63,8 @@ T220は有限箱でも正/非負域に限定する。補助整数域の直接列
 `verification.map_checker.check(record, expected_subject=None)`は公開検査入口であり、schema、厳密型、ID・文献の参照契約、通常定理の適用条件、結合保証、表示・未判定理由を検査する。外部のexpected_subjectを与えれば対象の完全一致も検査する。内部の`_check_semantics`は事前条件のある非公開実装であり、完全検査として直接利用しない。
 
 ```sh
+python pslab.py stage phase-2 --out build/guarantees-and-maps
+cd build/guarantees-and-maps
 python -m verification.map_checker subject.json record.json
 python -m verification.view_checker view.json
 ```

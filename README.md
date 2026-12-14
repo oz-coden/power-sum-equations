@@ -52,7 +52,7 @@ python pslab.py integrity
 python pslab.py compare
 ```
 
-計数例は順序付き13解、同符号の置換を除くと7軌道。`compare` の対象は[主表64組・280,726行と命題87件](archive/math.json)。離散凹性の4命題と有限検算は別集計で、`check r3-006` が閉形式と直接列挙を照合する。
+計数例は順序付き13解、同符号の置換を除くと7軌道。 `compare` は保存表をマニフェストと照合し、表数・主行数・命題台帳にある命題数を表示する。[離散凹性の検算](studies/discrete-concavity/results.md)は独立した計算で、閉形式と直接列挙を照合する。
 
 - [再現環境と全件検査](guides/reproduction.md) · [読者向けZIP](guides/research.md#読者向け配布) · [検証の範囲](guides/validation.md)
 - `python pslab.py serve` で[分析画面](http://127.0.0.1:8765/analysis/)を起動できる。[観察例](http://127.0.0.1:8765/analysis/tours.html) · [境界の更新](http://127.0.0.1:8765/analysis/r4-001.html) · [格子の表示](http://127.0.0.1:8765/analysis/r3-004.html)

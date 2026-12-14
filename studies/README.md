@@ -27,7 +27,7 @@
 
 ## データを読むときの注意
 
-[命題カタログ](catalogue/papers/proposition-catalogue.csv)は一般命題56件、[列の型と意味](catalogue/papers/dataset-catalogue.json)は初期の44表と補助辞書を収録する。後続の剰余像の研究を含む[照合対象](../archive/math.json)は主表64組・280,726行、一般56件と局所31件の計87命題。三次方程式の証拠、離散凹性の証明・検算、補助辞書や境界の履歴をこの行数に加算しない。
+[命題と仮定](../foundation/papers/theory/README.md)から各証明へ進める。[データ辞書](catalogue/papers/dataset-catalogue.json)は有限探索と有限像の列の型・意味を説明する。 `python pslab.py compare` の行数は各実験の主表を合計したもの。補助辞書、境界の更新履歴、独立に実行する離散凹性の検算は含めない。
 
 CSVとJSONLは同じ表の別表現である。包含関係のある有限箱や、剰余環の分解で結び付いた行を独立標本と見なさない。計測時間と描画座標は近似値であり、巨大整数は元の十進文字列で照合する。
 

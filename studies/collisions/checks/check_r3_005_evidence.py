@@ -101,7 +101,7 @@ def check(directory=None):
     assert m['sources'] == source_files(head, tree)
     # Code bindings identify the archived source. The scientific inputs must still agree.
     for p in SOURCES:
-        if p.startswith(('research/', 'analysis/')):
+        if p.endswith(('/plan.json','-observations.json','/prime-power-frontiers.json')):
             assert m['sources'][p] == binding((ROOT/p).read_bytes())
     assert m['data'] == {str(p.relative_to(ROOT)):binding(p.read_bytes())
                          for p in (ROOT/'datasets/r3-005').iterdir() if p.is_file()}

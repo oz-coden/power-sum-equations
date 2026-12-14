@@ -3,6 +3,7 @@
 import csv
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,24 +37,21 @@ def main():
             if rid not in ref_ids:
                 raise ValueError(f"Missing solution reference {rid}")
     links = 0
-    markdown = sorted(ROOT.rglob("*.md"))
+    public=Path(sys.argv[1])
+    markdown = sorted(public.rglob("*.md"))
     for path in markdown:
         if ".git" in path.parts:
             continue
         text = path.read_text(encoding="utf-8")
         for prefix, ident in re.findall(r"\b([RC])([0-9]{3})\b", text):
             if prefix + ident not in (ref_ids if prefix == "R" else claim_ids):
-                raise ValueError(f"Unknown ID {prefix+ident} in {path.relative_to(ROOT)}")
+                raise ValueError(f"Unknown ID {prefix+ident} in {path.relative_to(public)}")
         for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", text):
             if re.match(r"[a-zA-Z][a-zA-Z0-9+.-]*:", target) or target.startswith("#"):
                 continue
             target = target.split("#", 1)[0]
             if target and not (path.parent / target).exists():
-                aliases = {"powersum/inference.py": "operations/inference.py",
-                               ".github/workflows/verify.yml": "archive/workflows.json"}
-                prior = (path.parent / target).resolve().relative_to(ROOT).as_posix()
-                if prior not in aliases or not (ROOT / aliases[prior]).is_file():
-                    raise ValueError(f"Broken local link {target} in {path.relative_to(ROOT)}")
+                raise ValueError(f"Broken local link {target} in {path.relative_to(public)}")
             links += 1
     schema = json.loads((ROOT / "experiments/manifest.schema.json").read_text(encoding="utf-8"))
     if schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":

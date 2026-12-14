@@ -49,7 +49,7 @@ def sha(value):
 
 
 class Registry:
-    def __init__(self, root=ROOT, *, refresh=False):
+    def __init__(self, root=ROOT):
         self.root = Path(root).resolve()
         index = read(self.root / "registry/locations.json")
         self.units = {}
@@ -121,7 +121,6 @@ class Registry:
                 check_plan(unit)
             self.units[sid] = unit
         self.files = {v: k for k, v in self.paths.items()}
-        lock = {} if refresh else read(self.root / "registry/lock.json")
         visiting = set()
 
         def pin(sid):
@@ -134,10 +133,7 @@ class Registry:
             unit = self.units[sid]
             refs = {s: pin(s) for s in unit["requires"]}
             spec = {k: v for k, v in unit.items() if k != "resources"}
-            hashes = {
-                k: (digest(self.files[k].read_bytes()) if refresh else lock[sid]["files"][k])
-                for k in unit["resources"]
-            }
+            hashes = {k: digest(self.files[k].read_bytes()) for k in unit["resources"]}
             require(all(re.fullmatch("[a-f0-9]{64}", h) for h in hashes.values()), sid)
             ident = {"version": unit["version"], "sha256": sha([spec, refs, hashes])}
             self.pins[sid] = dict(identity=ident, dependencies=refs, files=hashes)
@@ -146,10 +142,6 @@ class Registry:
 
         for sid in self.units:
             pin(sid)
-        if refresh:
-            write(self.root / "registry/lock.json", self.pins)
-        else:
-            require(lock == self.pins, "lock mismatch")
 
     def closure(self, ids):
         selected = set()
@@ -169,7 +161,7 @@ class Registry:
     def resolve(self, consumer, key, identity):
         owner = self.owners[key]
         require(owner in self.closure([consumer]), "undeclared input " + key)
-        require(identity == self.pins[owner]["identity"], "unlocked dependency " + owner)
+        require(identity == self.pins[owner]["identity"], "changed dependency " + owner)
         raw = local(self.root, str(self.files[key].relative_to(self.root))).read_bytes()
         require(digest(raw) == self.pins[owner]["files"][key], key)
         return raw
@@ -184,25 +176,11 @@ class Registry:
         owners.update({path: sid for sid, path in self.index.items()})
         paths = set(changed)
         touched = set()
-        if "registry/lock.json" in paths or "registry/locations.json" in paths:
-            if previous is None:
+        if "registry/locations.json" in paths:
+            if previous is None or previous.keys() - self.index.keys():
                 return all_ids
-            pins, locations = previous
-            if (
-                set(pins) != set(locations)
-                or pins.keys() - self.pins.keys()
-                or any(
-                    pins[s].get("dependencies", {}).keys() != self.pins[s]["dependencies"].keys()
-                    for s in pins
-                )
-            ):
-                return all_ids
-            touched.update(
-                s
-                for s in self.units
-                if pins.get(s) != self.pins[s] or locations.get(s) != self.index[s]
-            )
-            paths.difference_update({"registry/lock.json", "registry/locations.json"})
+            touched.update(s for s, path in self.index.items() if previous.get(s) != path)
+            paths.remove("registry/locations.json")
         touched.update(owners.get(path, "shared") for path in paths)
         if not touched or "shared" in touched:
             return all_ids
@@ -220,13 +198,9 @@ class Registry:
             )
             if not git("ls-tree", "--name-only", start, "registry", root=self.root):
                 return self.route([])
-            previous = [
-                load_json(
-                    git("show", start + ":registry/" + key + ".json", root=self.root),
-                    require_object=True,
-                )
-                for key in ("lock", "locations")
-            ]
+            previous = load_json(
+                git("show", start + ":registry/locations.json", root=self.root), require_object=True
+            )
             return self.route(changed, previous)
         except (subprocess.CalledProcessError, ValueError, KeyError, AttributeError, TypeError):
             return self.route([])

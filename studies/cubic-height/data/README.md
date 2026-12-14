@@ -1,4 +1,4 @@
-# R4-001版付き証拠
+# 付き証拠
 
 `manifest.json`は正式ソースcommit、11source hash、入力hash、旧保証親hashと3artifactのbytes/hashを束縛する。`finite-verification.json`に研究者提供入力、属性、3経路、計時・Python追跡heap、有限/大域保証を保存する。`solutions.json`はH34全6ordered解、side/storage代表、交換後の全解。`boundary-overlay.json`は2セルだけの疎な更新、2根拠、過去版と現在版の集計。
 
@@ -6,4 +6,4 @@
 
 旧27レコード、主44dataset、補助pool、旧572セル・履歴は別の凍結資産。ここを旧manifestへ追加して独立標本数を増やさない。正式checkerはpreviewを拒否し、ソースcommitの実bytesと生成時bytesの一致を確認する。
 
-再生成：`python -m experiments.r4_001`。独立検査：`python -m verification.r4_001_checker`。[研究資料](../../research/r4-001/README.md)。
+再生成：`python pslab.py experiment r4-001 --out build/cubic`。独立検査：`python pslab.py check r4-001 --out build/cubic-check`。[研究資料](../papers/README.md)。

@@ -11,4 +11,4 @@ manifestは別の保存検証source SHA/tree、30 source hash、新規データ�
 
 新証拠checkerはCSVの剰余写像、正負整数係数、全整数領域被覆を検算する。旧E01の不正剰余の再束縛fixtureも拒否する。旧正しい証拠・checkerを変更せず、新しい意味検査層を接続した。
 
-[正式実験receipt](../../../datasets/r3-005/execution.json)と[検証報告](../../../research/r3-005/verification-report.md)を併読する。SMT2試行はtimeout/unknownであり、旧Z3の3成功モデルや新しい普遍証明として数えない。
+[Experiment and interpretation](../../../studies/collisions/papers/results.md)

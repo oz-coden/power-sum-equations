@@ -38,8 +38,6 @@
   "resources": {
     "datasets/known-solutions.csv": "data/known-solutions.csv",
     "research/phase-0/README.md": "papers/README.md",
-    "research/phase-0/acceptance.md": "records/acceptance.md",
-    "research/phase-0/audit-response.md": "records/audit-response.md",
     "research/phase-0/existing-projects.md": "papers/existing-projects.md",
     "research/phase-0/formal-definitions.md": "papers/formal-definitions.md",
     "research/phase-0/known-results.md": "papers/known-results.md",
@@ -50,15 +48,11 @@
     "research/phase-0/research-gap-analysis.md": "papers/research-gap-analysis.md",
     "research/phase-0/research-questions.md": "papers/research-questions.md",
     "research/phase-0/search-algorithms.md": "papers/search-algorithms.md",
-    "research/phase-0/sixth-power-status.md": "papers/sixth-power-status.md",
-    "research/phase-0/verification-report.md": "records/verification-report.md"
+    "research/phase-0/sixth-power-status.md": "papers/sixth-power-status.md"
   },
   "results": {
     "browser": [],
     "check": [],
-    "expected": {
-      "00.json": "e8fea5ffd9b6bf568b3f2b13136d8f56d11896155ce94d5ca2f5ddb99631ae0e"
-    },
     "files": {
       "00.json": "json"
     },

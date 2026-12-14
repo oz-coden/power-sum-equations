@@ -31,10 +31,10 @@ URLのfragmentにも同じ観察条件を保存する。共有や再現は生成
 
 図のu,vは係数座標。幾何的な距離の等方座標ではない。描画位置は近似だが点の元座標・剰余・分解は整数。表示は全点であり先頭切捨てを使わない。最大p=q=12でも1,333点を実ブラウザで照合した。
 
-既存ObservatoryとR3-001～003画面はbyte不変。今回の主datasetを既存のdataset選択へ黙って追加せず、専用データ辞書の局所IDとして管理する。[全データ](https://github.com/oz-coden/power-sum-equations/blob/main/studies/order-three/data/README.md)は解凍CSVを表計算へ読み込むか、短い標準Pythonで集合を復元できる。`residues_hex`列を数値へ自動変換しない。
+既存ObservatoryとR3-001～003画面はbyte不変。本研究の主datasetを既存のdataset選択へ黙って追加せず、専用データ辞書の局所IDとして管理する。[全データ](https://github.com/oz-coden/power-sum-equations/blob/main/studies/order-three/data/README.md)は解凍CSVを表計算へ読み込むか、短い標準Pythonで集合を復元できる。`residues_hex`列を数値へ自動変換しない。
 
 ## 全80素数を調べる
 
-`families.csv.gz`でX=`modulus`、Y=`tau_plus`, `tau_exists`, `easy_measured`を比較すると量化条件の違いが見える。`tau_plus-tau_exists`は節約量。`signed.csv.gz`では`family_id`で固定し、X=`p`, Y=`residue_count`、系列=`k`とすればbalanced方向の未解決中間領域を観察できる。`delta`は同総項数の純和との差。
+`families.csv.gz`でX=`modulus`、Y=`tau_plus`, `tau_exists`, `easy_measured`を比較すると量化条件の違いが見える。`tau_plus-tau_exists`は節約量。`signed.csv.gz`では`family_id`で固定し、X=`p`, Y=`residue_count`、系列=`k`とすれば衝突が始まってから全分割が飽和するまでの像数の変化を観察できる。`delta`は同総項数の純和との差。
 
 `full=true`だけを選び、p,q平面を観ると飽和領域になる。正確な境界はfamilyの`frontier`。像数が同じでも`residues_hex`が異なる場合、同集合と結論してはいけない。新しい観察は元record ID、manifest hash、量化条件、試した全条件、反例の有無とともに仮説へ保存する。観察→反例探索→説明→証明という既存の研究サイクルを維持する。

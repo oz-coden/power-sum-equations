@@ -8,4 +8,4 @@ All integer fields must be parsed as decimal strings or arbitrary-precision inte
 
 `reported_minimal` records a literature statement, not a new minimality certificate. Missing discoverer/year fields are intentional. Contributor dates in a current database are not automatically discovery dates. S019 is already present in the 1967 LPS table despite a 2026 database entry.
 
-Run `python verification/verify.py` and `python verification/independent_check.py` from the repository root. See [notation](../docs/notation.md) for column conventions and the CSV header for the complete field list.
+Run `python pslab.py check phase-0 --out build/known` from the repository root. See [notation](../docs/notation.md) for column conventions and the CSV header for the complete field list.

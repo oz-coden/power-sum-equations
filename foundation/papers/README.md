@@ -7,4 +7,4 @@
 - [対象集合と推論](theory/phase2-propositions.md)
 - [有限探索の正しさ](theory/phase3-propositions.md)
 - [剰余像と定数像](theory/phase4-propositions.md)
-- [漸化式の例外と成立範囲](theory/phase4-recurrence-supplement.md) · [検証状況](theory/proposition-status.json)
+- [漸化式の例外と成立範囲](theory/phase4-recurrence-supplement.md) · [検証状況](../../studies/catalogue/notes/power-residue-recurrence/note.ja.md)

@@ -40,8 +40,8 @@
 
 | 生成stage | wall秒 | CPU/メモリ | 保存 |
 |---|---:|---|---|
-| 全剰余像 | 23.275899 | CPU 23.226389秒、最大RSS 73988KiB | summary/pool gzip+CSV 8080519 bytes |
-| 追加研究 | 7.228730 | 最大RSS 128396KiB | 全研究データ合計9687109 bytes（manifest等除外） |
+| 全剰余像 | 23.275899 | CPU 23.226389秒、最大RSS 73988 KiB | summary/pool gzip+CSV 8080519 bytes |
+| 追加研究 | 7.228730 | 最大RSS 128396 KiB | 全研究データ合計9687109 bytes（manifest等除外） |
 
 環境Python 3.12.16、Linux-6.18.64-x86_64-with-glibc2.41。stage上限180秒、出力50MB、各finite family20000候補。初期pilotは33215条件を約5.37秒で生成、約4.61秒で独立検査した後に拡張した。pilotは開発中revisionの資源判断用測定であり、正式データは上記commitから全条件を再生成・再検査したもの。
 
@@ -70,6 +70,6 @@ R060の記載範囲に対する反例T410、素数公式の合成法への流用
 
 ## 境界の追加再判定
 
-初期の32セルを、符号・小べき差・4箱592704候補の追試・R008の既知証人の伝播で再評価した。最終的には572セル中、存在250・非存在320・研究内未判定2。[更新履歴](boundary-refinement.md)と[更新判定画面](https://github.com/oz-coden/power-sum-equations/blob/main/apps/viewer/boundary.html)を参照。初期表は上書きしていない。
+初期の32セルを、符号・小べき差・4箱592704候補の追試・R008の既知証人の伝播で再評価した。文献による伝播までの段階では572セル中、存在250・非存在320・研究内未判定2。[更新履歴](boundary-refinement.md)と[更新判定画面](https://github.com/oz-coden/power-sum-equations/blob/main/apps/viewer/boundary.html)を参照。初期表は上書きしていない。
 
 [後続の証明](https://github.com/oz-coden/power-sum-equations/blob/main/studies/cubic-height/papers/results.md)で2セルの存在が確定し、更新後は存在252・非存在320となる。

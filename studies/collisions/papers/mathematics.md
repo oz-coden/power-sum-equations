@@ -1,6 +1,6 @@
-# R3-005 — 衝突層・正確像数・循環ノルム商
+# — 衝突層・正確像数・循環ノルム商
 
-通常証明を伴う研究内命題。実装担当者の自己確認であり、新しい独立AI評価・人間専門家査読・一般形式証明は未実施。新規性・優先権は未確定。旧R3-004-P02は[追加訂正L01](correction-L01.md)と併読する。
+[格子被覆の等号条件](correction-L01.md)を使う。単元像が3要素の場合の全項数での単調性は[離散凹性の証明](https://github.com/oz-coden/power-sum-equations/blob/main/studies/discrete-concavity/mathematics.md)を参照。
 
 ## 設定
 

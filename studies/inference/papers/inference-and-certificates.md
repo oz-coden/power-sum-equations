@@ -27,6 +27,8 @@
 ## 実行と信頼境界
 
 ```sh
+python pslab.py stage phase-2 --out build/inference-and-certificates
+cd build/inference-and-certificates
 python -m verification.local_v2_checker request.json certificate.json
 python -m verification.inference_checker subject.json derivation.json
 python -m verification.check_phase2_artifacts

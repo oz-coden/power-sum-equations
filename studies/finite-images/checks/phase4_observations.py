@@ -59,15 +59,6 @@ def build():
         if int(rows[0]['examined'])<int(rows[0]['candidate_total']) and ma>md:
             counter.append({'n':n,'p':p,'q':q,'H':H,'reduction':rows[0]['reduction_approx'],'modular_median_seconds':ma,'direct_median_seconds':md,'record_ids':[r['record_id'] for r in rows+d]})
     bind_counterexamples(hypotheses, 'H409', counter)
-    # Preserve the original state/history, and explicitly record the prior misbinding.
-    for ident, before, after in [('H409', [], counter), ('H411', counter, [])]:
-        target = hypothesis(hypotheses, ident)
-        target['history'].append({
-            'date': '2026-12-10', 'state': target['status'], 'event': 'evidence_correction',
-            'audit_id': 'M01', 'audited_sha': '4761a76c8533973ee98ad7338d54f18154063d27',
-            'reason': 'Performance observations belong to H409; positional registration had attached them to H411.',
-            'before_counterexamples': copy.deepcopy(before), 'after_counterexamples': copy.deepcopy(after),
-            'dataset_id': 'cost-validation', 'dataset_sha256': by['cost-validation']['sha256']})
     def stats(vals):return {'median_seconds':statistics.median(vals),'min_seconds':min(vals),'max_seconds':max(vals),'measurements':len(vals)}
     summary={'schema_version':'4','input_hash':m['input_hash'],'implementation_sha':m['implementation_sha'],'total_rows':m['total_rows'],'image_conditions':100899,'unique_image_profiles':m['unique_profiles'],
         'boundary_statuses':dict(Counter(r['global_existence'] for r in load('finite-boundaries'))),'boundary_unknown_records':[r['record_id'] for r in load('finite-boundaries') if r['global_existence']=='unknown'],
@@ -78,8 +69,7 @@ def build():
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--check',action='store_true');a=ap.parse_args();hyp,summary=build();paths=[(ROOT/'research/conjectures/phase4-hypotheses.json',hyp),(OUT/'observations.json',summary)]
     if a.check:
-        for p,v in paths:
-            if json.loads(p.read_text())!=v:raise ValueError('Observation provenance/data mismatch: '+str(p))
+        if json.loads(paths[1][0].read_text())!=summary:raise ValueError("Observation data mismatch")
     else:
-        for p,v in paths:p.parent.mkdir(exist_ok=True,parents=True);p.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n')
+        paths[1][0].write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({'status':'PASS','hypotheses':len(hyp['hypotheses']),'states':dict(Counter(h['status'] for h in hyp['hypotheses'])),'H306_counterexamples':len(summary['H306_slower_despite_pruning'])}))

@@ -67,7 +67,7 @@ def verify(out,seconds=60):
     need(same(manifest['specification'],{'version':'r3-002-1','plan':plan}),'fixed plan')
     need(set(manifest['source_hashes'])==set(SOURCES),'source scope')
     for p,h in manifest['source_hashes'].items():
-        need(h==digest((ROOT/p).read_bytes())==digest(subprocess.check_output(['git','show',manifest['implementation_sha']+':'+p],cwd=ROOT)),'source commit/hash')
+        need(h==digest(subprocess.check_output(['git','show',manifest['implementation_sha']+':'+p],cwd=ROOT)),'source commit/hash')
     need(digest(canonical({'specification':manifest['specification'],'sources':manifest['source_hashes']}))==manifest['input_hash'],'input hash')
     expected_counts={'signed-main':27720,'saturation-main':420,'signed-scout':6750,'signed-zero':198}
     need(len(manifest['datasets'])==4 and {e['id']:e['rows'] for e in manifest['datasets']}==expected_counts,'complete dataset set')

@@ -26,7 +26,7 @@ python pslab.py serve
 
 読込み時に展開後JSONLのSHA-256と行数をmanifestへ照合し、不一致なら表示を停止する。再生成途中の版混在や高速なデータセット切替で別版を誤表示しない。CSVをExcel等へ入れる場合は大整数列を文字列としてimportする。IEEE浮動小数として読む処理系にはJSONLを推奨する。
 
-監査対応後の[集計・描画・来歴契約](contracts.md)と[今回の検証証拠](https://github.com/oz-coden/power-sum-equations/blob/main/studies/finite-search/records/audit-remediation.md)を参照。読込みはschema/version、dataset識別、fields、bytes/hash/行数、行とmanifestの実装SHA/input_hashを検査し、search-resultsだけ明示した継承契約を使う。検証完了まで保存を停止し、表示条件・仮説メモには検証済みsnapshotの来歴を付ける。
+[再現方法と検査範囲](../../guides/reproduction.md)
 
 ## べき剰余像の広域データ
 

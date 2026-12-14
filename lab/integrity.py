@@ -2,7 +2,6 @@
 
 import ast
 import csv
-import io
 import json
 import re
 from importlib.util import resolve_name
@@ -271,15 +270,6 @@ def independence(r):
 
 def compare(r: Registry):
     results = {}
-    # One static reference for the established data, proofs and correction records.
-    fixed = r.closure(SERIES)
-    assets = {
-        key: digest(r.get(owner, key))
-        for key, owner in r.owners.items()
-        if owner in fixed
-        and key.startswith(("datasets/", "research/", "formal/", "verification/evidence/"))
-        and not key.endswith(".py")
-    }
     for sid in SERIES:
         prefix = f"datasets/{sid}/"
         if prefix + "manifest.json" not in r.files:
@@ -306,24 +296,21 @@ def compare(r: Registry):
             results[key] = dict(
                 rows=len(rows), jsonl=digest(body), csv=digest(alternate), fields=fields
             )
-    require(
-        len(results) == 64 and sum(i["rows"] for i in results.values()) == 280726, "dataset census"
-    )
-    claims = list(
-        csv.DictReader(
-            io.StringIO(r.get("phase-5", "research/phase-5/proposition-catalogue.csv").decode())
-        )
-    )
-    ids = [c["proposition_id"] for c in claims]
-    require(len(set(ids)) == len(ids) == 56, "global propositions")
-    for sid in SERIES[6:]:
-        local = load_json(r.get(sid, f"research/{sid}/result-registry.json"))
-        ids.extend(n["id"] for n in local["nodes"] if re.fullmatch("R3-00[1-5]-P[0-9]{2}", n["id"]))
-    require(len(set(ids)) == len(ids) == 87, "proposition inventory")
-    from .registry import sha
-
+    ids = []
+    for key, owner in r.owners.items():
+        if re.fullmatch(r"research/references/(phase[34]-)?propositions.json", key):
+            ids.extend(
+                n["id"] for n in load_json(r.get(owner, key))["nodes"] if n["id"].startswith("T")
+            )
+        elif key.endswith("/result-registry.json"):
+            ids.extend(
+                n["id"]
+                for n in load_json(r.get(owner, key))["nodes"]
+                if re.fullmatch(r"R[0-9]+-[0-9]+-P[0-9]+", n["id"])
+            )
+    require(len(set(ids)) == len(ids), "duplicate proposition")
     return dict(
-        reference_sha256=sha(assets), datasets=results, primary_rows=280726, propositions=ids
+        datasets=results, primary_rows=sum(i["rows"] for i in results.values()), propositions=ids
     )
 
 

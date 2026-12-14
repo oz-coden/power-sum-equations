@@ -1,4 +1,4 @@
-# R3-002：研究者向け観察案内
+# 研究者向け観察案内
 
 `python pslab.py serve`で起動し、[10条件の入口](http://127.0.0.1:8765/analysis/r3-002-tours.html)を開く。各リンクは[実在する保存view](presets.json)のdataset hash、field、filter、選択recordを持つ。表・CSV/JSONL・仮説メモは抽出全行を保持し、描画用近似・点数上限とは分離する。
 
