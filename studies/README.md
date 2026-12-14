@@ -14,6 +14,7 @@
 | [三次方程式の最小高さ](cubic-height/papers/README.md) | [証明](cubic-height/papers/mathematics.md) · [完全探索](cubic-height/papers/finite-search.md) | [初期判定](finite-images/data/boundary-guarantees.json) · [2セルの更新](cubic-height/data/boundary-overlay.json) | `r4-001` |
 | [順逆計算量と探索困難性](inverse-complexity/README.md) | [七つの問題と計算量](inverse-complexity/mathematics.md) · [分布と一方向性](inverse-complexity/distribution.md) | [整数探索と合同解数の比較](inverse-complexity/results.md) | `r4-002` |
 | [三次方程式の差と解の構成](cubic-constructions/README.md) | [有限性と無限族・合同条件・符号](cubic-constructions/mathematics.md) | [高さと分布](cubic-constructions/results.md) · [ペル変換の初期解](cubic-constructions/seeds.csv) | `r4-003` |
+| [固定差2と整数点](gap-two/README.md) | [局所判定と解数上界](gap-two/mathematics.md) · [直線と多項式の制限](gap-two/families.md) | [分布・反例](gap-two/results.md) · [全15代表](gap-two/points.csv) | `r4-004` |
 
 ## べき剰余と符号の配分
 

@@ -51,6 +51,10 @@ $$34^3-14^3-23^3-29^3=4$$
 
 [差を固定する考え方](studies/cubic-constructions/README.md) · [整数点・合同条件・変換の証明](studies/cubic-constructions/mathematics.md) · [201定数の最小高さ](studies/cubic-constructions/minima.csv) · [検算と解の分布](studies/cubic-constructions/results.md)
 
+特に $x-d=2$ では $z=d+1$ と置くと $a^3+b^3+2=6z^2$。高さ800万以下で13代表がある。$a,b$ がどれか一つの指定された直線上にある場合は有限個である。差2全体の無限性は未確定。
+
+[差2の解の作り方](studies/gap-two/README.md) · [局所条件と個数の上界](studies/gap-two/mathematics.md) · [構成の限界](studies/gap-two/families.md) · [解の一覧と反例](studies/gap-two/results.md)
+
 ## 一解を見つける費用と最小高さを求める費用
 
 奇数15を平方の差で表すなら、$8^2-7^2$ でも $4^2-1^2$ でもよい。最小高さを求めると、最も近い因子対が分かる。合同式では、許す根の範囲によって単項の平方でも存在判定の難しさが変わる。
