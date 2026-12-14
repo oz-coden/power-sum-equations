@@ -14,5 +14,6 @@
   "r3-007": "studies/residue-counts/study.json",
   "r4-001": "studies/cubic-height/study.json",
   "r4-002": "studies/inverse-complexity/study.json",
+  "r4-003": "studies/cubic-constructions/study.json",
   "shared": "shared.json"
 }

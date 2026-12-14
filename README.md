@@ -43,9 +43,13 @@ $$
 
 $$34^3-14^3-23^3-29^3=4$$
 
-非負整数で $E(3,1,3,4)$ の最小高さは34。高さ34以下には負側の置換による6解があり、置換を同一視すると1解になる。高さを制限しない総数は未確定。左右交換も含め、指定した572条件の判定は存在252・非存在320となった。
+非負整数で $E(3,1,3,4)$ の最小高さは34。高さ34以下には負側の置換による6解があり、置換を同一視すると1解になる。高さ5000以下では32代表・順序付き189解。高さを制限しないこの符号配分の総数は未確定。左右交換も含め、指定した572条件の判定は存在252・非存在320となった。
 
 [証明](studies/cubic-height/papers/mathematics.md) · [全有限解](studies/cubic-height/data/solutions.json) · [探索範囲と実測値](studies/cubic-height/data/finite-verification.json) · [境界表の更新](studies/cubic-height/papers/boundary-update.md)
+
+負側を $a\le b\le d$ と並べる。差 $h=x-d>0$ と $a$ を固定した場合、解が無限にあるのは $h^3=4(a^3+c)$ のときに限る。定数4ではこの条件は成立しない。一方、正2項・負2項へ移ると高さ34の解から無限列を構成できる。
+
+[差を固定する考え方](studies/cubic-constructions/README.md) · [整数点・合同条件・変換の証明](studies/cubic-constructions/mathematics.md) · [201定数の最小高さ](studies/cubic-constructions/minima.csv) · [検算と解の分布](studies/cubic-constructions/results.md)
 
 ## 一解を見つける費用と最小高さを求める費用
 
