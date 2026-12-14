@@ -23,9 +23,13 @@ $$
 
 [格子商での閉形式と証明](studies/discrete-concavity/mathematics.md) · [数値例と6,985分割の検算](studies/discrete-concavity/results.md) · [先行研究](studies/discrete-concavity/literature.md) · [仮説と証明の対応](guides/results.md)
 
-**一般の位数では三つの予想が崩れる。** 法2281・120乗・4項で到達数は $2053,2262,2243,2262,2053$。中央に近づくと減ることがあり、中央が最大とも限らない。法7669・36乗では2項の純和が7456種類、差が7243種類で、純和最小も崩れる。これらは各違反の最小法である。一方、次数11以下なら全整数法・全項数で離散凹性が成立する。
+**一般の位数では三つの予想が崩れる。** 法2281・120乗・4項で到達数は $2053,2262,2243,2262,2053$。中央に近づくと減ることがあり、中央が最大とも限らない。法7669・36乗では2項の純和が7456種類、差が7243種類で、純和最小も崩れる。これらは各違反の最小法である。
 
 [入門と反例](studies/signed-monotonicity/README.md) · [素数冪への還元・固定次数の有限判定](studies/signed-monotonicity/mathematics.md) · [最小性の検算と被覆予想の反例](studies/signed-monotonicity/results.md)
+
+**最小失敗次数は36。** 35乗までは全整数法・全項数で離散凹性が成立する。36乗では法7669・2項の同じ例で離散凹性、中央への単調性、中央最大、純和最小がすべて崩れる。36乗でも3項以上なら全整数法で四条件が成立する。
+
+[初学者向け解説](studies/first-failing-degree/README.md) · [合成法の有限判定と最小性の証明](studies/first-failing-degree/mathematics.md) · [検算結果](studies/first-failing-degree/results.md)
 
 すべての剰余を覆えても、整数方程式の解の存在は保証されない。
 

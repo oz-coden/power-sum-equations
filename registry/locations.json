@@ -13,6 +13,7 @@
   "r3-006": "studies/discrete-concavity/study.json",
   "r3-007": "studies/residue-counts/study.json",
   "r3-008": "studies/signed-monotonicity/study.json",
+  "r3-009": "studies/first-failing-degree/study.json",
   "r4-001": "studies/cubic-height/study.json",
   "r4-002": "studies/inverse-complexity/study.json",
   "r4-003": "studies/cubic-constructions/study.json",
