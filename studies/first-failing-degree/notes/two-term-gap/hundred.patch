@@ -1,0 +1,53 @@
+--- bound.cpp
++++ bound.cpp
+@@ -1,4 +1,4 @@
+-// Exact test of |R+R|-|R-R| > 2d for indices up to 84.
++// Exact test of |R+R|-|R-R| > 2d for indices up to 100.
+ #include <algorithm>
+ #include <iostream>
+ #include <numeric>
+@@ -17,19 +17,19 @@
+ }
+ 
+ int main() {
+-    const int limit = 84*84*84*84/12 + 1;
++    const int limit = 100*100*100*100/16 + 1;
+     vector<bool> composite(limit+1);
+     for (int i=2; i*i<=limit; ++i)
+         if (!composite[i])
+             for (int j=i*i; j<=limit; j+=i) composite[j]=true;
+     vector<int> mark(limit+1);
+     int id=0, tested=0, full=0, failures=0;
+-    for (int b=4; b<=84; b+=2) {
+-        for (I d=3; 12*d<=I(b)*b*b; d+=2) {
++    for (int b=4; b<=100; b+=2) {
++        for (I d=3; 16*d<=I(b)*b*b; d+=2) {
+             int p=int(b*d+1);
+             if (composite[p]) continue;
+-            I second=p-2+(d-1)*(d-2);
+-            if (I(p-2)*(p-2)>(I(b)*b-12)*second) continue;
++            I cutoff=I(b)*b*b-8*b*b+28*b-32;
++            if (16*d*d>cutoff*d+(b-2)*(b-6)) continue;
+             ++tested;
+             ++id;
+             int count=2;
+--- direct.cpp
++++ direct.cpp
+@@ -11,7 +11,7 @@
+ }
+ 
+ int main() {
+-    constexpr int limit=4148929; // 84^4 / 12 + 1
++    constexpr int limit=8333334; // 100^4 / 12 + 1
+     vector<int> seen(limit+1), plus_id(limit+1), minus_id(limit+1);
+     int tested=0, failures=0;
+     for (int p=3;p<=limit;p+=2) {
+@@ -19,7 +19,7 @@
+         for (int i=3;i*i<=p;i+=2)
+             if (p%i==0) { prime=false; break; }
+         if (!prime) continue;
+-        for (int b=4;b<=84;b+=2) {
++        for (int b=4;b<=100;b+=2) {
+             if ((p-1)%b) continue;
+             int d=(p-1)/b;
+             if (d<3 || d%2==0 || 12*d>b*b*b) continue;
