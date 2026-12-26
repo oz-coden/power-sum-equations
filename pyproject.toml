@@ -9,9 +9,12 @@ validation = ["jsonschema==4.25.1", "PyYAML==6.0.2", "z3-solver==4.15.4.0"]
 browser = ["playwright==1.62.0"]
 dev = ["ruff==0.17.7"]
 
-[tool.setuptools.packages.find]
-where = ["src"]
-include = ["powersum*"]
+[tool.setuptools]
+packages = ["powersum", "powersum.ledger"]
+package-dir = {"" = "src", "powersum.ledger" = "studies/definitions/data"}
+
+[tool.setuptools.package-data]
+"powersum.ledger" = ["known-solutions.csv"]
 
 [tool.ruff]
 target-version = "py312"

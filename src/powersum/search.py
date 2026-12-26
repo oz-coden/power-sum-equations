@@ -61,13 +61,56 @@ def validate(subject, bounds=None):
     for pair, (low, high) in zip(bounds, default):
         if type(pair) not in (list, tuple) or len(pair) != 2: raise ValueError('Closed interval pair')
         a, b = pair; integer(a); integer(b)
-        # [low, low-1] is the unique allowed empty interval.
+        # Adjacent reversed endpoints denote an empty interval.
         if not (low <= a <= high+1 and low-1 <= b <= high and a <= b+1): raise ValueError('Bounds outside Subject')
         checked.append((a, b))
     total = prod(max(0, b-a+1) for a, b in checked)
     if total > MAX_CANDIDATES: raise ValueError('Finite candidate cap exceeded')
     if max(1, subject.height).bit_length()*max(1, e.n) > MAX_POWER_BITS: raise ValueError('Power size cap')
     return checked, total
+
+
+def validate_options(algorithm, mode, moduli):
+    if algorithm not in ALGORITHMS or mode not in ('all', 'count', 'minimum', 'exists', 'one'): raise ValueError('Algorithm/output mode')
+    if type(moduli) not in (tuple, list) or len(moduli) > 8 or any(type(m) is not int or not 2 <= m <= 512 for m in moduli): raise ValueError('Modulus contract')
+    if len(set(moduli)) != len(moduli): raise ValueError('Duplicate modulus')
+
+
+def _representatives(bounds, ordered, floor=None):
+    """Generate sorted multisets realizable in these coordinate intervals."""
+    if not bounds:
+        yield ()
+        return
+    lo, hi = bounds[0]
+    if all(pair == bounds[0] for pair in bounds):
+        start = lo if floor is None else max(lo, floor)
+        yield from combinations_with_replacement(range(start, hi+1), len(bounds))
+        return
+    # An ordered tuple can assign its smallest value to any eligible slot.
+    # Choose the earliest upper bound. Swapping this slot with the one
+    # holding the minimum preserves both intervals and avoids duplicates.
+    start = min(a for a, _ in bounds) if ordered else lo
+    if floor is not None:
+        start = max(start, floor)
+    for v in range(start, min(b for _, b in bounds)+1):
+        i = 0
+        if ordered:
+            eligible = (j for j, (a, _) in enumerate(bounds) if a <= v)
+            i = min(eligible, key=lambda j: bounds[j][1])
+        for tail in _representatives(bounds[:i] + bounds[i+1:], ordered, v):
+            yield (v,) + tail
+
+
+def _assignments(values, bounds):
+    """Expand distinct permutations lazily in coordinate order."""
+    if not values:
+        yield ()
+        return
+    lo, hi = bounds[0]
+    for i, v in enumerate(values):
+        if lo <= v <= hi and (not i or v != values[i-1]):
+            for tail in _assignments(values[:i] + values[i+1:], bounds[1:]):
+                yield (v,) + tail
 
 
 def solve(subject, algorithm='direct', *, bounds=None, mode='all', moduli=(7, 8, 9), limits=None, cancel=None):
@@ -81,9 +124,7 @@ def solve(subject, algorithm='direct', *, bounds=None, mode='all', moduli=(7, 8,
     bounds, total = validate(subject, bounds); limits = Limits() if limits is None else limits
     if type(limits) is not Limits: raise ValueError('Limits type')
     limits.validate()
-    if algorithm not in ALGORITHMS or mode not in ('all', 'count', 'minimum', 'exists', 'one'): raise ValueError('Algorithm/output mode')
-    if type(moduli) not in (tuple, list) or len(moduli) > 8 or any(type(m) is not int or not 2 <= m <= 512 for m in moduli): raise ValueError('Modulus contract')
-    if len(set(moduli)) != len(moduli): raise ValueError('Duplicate modulus')
+    validate_options(algorithm, mode, moduli)
     e = subject.equation; k = e.k; ranges = [range(a,b+1) for a,b in bounds]
     signs = [1]*e.p+[-1]*e.q; results = set(); work = examined = matches = symmetry_rejected = 0
     pruning = {str(m): 0 for m in moduli}; pruned_leaves = 0
@@ -105,14 +146,17 @@ def solve(subject, algorithm='direct', *, bounds=None, mode='all', moduli=(7, 8,
         if not canonical(z): symmetry_rejected += 1; return
         x,y = z[:e.p], z[e.p:]
         if subject.contains(x,y):
+            if len(results) >= limits.entries: raise Stopped('resource_limit')
             results.add((x,y)); matches += 1
-            if len(results) > limits.entries: raise Stopped('resource_limit')
             if mode in ('exists','one'): raise Stopped('solution_found')
-    setup_limited = sum(map(len,ranges)) > limits.entries
-    stage = time.perf_counter(); table = [] if setup_limited else [{v: v**e.n for v in vals} for vals in ranges]
+    setup_limited = total > 0 and (limits.entries == 0 or sum(map(len,ranges)) > limits.entries)
+    stage = time.perf_counter()
+    table = []
+    if total and not setup_limited and algorithm not in ('direct', 'symmetric'):
+        table = [{v: v**e.n for v in vals} for vals in ranges]
     phases['power_table'] = time.perf_counter()-stage
     suffix = {}
-    if algorithm == 'modular_dfs' and not setup_limited:
+    if algorithm == 'modular_dfs' and total and not setup_limited:
         stage=time.perf_counter()
         for m in moduli:
             rows=[set() for _ in range(k+1)]; rows[k]={0}
@@ -125,7 +169,9 @@ def solve(subject, algorithm='direct', *, bounds=None, mode='all', moduli=(7, 8,
     try:
         tick(0)
         if setup_limited: raise Stopped('resource_limit')
-        if algorithm == 'direct':
+        if not total:
+            pass  # An empty interval makes the whole shard empty.
+        elif algorithm == 'direct':
             for z in product(*ranges): accept(z)
         elif algorithm in ('mitm_hash','mitm_sort'):
             cut=k//2
@@ -160,21 +206,18 @@ def solve(subject, algorithm='direct', *, bounds=None, mode='all', moduli=(7, 8,
                         for _,y in right[j:jj]: accept(x+y)
                     i,j=ii,jj
         elif algorithm=='symmetric':
-            # Sorted side representatives; ordered output expands distinct
-            # permutations. Coordinate-specific shard bounds are checked later.
-            from itertools import permutations
-            vals=box_values(e,subject.height)
-            for x in combinations_with_replacement(vals,e.p):
-                for y in combinations_with_replacement(vals,e.q):
+            left_bounds, right_bounds = bounds[:e.p], bounds[e.p:]
+            expand = subject.quotient == 'ordered'
+            for x in _representatives(left_bounds, expand):
+                tick(0)
+                for y in _representatives(right_bounds, expand):
                     tick()
-                    if subject.quotient=='ordered':
-                        for xx in sorted(set(permutations(x))):
-                            for yy in sorted(set(permutations(y))):
-                                z=xx+yy
-                                if all(a<=v<=b for v,(a,b) in zip(z,bounds)): accept(z)
+                    if expand:
+                        for xx in _assignments(x, left_bounds):
+                            for yy in _assignments(y, right_bounds):
+                                accept(xx+yy)
                     else:
-                        z=x+y
-                        if all(a<=v<=b for v,(a,b) in zip(z,bounds)): accept(z)
+                        accept(x+y)
         else:
             # Suffix sets ignore ordering and predicates: supersets suffice.
             def dfs(z, value):

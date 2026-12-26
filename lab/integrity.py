@@ -8,7 +8,8 @@ from importlib.util import resolve_name
 
 from .core import SERIES, digest, require, unpack
 from .registry import Registry
-from .strict import load_json, load_jsonl, parse_csv
+from .strict import canonical_json_bytes, load_json, load_jsonl, parse_csv
+from .tables import pools
 
 # These are reviewed non-arithmetic bytes. A familiar filename alone is insufficient.
 COMMON = {
@@ -268,16 +269,38 @@ def independence(r):
     return dict(info, additional_studies=len(r.units.keys() - fixed))
 
 
+def check_cells(sid, key, rows, encoded):
+    """Match ordered rows using the CSV conventions of each published series."""
+    legacy = sid in ("phase-3", "phase-4")
+    for index, (row, cells) in enumerate(zip(rows, encoded, strict=True), 1):
+        for name, cell in cells.items():
+            value = row.get(name, "")
+            if isinstance(value, (list, dict)):
+                # Object member order is immaterial. Preserve JSON number and boolean types.
+                matches = cell == json.dumps(value, ensure_ascii=False, separators=(",", ":")) or (
+                    canonical_json_bytes(load_json(cell, source=f"{key}[{index}].{name}"))
+                    == canonical_json_bytes(value)
+                )
+            elif not legacy and (type(value) is bool or value is None):
+                matches = cell == json.dumps(value)
+            else:
+                matches = cell == ("" if value is None else str(value))
+            if not matches:
+                raise ValueError(f"CSV/JSONL mismatch at {key}[{index}].{name}")
+
+
 def compare(r: Registry):
     results = {}
+    auxiliary = {}
     for sid in SERIES:
         prefix = f"datasets/{sid}/"
         if prefix + "manifest.json" not in r.files:
             continue
         manifest = load_json(r.get(sid, prefix + "manifest.json"))
-        for item in manifest.get("datasets", []):
+        primary = manifest.get("datasets", [])
+        for index, item in enumerate(primary + pools(manifest)):
             key = sid + "/" + item["id"]
-            require(key not in results, key)
+            require(key not in results and key not in auxiliary, key)
             body = unpack(r.get(sid, prefix + item["path"]))
             alternate = unpack(r.get(sid, prefix + item["csv"]))
             require(digest(body) == item["sha256"], key)
@@ -293,7 +316,9 @@ def compare(r: Registry):
             finally:
                 csv.field_size_limit(previous)
             require(len(encoded) == len(rows), key)
-            results[key] = dict(
+            check_cells(sid, key, rows, encoded)
+            target = results if index < len(primary) else auxiliary
+            target[key] = dict(
                 rows=len(rows), jsonl=digest(body), csv=digest(alternate), fields=fields
             )
     ids = []
@@ -310,7 +335,11 @@ def compare(r: Registry):
             )
     require(len(set(ids)) == len(ids), "duplicate proposition")
     return dict(
-        datasets=results, primary_rows=sum(i["rows"] for i in results.values()), propositions=ids
+        datasets=results,
+        primary_rows=sum(i["rows"] for i in results.values()),
+        auxiliary=auxiliary,
+        auxiliary_rows=sum(i["rows"] for i in auxiliary.values()),
+        propositions=ids,
     )
 
 
@@ -330,7 +359,6 @@ def replay_rows(r, sid, folder, projection):
 
 def compare_records(r, sid, folder, old, new, impl):
     from .observations import BENCHMARK_FIELDS
-    from .tables import pools
 
     prefix = f"datasets/{sid}/"
 

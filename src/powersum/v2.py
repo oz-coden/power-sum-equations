@@ -48,7 +48,7 @@ def box_values(eq,H):
 def reference_solutions(eq,H,candidate_cap=100_000):
     integer(candidate_cap,'candidate cap',0)
     values=box_values(eq,H)
-    if len(values)**eq.k>candidate_cap:raise ValueError('Small reference box cap exceeded')
+    if (values.stop-values.start)**eq.k>candidate_cap:raise ValueError('Small reference box cap exceeded')
     return {(z[:eq.p],z[eq.p:]) for z in product(values,repeat=eq.k) if eq.is_solution(z[:eq.p],z[eq.p:])}
 
 

@@ -4,7 +4,15 @@ import csv,json,math
 from pathlib import Path
 from .v2 import Equation,Subject,FILTERS,count,nth_root,reference_solutions,integer
 
-ROOT=Path(__file__).resolve().parents[1]
+
+def _ledger_path():
+    """The wheel, lab projection and source checkout share one versioned CSV."""
+    package = Path(__file__).resolve().parent
+    if (package / "ledger").is_dir():
+        return package / "ledger" / "known-solutions.csv"
+    if package.parent.name == "src" and (package.parent.parent / "pyproject.toml").is_file():
+        return package.parent.parent / "studies/definitions/data/known-solutions.csv"
+    return package.parent / "datasets/known-solutions.csv"
 
 
 def degree_zero_count(subject):
@@ -186,7 +194,7 @@ def query(subject,finite_cap=100_000):
         if n==2 and p>=4 and q==0 and c>=0 and nn and unfiltered('nonzero'):
             if c or not subject.nonzero:add('K201',guarantee(1),['R048'],construction='Lagrange four-square theorem followed by zero padding')
     # Curated witnesses provide existence; they never prove primitive infinitude by scaling.
-    with (ROOT/'datasets/known-solutions.csv').open() as stream:
+    with _ledger_path().open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream):
             if tuple(int(row[k]) for k in ('n','p','q','c'))!=(n,p,q,c):continue
             x,y=[tuple(map(int,json.loads(row[k]))) for k in ('x_json','y_json')]

@@ -8,7 +8,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .core import SERIES, require
+from .core import SERIES, git, require
 from .integrity import compare, independence
 from .lifecycle import candidate, new, package
 from .registry import Registry
@@ -104,9 +104,14 @@ def main():
                     check=True,
                 )
             else:
+                env = dict(os.environ, PYTHONPATH=str(path))
+                if module == "operations.search_cli":
+                    env["PSLAB_SOURCE_REVISION"] = (
+                        git("rev-parse", "HEAD", root=r.root).decode().strip()
+                    )
                 subprocess.run(
                     [sys.executable, "-P", "-m", module, *a.args],
-                    env=dict(os.environ, PYTHONPATH=str(path)),
+                    env=env,
                     check=True,
                 )
     if name in ("check", "experiment", "browser"):

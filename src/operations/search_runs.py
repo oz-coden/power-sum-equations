@@ -7,7 +7,8 @@ shards become durable. This is a bounded prototype, not a large-search proof.
 import hashlib, json, os, re, tempfile, time
 from pathlib import Path
 from itertools import product
-from powersum.search import solve, validate, Limits
+from lab.strict import load_json
+from powersum.search import solve, validate, Limits, validate_options
 from powersum.v2 import Subject, integer
 from verification.search_checker import check, intervals
 
@@ -110,19 +111,29 @@ def run(
     limits=None,
     stop_after=None,
     cancel=None,
+    provenance=None,
 ):
     limits = Limits() if limits is None else limits
     if type(limits) is not Limits:
         raise ValueError("Limits type")
     limits.validate()
-    if not re.fullmatch("[0-9a-f]{40}", implementation_sha):
-        raise ValueError("Implementation SHA required")
+    validate_options(algorithm, "all", moduli)
     if (
         type(input_hashes) is not dict
         or not input_hashes
-        or any(not re.fullmatch("[0-9a-f]{64}", v) for v in input_hashes.values())
+        or any(
+            type(k) is not str or type(v) is not str or not re.fullmatch("[0-9a-f]{64}", v)
+            for k, v in input_hashes.items()
+        )
     ):
         raise ValueError("Input hashes required")
+    # API callers may pin a Git commit. The CLI pins the complete source digest.
+    sources = {k: v for k, v in input_hashes.items() if k != "subject"}
+    if type(implementation_sha) is not str or not (
+        re.fullmatch("[0-9a-f]{40}", implementation_sha)
+        or (sources and implementation_sha == digest(sources))
+    ):
+        raise ValueError("Implementation SHA required")
     if stop_after is not None:
         integer(stop_after, "stop after complete shards", 0)
     parts = shards(subject, width)
@@ -145,9 +156,20 @@ def run(
     path = Path(path)
     saved = []
     save_seconds = 0.0
+    origin = provenance
+
+    def verify_shard(r, part):
+        check(r, config["subject"], part["bounds"])
+        if not r["complete"] or r["mode"] != "all":
+            raise ValueError("Incomplete enumeration shard")
+        for field in ("algorithm", "limits", "moduli"):
+            if digest(r[field]) != digest(config[field]):
+                raise ValueError(f"Checkpoint shard mismatch: {field}")
+
     if path.exists():
-        old = json.loads(path.read_text())
-        if old.get("config") != config or old.get("binding") != key:
+        payload = path.read_bytes()
+        old = load_json(payload, require_object=True, max_bytes=len(payload))
+        if digest(old.get("config")) != key or old.get("binding") != key:
             raise ValueError("Checkpoint version/input/Subject mismatch")
         if old.get("payload_hash") != digest(old.get("completed")):
             raise ValueError("Checkpoint corruption")
@@ -155,9 +177,8 @@ def run(
         if type(saved) is not list or len(saved) > len(parts):
             raise ValueError("Completed prefix")
         for p, r in zip(parts, saved):
-            check(r, config["subject"], p["bounds"])
-        if any(not r["complete"] for r in saved):
-            raise ValueError("Partial shard committed")
+            verify_shard(r, p)
+        origin = old.get("origin", provenance)
 
     def save(reason):
         nonlocal save_seconds
@@ -171,6 +192,8 @@ def run(
             "stop_reason": reason,
             "coverage": coverage,
         }
+        if provenance is not None:
+            out.update(origin=origin, provenance=provenance)
         atomic_write(path, out)
         save_seconds += time.perf_counter() - t
         return out
@@ -193,7 +216,7 @@ def run(
             if not r["complete"]:
                 reason = r["stop_reason"]
                 break
-            check(r, config["subject"], p["bounds"])
+            verify_shard(r, p)
             saved.append(r)
             new += 1
             save("checkpoint")

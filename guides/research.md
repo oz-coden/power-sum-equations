@@ -48,6 +48,12 @@ python pslab.py package r3-003 --out build/sign-splits.zip
 python pslab.py package r3-004 --out build/order-three.zip
 python pslab.py package r3-005 --out build/collisions.zip
 python pslab.py package r3-006 --out build/r3-006.zip
+python pslab.py package r3-007 --out build/r3-007.zip
+python pslab.py package r3-008 --out build/r3-008.zip
+python pslab.py package r3-009 --out build/r3-009.zip
+python pslab.py package r4-002 --out build/r4-002.zip
+python pslab.py package r4-003 --out build/r4-003.zip
+python pslab.py package r4-004 --out build/r4-004.zip
 ```
 
 展開先の `RUN.md` に記した順で実行する。Python 3.12 の標準ライブラリで検算できる。`provenance.json` は作成時のコミット、入力の識別子と配布ファイルのSHA-256を記録する。既存のZIPは上書きしない。
@@ -59,6 +65,12 @@ python pslab.py package r3-006 --out build/r3-006.zip
 | order-three | 位数3の被覆と閾値、観測表。証明の極値に関する訂正を同梱のREADMEに記載 |
 | collisions | 衝突の有限計数、素数冪、訂正記録と検算例 |
 | r3-006 | [離散凹性](../studies/discrete-concavity/README.md)の証明、先行研究、閉形式の生成器と直接列挙。6,985分割を照合 |
+| r3-007 | [合同方程式の解数分布](../studies/residue-counts/README.md)、二乗和と極値、同点の条件 |
+| r3-008 | [均等方向の単調性](../studies/signed-monotonicity/README.md)、欠落軌道と最小反例 |
+| r3-009 | [離散凹性の最小失敗次数](../studies/first-failing-degree/README.md)、35乗までの局所条件と積の検査 |
+| r4-002 | [順逆計算量](../studies/inverse-complexity/README.md)の問題設定、分布と有限例 |
+| r4-003 | [三次方程式の差と解の構成](../studies/cubic-constructions/README.md)、初期解と高さの分布 |
+| r4-004 | [固定差2と整数点](../studies/gap-two/README.md)、解の代表と多項式族への制限 |
 
 単独スクリプトが検算する有限例と、研究全体の再生成の範囲は異なる。後者には[再現手順](reproduction.md)の `experiment` を使う。配布の際は展開した資料、出典、権利表示、訂正と検査範囲を確認する。
 
