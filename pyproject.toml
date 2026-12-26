@@ -10,11 +10,11 @@ browser = ["playwright==1.62.0"]
 dev = ["ruff==0.17.7"]
 
 [tool.setuptools]
-packages = ["powersum", "powersum.ledger"]
-package-dir = {"" = "src", "powersum.ledger" = "studies/definitions/data"}
+packages = ["powersum"]
+package-dir = {"" = "src"}
 
 [tool.setuptools.package-data]
-"powersum.ledger" = ["known-solutions.csv"]
+powersum = ["known-solutions.csv"]
 
 [tool.ruff]
 target-version = "py312"

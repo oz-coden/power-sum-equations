@@ -10,6 +10,7 @@ import unittest
 from pathlib import Path
 
 from foundation.oracle import certificate_checker, local_v2_checker
+from lab.__main__ import stage_math
 from lab.core import git
 from lab.registry import Registry
 from src.powersum import Equation, Subject, local_v2, modular
@@ -52,6 +53,36 @@ class Commands(unittest.TestCase):
         else:
             self.assertEqual(proc.returncode, 0, proc.stderr)
             return json.loads(proc.stdout)
+
+    def test_lean_projection(self):
+        for module, limit in [
+            ("operations", 9),
+            ("operations.map_cli", 7),
+            ("operations.search_cli", 12),
+        ]:
+            path = self.folder / module
+            stage_math(path, module)
+            files = {
+                str(f.relative_to(path))
+                for f in path.rglob("*")
+                if f.is_file() and ".git" not in f.parts
+            }
+            self.assertLessEqual(len(files), limit)
+            self.assertEqual(
+                "datasets/known-solutions.csv" in files, module == "operations.map_cli"
+            )
+            self.project = path
+            if module == "operations.map_cli":
+                result = self.invoke(
+                    "map", "--n", "6", "--p", "6", "--q", "1", "--c", "0", "--domain", "positive"
+                )
+                self.assertEqual(result["existence"], "yes")
+            elif module == "operations.search_cli":
+                self.invoke("search", self.input, "--output", self.output)
+                hashes = json.loads(self.output.read_text())["provenance"]["input_hashes"]
+                self.assertEqual(set(hashes), files | {"subject"})
+            else:
+                self.invoke("sixth-certificate", self.output)
 
     def test_output_aliases_preserve_inputs(self):
         original = self.input.read_bytes()

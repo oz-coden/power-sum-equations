@@ -48,4 +48,4 @@ Braun の arXiv:2603.05549v4 は整数域で1個の負の項を含む例を報�
 
 S019 の \(41^6+58^6+73^6=15^6+32^6+65^6+70^6\) は、現行台帳の2026年登録以前に1967年のR003 Table Xにも載る。台帳の新しい日付や “new category” は数学的な新発見の保証ではない。S018の原発見年も未確認のため空欄とした。
 
-[known-solutions.csv](https://github.com/oz-coden/power-sum-equations/blob/main/studies/definitions/data/known-solutions.csv) は選択した基準例。既知解の完全リストではない。`reported_minimal` も本プロジェクトが全下方領域を再探索した意味ではない。すべての行の `exact_verified` は等式・形式・gcd・高さの検算のみを意味する。
+[known-solutions.csv](https://github.com/oz-coden/power-sum-equations/blob/main/src/powersum/known-solutions.csv) は選択した基準例。既知解の完全リストではない。`reported_minimal` も本プロジェクトが全下方領域を再探索した意味ではない。すべての行の `exact_verified` は等式・形式・gcd・高さの検算のみを意味する。

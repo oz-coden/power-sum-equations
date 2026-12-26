@@ -1,16 +1,35 @@
 """Checks for the replay harness, without running the numerical experiments."""
 
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
 
+from lab.registry import write
 from publications import check
 
 
 class Publications(unittest.TestCase):
     def test_inputs(self):
         data = check.sources()
-        self.assertEqual(data["P03"]["points.csv"], (check.ROOT / check.POINTS).read_bytes())
+        self.assertEqual(set(data), set(check.EXTRA))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "publications"
+            root.mkdir()
+            shutil.copy(check.ROOT / "SHA256SUMS", root)
+            shutil.copytree(check.ROOT / "P01", root / "P01")
+            self.assertEqual(check.sources(root, ["P01"]), {"P01": data["P01"]})
+            shutil.copytree(check.ROOT / "P03", root / "P03")
+            manifest = root.parent / "moved/study.json"
+            write(root.parent / "registry/locations.json", {"r4-004": "moved/study.json"})
+            write(manifest, {"id": "r4-004", "resources": {check.POINTS: "renamed.csv"}})
+            points = manifest.with_name("renamed.csv")
+            points.write_bytes(data["P03"]["points.csv"])
+            self.assertEqual(check.sources(root, ["P03"]), {"P03": data["P03"]})
+            points.write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "SHA256 mismatch"):
+                check.sources(root, ["P03"])
+            self.assertEqual(check.sources(root, ["P01"]), {"P01": data["P01"]})
 
     def test_p18_replay(self):
         # Exercise both shell entry points without running the full prime census.

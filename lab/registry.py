@@ -11,6 +11,9 @@ from .core import BASE, ROOT, SERIES, digest, git, require
 from .sources import restore_sources
 from .strict import canonical_json_bytes, load_json
 
+# Navigation is covered by the repository link check, even on documentation-only PRs.
+NAVIGATION = {"README.md", "studies/README.md", "guides/results.md"}
+
 
 def read(path: Path) -> dict:
     return load_json(path.read_bytes(), require_object=True, source=str(path))
@@ -42,6 +45,15 @@ def local(root, name):
     p = root / relative(name)
     require(p.resolve() == p and p.is_file(), f"missing or aliased resource {name}")
     return p
+
+
+def resources(root, sid, keys):
+    """Resolve explicit inputs for standalone tools without opening unrelated studies."""
+    index = read(local(root, "registry/locations.json"))
+    path = local(root, index[sid])
+    unit = read(path)
+    require(unit["id"] == sid, sid)
+    return {key: local(path.parent, unit["resources"][key]) for key in keys}
 
 
 def sha(value):
@@ -175,6 +187,11 @@ class Registry:
         owners = {str(k.relative_to(self.root)): self.owners[v] for k, v in self.paths.items()}
         owners.update({path: sid for sid, path in self.index.items()})
         paths = set(changed)
+        # Never exempt a file that has become a registered input.
+        if paths:
+            paths -= NAVIGATION - owners.keys()
+            if not paths:
+                return []
         touched = set()
         if "registry/locations.json" in paths:
             if previous is None or previous.keys() - self.index.keys():
@@ -226,37 +243,41 @@ class Registry:
                 with path.open("xb") as stream:
                     stream.write(self.get(sid, key))
         if history:
-            git("init", "-q", root=dest)
-            objects = (
-                git("rev-parse", "--path-format=absolute", "--git-path", "objects", root=self.root)
-                .decode()
-                .strip()
-            )
-            (dest / ".git/objects/info/alternates").write_text(objects + "\n")
-            git("add", "-f", ".", root=dest)
-            tree = git("write-tree", root=dest).decode().strip()
-            env = dict(os.environ)
-            for role in ("AUTHOR", "COMMITTER"):
-                env.update(
-                    {
-                        f"GIT_{role}_NAME": "Study projection",
-                        f"GIT_{role}_EMAIL": "lab@localhost",
-                        f"GIT_{role}_DATE": "2000-01-01T00:00:00Z",
-                    }
-                )
-            # Only the established studies cite earlier Git objects in their results.
-            parent = ["-p", BASE] if selected.intersection(SERIES) else []
-            head = subprocess.check_output(
-                ["git", "commit-tree", tree, *parent, "-m", "Reproducible V2 inputs"],
-                env=env,
-                cwd=dest,
-                text=True,
-            ).strip()
-            git("update-ref", "HEAD", head, root=dest)
-            packed = dest / "verification/evidence/r3-001/source-objects.json.gz"
-            if packed.is_file():
-                restore_sources(dest, packed.read_bytes())
-            return head
+            return commit_projection(dest, self.root, bool(selected.intersection(SERIES)))
+
+
+def commit_projection(dest, root, established=False):
+    git("init", "-q", root=dest)
+    objects = (
+        git("rev-parse", "--path-format=absolute", "--git-path", "objects", root=root)
+        .decode()
+        .strip()
+    )
+    (dest / ".git/objects/info/alternates").write_text(objects + "\n")
+    git("add", "-f", ".", root=dest)
+    tree = git("write-tree", root=dest).decode().strip()
+    env = dict(os.environ)
+    for role in ("AUTHOR", "COMMITTER"):
+        env.update(
+            {
+                f"GIT_{role}_NAME": "Study projection",
+                f"GIT_{role}_EMAIL": "lab@localhost",
+                f"GIT_{role}_DATE": "2000-01-01T00:00:00Z",
+            }
+        )
+    # Only the established studies cite earlier Git objects in their results.
+    parent = ["-p", BASE] if established else []
+    head = subprocess.check_output(
+        ["git", "commit-tree", tree, *parent, "-m", "Reproducible V2 inputs"],
+        env=env,
+        cwd=dest,
+        text=True,
+    ).strip()
+    git("update-ref", "HEAD", head, root=dest)
+    packed = dest / "verification/evidence/r3-001/source-objects.json.gz"
+    if packed.is_file():
+        restore_sources(dest, packed.read_bytes())
+    return head
 
 
 def entry(cmd):

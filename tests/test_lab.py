@@ -185,6 +185,18 @@ class Boundary(unittest.TestCase):
         file = str(r.files["datasets/r3-005/manifest.json"].relative_to(r.root))
         self.assertEqual(r.route([file]), ["r3-005"])
         self.assertEqual(r.route([r.index["r3-004"]]), ["r3-004", "r3-005"])
+        docs = ["README.md", "studies/README.md", "guides/results.md"]
+        self.assertEqual(r.batches(r.route(docs)), [])
+        self.assertEqual(jobs["regression"]["if"], "needs.platform.outputs.studies != '[]'")
+        self.assertEqual(r.route([]), all_studies)
+        self.assertEqual(r.route([*docs, "unclassified.md"]), all_studies)
+        self.assertEqual(r.route([*docs, file]), ["r3-005"])
+        self.assertEqual(r.route([*docs, r.index["r3-004"]]), ["r3-004", "r3-005"])
+        prev = {k: v for k, v in r.index.items() if k != "r3-009"}
+        self.assertEqual(r.route([*docs, "registry/locations.json"], prev), ["r3-009"])
+        self.assertEqual(
+            r.route([*docs, "registry/locations.json"], r.index | {"old": "x"}), all_studies
+        )
         batches = r.batches(all_studies)
         self.assertLessEqual(len(batches), 4)
         self.assertEqual(sorted(" ".join(batches).split()), all_studies)

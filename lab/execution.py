@@ -16,7 +16,7 @@ from pathlib import Path
 from .core import digest, git, require
 from .registry import write
 
-RECEIPT_SCHEMA = "receipt-5"
+RECEIPT_SCHEMA = "receipt-6"
 
 
 @dataclass(frozen=True)

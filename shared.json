@@ -65,6 +65,7 @@
     "analysis/style.css": "apps/viewer/style.css",
     "analysis/tours.html": "apps/viewer/tours.html",
     "datasets/README.md": "foundation/data/README.md",
+    "datasets/known-solutions.csv": "src/powersum/known-solutions.csv",
     "docs/licensing.md": "foundation/docs/licensing.md",
     "docs/notation.md": "foundation/docs/notation.md",
     "docs/repository-guide.md": "foundation/docs/repository-guide.md",

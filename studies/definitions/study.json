@@ -36,7 +36,6 @@
     "shared"
   ],
   "resources": {
-    "datasets/known-solutions.csv": "data/known-solutions.csv",
     "research/phase-0/README.md": "papers/README.md",
     "research/phase-0/existing-projects.md": "papers/existing-projects.md",
     "research/phase-0/formal-definitions.md": "papers/formal-definitions.md",

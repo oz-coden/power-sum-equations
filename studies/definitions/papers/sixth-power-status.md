@@ -24,7 +24,7 @@ a^6+b^6+c^6+d^6+e^6=f^6,
 |---|---:|---|---|
 | 4対2 | 6 | [(6,2,4)](https://powersums.jorisperrenet.com/research/open-6-2-4/) | 参照先の公開台帳では未解決。下記の5対1の下限は適用できない。 |
 | 5対1 | 6 | [(6,1,5)](https://powersums.jorisperrenet.com/research/open-6-1-5/) | 同じく未解決。原始解では左辺の少なくとも2項の基数が42の倍数となり、右辺の基数は53以上。 |
-| 6対1 | 7 | (6,1,6) | [既知解 S017](../data/known-solutions.csv) の6項はすべて正で、右辺の基数は32,673,727。 |
+| 6対1 | 7 | (6,1,6) | [既知解 S017](../../../src/powersum/known-solutions.csv) の6項はすべて正で、右辺の基数は32,673,727。 |
 
 5対1では[必要条件の証明](../../counting/papers/sixth-power-analysis.md)と、[各基数が1以上8以下の全262,144組の検査](../../counting/papers/comparative-experiments.md)がある。後者は合同条件を使う実装の比較であり、証明による下限を更新するものではない。
 

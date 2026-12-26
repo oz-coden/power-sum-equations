@@ -9,6 +9,7 @@ import zipfile
 from . import observations, transfers
 from .core import SERIES, digest, equal, require
 from .observations import compare_results
+from .products import typed_product
 from .registry import read, sha
 from .strict import load_json, load_jsonl, read_zip_members
 
@@ -278,8 +279,9 @@ def validate_run(folder, z, defs, group, sid, plan=None):
                 read(folder / "00.log"), {k: meta[k] for k in read(folder / "00.log")}, "map report"
             )
     elif group == "check" and plan["method"] == "oracle":
+        raw, _ = typed_product(plan, folder / "check-product")
         equal(
-            {key: digest((folder / "check-product" / key).read_bytes()) for key in plan["files"]},
+            {key: digest(data) for key, data in raw.items()},
             {k: transfer["generated/" + k] for k in plan["files"]},
             "check bytes",
         )

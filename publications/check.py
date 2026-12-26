@@ -9,7 +9,12 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-POINTS = "../studies/gap-two/points.csv"
+if __name__ == "__main__" and not __package__:
+    sys.path.insert(0, str(ROOT.parent))
+
+from lab.registry import resources
+
+POINTS = "kits/r4-004/points.csv"
 EXTRA = {
     "P01": (),
     "P02": (),
@@ -39,19 +44,27 @@ EXTRA = {
 }
 
 
-def sources(root=ROOT):
-    """Read exactly the listed inputs, including the shared P03 table."""
+def sources(root=ROOT, papers=None):
+    """Check the full manifest by default, or just the requested papers' inputs."""
+    selected = set(EXTRA if papers is None else papers)
+    if not selected <= EXTRA.keys():
+        raise ValueError("unknown paper")
     paths = {
         name if name == POINTS else f"{paper}/{name}": paper
         for paper, extras in EXTRA.items()
+        if paper in selected
         for name in ("verify.py", "expected.txt", *extras)
     }
-    inputs = {paper: {} for paper in EXTRA}
+    inputs = {paper: {} for paper in selected}
     for line in (root / "SHA256SUMS").read_text(encoding="ascii").splitlines():
         digest, path = line.split("  ", 1)
+        owner = "P03" if path == POINTS else path.partition("/")[0]
+        if selected != EXTRA.keys() and owner not in selected:
+            continue
         if path not in paths:
             raise ValueError(f"unexpected or duplicate input: {path}")
-        data = (root / path).read_bytes()
+        source = resources(root.parent, "r4-004", [path])[path] if path == POINTS else root / path
+        data = source.read_bytes()
         if hashlib.sha256(data).hexdigest() != digest:
             raise ValueError(f"SHA256 mismatch: {path}")
         inputs[paths.pop(path)][Path(path).name] = data
@@ -139,7 +152,7 @@ def main():
     unknown = set(args.papers) - EXTRA.keys()
     if unknown:
         parser.error(f"unknown papers: {sorted(unknown)}")
-    inputs = sources()
+    inputs = sources(papers=args.papers or None)
     for paper in args.papers or EXTRA:
         print(f"{paper}: running", flush=True)
         replay(paper, inputs[paper], args.audit)

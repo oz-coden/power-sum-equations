@@ -8,7 +8,7 @@
 
 | テーマ | 証明・条件 | データ | ID |
 | --- | --- | --- | --- |
-| [正整数の既知例](definitions/papers/README.md) | [定義](definitions/papers/formal-definitions.md) · [基本命題](../foundation/papers/theory/elementary-propositions.md) | [27例](definitions/data/known-solutions.csv) | `phase-0` |
+| [正整数の既知例](definitions/papers/README.md) | [定義](definitions/papers/formal-definitions.md) · [基本命題](../foundation/papers/theory/elementary-propositions.md) | [27例](../src/powersum/known-solutions.csv) | `phase-0` |
 | [計数と合同障害](counting/papers/README.md) | [閉形式と必要条件](../foundation/papers/theory/phase1-propositions.md) | [48有限箱](counting/data/comparison.json) | `phase-1` |
 | [可解性の推論](inference/papers/README.md) | [対象集合と保証](../foundation/papers/theory/phase2-propositions.md) | [推論規則](../foundation/papers/references/inference-rules.json) · [判定表](inference/data/map.json) | `phase-2` |
 | [有限探索の被覆と計算費用](finite-search/papers/README.md) | [探索の正当性](../foundation/papers/theory/phase3-propositions.md) | [13表・16,921行](finite-search/data/manifest.json) | `phase-3` |

@@ -43,6 +43,32 @@ class Studies(unittest.TestCase):
         )
         return r
 
+    def test_declared_type_required_in_both_modes(self):
+        unit = read(self.study / "study.json")
+        unit["results"]["files"]["values.json"] = "integer"
+        write(self.study / "study.json", unit)
+        r = Registry(self.repo)
+        for action in ("check", "experiment"):
+            with self.subTest(action=action), self.assertRaisesRegex(ValueError, "values.json"):
+                run(r, "square", action, self.base / action)
+            self.assertEqual(read(self.base / action / "receipt.json")["status"], "INCOMPLETE")
+
+    def test_strict_product_types(self):
+        from lab.products import typed_product
+
+        for kind, valid, invalid in [
+            ("integer", "1", "true"),
+            ("integers", "[]", "[true]"),
+            ("object", "{}", "[]"),
+        ]:
+            plan = {"files": {"result.json": kind}}
+            path = self.base / "result.json"
+            path.write_text(valid)
+            typed_product(plan, self.base)
+            path.write_text(invalid)
+            with self.subTest(kind=kind), self.assertRaisesRegex(ValueError, "result.json"):
+                typed_product(plan, self.base)
+
     def test_required_product(self):
         for i, body in enumerate(
             [
@@ -112,7 +138,11 @@ class Studies(unittest.TestCase):
         out = self.base / "result"
         run(r, "square", "experiment", out)
         seen = set()
-        collect(out, r, "experiment", "square", seen)
+        metrics = collect(out, r, "experiment", "square", seen)
+        receipt = read(out / "receipt.json")
+        self.assertEqual(metrics["wall"], round(receipt["elapsed_seconds"], 3))
+        self.assertEqual(metrics["step_wall"], round(receipt["steps"][0]["seconds"], 3))
+        self.assertGreater(metrics["wall"], metrics["step_wall"])
         with self.assertRaisesRegex(ValueError, "duplicate"):
             collect(out, r, "experiment", "square", seen)
         for key, value in [
@@ -178,6 +208,7 @@ class Studies(unittest.TestCase):
             "name",
             "steps",
             "forged",
+            "elapsed",
         ]:
             q = self.base / case
             shutil.copytree(original, q)
@@ -195,6 +226,8 @@ class Studies(unittest.TestCase):
                 step["log"] = "expected.log"
             if case == "steps":
                 z["steps"] = []
+            if case == "elapsed":
+                z["elapsed_seconds"] = 0
             if case == "forged":
                 raw = b"[1,2,3]"
                 (q / "product/values.json").write_bytes(raw)

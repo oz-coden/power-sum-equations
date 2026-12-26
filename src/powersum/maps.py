@@ -8,10 +8,9 @@ from .v2 import Equation,Subject,FILTERS,count,nth_root,reference_solutions,inte
 def _ledger_path():
     """The wheel, lab projection and source checkout share one versioned CSV."""
     package = Path(__file__).resolve().parent
-    if (package / "ledger").is_dir():
-        return package / "ledger" / "known-solutions.csv"
-    if package.parent.name == "src" and (package.parent.parent / "pyproject.toml").is_file():
-        return package.parent.parent / "studies/definitions/data/known-solutions.csv"
+    bundled = package / "known-solutions.csv"
+    if bundled.is_file():
+        return bundled
     return package.parent / "datasets/known-solutions.csv"
 
 

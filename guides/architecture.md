@@ -34,6 +34,8 @@
 
 `compare` は登録済みの表から件数を集計し、JSONL と CSV の行数や列をマニフェストと照合する。命題は台帳から直接集計する。文献・主張の参照整合性、依存グラフ、実験の再計算はそれぞれ別に検査する。通常証明の論理は本文と仮定を読んで確認する必要がある。
 
+`math` はコマンドごとに必要な共通入力だけを登録名で展開する。`search` はその部分集合の Git 識別子と各ファイルのハッシュを記録する。既知解の表は Python パッケージに同梱し、研究や `map` では同じ表を `datasets/known-solutions.csv` として展開する。全登録の整合性検査には `integrity` を使う。
+
 例えば `python pslab.py math map --n 2 --p 2 --q 1 --c 0 --height 5` の出力のsubjectオブジェクトをJSONとして保存すると、`python pslab.py math search subject.json --output result.json` で同条件を探索できる。
 
 ## 実行と証拠の境界

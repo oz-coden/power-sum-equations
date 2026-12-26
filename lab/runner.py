@@ -2,6 +2,7 @@
 
 import platform
 import tempfile
+import time
 from dataclasses import asdict
 from pathlib import Path
 
@@ -18,6 +19,7 @@ def run(r: Registry, sid, action, out: Path, *, cff=None, browser=None):
     from .products import validate
     from .registry import sha
 
+    started = time.monotonic()
     out = out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     spec = r.units[sid]
@@ -116,5 +118,6 @@ def run(r: Registry, sid, action, out: Path, *, cff=None, browser=None):
         z["failure"] = str(error)[:2000]
         raise
     finally:
+        z["elapsed_seconds"] = time.monotonic() - started
         seal(out, z)
     return z
