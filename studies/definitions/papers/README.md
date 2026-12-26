@@ -14,6 +14,6 @@
 - [研究課題と優先順位](research-questions.md)
 - [限界と未確認事項](limitations.md)
 - [通常証明](https://github.com/oz-coden/power-sum-equations/blob/main/foundation/papers/theory/elementary-propositions.md)
-- [データ](https://github.com/oz-coden/power-sum-equations/blob/main/studies/definitions/data/known-solutions.csv)
+- [データ](https://github.com/oz-coden/power-sum-equations/blob/main/src/powersum/known-solutions.csv)
 
 リポジトリ直下での検査には、[再現環境](https://github.com/oz-coden/power-sum-equations/blob/main/guides/reproduction.md)の研究ID `phase-0` を使う。

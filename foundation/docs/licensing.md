@@ -10,7 +10,7 @@ DOI is asserted.
 | `experiments/*.py`, software JSON schemas and configuration code | MIT | Original executable/specification contributions |
 | `README.md`, `research/**/*.md`, `docs/*.md`, other original Markdown explanations | CC BY 4.0 | Researcher's text and protectable expression |
 | `datasets/phase-1/`, `datasets/phase-2/`, original experimental tables and annotations | CC BY 4.0 | Original contributions and any applicable database rights |
-| `datasets/known-solutions.csv`, reference/claim ledgers | CC BY 4.0 for original selection, arrangement and annotations only | Numerical facts and third-party expression retain their own status |
+| `src/powersum/known-solutions.csv` (staged as `datasets/known-solutions.csv`), reference/claim ledgers | CC BY 4.0 for original selection, arrangement and annotations only | Numerical facts and third-party expression retain their own status |
 | License texts and third-party dependencies | Their own terms | No re-licensing beyond the researcher's rights |
 
 These are path-based scope rules, not a requirement to obtain both licenses for

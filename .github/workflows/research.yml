@@ -53,6 +53,7 @@ jobs:
         run: echo "studies=$(python pslab.py route --batches --base "$BASE")" >> "$GITHUB_OUTPUT"
   regression:
     needs: platform
+    if: needs.platform.outputs.studies != '[]'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

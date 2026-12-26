@@ -15,8 +15,8 @@ from .strict import load_json
 from .tables import pools
 
 
-def oracle(plan, out, base, projection, fixed, create, params, permitted):
-    folder = out / "product"
+def typed_product(plan, folder):
+    """Decode the same bytes used for the verifier's digest, including during replay."""
     raw = {k: (folder / k).read_bytes() for k in plan["files"]}
     actual = {k: load_json(v) for k, v in raw.items()}
     for k, t in plan["files"].items():
@@ -29,6 +29,11 @@ def oracle(plan, out, base, projection, fixed, create, params, permitted):
             }[t],
             k,
         )
+    return raw, actual
+
+
+def oracle(plan, out, base, projection, fixed, create, params, permitted):
+    raw, actual = typed_product(plan, out / "product")
     with tempfile.TemporaryDirectory() as td:
         logs = out if create else Path(td)
         # Never expose a product directory to the blind recomputation.

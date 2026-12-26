@@ -9,11 +9,11 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-POINTS = "../studies/gap-two/points.csv"
+POINTS = "kits/r4-004/points.csv"
 EXTRA = {
     "P01": (),
     "P02": (),
-    "P03": ("extra_checks.py", "crosscheck.cpp", POINTS),
+    "P03": ("extra_checks.py", "crosscheck.cpp", "points.csv.sha256"),
     "P15": ("minima.cpp", "range.csv", "primitive.csv", "other15.py", "other15.txt"),
     "P16": ("K.csv", "cases.py", "other16.cpp", "other16.txt"),
     "P17": ("independent_audit.py", "independent_audit.txt"),
@@ -39,16 +39,23 @@ EXTRA = {
 }
 
 
-def sources(root=ROOT):
-    """Read exactly the listed inputs, including the shared P03 table."""
+def sources(root=ROOT, papers=None):
+    """Check the full manifest by default, or just the requested papers' inputs."""
+    selected = set(EXTRA if papers is None else papers)
+    if not selected <= EXTRA.keys():
+        raise ValueError("unknown paper")
     paths = {
-        name if name == POINTS else f"{paper}/{name}": paper
+        f"{paper}/{name}": paper
         for paper, extras in EXTRA.items()
+        if paper in selected
         for name in ("verify.py", "expected.txt", *extras)
     }
-    inputs = {paper: {} for paper in EXTRA}
+    inputs = {paper: {} for paper in selected}
     for line in (root / "SHA256SUMS").read_text(encoding="ascii").splitlines():
         digest, path = line.split("  ", 1)
+        owner = path.partition("/")[0]
+        if selected != EXTRA.keys() and owner not in selected:
+            continue
         if path not in paths:
             raise ValueError(f"unexpected or duplicate input: {path}")
         data = (root / path).read_bytes()
@@ -57,6 +64,14 @@ def sources(root=ROOT):
         inputs[paths.pop(path)][Path(path).name] = data
     if paths:
         raise ValueError(f"missing inputs: {sorted(paths)}")
+    if "P03" in selected:
+        from lab.registry import resources
+
+        data = resources(root.parent, "r4-004", [POINTS])[POINTS].read_bytes()
+        checksum = hashlib.sha256(data).hexdigest() + "  points.csv\n"
+        if inputs["P03"].pop("points.csv.sha256") != checksum.encode("ascii"):
+            raise ValueError(f"SHA256 mismatch: {POINTS}")
+        inputs["P03"]["points.csv"] = data
     return inputs
 
 
@@ -139,7 +154,7 @@ def main():
     unknown = set(args.papers) - EXTRA.keys()
     if unknown:
         parser.error(f"unknown papers: {sorted(unknown)}")
-    inputs = sources()
+    inputs = sources(papers=args.papers or None)
     for paper in args.papers or EXTRA:
         print(f"{paper}: running", flush=True)
         replay(paper, inputs[paper], args.audit)
@@ -147,4 +162,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if not __package__:
+        sys.path.insert(0, str(ROOT.parent))
     main()

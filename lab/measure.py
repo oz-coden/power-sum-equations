@@ -1,6 +1,7 @@
 """Aggregate local acceptance evidence without depending on where a run was stored."""
 
 import argparse
+import math
 from pathlib import Path
 
 from .core import equal, git, require
@@ -61,10 +62,19 @@ def collect(folder, registry, group, sid, seen=None):
     require(
         set(z)
         == fields
-        | set("run_id revision params schema status steps physical_lines bytes budget".split()),
+        | set(
+            "run_id revision params schema status steps physical_lines bytes budget elapsed_seconds".split()
+        ),
         "receipt fields",
     )
     validate_run(folder, z, defs, group, sid, plan)
+    elapsed = z["elapsed_seconds"]
+    durations = [step["seconds"] for step in steps]
+    require(
+        all(type(v) in (float, int) and 0 <= v < math.inf for v in [elapsed, *durations])
+        and sum(durations) <= elapsed,
+        "inconsistent elapsed time",
+    )
     measured_files = tally(folder, budget)
     equal(z["physical_lines"], measured_files["physical_lines"], "rows")
     equal(
@@ -98,7 +108,8 @@ def collect(folder, registry, group, sid, seen=None):
         run_id=z["run_id"],
         auxiliary=z.get("validation", {}).get("auxiliary", 0),
         cpu=round(sum(a["cpu"] for a in steps), 3),
-        wall=round(sum(a["seconds"] for a in steps), 3),
+        step_wall=round(sum(durations), 3),
+        wall=round(elapsed, 3),
         peak_MiB=round(max(a["rss_bytes"] for a in steps) / 1048576, 1),
         logs=[i["log_sha256"] for i in steps],
         projection=z["projection"],

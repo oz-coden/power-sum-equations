@@ -8,11 +8,67 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .core import SERIES, git, require
+from .core import ROOT, SERIES, git, require
 from .integrity import compare, independence
 from .lifecycle import candidate, new, package
-from .registry import Registry
+from .registry import Registry, commit_projection, resources
 from .runner import run
+
+
+def stage_math(dest, module, root=ROOT):
+    """Project only the CLI's registered inputs. Search also needs a Git identity."""
+    keys = {
+        "operations/__init__.py",
+        "powersum/__init__.py",
+        "powersum/model.py",
+        "powersum/v2.py",
+    }
+    keys.update(
+        {
+            "operations": {
+                "operations/__main__.py",
+                "powersum/local_v2.py",
+                "powersum/modular.py",
+                "verification/__init__.py",
+                "verification/certificate_checker.py",
+            },
+            "operations.map_cli": {
+                "operations/map_cli.py",
+                "powersum/maps.py",
+                "datasets/known-solutions.csv",
+            },
+            "operations.search_cli": {
+                "lab/__init__.py",
+                "lab/strict.py",
+                "operations/search_cli.py",
+                "operations/search_runs.py",
+                "powersum/search.py",
+                "verification/__init__.py",
+                "verification/search_checker.py",
+                "verification/subject_contract.py",
+            },
+        }[module]
+    )
+    dest.mkdir(exist_ok=False)
+    for key, source in resources(root, "shared", keys).items():
+        target = dest / key
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(source.read_bytes())
+    if module == "operations.search_cli":
+        commit_projection(dest, root)
+
+
+def math_cli(args):
+    module = "operations"
+    if args and args[0] in ("map", "search"):
+        module += "." + args.pop(0) + "_cli"
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "data"
+        stage_math(path, module)
+        env = dict(os.environ, PYTHONPATH=str(path))
+        if module == "operations.search_cli":
+            env["PSLAB_SOURCE_REVISION"] = git("rev-parse", "HEAD").decode().strip()
+        subprocess.run([sys.executable, "-P", "-m", module, *args], env=env, check=True)
 
 
 def main():
@@ -61,6 +117,8 @@ def main():
     browser = a.browser.resolve() if getattr(a, "browser", None) else None
     if name == "new":
         return new(a.study)
+    if name == "math":
+        return math_cli(a.args)
     r = Registry()
     if name == "list":
         for sid in sorted(r.units):
@@ -90,30 +148,15 @@ def main():
         return package(r, a.study, a.out)
     if name == "candidate":
         return candidate(r, a.study, a.out.resolve(), cff, browser)
-    if name in ("serve", "math"):
+    if name == "serve":
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "data"
-            module = "operations"
-            if name == "math" and a.args and a.args[0] in ("map", "search"):
-                module = "operations." + a.args.pop(0) + "_cli"
-            r.stage(path, SERIES, history=module == "operations.search_cli")
-            if name == "serve":
-                subprocess.run(
-                    [sys.executable, "analysis/serve.py", "--port", str(a.port)],
-                    cwd=path,
-                    check=True,
-                )
-            else:
-                env = dict(os.environ, PYTHONPATH=str(path))
-                if module == "operations.search_cli":
-                    env["PSLAB_SOURCE_REVISION"] = (
-                        git("rev-parse", "HEAD", root=r.root).decode().strip()
-                    )
-                subprocess.run(
-                    [sys.executable, "-P", "-m", module, *a.args],
-                    env=env,
-                    check=True,
-                )
+            r.stage(path, SERIES, history=False)
+            subprocess.run(
+                [sys.executable, "analysis/serve.py", "--port", str(a.port)],
+                cwd=path,
+                check=True,
+            )
     if name in ("check", "experiment", "browser"):
         for sid in sorted(set(r.units) - {"shared"}) if a.study == "all" else [a.study]:
             if name == "browser" and not r.units[sid]["browser"]:
