@@ -11,7 +11,8 @@ $$
 [公開論文の一覧・日英の本文・版別 DOI・検算手順](publications/README.md)
 
 - 整数解を調べる　[固定差の四立方と多項式族の障害](publications/README.md#p03) · [符号を固定した四乗和の必要十分条件](publications/README.md#p15)
-- 剰余の個数を調べる　[離散凹性の最小反例](publications/README.md#p01) · [アイゼンシュタイン商の公式](publications/README.md#p02) · [全法に共通の最小項数](publications/README.md#p16) · [共通シフトの丸めによる差](publications/README.md#p17)
+- 剰余の個数を調べる　[離散凹性の最小反例](publications/README.md#p01) · [アイゼンシュタイン商の公式](publications/README.md#p02) · [共通シフトの丸めによる差](publications/README.md#p17)
+- 全剰余を覆う配分を調べる　[全法に共通の最小項数](publications/README.md#p16) · [正9項・負13項で成功し、正負各11項で失敗する例](publications/README.md#p18)
 
 ## 符号の配分とべき剰余の個数
 

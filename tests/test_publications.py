@@ -12,6 +12,21 @@ class Publications(unittest.TestCase):
         data = check.sources()
         self.assertEqual(data["P03"]["points.csv"], (check.ROOT / check.POINTS).read_bytes())
 
+    def test_p18_replay(self):
+        # Exercise both shell entry points without running the full prime census.
+        inputs = {
+            "run.sh": b'echo "${1:-standard}" > mode\n',
+            "orbit.sh": b"cp mode orbit\n",
+            "candidate_counts.py": b"from pathlib import Path\nPath('orbit').rename('checked')",
+            "small.py": b"from pathlib import Path\nprint(Path('checked').read_text().strip())",
+            "small.txt": b"standard\n",
+        }
+        check.replay("P18", inputs, False)
+        with self.assertRaisesRegex(ValueError, "small.txt"):
+            check.replay("P18", inputs, True)
+        inputs["small.txt"] = b"audit\n"
+        check.replay("P18", inputs, True)
+
     def test_invalid_manifest(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
