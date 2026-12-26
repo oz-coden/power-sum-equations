@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import os
 import subprocess
 import sys
 import tempfile
@@ -16,6 +17,25 @@ EXTRA = {
     "P15": ("minima.cpp", "range.csv", "primitive.csv", "other15.py", "other15.txt"),
     "P16": ("K.csv", "cases.py", "other16.cpp", "other16.txt"),
     "P17": ("independent_audit.py", "independent_audit.txt"),
+    "P18": (
+        "audit.py",
+        "audit.txt",
+        "blocks.cpp",
+        "candidate_counts.py",
+        "compare.py",
+        "exact.cpp",
+        "flexible.py",
+        "flexible.txt",
+        "half.cpp",
+        "orbit.cpp",
+        "orbit.sh",
+        "orbit.txt",
+        "run.sh",
+        "shifts.py",
+        "shifts.txt",
+        "small.py",
+        "small.txt",
+    ),
 }
 
 
@@ -45,10 +65,34 @@ def compare(name, actual, expected):
         raise ValueError(f"output differs from {name}")
 
 
+def replay_p18(tmp, data, audit):
+    # The published scripts compile their own C++ helpers and compare the logs.
+    # Prefer the active virtual environment and keep inherited Python options out.
+    env = {
+        "PATH": os.pathsep.join(
+            (str(Path(sys.executable).parent), os.environ.get("PATH", os.defpath))
+        ),
+        "PYTHONNOUSERSITE": "1",
+    }
+    args = ["sh", "run.sh"]
+    if audit:
+        args.append("audit")
+    subprocess.run(args, cwd=tmp, env=env, check=True)
+    subprocess.run(["sh", "orbit.sh"], cwd=tmp, env=env, check=True)
+    # candidate_counts imports the staged verify.py and checks all eight digests.
+    subprocess.run([sys.executable, "-Es", "candidate_counts.py"], cwd=tmp, check=True)
+    actual = subprocess.check_output([sys.executable, "-I", "small.py"], cwd=tmp)
+    compare("small.txt", actual, data["small.txt"])
+
+
 def replay(paper, data, audit):
     with tempfile.TemporaryDirectory(prefix=f"{paper}-") as tmp:
         for name, content in data.items():
             (Path(tmp) / name).write_bytes(content)
+
+        if paper == "P18":
+            replay_p18(tmp, data, audit)
+            return
 
         def run(*args):
             return subprocess.check_output(args, cwd=tmp)
@@ -84,7 +128,9 @@ def replay(paper, data, audit):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--audit", action="store_true", help="also run NumPy checks for P15 and P16"
+        "--audit",
+        action="store_true",
+        help="also run NumPy checks for P15/P16 and the SymPy check for P18",
     )
     parser.add_argument(
         "papers", nargs="*", metavar="ID", help=", ".join(EXTRA) + " (default: all)"
