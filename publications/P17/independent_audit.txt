@@ -1,0 +1,30 @@
+Order five: |O|=96, |D|=10, D-O pairs=960, D-D pairs=45, max quadratic form=46
+Norm multiplicities D-O: [(1, 260), (11, 360), (16, 60), (31, 80), (41, 80), (61, 40), (71, 20), (81, 20), (101, 20), (131, 20)]
+Norm multiplicities D-D: [(5, 40), (25, 5)]
+Eligible prime factors of all norms (also verified by determinant): [11, 31, 41, 61, 71, 101, 131]
+p= 11 roots=[4, 8], ordered witness counts=[21, 18], G=0
+p= 31 roots=[13, 19], ordered witness counts=[2, 5], G=0
+p= 41 roots=[7, 35], ordered witness counts=[2, 5], G=0
+p= 61 roots=[18, 44], ordered witness counts=[1, 2], G=0
+p= 71 roots=[9, 63], ordered witness counts=[1, 0], G=5
+p=101 roots=[23, 79], ordered witness counts=[0, 1], G=5
+p=131 roots=[12, 120], ordered witness counts=[0, 1], G=5
+Checked cosets and G in both directions at 306 primes through 10000
+p=61, new pairs=0, gap=[]
+p=151, new pairs=10, gap=[9, 20, 27, 60, 65, 67, 72, 78, 83, 123]
+p=1091, missing from S(2,6)=[72, 150, 151, 858, 951]
+p=337, missing from S(1,3)=[23, 45, 124, 132, 184, 185, 318]
+Lattice counts and threshold: 462 cases (2 <= r <= 8, i+j <= 10)
+Degree totals: 77 cases
+Field set identities: 200 comparisons
+Z/4Z set identities: 864 comparisons
+r i j p |S| |T| G W |O|
+5 2 6 1091 1086 1091 5 360 3046
+5 2 6 10000121 3046 3406 360 360 3046
+7 1 3 337 330 337 7 56 708
+7 1 3 9999991 708 764 56 56 708
+11 2 3 9999991 18756 19251 495 495 18756
+13 3 3 9999991 185277 186707 1430 1430 185277
+5 1 2 10000121 96 106 10 10 96
+7 2 2 9999991 869 939 70 70 869
+PASS

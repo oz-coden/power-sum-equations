@@ -1,0 +1,7 @@
+Modulus 63: 3969 pairs checked
+Height <= 34 (x,d,a,b): [(34, 29, 14, 23)]
+Pell step (x,-a,d,b): (404566, 148702, 404561, 148739)
+Half-sums <= 60000: 100 locally soluble, 86 empty, 13 single, 1 double
+All heights in this range: [4483, 634213, 789211, 1032823, 1482277, 1815337, 2286901, 4665067, 5247679, 5771611, 5806111, 6033541, 7025455, 8347909, 8468029]
+Gap two, c=4, height <= 8000000: 13
+All finite checks passed.

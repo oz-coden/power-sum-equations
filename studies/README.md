@@ -2,6 +2,8 @@
 
 題名から研究の定義・限界と証明に進める。表の右端は `python pslab.py check` や `experiment` に渡す固定ID。ディレクトリ名や研究の優先順位を表さない。
 
+[公開論文と再現用データ](../publications/README.md)では、論文ごとに本文、版別 DOI、関連テーマ、検算コードをまとめた。公開版の計算は `python publications/check.py` で再現する。
+
 ## 整数解の存在と計数
 
 | テーマ | 証明・条件 | データ | ID |

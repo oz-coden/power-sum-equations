@@ -1,0 +1,6 @@
+positive 2 height matches 20001 max 538 pair matches visited 3128088
+positive 3 height matches 20001 max 1384 pair matches visited 10492571
+Pell seeds 20001 new positive primitive tuples 40002 max digits 134
+target 4 [(184, 85, 185, 80), (3310, 1483, 3311, 1478)]
+Odd-coordinate lifts and fibres 2^4 through 2^14 OK
+PASS

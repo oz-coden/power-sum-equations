@@ -176,7 +176,7 @@ class Boundary(unittest.TestCase):
         ws = list((ROOT / ".github/workflows").glob("*.yml"))
         self.assertEqual(len(ws), 1)
         jobs = yaml.safe_load(ws[0].read_bytes())["jobs"]
-        self.assertEqual(set(jobs), {"platform", "regression", "acceptance"})
+        self.assertEqual(set(jobs), {"platform", "regression", "acceptance", "publications"})
         self.assertEqual(jobs["acceptance"]["needs"], ["platform", "regression"])
         r = Registry()
         all_studies = sorted(r.index.keys() - {"shared"})

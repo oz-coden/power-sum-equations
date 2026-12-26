@@ -1,0 +1,5 @@
+Computed sieve limit 21626334 fields 95439 ramified levels 2125
+Rows 998 lower checks 998 restricted 45 top 455
+Balanced only 94 236 374 514 662 934
+Unramified fields: same-sign pairs 88013, explicit 7426, largest explicit 1041109
+PASS
