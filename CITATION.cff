@@ -1,6 +1,6 @@
 # Public pseudonym only; no legal name, affiliation, ORCID or DOI is inferred.
 cff-version: 1.2.0
-message: "Citation of this project is appreciated; applicable license terms remain controlling. See foundation/docs/licensing.md. Cite individual preprints using the version DOIs in publications/README.md."
+message: "Citation of this project is appreciated; applicable license terms remain controlling. For licenses see https://github.com/oz-coden/power-sum-equations/blob/main/foundation/docs/licensing.md and for preprint DOIs see https://github.com/oz-coden/power-sum-equations/blob/main/publications/README.md"
 type: software
 title: "Power-Sum Equations: Research on Generalized Power-Sum Equations"
 authors:
