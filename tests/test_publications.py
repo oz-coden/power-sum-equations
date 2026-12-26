@@ -1,5 +1,6 @@
 """Checks for the replay harness, without running the numerical experiments."""
 
+import hashlib
 import shutil
 import tempfile
 import unittest
@@ -10,6 +11,14 @@ from publications import check
 
 
 class Publications(unittest.TestCase):
+    def test_manifest_uses_local_paths(self):
+        manifest = (check.ROOT / "SHA256SUMS").read_text()
+        for line in manifest.splitlines():
+            digest, name = line.split("  ", 1)
+            path = (check.ROOT / name).resolve()
+            self.assertTrue(path.is_relative_to(check.ROOT))
+            self.assertEqual(digest, hashlib.sha256(path.read_bytes()).hexdigest())
+
     def test_inputs(self):
         data = check.sources()
         self.assertEqual(set(data), set(check.EXTRA))

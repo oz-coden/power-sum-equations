@@ -93,7 +93,7 @@ python -m pip install numpy==2.3.5 sympy==1.14.0
 python publications/check.py --audit
 ~~~
 
-1. ID を省略すると全論文を順に実行する。指定した論文の入力だけを [SHA256SUMS](SHA256SUMS) と照合し、論文ごとに一時ディレクトリへコピーする。全件実行では一覧の過不足も検査する。P03 の表は登録名 `kits/r4-004/points.csv` から解決し、`points.csv` として配置する。
+1. ID を省略すると全論文を順に実行する。指定した論文の入力だけを [SHA256SUMS](SHA256SUMS) と照合し、論文ごとに一時ディレクトリへコピーする。全件実行では一覧の過不足も検査する。P03 の表は登録名 `kits/r4-004/points.csv` から解決し、[表のハッシュ](P03/points.csv.sha256)を照合して `points.csv` として配置する。`publications` 内の `sha256sum -c SHA256SUMS` はハッシュ記録を含むローカルファイルを検査する。共有表本体の照合には `python check.py P03` を使う。
 2. 各 `verify.py` の標準出力を `expected.txt` とバイト単位で比較する。P03 は補足検査と別列挙による CSV の照合、P17 は別実装の出力照合も行う。検査の失敗や不一致があれば異常終了する。
 3. P18 は[主検算](P18/run.sh)で全法への帰着に必要な有限計算と6次数の配分、シフトの緩和、可変符号の計算を照合する。[別の列挙](P18/orbit.sh)は対象の6素数だけを検査する。さらに[候補素数8リストの照合](P18/candidate_counts.py)と[区間数の恒等式の有限検査](P18/small.py)を行う。
 4. `--audit` はさらに [P15 の別実装](P15/other15.py)と、P16 の[数値検査](P16/cases.py)・[別列挙](P16/other16.cpp)の出力を各版の保存記録と比較する。これらの追加検査には NumPy が必要。P18 は SymPy を使う[別実装](P18/audit.py)を実行し、[主検算と比較](P18/compare.py)する。CI では全論文にこの指定を使う。
