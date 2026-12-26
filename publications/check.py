@@ -1,0 +1,104 @@
+"""Replay the published finite checks in disposable directories."""
+
+import argparse
+import hashlib
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+POINTS = "../studies/gap-two/points.csv"
+EXTRA = {
+    "P01": (),
+    "P02": (),
+    "P03": ("extra_checks.py", "crosscheck.cpp", POINTS),
+    "P15": ("minima.cpp", "range.csv", "primitive.csv", "other15.py", "other15.txt"),
+    "P16": ("K.csv", "cases.py", "other16.cpp", "other16.txt"),
+    "P17": ("independent_audit.py", "independent_audit.txt"),
+}
+
+
+def sources(root=ROOT):
+    """Read exactly the listed inputs, including the shared P03 table."""
+    paths = {
+        name if name == POINTS else f"{paper}/{name}": paper
+        for paper, extras in EXTRA.items()
+        for name in ("verify.py", "expected.txt", *extras)
+    }
+    inputs = {paper: {} for paper in EXTRA}
+    for line in (root / "SHA256SUMS").read_text(encoding="ascii").splitlines():
+        digest, path = line.split("  ", 1)
+        if path not in paths:
+            raise ValueError(f"unexpected or duplicate input: {path}")
+        data = (root / path).read_bytes()
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise ValueError(f"SHA256 mismatch: {path}")
+        inputs[paths.pop(path)][Path(path).name] = data
+    if paths:
+        raise ValueError(f"missing inputs: {sorted(paths)}")
+    return inputs
+
+
+def compare(name, actual, expected):
+    if actual != expected:
+        raise ValueError(f"output differs from {name}")
+
+
+def replay(paper, data, audit):
+    with tempfile.TemporaryDirectory(prefix=f"{paper}-") as tmp:
+        for name, content in data.items():
+            (Path(tmp) / name).write_bytes(content)
+
+        def run(*args):
+            return subprocess.check_output(args, cwd=tmp)
+
+        def python(script):
+            # Published verifiers use assert. Ignore PYTHONOPTIMIZE and user paths.
+            return run(sys.executable, "-I", script)
+
+        def build(name):
+            run("c++", "-std=c++17", "-O2", name + ".cpp", "-o", name)
+
+        if paper == "P15":
+            build("minima")
+        compare("expected.txt", python("verify.py"), data["expected.txt"])
+        if paper == "P03":
+            python("extra_checks.py")
+            build("crosscheck")
+            compare("points.csv", run("./crosscheck"), data["points.csv"])
+        if paper == "P15" and audit:
+            compare("other15.txt", python("other15.py"), data["other15.txt"])
+        if paper == "P16" and audit:
+            build("other16")
+            result = python("cases.py") + run("./other16")
+            compare("other16.txt", result, data["other16.txt"])
+        if paper == "P17":
+            compare(
+                "independent_audit.txt",
+                python("independent_audit.py"),
+                data["independent_audit.txt"],
+            )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--audit", action="store_true", help="also run NumPy checks for P15 and P16"
+    )
+    parser.add_argument(
+        "papers", nargs="*", metavar="ID", help=", ".join(EXTRA) + " (default: all)"
+    )
+    args = parser.parse_args()
+    unknown = set(args.papers) - EXTRA.keys()
+    if unknown:
+        parser.error(f"unknown papers: {sorted(unknown)}")
+    inputs = sources()
+    for paper in args.papers or EXTRA:
+        print(f"{paper}: running", flush=True)
+        replay(paper, inputs[paper], args.audit)
+        print(f"{paper}: PASS", flush=True)
+
+
+if __name__ == "__main__":
+    main()

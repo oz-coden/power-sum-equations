@@ -1,0 +1,4 @@
+3 [19, 25, 25, 19] 37
+4 [28, 34, 37, 34, 28] 37
+Counter({'cases': 45882, 'corollary': 19244, 'boundary': 762, 'quotients': 189, 'exception': 5})
+Product second difference: 75. All checks passed.

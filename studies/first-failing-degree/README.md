@@ -26,4 +26,6 @@
 - [検算結果と再現方法](results.md)に次数ごとの範囲、検査件数、実行手順をまとめた。
 - [先行研究と残る問題](literature.md)では、法を先に最小にした場合との違いも扱う。
 
+[公開論文 v1.0 第5節](https://doi.org/10.5281/zenodo.25632187)では法 $7669^e$ での和と差の個数を比較する。別に、[素数法での逆転幅の予想](https://github.com/oz-coden/power-sum-equations/blob/146c51ba6dbad6440ad15387e45ea64c9c51cb7d/studies/first-failing-degree/notes/two-term-gap/README.md)と[代表次数100までの追試](https://github.com/oz-coden/power-sum-equations/blob/146c51ba6dbad6440ad15387e45ea64c9c51cb7d/studies/first-failing-degree/notes/two-term-gap/margins.md)がある。一般の上界は未証明である。
+
 探索、証明の構成、実装、算術照合、執筆に ChatGPT を使用した。人間による査読、研究全体の形式証明、数学的新規性と優先権の確認は未実施。

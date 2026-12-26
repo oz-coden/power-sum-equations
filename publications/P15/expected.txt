@@ -1,0 +1,17 @@
+Verified minima: 40002
+p = 2 max height 538 at -4756 4756
+Missing at 20, 40, 80: 5838 1826 688
+Of the last group, +/-4 mod 9: 682
+p = 3 max height 1384 at 1130
+Missing at 20, 40, 80: 8765 3434 1614
+Of the last group, +/-4 mod 9: 1470
+Primitive Pell seeds: 20001
+Signed cube types (-4 to 4): 1 4 10 16 19 16 10 4 1
+Length 12 admissible classes per mixed split: 13
+Length 13 admissible classes per mixed split: 14
+Length 14 admissible classes per mixed split: 15
+Length 15 admissible classes per mixed split: 16
+Primitive quartic local counts checked: 24800
+Quartic zero example: common subset sums 0 237635
+Pell example for 4: 184 85 185 80
+PASS

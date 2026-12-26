@@ -1,0 +1,11 @@
+Degrees 3 to 1000: 998
+Field checks (with multiplicity): 95439
+Direct field checks: 6846
+K >= 3m/4: 455
+Restricted splits: 45
+Only equal splits: 94 236 374 514 662 934
+Degree 94 modulo 283: [0, 1, 44, 238]
+11 terms: 220 238 253 265 271
+12 terms: 238 253 265 274 280 283
+Missing for (5,7) modulo 283: 159 203 204
+PASS

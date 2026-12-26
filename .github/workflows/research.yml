@@ -12,6 +12,18 @@ on:
 permissions:
   contents: read
 jobs:
+  publications:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - run: python publications/check.py --audit
   platform:
     runs-on: ubuntu-latest
     outputs:

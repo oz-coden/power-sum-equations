@@ -8,6 +8,11 @@ $$
 
 主な対象は非負整数で、空和は0、$0^0=1$ とする。正整数に限定した結果には元の仮定を用いる。コードの `n` は次数 $m$ を表す。[記法と計数規約](foundation/docs/notation.md) · [対象集合の定義](studies/inference/papers/solution-sets.md) · [テーマ別の全研究とデータ](studies/README.md)
 
+[公開論文の一覧・日英の本文・版別 DOI・検算手順](publications/README.md)
+
+- 整数解を調べる　[固定差の四立方と多項式族の障害](publications/README.md#p03) · [符号を固定した四乗和の必要十分条件](publications/README.md#p15)
+- 剰余の個数を調べる　[離散凹性の最小反例](publications/README.md#p01) · [アイゼンシュタイン商の公式](publications/README.md#p02) · [全法に共通の最小項数](publications/README.md#p16) · [共通シフトの丸めによる差](publications/README.md#p17)
+
 ## 符号の配分とべき剰余の個数
 
 法37で12乗すると、得られる剰余は $R=\{0,1,10,26\}$ の4種類になる。零と反復を許して4項を選ぶと、正負の配分だけで到達できる剰余の数が変わる。
@@ -59,7 +64,7 @@ $$34^3-14^3-23^3-29^3=4$$
 
 [差を固定する考え方](studies/cubic-constructions/README.md) · [整数点・合同条件・変換の証明](studies/cubic-constructions/mathematics.md) · [201定数の最小高さ](studies/cubic-constructions/minima.csv) · [検算と解の分布](studies/cubic-constructions/results.md)
 
-特に $x-d=2$ では $z=d+1$ と置くと $a^3+b^3+2=6z^2$。高さ800万以下で13代表がある。$a,b$ がどれか一つの指定された直線上にある場合は有限個である。差2全体の無限性は未確定。
+特に $x-d=2$ では $z=d+1$ と置くと $a^3+b^3+2=6z^2$。高さ800万以下で13代表がある。$a,b$ がどれか一つの指定された直線上にある場合は有限個である。[有理係数の一変数多項式で無限族を作ることも不可能](publications/README.md#p03)だが、差2全体の無限性は未確定。
 
 [差2の解の作り方](studies/gap-two/README.md) · [局所条件と個数の上界](studies/gap-two/mathematics.md) · [構成の限界](studies/gap-two/families.md) · [解の一覧と反例](studies/gap-two/results.md)
 

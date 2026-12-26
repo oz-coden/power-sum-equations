@@ -1,0 +1,21 @@
+minimum modulus 3731 492 [(2281, 120, 4, [2053, 2262, 2243, 2262, 2053]), (3067, 438, 6, [1513, 2696, 2920, 2913, 2920, 2696, 1513]), (3671, 734, 10, [2326, 3181, 3556, 3641, 3646, 3661, 3646, 3641, 3556, 3181, 2326]), (3911, 782, 10, [2291, 3296, 3746, 3861, 3896, 3891, 3896, 3861, 3746, 3296, 2291]), (6271, 1254, 11, [3516, 5211, 6021, 6231, 6251, 6241, 6241, 6251, 6231, 6021, 5211, 3516])]
+degree and candidate count 2 0
+degree and candidate count 4 5
+degree and candidate count 6 31
+degree and candidate count 8 51
+degree and candidate count 10 116
+degree and candidate count 12 266
+degree and candidate count 14 273
+degree and candidate count 16 379
+degree and candidate count 18 725
+degree and candidate count 20 917
+degree and candidate count 22 914
+degree and candidate count 24 1856
+degree and candidate count 26 1460
+degree and candidate count 28 2177
+degree and candidate count 30 3766
+degree and candidate count 32 2742
+degree and candidate count 34 2965
+degree and candidate count 36 5744
+degree 22247 67297 55 {(36, 7669, 2)}
+Direct witnesses and small rings passed
