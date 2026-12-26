@@ -12,7 +12,7 @@ python pslab.py stage r3-005 --out build/reading
 
 ## Linuxでの準備
 
-Python 3.12、Node 22、Git、zstd、unzip、curl、Chromiumの実行に必要なシステムライブラリを使う。浅いcloneでは履歴照合ができない。GitHub Actionsではcheckoutのfetch-depthを0にする。オンライン準備は以下の一回。
+Python 3.12、Node 22、Git、zstd、unzip、curl、Chromiumの実行に必要なシステムライブラリを使う。浅いcloneでは履歴照合ができない。GitHub Actionsではcheckoutのfetch-depthを0にする。研究テーマの検査環境を次の手順で準備する。
 
 ```bash
 python -m venv .venv
@@ -26,7 +26,18 @@ cff="$RUNNER_TEMP/cff.json"
 
 CFF 1.2.0、Lean 4.19.0、Chrome Headless Shell 136.0.7103.25は取得後にSHA-256を照合する。Pythonの直接依存は固定、推移依存とOS全体の同一性までは固定していない。オフライン利用時は取得済みの環境、キャッシュ、完全なGitオブジェクトを保持する。ブラウザ検査はloopbackを使う。
 
+## 公開論文の検算
+
+[論文別の入力と照合範囲](../publications/README.md)を参照。研究テーマごとの再生成とは別に、リポジトリ直下から Python 3.12 と C++17 対応の `c++`・`g++` を使って実行できる。通常の検算は `python publications/check.py`、単独指定の例は `python publications/check.py P18`。CI の `publications` と同じ追加検査には、次の依存関係を仮想環境に入れる。
+
+```bash
+python -m pip install numpy==2.3.5 sympy==1.14.0
+python publications/check.py --audit
+```
+
 ## 現行版の再現
+
+`compare` は主表と補助表の全行でCSVとJSONLの値を照合する。表示される表数と行数は主表のみの合計。
 
 作業ツリーをクリーンにし、同じcommitで空の出力先を使う。個別の研究は `all` をIDで置き換える。集計の既定モードは全研究を対象とする。
 

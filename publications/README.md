@@ -10,7 +10,7 @@
 | [P15](#p15) | [符号配分を固定した四乗和の表現可能な整数と原始表現](https://oz-coden.com/research/papers/fixed-sign-fourth-powers/ja/) · [English](https://oz-coden.com/research/papers/fixed-sign-fourth-powers/en/) | [10.5281/zenodo.25652370](https://doi.org/10.5281/zenodo.25652370) |
 | [P16](#p16) | [符号配分を固定した局所 Waring 数の大きな値、集積点と被覆可能な配分](https://oz-coden.com/research/papers/local-waring-fixed-signs/ja/) · [English](https://oz-coden.com/research/papers/local-waring-fixed-signs/en/) | [10.5281/zenodo.25652533](https://doi.org/10.5281/zenodo.25652533) |
 | [P17](#p17) | [べき乗剰余の符号付き和集合における共通シフトと丸めの差](https://oz-coden.com/research/papers/common-shifts-rounding-gaps/ja/) · [English](https://oz-coden.com/research/papers/common-shifts-rounding-gaps/en/) | [10.5281/zenodo.25658831](https://doi.org/10.5281/zenodo.25658831) |
-| [P18](#p18) | [局所 Waring 問題で成功する符号配分の分裂](https://zenodo.org/records/25661013) · [English PDF](https://zenodo.org/records/25661013/files/P18-en-v1.0.pdf?download=1) · [日本語原稿を含む補足資料](https://zenodo.org/records/25661013/files/P18-supplement-v1.0.zip?download=1) | [10.5281/zenodo.25661013](https://doi.org/10.5281/zenodo.25661013) |
+| [P18](#p18) | [局所 Waring 問題で成功する符号配分の分裂](https://oz-coden.com/research/papers/disconnected-sign-splits/ja/) · [English](https://oz-coden.com/research/papers/disconnected-sign-splits/en/) · [Zenodo](https://zenodo.org/records/25661013) · [English PDF](https://zenodo.org/records/25661013/files/P18-en-v1.0.pdf?download=1) · [日本語原稿を含む補足資料](https://zenodo.org/records/25661013/files/P18-supplement-v1.0.zip?download=1) | [10.5281/zenodo.25661013](https://doi.org/10.5281/zenodo.25661013) |
 
 ## 整数解の存在と構成
 

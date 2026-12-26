@@ -1,11 +1,12 @@
 """Finite exact search CLI. JSON input is a canonical v2 Subject."""
 
-import argparse, json, hashlib, subprocess
+import argparse, json, hashlib, os, subprocess
 from pathlib import Path
 from lab.strict import load_json
 from powersum.v2 import Subject
 from powersum.search import solve, Limits, ALGORITHMS
-from .search_runs import run, atomic_write
+from . import require_distinct_paths
+from .search_runs import run, atomic_write, digest
 
 
 def main():
@@ -20,14 +21,29 @@ def main():
     ap.add_argument("--seconds", type=float, default=30)
     ap.add_argument("--entries", type=int, default=200_000)
     a = ap.parse_args()
+    require_distinct_paths(a.subject, a.output, a.checkpoint)
     raw = a.subject.read_bytes()
     s = Subject.from_dict(load_json(raw, require_object=True))
     limits = Limits(a.work, a.seconds, a.entries)
     root = Path(__file__).resolve().parents[1]
-    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+    provenance = {
+        "source_revision": os.environ.get("PSLAB_SOURCE_REVISION"),
+        "projection_sha": subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=root, text=True
+        ).strip(),
+        "authenticated": False,
+    }
+    # Bind the solver, its CLI, the replay checker and their local imports.
+    # The projection also contains unrelated papers and is only provenance.
     hashes = {
         p: hashlib.sha256((root / p).read_bytes()).hexdigest()
         for p in [
+            "lab/__init__.py",
+            "lab/strict.py",
+            "operations/__init__.py",
+            "operations/search_cli.py",
+            "powersum/__init__.py",
+            "verification/__init__.py",
             "powersum/search.py",
             "operations/search_runs.py",
             "powersum/v2.py",
@@ -36,6 +52,7 @@ def main():
             "verification/subject_contract.py",
         ]
     }
+    sha = digest(hashes)
     hashes["subject"] = hashlib.sha256(raw).hexdigest()
     if a.checkpoint:
         if a.mode != "all":
@@ -44,6 +61,7 @@ def main():
             s,
             a.checkpoint,
             implementation_sha=sha,
+            provenance=provenance,
             input_hashes=hashes,
             algorithm=a.algorithm,
             width=a.width,
@@ -54,7 +72,7 @@ def main():
         result["provenance"] = {
             "implementation_sha": sha,
             "input_hashes": hashes,
-            "authenticated": False,
+            **provenance,
         }
     atomic_write(a.output, result)
     print(

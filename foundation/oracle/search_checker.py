@@ -23,6 +23,7 @@ def intervals(subject, bounds):
 
 def enumerate_set(subject,bounds):
     n,p,q,c,H=parse_subject(subject); ranges=intervals(subject,bounds)
+    if any(not r for r in ranges): return set()
     require(prod(map(len,ranges))<=REPLAY_CAP,'Independent replay cap')
     out=set(); f=subject['filters']
     for z in product(*ranges):
@@ -45,7 +46,8 @@ def enumerate_set(subject,bounds):
 def check(record, expected_subject, expected_bounds):
     require(record['schema_version']=='3','Result version')
     require(record['subject']==expected_subject and record['bounds']==expected_bounds,'External scope binding')
-    ranges=intervals(expected_subject,expected_bounds); total=prod(map(len,ranges))
+    intervals(record['subject'],record['bounds'])
+    ranges=intervals(expected_subject,expected_bounds); total=prod(r.stop-r.start for r in ranges)
     require(record['candidate_total']==str(total),'Candidate cardinality')
     require(type(record['complete']) is bool,'Exact completion boolean')
     allowed={'complete','solution_found','candidate_limit','time_limit','resource_limit','user_interrupt'}
@@ -71,7 +73,14 @@ def check(record, expected_subject, expected_bounds):
                 e=expected_subject['equation']
                 require(not(expected_subject['quotient']=='storage' and e['p']==e['q'] and e['c']=='0') or x<=y,'Storage representative')
     require(record['stop_reason']!='solution_found' or bool(witnesses),'Early exit without witness')
-    examined=number(record['examined']); require(0<=examined<=total,'Examined range')
+    examined=number(record['examined'])
+    work=number(record['work'])
+    require(len(witnesses)<=examined<=total,'Examined range')
+    cap=record['limits']['work']
+    require(type(cap) is int and examined<=work<=cap,'Work accounting')
+    require(0<=number(record['symmetry_rejected'])<=examined-len(witnesses),'Symmetry accounting')
+    if record['algorithm']=='direct':
+        require(work==examined and (not record['complete'] or examined==total),'Direct coverage')
     g=record['guarantee']; require(type(g) is dict and set(g)=={'lower','upper','infinite'} and g['infinite'] is False,'Exact guarantee fields/types')
     count=str(len(witnesses))
     require(g=={'lower':count,'upper':count if record['complete'] else None,'infinite':False},'Guarantee kind')
@@ -80,9 +89,8 @@ def check(record, expected_subject, expected_bounds):
     minimum=str(min(hs)) if hs else None
     require(record['minimum_known_height']==minimum and type(record['minimum_proven_in_box']) is bool and record['minimum_proven_in_box']==record['complete'],'Minimum guarantee')
     if record['complete']:
-        examined=number(record['examined']); require(0<=examined<=total,'Examined range')
         require(record['classified']==str(total) and record['unprocessed']=='0' and record['excluded_without_equation_evaluation']==str(total-examined),'Coverage accounting')
     else:
-        require(record['classified'] is None and record['unprocessed'] is None,'Partial accounting must be unknown')
+        require(record['classified'] is None and record['unprocessed'] is None and record['excluded_without_equation_evaluation'] is None,'Partial accounting must be unknown')
     return {'valid':True,'scope':'finite independent replay' if record['complete'] else 'witnesses only; unfinished scope',
             'candidate_total':str(total),'witnesses':len(witnesses),'complete':record['complete']}
